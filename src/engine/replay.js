@@ -101,6 +101,8 @@ export function replay(records, { from = null, ruleOfThree = 3, examples = 8 } =
       })(new Set()))
       .slice(0, examples),
     pairs,
+    clusters,
+    rrGroups: rr,
   };
 }
 

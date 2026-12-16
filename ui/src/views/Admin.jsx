@@ -23,8 +23,8 @@ export default function Admin() {
     setMsg(null);
     try {
       const closures = closuresText.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => ({ date: l.slice(0, 10), name: l.slice(10).trim() || 'Office closure' }));
-      const { law, timeZone, orgName, ruleOfThree, roundRobinDays } = settings;
-      setSettings(await call('saveSettings', { settings: { law, timeZone, orgName, ruleOfThree, roundRobinDays, closures } }));
+      const { law, timeZone, orgName, ruleOfThree, roundRobinDays, hoursPerRequest } = settings;
+      setSettings(await call('saveSettings', { settings: { law, timeZone, orgName, ruleOfThree, roundRobinDays, hoursPerRequest, closures } }));
       setMsg({ kind: 'ok', text: 'Saved.' });
     } catch (err) {
       setMsg({ kind: 'error', text: errorText(err) });
@@ -63,7 +63,9 @@ export default function Admin() {
         <div className="form-grid">
           <label className="field"><span>Suggest publishing after this many requests</span><input className="input" type="number" min="2" max="10" value={settings.ruleOfThree} onChange={set('ruleOfThree')} /></label>
           <label className="field"><span>Round-robin window in days</span><input className="input" type="number" min="1" max="90" value={settings.roundRobinDays} onChange={set('roundRobinDays')} /></label>
+          <label className="field"><span>Officer hours one request takes</span><input className="input" type="number" min="0.25" max="100" step="0.05" value={settings.hoursPerRequest ?? 5.35} onChange={set('hoursPerRequest')} /></label>
         </div>
+        <p className="small muted">The repeat map multiplies this by the requests already answered. 5.35 hours is the public-sector average from Ipsos MORI's 2012 study for the Ministry of Justice.</p>
       </section>
       <div><button className="btn btn-primary" type="submit">Save settings</button></div>
       <DemoLoader />

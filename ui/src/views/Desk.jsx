@@ -6,6 +6,7 @@ import { formatDate, plural } from '../format.js';
 import Publish from '../components/Publish.jsx';
 import PageLink from '../components/PageLink.jsx';
 import Proof from './Proof.jsx';
+import RepeatMap from './RepeatMap.jsx';
 import AnswerDraft from '../components/AnswerDraft.jsx';
 import { OUTCOME } from '../components/kinds.js';
 
@@ -82,7 +83,20 @@ export default function Desk({ context }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [filter, setFilter] = useState('all');
-  const [tab, setTab] = useState('desk');
+  const [tab, setTab] = useState(() => {
+    try {
+      const t = window.sessionStorage?.getItem('aa-desk-tab');
+      if (t) window.sessionStorage.removeItem('aa-desk-tab');
+      return ['desk', 'map', 'proof'].includes(t) ? t : 'desk';
+    } catch {
+      return 'desk';
+    }
+  });
+  useEffect(() => {
+    const onTab = (e) => ['desk', 'map', 'proof'].includes(e.detail) && setTab(e.detail);
+    window.addEventListener('aa-desk-tab', onTab);
+    return () => window.removeEventListener('aa-desk-tab', onTab);
+  }, []);
   const [notice, setNotice] = useState(null);
   const [all, setAll] = useState(false);
 
@@ -131,9 +145,10 @@ export default function Desk({ context }) {
       </header>
       <div className="tabs" role="tablist">
         <button type="button" role="tab" className="tab" aria-selected={tab === 'desk'} onClick={() => setTab('desk')}>Open requests</button>
+        <button type="button" role="tab" className="tab" aria-selected={tab === 'map'} onClick={() => setTab('map')}>Repeat map</button>
         <button type="button" role="tab" className="tab" aria-selected={tab === 'proof'} onClick={() => setTab('proof')}>Replay: what it would have found</button>
       </div>
-      {tab === 'proof' ? <Proof projectKey={data.projectKey} /> : <>
+      {tab === 'map' ? <RepeatMap projectKey={data.projectKey} /> : tab === 'proof' ? <Proof projectKey={data.projectKey} /> : <>
 
       <div className="kpis">
         <Kpi n={stats.open} label="open requests" onClick={() => setFilter('all')} active={filter === 'all'} />
