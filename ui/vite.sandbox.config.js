@@ -8,6 +8,7 @@ const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 
 export default defineConfig({
   root: here('./sandbox'),
+  publicDir: here('./public'),
   base: './',
   plugins: [react()],
   resolve: {

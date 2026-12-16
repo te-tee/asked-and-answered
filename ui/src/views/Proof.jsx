@@ -4,6 +4,8 @@ import IssueLink from '../components/IssueLink.jsx';
 import { formatDate, plural } from '../format.js';
 import { REAL_DATA } from '../proofResults.js';
 import { lz } from '../components/kinds.js';
+import PageLink from '../components/PageLink.jsx';
+import ImportReplay from '../components/ImportReplay.jsx';
 
 // The proof page: the project's own history replayed request by request, using only answers given before each
 // request arrived. On the demo it illustrates the method; the real-data result is shown beside it, as measured.
@@ -125,41 +127,35 @@ function RealData() {
   );
 }
 
-export default function Proof({ projectKey }) {
-  const [data, setData] = useState(null);
-  const [error, setError] = useState(null);
+/** A request reference: a Jira link for this project's requests, plain text (or its published page) for an imported log. */
+function Ref({ id, external, url }) {
+  if (!external) return <IssueLink issueKey={id} />;
+  return url ? <PageLink url={url}><span className="replay-ref">{id}</span></PageLink> : <span className="replay-ref">{id}</span>;
+}
+
+/** The replay's results, for this project's own history or for a log someone brought in. */
+export function ProofView({ d, external = false, scope }) {
   const [all, setAll] = useState(false);
-  useEffect(() => {
-    call('proof', { projectKey }).then(setData, (e) => setError(errorText(e)));
-  }, [projectKey]);
-
-  if (error) return <div className="banner banner-error">{error}</div>;
-  if (!data) return <div className="stack"><div className="skeleton" style={{ height: 96 }} /><div className="skeleton" style={{ height: 220 }} /></div>;
-
-  const d = data;
   const examples = all ? d.examples : d.examples.slice(0, 4);
   return (
     <div className="stack-lg">
-      {d.demo && (
-        <div className="banner banner-info small">
-          Wrenmouth is a made-up council, so this replay shows how the method works and proves nothing. The real-data
-          result is at the end of this page.
-        </div>
-      )}
       <section className="proof-hero">
         <div className="proof-hero-n">{pct(d.matched, d.requests)}</div>
         <div className="stack-xs">
           <h2 className="proof-hero-title">{d.matched} of {plural(d.requests, 'request')} had already been answered the day they arrived</h2>
           <p className="muted">
-            Every request in {d.projectKey}, replayed in the order it came in, with only the answers given before that day.
+            Every request in {scope}, replayed in the order it came in, with only the answers given before that day.
             Each of these {d.matched} would have started from a draft instead of a search.
           </p>
         </div>
       </section>
       <div className="kpis">
-        <div className="kpi kpi-static kpi-info"><span className="kpi-n">{d.pointToPublished}</span><span className="kpi-label">could have been pointed to an answer already on the disclosure log</span></div>
+        {!external || d.pointToPublished ? (
+          <div className="kpi kpi-static kpi-info"><span className="kpi-n">{d.pointToPublished}</span><span className="kpi-label">could have been pointed to an answer already on the disclosure log</span></div>
+        ) : null}
         <div className="kpi kpi-static"><span className="kpi-n">{d.roundRobins.requests}</span><span className="kpi-label">came in {plural(d.roundRobins.groups, 'round-robin')}, so {plural(d.roundRobins.groups, 'answer')} could have covered them</span></div>
         <div className="kpi kpi-static"><span className="kpi-n">{d.repeats.subjects}</span><span className="kpi-label">subjects were asked three times, the point to publish them</span></div>
+        {external && <div className="kpi kpi-static"><span className="kpi-n">{d.repeats.afterThird}</span><span className="kpi-label">requests came after their subject's third ask, when a published answer could have served them</span></div>}
       </div>
       <section className="card stack">
         <h2 className="section-title">Each {d.buckets?.unit === 'quarter' ? 'quarter' : 'month'}, what had been answered before</h2>
@@ -174,14 +170,14 @@ export default function Proof({ projectKey }) {
               return (
                 <li key={e.key} className="replay-row">
                   <div className="stack-xs replay-q">
-                    <span><IssueLink issueKey={e.key} /> {e.title}</span>
+                    <span><Ref id={e.key} external={external} /> {e.title}</span>
                     <span className="small subtlest">Arrived {formatDate(e.received, { year: true })}</span>
                   </div>
                   <span className="replay-arrow" aria-hidden="true">→</span>
                   <div className="stack-xs replay-a">
                     <span className="row" style={{ gap: 6 }}>
                       <span className={lz(e.best.kind === 'partial' ? 'accent' : 'ok')}>{e.best.kind === 'partial' ? 'Partly answered' : 'Answered'}</span>
-                      <span><IssueLink issueKey={e.best.key} /> {e.best.title}</span>
+                      <span><Ref id={e.best.key} external={external} url={e.best.url} /> {e.best.title}</span>
                     </span>
                     <span className="small subtlest">{plural(days, 'day')} earlier{e.best.publishedThen ? ', already on the disclosure log' : ''}</span>
                   </div>
@@ -192,6 +188,29 @@ export default function Proof({ projectKey }) {
           {d.examples.length > 4 && !all && <button type="button" className="btn btn-subtle" onClick={() => setAll(true)}>Show {d.examples.length - 4} more</button>}
         </section>
       )}
+    </div>
+  );
+}
+
+export default function Proof({ projectKey }) {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    call('proof', { projectKey }).then(setData, (e) => setError(errorText(e)));
+  }, [projectKey]);
+
+  if (error) return <div className="banner banner-error">{error}</div>;
+  if (!data) return <div className="stack"><div className="skeleton" style={{ height: 96 }} /><div className="skeleton" style={{ height: 220 }} /></div>;
+  return (
+    <div className="stack-lg">
+      {data.demo && (
+        <div className="banner banner-info small">
+          Wrenmouth is a made-up council, so this replay shows how the method works and proves nothing. Try it on a real
+          log at the end of this page.
+        </div>
+      )}
+      <ProofView d={data} scope={data.projectKey} />
+      <ImportReplay sample={data.demo} View={ProofView} />
       <RealData />
     </div>
   );
