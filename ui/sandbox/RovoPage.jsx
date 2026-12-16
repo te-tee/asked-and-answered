@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { site } from './site.js';
 import { formatDate } from '../src/format.js';
 import { nav } from './nav.js';
@@ -25,10 +25,11 @@ function DeskSummary({ r }) {
       </ul>
       <p className="strong">Already answered once ({r.askedBefore.length})</p>
       <ul className="sb-rovo-list">
-        {r.askedBefore.map((a) => (
+        {r.askedBefore.slice(0, 4).map((a) => (
           <li key={a.key}><Key k={a.key} /> {a.title} → <Key k={a.answeredBefore} /> {a.earlierTitle} ({a.match}{a.published ? ', on the disclosure log' : ''})</li>
         ))}
       </ul>
+      {r.askedBefore.length > 4 && <p className="small muted">And {r.askedBefore.length - 4} more on the records desk.</p>}
       {!!r.roundRobins.length && (
         <>
           <p className="strong">Round-robins</p>
@@ -41,7 +42,6 @@ function DeskSummary({ r }) {
           <ul className="sb-rovo-list">{r.publishNext.map((p) => <li key={p.answer}><Key k={p.answer} /> {p.title}: asked {p.askedTimes} times</li>)}</ul>
         </>
       )}
-      <p className="cite">{r.note}</p>
     </div>
   );
 }
@@ -59,7 +59,6 @@ function AskedBefore({ r }) {
         ))}
       </ul>
       {r.roundRobin && <p>Part of a round-robin of {r.roundRobin.size}, led by <Key k={r.roundRobin.lead} />.</p>}
-      <p className="cite">{r.note}</p>
     </div>
   );
 }
@@ -70,7 +69,6 @@ function Clock({ r }) {
       <p><Key k={r.issueKey} /> {r.title}: <strong>{r.deadline}</strong>{r.dueDate ? `, due ${formatDate(r.dueDate, { weekday: true, year: true })}` : ''}.</p>
       <ol className="sb-rovo-list">{r.why.map((l, i) => <li key={i}>{formatDate(l.date, { year: true })}: {l.what}{l.cite ? <span className="cite"> ({l.cite})</span> : null}</li>)}</ol>
       {!!r.extensionsAvailable.length && <p className="small">Extensions still available: {r.extensionsAvailable.map((x) => `${x.label} (${x.cite})`).join('; ')}.</p>}
-      <p className="cite">{r.note}</p>
     </div>
   );
 }
@@ -81,7 +79,7 @@ function Draft({ r }) {
     <div className="stack">
       <p>From <Key k={r.from.key} /> {r.from.title}{r.match ? ` (${r.match.kind})` : ''}.</p>
       <pre className="sb-letter">{r.letter}</pre>
-      <p className="strong">{r.note}</p>
+      <p className="small muted">Nothing has been sent.</p>
     </div>
   );
 }
@@ -100,7 +98,7 @@ function Forecast({ r }) {
       )}
       {!!w.overdue.length && <p>{w.overdue.map((o) => <Key key={o.key} k={o.key} />)} is already overdue and counts as late either way.</p>}
       {r.roundRobin && <p>The {r.roundRobin.requests}-request round-robin led by <Key k={r.roundRobin.lead} /> is due {formatDate(r.roundRobin.firstDue, { year: false })} to {formatDate(r.roundRobin.lastDue, { year: false })}. One answer from <Key k={r.roundRobin.earlierAnswer} /> covers it.</p>}
-      <p className="cite">Bands: {r.bands.rule} ({r.bands.source}). {r.note}</p>
+      <p className="small muted">Bands from the ICO's self-assessment toolkit. The team's own count, not a regulator's finding.</p>
     </div>
   );
 }
@@ -117,14 +115,15 @@ function ReadyDrafts({ r, ask }) {
           const c = r.checks[d.issueKey];
           return (
             <li key={d.issueKey}>
-              <Key k={d.issueKey} /> {d.title}: {d.deadline}. From <Key k={d.from.key} />{d.roundRobin ? `, ${d.roundRobin}` : ''}.
-              {' '}{c?.found ? <span className="sb-flag">{c.summary}</span> : <span className="muted">No personal details.</span>}
+              <Key k={d.issueKey} /> {d.title}, from <Key k={d.from.key} />{d.roundRobin ? ` (${d.roundRobin})` : ''}.
+              {c?.found ? <> <span className="sb-flag">{c.summary}.</span></> : null}
               {d.needsEdit && <span className="muted"> New years to fill in.</span>}
               {d.hasDraftNote && <span className="muted"> Already has a draft note.</span>}
             </li>
           );
         })}
       </ul>
+      {flagged.length < r.drafts.length && <p className="small muted">{flagged.length ? `No personal details in the other ${r.drafts.length - flagged.length}.` : 'No personal details in any of them.'}</p>}
       {keys.length > 0 && (
         <>
           <p>Save {keys.length === 1 ? 'this draft' : `these ${keys.length} drafts`} as internal notes on {keys.join(', ')}? The requesters see nothing.</p>
@@ -135,7 +134,6 @@ function ReadyDrafts({ r, ask }) {
           )}
         </>
       )}
-      <p className="cite">{r.note}</p>
     </div>
   );
 }
@@ -159,7 +157,6 @@ function Privacy({ r }) {
         <ul className="sb-rovo-list">{r.findings.map((f) => <li key={f.text}><span className="strong">{f.kind}:</span> <s>{f.text}</s> <span className="muted small">({f.foundBy})</span></li>)}</ul>
       )}
       {r.withTheseRemoved && <><p>With them removed:</p><pre className="sb-letter">{r.withTheseRemoved}</pre></>}
-      <p className="cite">{r.note}</p>
     </div>
   );
 }
@@ -171,6 +168,9 @@ function Search({ r }) {
     </ul>
   );
 }
+
+// The questions shown first: drafting the ready pile, asked-before, a search. The rest sit behind "More questions".
+const STARTERS = [2, 4, 7, 0];
 
 export default function RovoPage() {
   const k = site.hero.consultants;
@@ -204,46 +204,62 @@ export default function RovoPage() {
     { q: 'Has anyone asked about parking fines?', tool: 'search-answers', run: () => searchAnswersTool({ query: 'parking fines' }, ctx), View: Search },
   ];
   const [turns, setTurns] = useState([]);
-  const [busy, setBusy] = useState(false);
-  const ask = async (a) => {
-    setBusy(true);
-    const r = await a.run();
+  const [busy, setBusy] = useState(null);
+  const [more, setMore] = useState(false);
+  const ask = async (a, scroll = true) => {
+    setBusy(a.q);
+    const r = await a.run().catch((e) => ({ error: e.message }));
     setTurns((t) => [...t, { ...a, r }]);
-    setBusy(false);
-    setTimeout(() => window.scrollTo?.({ top: document.body.scrollHeight, behavior: 'smooth' }), 50);
+    setBusy(null);
+    if (scroll) setTimeout(() => window.scrollTo?.({ top: document.body.scrollHeight, behavior: 'smooth' }), 50);
   };
+  // Open on one question already answered, as a Rovo chat someone started, so the page shows what the agent does.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    ask(ASKS[1], false);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const askedQs = new Set(turns.map((t) => t.q));
+  const left = ASKS.filter((a) => !askedQs.has(a.q));
+  const shown = more ? left : left.filter((a) => STARTERS.includes(ASKS.indexOf(a)));
   return (
     <div className="sb-rovo">
       <div className="sb-rovo-head">
         <span className="sb-rovo-avatar" aria-hidden="true">RO</span>
         <div className="stack" style={{ gap: 2 }}>
           <h1>Records Officer</h1>
-          <span className="small muted">Rovo agent from Asked &amp; Answered. Answers from your own records: deadlines, earlier answers, drafts.</span>
+          <span className="small muted">Rovo agent from Asked &amp; Answered. Reads your deadlines and earlier answers, and drafts. Sending stays with you.</span>
         </div>
       </div>
-      <div className="banner banner-info small">
-        Rovo itself isn't in the sandbox. Each question below runs the agent's real action on the demo site and shows what it
-        returns; in Jira, Rovo writes its reply from exactly this. The agent reads and drafts. Sending and publishing stay with the officer.
-      </div>
+      <p className="small subtlest sb-rovo-note">In the sandbox each reply shows what the agent's actions return on the demo site; in Jira, Rovo writes the reply from it.</p>
+      {!turns.length && busy && <div className="skeleton" style={{ height: 120, borderRadius: 8 }} />}
       {turns.map((t, i) => (
-        <div key={i} className="stack">
+        <div key={i} className="stack sb-turn">
           <div className="sb-bubble sb-bubble-me">{t.q}</div>
           <div className="row" style={{ alignItems: 'flex-start', gap: 10, flexWrap: 'nowrap' }}>
             <span className="sb-rovo-avatar sb-rovo-avatar-sm" aria-hidden="true">RO</span>
             <div className="sb-bubble grow">
-              <div className="small subtlest">Used the action “{t.tool}”</div>
+              <div className="small subtlest">Used {t.tool}</div>
               {t.r.error ? <p className="banner banner-error">{t.r.error}</p> : <t.View r={t.r} ask={ask} />}
               <details className="small"><summary>What the action returned</summary><pre className="sb-json">{JSON.stringify(t.r, null, 2)}</pre></details>
             </div>
           </div>
         </div>
       ))}
+      {busy && !!turns.length && (
+        <div className="stack sb-turn">
+          <div className="sb-bubble sb-bubble-me">{busy}</div>
+          <div className="row small subtlest" style={{ gap: 10 }}><span className="sb-rovo-avatar sb-rovo-avatar-sm" aria-hidden="true">RO</span>Working on it…</div>
+        </div>
+      )}
       <div className="sb-composer">
-        <div className="small subtlest">{turns.length ? 'Ask something else' : 'Try one of these'}</div>
+        <div className="small subtlest">Ask the Records Officer</div>
         <div className="row sb-starters">
-          {ASKS.map((a) => (
-            <button key={a.q} type="button" className="sb-chip" disabled={busy} onClick={() => ask(a)}>{a.q}</button>
+          {shown.map((a) => (
+            <button key={a.q} type="button" className="sb-chip" disabled={!!busy} onClick={() => ask(a)}>{a.q}</button>
           ))}
+          {!more && left.length > shown.length && <button type="button" className="btn btn-subtle btn-sm" onClick={() => setMore(true)}>More questions</button>}
         </div>
       </div>
     </div>

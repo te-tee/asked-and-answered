@@ -299,7 +299,7 @@ function tourSteps() {
     { title: 'Deadlines', text: "The on-time rate in the ICO's bands. Two requests this week decide whether the council stays Adequate.", page: { kind: 'desk' }, tab: 'compliance' },
     { title: 'Publish next', text: 'Pothole compensation was asked three times and never published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
     { title: 'A request arrives', text: 'Type "parking fines 2025" to see a published answer. Then ask "How many pothole compensation claims were paid in 2025?" and press Send: it reaches the desk already matched.', page: { kind: 'portal' } },
-    { title: 'Ask Rovo', text: 'Ask the Records Officer if the team is on track, then "Draft everything that\'s ready". It saves nothing until you say yes.', page: { kind: 'rovo' } },
+    { title: 'Ask Rovo', text: 'The Records Officer has answered "Are we on track?". Now ask it to draft everything that\'s ready: it saves nothing until you say yes.', page: { kind: 'rovo' } },
     { title: 'Your own log', text: 'Under the repeat map, press "Use a sample log" or choose your own CSV export. The file never leaves the page.', page: { kind: 'desk' }, tab: 'map' },
   ];
 }
