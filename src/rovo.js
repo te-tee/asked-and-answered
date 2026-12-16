@@ -4,6 +4,9 @@ import { askedBefore, desk, searchAnswers } from './desk.js';
 import { draftFrom, sendAnswer } from './answer.js';
 import { addDays } from './engine/dates.js';
 import { EVENT_TYPES } from './engine/clock.js';
+import { complianceFor } from './compliance.js';
+import { privacyCheckText } from './privacy.js';
+import { describe, redact } from './engine/privacy.js';
 
 // Rovo agent actions, also served as MCP tools (rovo:mcp lists the same action modules).
 //
@@ -70,6 +73,11 @@ const tool = (name, fn) => async (payload, context) => {
 };
 
 const NOT_ADVICE = 'Dates are operational deadlines worked out from the law the team chose, not legal advice.';
+const pct = (r) => (r == null ? null : `${Math.round(r * 1000) / 10}%`);
+const BAND = { good: 'Good', adequate: 'Adequate', unsatisfactory: 'Unsatisfactory' };
+const scenarioOut = (x) => (x ? { rate: pct(x.rate), band: BAND[x.band] ?? null } : null);
+const REUSABLE = ['same', 'partial'];
+const MAX_BATCH = 10;
 const SUGGEST_ONLY = 'Matches are suggestions: the officer checks the earlier answer before reusing it.';
 
 // Requester names stay out of what the agent sees: it has no need for them and they are personal data.
@@ -215,6 +223,74 @@ export const draftResponseTool = tool('draft-response', async (payload, context)
   });
 });
 
+export const deadlineForecastTool = tool('deadline-forecast', async (payload, context) => {
+  return withAccess(payload, context, null, async () => {
+    const c = await complianceFor(projectKeyOf(payload));
+    const line = (o) => ({ key: o.key, title: o.title, dueDate: o.dueDate, workingDaysLeft: o.daysLeft });
+    const g = c.forecast.group;
+    return {
+      projectKey: c.projectKey,
+      today: c.today,
+      lastTwelveMonths: { from: c.window.from, to: c.window.to, answered: c.answered, onTime: c.onTime, late: c.late, rate: pct(c.rate), band: BAND[c.band] ?? null, usualWorkingDays: c.medianWorkingDays },
+      bands: { rule: 'Good: 95% or more answered within the deadline. Adequate: 90% to 95%. Unsatisfactory: fewer than 90%.', source: c.bandSource.label, url: c.bandSource.url },
+      thisWeek: {
+        overdue: c.open.filter((o) => o.forecast === 'late').map(line),
+        atRisk: c.open.filter((o) => o.forecast === 'at-risk').map(line),
+        atRiskMeans: `${c.atRiskDays} working days or fewer left and no earlier answer to start from`,
+        ifAllOnTime: scenarioOut(c.forecast.allOnTime),
+        ifAtRiskGoLate: scenarioOut(c.forecast.riskLate),
+      },
+      readyFromEarlierAnswers: c.counts.ready,
+      roundRobin: g ? { lead: g.lead, requests: g.size, firstDue: g.firstDue, lastDue: g.lastDue, earlierAnswer: g.source, ifTheyAllWentLate: scenarioOut(g.ifLate) } : null,
+      recentLateAnswers: c.lateAnswers.map((l) => ({ key: l.key, title: l.title, answered: l.answeredAt, workingDaysLate: l.lateBy })),
+      note: `${NOT_ADVICE} The bands are the ICO's self-assessment bands; this is the team's own count, not a regulator's finding.`,
+    };
+  });
+});
+
+/** Open requests an earlier answer covers, a round-robin once, soonest deadline first. */
+async function readyRequests(projectKey) {
+  const d = await desk(projectKey);
+  return d.open.filter((o) => o.best && REUSABLE.includes(o.best.kind) && (!o.roundRobin || o.roundRobin.isLead) && o.clock.state !== 'paused');
+}
+
+/** The letter for the agent: the requester's name swapped for a placeholder (the panel keeps the name). */
+async function draftForAgent(key, sourceKey) {
+  const { draft, source, match } = await draftFrom(key, sourceKey);
+  const { issue } = await getRequest(key);
+  const name = String(issue.doc.requester?.name ?? '').trim();
+  return { draft, source, match, issue, letter: name.length > 1 ? draft.body.split(name).join('[requester name]') : draft.body };
+}
+
+export const readyDraftsTool = tool('ready-drafts', async (payload, context) => {
+  const limit = Math.min(Math.max(parseInt(payload.limit ?? 6, 10) || 6, 1), MAX_BATCH);
+  return withAccess(payload, context, null, async () => {
+    const ready = await readyRequests(projectKeyOf(payload));
+    const drafts = [];
+    for (const o of ready.slice(0, limit)) {
+      const { draft, source, match, issue, letter } = await draftForAgent(o.key, o.best.key);
+      drafts.push({
+        issueKey: o.key,
+        title: o.title,
+        deadline: o.clock.badge.text,
+        from: { key: source.key, title: source.title, published: publishedOut(source.published) },
+        match: match ? match.label : o.best.label,
+        ...(o.roundRobin ? { roundRobin: `answers all ${o.roundRobin.size} requests in the round-robin` } : {}),
+        draftKind: draft.kind,
+        needsEdit: !!draft.needsEdit,
+        hasDraftNote: (issue.doc.log ?? []).some((l) => l.what === 'draft-note'),
+        letter,
+      });
+    }
+    return {
+      ready: ready.length,
+      shown: drafts.length,
+      drafts,
+      note: `Nothing has been sent or saved. ${SUGGEST_ONLY} save-ready-drafts can add these as internal notes once the user says yes.`,
+    };
+  });
+});
+
 // ---- UPDATE actions (the agent asks the user first) -----------------------------------------------------------------
 
 export const saveDraftNoteTool = tool('save-draft-note', async (payload, context) => {
@@ -238,5 +314,55 @@ export const recordClockEventTool = tool('record-clock-event', async (payload, c
   return withAccess(payload, context, key, async () => {
     const r = await recordEvent(key, event, accountIdOf(payload, context));
     return { issueKey: key, recorded: { type, date: event.at, ...(event.kind ? { kind: event.kind } : {}) }, deadline: r.clock.badge.text, dueDate: r.clock.dueDate, state: r.clock.state, note: NOT_ADVICE };
+  });
+});
+
+export const saveReadyDraftsTool = tool('save-ready-drafts', async (payload, context) => {
+  const keys = [...new Set(String(payload.issueKeys ?? '').toUpperCase().split(/[\s,;]+/).filter(Boolean))];
+  if (!keys.length) return { error: 'Pass the request keys to save drafts on as "issueKeys", for example "FOI-61, FOI-64".' };
+  if (keys.length > MAX_BATCH) return { error: `At most ${MAX_BATCH} requests at a time.` };
+  keys.forEach((k) => assertIssueKey(k));
+  return withAccess(payload, context, null, async () => {
+    const ready = new Map((await readyRequests(projectKeyOf(payload))).map((o) => [o.key, o]));
+    const saved = [];
+    const skipped = [];
+    for (const key of keys) {
+      const o = ready.get(key);
+      if (!o) {
+        skipped.push({ issueKey: key, why: 'No earlier answer covers it, or it is paused, answered, or not the lead of its round-robin.' });
+        continue;
+      }
+      const { issue } = await getRequest(key);
+      if ((issue.doc.log ?? []).some((l) => l.what === 'draft-note')) {
+        skipped.push({ issueKey: key, why: 'It already has a draft note.' });
+        continue;
+      }
+      const { draft } = await draftFrom(key, o.best.key);
+      await sendAnswer(key, { mode: 'note', body: draft.body, sourceKey: o.best.key }, accountIdOf(payload, context));
+      saved.push({ issueKey: key, from: o.best.key, needsEdit: !!draft.needsEdit });
+    }
+    return {
+      saved,
+      skipped,
+      visibleToRequester: false,
+      note: `Drafts were added as internal notes. Nothing went to any requester.${saved.some((x) => x.needsEdit) ? ' Drafts with needsEdit have a part in square brackets for the new years.' : ''}`,
+    };
+  });
+});
+
+export const privacyCheckTool = tool('privacy-check', async (payload, context) => {
+  const text = String(payload.text ?? '').trim();
+  if (text.length < 10) return { error: 'Pass the letter or text to check as "text".' };
+  const issueKey = payload.issueKey ? issueKeyOf(payload) : null;
+  return withAccess(payload, context, issueKey, async () => {
+    const r = await privacyCheckText(text, { issueKey });
+    return {
+      found: r.findings.length,
+      summary: r.findings.length ? `${describe(r.findings)} about someone other than the requester` : 'No personal details found.',
+      findings: r.findings.map((f) => ({ kind: f.label, text: f.text, foundBy: f.by === 'ai' ? 'AI check' : 'pattern', ...(f.why ? { why: f.why } : {}) })),
+      withTheseRemoved: r.findings.length ? redact(text, r.findings) : null,
+      aiCheck: r.ai ? 'ran' : 'off or unavailable: patterns only',
+      note: 'A check, not a guarantee: the officer reads the letter before sending. Changes nothing.',
+    };
   });
 });

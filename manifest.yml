@@ -80,10 +80,10 @@ modules:
       followUpPrompt: Suggest up to three short follow-up questions about deadlines, earlier answers or drafting that the Records Officer can answer with its actions.
       conversationStarters:
         - What's due this week, and what's been asked before?
+        - Are we on track with our deadlines?
+        - Draft everything that's ready from earlier answers
         - Has this request been asked before?
-        - Draft a reply from the earlier answer
-        - When is this request due, and why?
-        - Which answers should we publish next?
+        - Check this letter for personal details
       actions:
         - find-asked-before
         - search-answers
@@ -92,9 +92,14 @@ modules:
         - draft-response
         - save-draft-note
         - record-clock-event
+        - deadline-forecast
+        - ready-drafts
+        - save-ready-drafts
+        - privacy-check
       skills:
         - answer-from-earlier
         - weekly-records-review
+        - clear-the-ready-pile
   rovo:skill:
     - key: answer-from-earlier
       source:
@@ -111,8 +116,17 @@ modules:
       dependencies:
         tools:
           - desk-summary
+          - deadline-forecast
           - find-asked-before
           - request-clock
+    - key: clear-the-ready-pile
+      source:
+        dir: skills/clear-the-ready-pile
+      dependencies:
+        tools:
+          - ready-drafts
+          - privacy-check
+          - save-ready-drafts
   rovo:mcp:
     - key: asked-answered-mcp
       name: Asked & Answered
@@ -124,6 +138,10 @@ modules:
         - draft-response
         - save-draft-note
         - record-clock-event
+        - deadline-forecast
+        - ready-drafts
+        - save-ready-drafts
+        - privacy-check
   action:
     - key: find-asked-before
       name: Find what was asked before
@@ -264,6 +282,74 @@ modules:
           type: string
           required: false
           description: A short note to keep with the event.
+    - key: deadline-forecast
+      name: Forecast deadlines and the on-time rate
+      function: rovo-deadline-forecast
+      actionVerb: GET
+      description: >
+        On-time rate for the last 12 months with the ICO's bands (Good, Adequate, Unsatisfactory), this week's overdue
+        and at-risk requests and what they would do to the rate, and the biggest open round-robin. Changes nothing.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example FOI. Defaults to the configured records project.
+    - key: ready-drafts
+      name: Draft every request an earlier answer covers
+      function: rovo-ready-drafts
+      actionVerb: GET
+      description: >
+        Drafts reply letters for the open requests that an earlier answer already covers, soonest deadline first (a
+        round-robin once, at its lead). For "draft everything that's ready". Sends and saves nothing.
+      inputs:
+        limit:
+          title: How many
+          type: integer
+          required: false
+          description: How many drafts to return, 1 to 10. Defaults to 6.
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example FOI. Defaults to the configured records project.
+    - key: save-ready-drafts
+      name: Save ready drafts as internal notes
+      function: rovo-save-ready-drafts
+      actionVerb: UPDATE
+      description: >
+        Adds the draft from the earlier answer as an internal note on each named request, skipping any that already has
+        one. The requester sees nothing and no request is answered. Only call after the user said yes to the list of keys.
+      inputs:
+        issueKeys:
+          title: Request keys
+          type: string
+          required: true
+          description: Up to 10 request keys separated by commas, for example "FOI-61, FOI-64", as agreed with the user.
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example FOI. Defaults to the configured records project.
+    - key: privacy-check
+      name: Check a letter for personal details
+      function: rovo-privacy-check
+      actionVerb: GET
+      description: >
+        Finds personal details about people other than the requester in a letter or any text: names, emails, phone
+        numbers, addresses, ID and bank numbers, dates of birth. Returns each finding and the text with them removed.
+        Changes nothing.
+      inputs:
+        text:
+          title: Text
+          type: string
+          required: true
+          description: The letter or text to check.
+        issueKey:
+          title: Request key
+          type: string
+          required: false
+          description: The request the letter answers, for example FOI-61, so the requester's own name isn't flagged.
   function:
     - key: resolver
       handler: index.handler
@@ -283,6 +369,14 @@ modules:
       handler: rovo.saveDraftNoteTool
     - key: rovo-record-clock-event
       handler: rovo.recordClockEventTool
+    - key: rovo-deadline-forecast
+      handler: rovo.deadlineForecastTool
+    - key: rovo-ready-drafts
+      handler: rovo.readyDraftsTool
+    - key: rovo-save-ready-drafts
+      handler: rovo.saveReadyDraftsTool
+    - key: rovo-privacy-check
+      handler: rovo.privacyCheckTool
 resources:
   - key: ui
     path: ui/dist

@@ -105,9 +105,9 @@ flowchart LR
 | Portal search before sending | `jiraServiceManagement:portalRequestCreatePropertyPanel` | `ui/src/views/PortalCreate.jsx`, `src/portal.js` |
 | Portal "when to expect a reply" | `jiraServiceManagement:portalRequestDetail` | `ui/src/views/PortalDetail.jsx` |
 | Records Officer agent | `rovo:agent` | `rovo/prompt.txt`, `src/rovo.js` |
-| Skills | `rovo:skill` ×2 | `skills/answer-from-earlier`, `skills/weekly-records-review` |
-| MCP server | `rovo:mcp` | the same seven actions |
-| Actions | `action` ×7 | read: `find-asked-before`, `search-answers`, `desk-summary`, `request-clock`, `draft-response`; internal changes after the user says yes: `save-draft-note`, `record-clock-event` |
+| Skills | `rovo:skill` ×3 | `skills/answer-from-earlier`, `skills/weekly-records-review`, `skills/clear-the-ready-pile` |
+| MCP server | `rovo:mcp` | the same eleven actions |
+| Actions | `action` ×11 | read: `find-asked-before`, `search-answers`, `desk-summary`, `request-clock`, `draft-response`, `deadline-forecast`, `ready-drafts`, `privacy-check`; internal changes after the user says yes: `save-draft-note`, `save-ready-drafts`, `record-clock-event` |
 
 ## Deploy
 

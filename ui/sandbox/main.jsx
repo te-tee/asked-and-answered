@@ -272,7 +272,7 @@ function tourSteps() {
     { title: 'Deadlines', text: 'The on-time rate, rated with the ICO\'s bands. Two requests this week decide whether the council stays Adequate, and the twelve-request round-robin lands straight after Christmas, ready to answer once.', page: { kind: 'desk' }, tab: 'compliance' },
     { title: 'Rule of three', text: 'Pothole compensation has been asked three times with nothing published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
     { title: 'Before they ask', text: 'Type "parking fines 2025": the published answer shows up before a request is sent, and "This answers my question" saves one. Try "parking fines 2027" too.', page: { kind: 'portal' } },
-    { title: 'Ask Rovo', text: "Ask the Records Officer what's due this week and what's been asked before.", page: { kind: 'rovo' } },
+    { title: 'Ask Rovo', text: "Ask the Records Officer whether the team is on track, then \"Draft everything that's ready\": it drafts each request an earlier answer covers, checks each draft for personal details and saves them as internal notes when you say yes.", page: { kind: 'rovo' } },
     { title: 'The replay', text: 'Open "Replay": every past request replayed with only the answers known the day it arrived. At the end, try it on a CSV of your own log: it never leaves the page.', page: { kind: 'desk' } },
   ];
 }

@@ -164,3 +164,4 @@ html[data-color-mode='dark'] .sb-tour { color: #1f1f21; }
 .sb-modal-backdrop { position: fixed; inset: 0; z-index: 50; background: var(--ds-blanket, rgba(5, 21, 36, .48)); display: flex; align-items: flex-start; justify-content: center; padding: 60px 24px; overflow: auto; }
 .sb-modal { background: var(--ds-surface-overlay, var(--surface)); border-radius: 12px; box-shadow: var(--ds-shadow-overlay, 0 8px 24px rgba(9,30,66,.3)); width: 100%; max-width: 600px; }
 .sb-modal-large { max-width: 800px; }
+.sb-flag { color: var(--warn); font-weight: 600; }

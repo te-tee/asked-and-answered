@@ -12,16 +12,19 @@ manager can run the weekly meeting from it.
 
 1. Call `desk-summary` with the project key if the user gave one (otherwise the configured project). Use `days` only
    when the user asks for a different window, for example `days: 14` for a fortnight.
-2. Report in this order, one line per item:
+2. Call `deadline-forecast` for the same project. Open the review with one line on the on-time rate for the last 12
+   months and its band (Good, Adequate or Unsatisfactory, the ICO's self-assessment bands). If `ifAtRiskGoLate` is a
+   lower band than `ifAllOnTime`, say which at-risk requests decide it.
+3. Report in this order, one line per item:
    - **Overdue and due in the window:** key, title, deadline as returned.
    - **Asked before:** open requests that an earlier answer covers, with the earlier key and whether it is already on
      the disclosure log. These are the quickest to clear.
    - **Round-robins:** the lead request and how many near-identical requests it stands for. One answer covers them all.
    - **Publish next:** answers asked three or more times that are not on the disclosure log yet.
    - **Disclosure log:** how many answers are published and how often the portal showed them to people about to ask.
-3. For any single request the user picks, call `find-asked-before` to explain the match, or `request-clock` to explain
+4. For any single request the user picks, call `find-asked-before` to explain the match, or `request-clock` to explain
    the date.
-4. Close with the counts line: open, overdue, due in the window, paused.
+5. Close with the counts line: open, overdue, due in the window, paused.
 
 ## Rules
 

@@ -12,6 +12,10 @@ import {
   draftResponseTool,
   saveDraftNoteTool,
   recordClockEventTool,
+  deadlineForecastTool,
+  readyDraftsTool,
+  saveReadyDraftsTool,
+  privacyCheckTool,
 } from '../src/rovo.js';
 
 // The Records Officer's tools against the seeded Wrenmouth demo, the same world the video shows.
@@ -152,3 +156,56 @@ test('an MCP client before consent: asApp only after Jira confirms the caller ca
     fake.db.browseFor = null;
   }
 });
+
+test('deadline-forecast gives the rate with its band and the requests that decide it', async () => {
+  const out = await deadlineForecastTool({}, ctx);
+  assert.equal(out.error, undefined, out.error);
+  assert.equal(out.lastTwelveMonths.band, 'Adequate');
+  assert.match(out.lastTwelveMonths.rate, /^9\d(\.\d)?%$/);
+  assert.equal(out.thisWeek.atRisk.length, 2);
+  assert.equal(out.thisWeek.ifAtRiskGoLate.band, 'Unsatisfactory');
+  assert.equal(out.roundRobin.requests, 12);
+  assert.match(out.bands.url, /^https:\/\/ico\.org\.uk\//);
+  noRequester(out);
+});
+
+test('ready-drafts drafts every request an earlier answer covers, the round-robin once, and saves nothing', async () => {
+  const before = fake.db.issues.get(hero.parking).comments?.length ?? 0;
+  const out = await readyDraftsTool({ limit: 10 }, ctx);
+  assert.equal(out.error, undefined, out.error);
+  assert.ok(out.drafts.length >= 5);
+  const keys = out.drafts.map((d) => d.issueKey);
+  assert.equal(new Set(keys).size, keys.length);
+  assert.equal(out.drafts.filter((d) => d.roundRobin).length, 1, 'a round-robin appears once');
+  assert.ok(out.drafts.every((d) => d.letter.length > 50 && d.from.key));
+  assert.equal(fake.db.issues.get(hero.parking).comments?.length ?? 0, before);
+  noRequester(out);
+});
+
+test('save-ready-drafts adds internal notes only on keys an earlier answer covers, once each', async () => {
+  const ready = (await readyDraftsTool({ limit: 3 }, ctx)).drafts.map((d) => d.issueKey);
+  const fresh = ready.filter((k) => !(prop(k).log ?? []).some((l) => l.what === 'draft-note'));
+  const out = await saveReadyDraftsTool({ issueKeys: `${ready.join(', ')}, FOI-66` }, ctx);
+  assert.equal(out.error, undefined, out.error);
+  assert.deepEqual(out.saved.map((x) => x.issueKey).sort(), [...fresh].sort());
+  assert.ok(fresh.length >= 1);
+  assert.ok(out.skipped.some((x) => x.issueKey === 'FOI-66'));
+  assert.equal(out.visibleToRequester, false);
+  for (const k of ready) assert.ok(prop(k).log.some((l) => l.what === 'draft-note'));
+  const again = await saveReadyDraftsTool({ issueKeys: ready.join(',') }, ctx);
+  assert.equal(again.saved.length, 0);
+  assert.ok(again.skipped.every((x) => /already/.test(x.why)));
+  assert.match((await saveReadyDraftsTool({ issueKeys: '' }, ctx)).error, /issueKeys/);
+});
+
+test('privacy-check finds a staff phone number and email, and offers the text without them', async () => {
+  const text = 'Dear [requester name], the register is attached. Queries to Priya Shah on 07700 900461 or priya.shah@wrenmouth.gov.uk.';
+  const out = await privacyCheckTool({ text }, ctx);
+  assert.equal(out.error, undefined, out.error);
+  const kinds = out.findings.map((f) => f.kind);
+  assert.ok(kinds.includes('phone number') && kinds.includes('email address'), kinds.join());
+  assert.ok(!out.withTheseRemoved.includes('07700'));
+  assert.match(out.withTheseRemoved, /\[phone number removed\]/);
+  assert.match(out.note, /not a guarantee/);
+});
+
