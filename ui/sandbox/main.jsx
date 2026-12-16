@@ -5,6 +5,7 @@ import { boot, site } from './site.js';
 import { nav } from './nav.js';
 import '../src/styles.css';
 import './sandbox.css';
+import RovoPage from './RovoPage.jsx';
 
 function IssuePage({ issueKey }) {
   const issue = site.fake.db.issues.get(issueKey);
@@ -82,8 +83,48 @@ function PortalRequestPage({ issueKey }) {
   );
 }
 
+
+// A short guided path through the demo story, for judges. Each step opens a page and says what to try there.
+function tourSteps() {
+  const h = site.hero;
+  return [
+    { title: 'The records desk', text: "Open requests by legal deadline, and which were asked and answered before.", page: { kind: 'desk' } },
+    { title: 'Asked before', text: `${h.consultants} was answered in March as another request. Press "Draft answer from this", then send it.`, page: { kind: 'issue', key: h.consultants } },
+    { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year in the draft, send it, then send the same answer to the other eleven.`, page: { kind: 'issue', key: h.cyber } },
+    { title: 'Rule of three', text: 'On the desk, pothole compensation has been asked three times with nothing published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
+    { title: 'Before they ask', text: 'On the portal form, type "parking fines 2025": the published answer shows up before a request is sent.', page: { kind: 'portal' } },
+    { title: 'Ask Rovo', text: "Ask the Records Officer what's due this week and what's been asked before.", page: { kind: 'rovo' } },
+    { title: 'The replay', text: 'On the desk, open "Replay: what it would have found": every request replayed with only the answers known the day it arrived.', page: { kind: 'desk' } },
+  ];
+}
+
+function Tour({ onClose }) {
+  const steps = tourSteps();
+  const [i, setI] = useState(0);
+  const go = (n) => {
+    setI(n);
+    nav.set(steps[n].page);
+  };
+  const s = steps[i];
+  return (
+    <div className="sb-tour" role="region" aria-label="Guided tour">
+      <span className="sb-tour-n">{i + 1} / {steps.length}</span>
+      <span className="strong">{s.title}</span>
+      <span className="grow">{s.text}</span>
+      <button type="button" className="btn btn-sm btn-subtle" disabled={i === 0} onClick={() => go(i - 1)}>Back</button>
+      {i < steps.length - 1 ? (
+        <button type="button" className="btn btn-sm btn-primary" onClick={() => go(i + 1)}>Next</button>
+      ) : (
+        <button type="button" className="btn btn-sm btn-primary" onClick={onClose}>Done</button>
+      )}
+      <button type="button" className="btn btn-sm btn-subtle" aria-label="Close the tour" onClick={onClose}>✕</button>
+    </div>
+  );
+}
+
 function Shell() {
   const [page, setPage] = useState(nav.page);
+  const [touring, setTouring] = useState(true);
   useEffect(() => nav.subscribe((p) => setPage({ ...p })), []);
   const tab = (kind, label, extra = {}) => (
     <button type="button" className={`sb-tab${page.kind === kind ? ' sb-tab-on' : ''}`} onClick={() => nav.set({ kind, ...extra })}>{label}</button>
@@ -96,10 +137,14 @@ function Shell() {
           {tab('desk', 'Records desk')}
           {tab('issue', `Request ${page.kind === 'issue' ? page.key : site.hero.consultants}`, { key: page.kind === 'issue' ? page.key : site.hero.consultants })}
           {tab('portal', 'Customer portal')}
+          {tab('rovo', 'Rovo')}
           {tab('admin', 'Settings')}
         </nav>
-        <span className="small sb-note">Runs the real app against an in-memory Jira. Wrenmouth City Council is fictional.</span>
+        <span className="small sb-note">Real app, in-memory Jira. Wrenmouth is fictional.</span>
+        {!touring && <button type="button" className="sb-tab" onClick={() => setTouring(true)}>Tour</button>}
+        <button type="button" className="sb-tab" onClick={() => location.reload()} title="Start the demo again from the beginning">Reset</button>
       </header>
+      {touring && <Tour onClose={() => setTouring(false)} />}
       <main className="sb-main">
         {page.kind === 'issue' ? (
           <IssuePage issueKey={page.key} />
@@ -107,6 +152,8 @@ function Shell() {
           <WikiPage pageId={page.pageId} />
         ) : page.kind === 'portal' ? (
           <PortalPage />
+        ) : page.kind === 'rovo' ? (
+          <RovoPage />
         ) : page.kind === 'portal-request' ? (
           <PortalRequestPage issueKey={page.key} />
         ) : (
@@ -128,6 +175,7 @@ boot().then(
     const m = location.hash.match(/#(?:issue=)?([A-Z]+-\d+)/);
     if (m) nav.page = { kind: 'issue', key: m[1], projectKey: site.projectKey };
     if (location.hash === '#admin') nav.page = { kind: 'admin', projectKey: site.projectKey };
+    if (location.hash === '#rovo') nav.page = { kind: 'rovo', projectKey: site.projectKey };
     root.render(<Shell />);
   },
   (e) => root.render(<pre>{String(e?.stack ?? e)}</pre>),
