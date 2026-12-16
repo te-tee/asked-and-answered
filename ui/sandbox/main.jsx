@@ -252,7 +252,7 @@ function PortalRequestPage({ issueKey }) {
       <div className="sb-portal">
         <h1 className="sb-h1">{issue?.fields.summary}</h1>
         <div className="sb-portal-panel">
-          <div className="strong" style={{ marginBottom: 8 }}>When to expect a reply</div>
+          <div className="strong" style={{ marginBottom: 12 }}>Where your request is</div>
           <App key={`pr-${issueKey}`} context={{ extension: nav.extension() }} />
         </div>
         <button type="button" className="btn btn-link small" onClick={() => nav.set({ kind: 'portal' })}>Back to the request form</button>
@@ -269,7 +269,7 @@ function tourSteps() {
     { title: 'Asked before', text: `${h.consultants} was answered in March as another request. Press "Draft answer", check the letter and send it.`, page: { kind: 'issue', key: h.consultants } },
     { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year, send it, and the other eleven get the same answer.`, page: { kind: 'issue', key: h.cyber } },
     { title: 'Rule of three', text: 'Pothole compensation has been asked three times with nothing published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
-    { title: 'Before they ask', text: 'Type "parking fines 2025" in the summary: the published answer shows up before a request is sent.', page: { kind: 'portal' } },
+    { title: 'Before they ask', text: 'Type "parking fines 2025": the published answer shows up before a request is sent. Try "parking fines 2027" too.', page: { kind: 'portal' } },
     { title: 'Ask Rovo', text: "Ask the Records Officer what's due this week and what's been asked before.", page: { kind: 'rovo' } },
     { title: 'The replay', text: 'Open "Replay": every past request replayed with only the answers known the day it arrived.', page: { kind: 'desk' } },
   ];

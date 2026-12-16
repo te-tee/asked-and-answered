@@ -10,6 +10,7 @@ export default function PortalCreate() {
   const [q, setQ] = useState('');
   const [res, setRes] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(null);
   const seen = useRef(new Set());
   const opened = useRef(new Set());
 
@@ -52,28 +53,61 @@ export default function PortalCreate() {
     call('portalTrack', { event: 'opened', pageIds: [s.pageId] }).catch(() => {});
     save();
   };
+  const helped = (s) => {
+    setDone(s);
+    call('portalTrack', { event: 'helped', pageIds: [s.pageId] }).catch(() => {});
+  };
 
   if (res && !res.enabled) return null;
+  if (done) {
+    return (
+      <div className="portal">
+        <div className="portal-done" role="status">
+          <span className="portal-done-icon" aria-hidden="true">✓</span>
+          <div className="stack-xs grow">
+            <span className="strong">Glad that answers it</span>
+            <span className="small">You don't need to send a request. The answer stays on our disclosure log: <PageLink url={done.url} onOpen={() => open(done)}>{done.title}</PageLink>.</span>
+            <button type="button" className="btn btn-link small" onClick={() => setDone(null)}>I still want to send a request</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  const typed = q.trim().length >= 4;
   return (
     <div className="portal stack">
       <label className="field">
-        <span className="strong">Check what we've already published</span>
-        <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="For example: consultancy contracts 2025" aria-describedby="pc-help" />
-        <span id="pc-help" className="small muted">Many questions have been answered before. If yours is here, you can read the answer now.</span>
+        <span className="strong">Search our published answers first</span>
+        <input className="input input-lg" value={q} onChange={(e) => setQ(e.target.value)} placeholder="For example: consultancy contracts 2025" aria-describedby="pc-help" />
+        <span id="pc-help" className="small muted">We check our published answers as you type. If yours is there, you can read it now instead of waiting up to 20 working days.</span>
       </label>
-      {loading && <div className="skeleton" style={{ height: 40 }} />}
+      {loading && <div className="stack"><div className="skeleton" style={{ height: 72 }} /><div className="skeleton" style={{ height: 72 }} /></div>}
       {!loading && res?.suggestions?.length > 0 && (
-        <ul className="list" aria-live="polite">
-          {res.suggestions.map((s) => (
-            <li key={s.pageId} className={`card stack-xs${s.strong ? ' card-accent' : ''}`}>
-              <PageLink url={s.url} onOpen={() => open(s)}>{s.title}</PageLink>
-              {s.summary && <span className="small">{s.summary}</span>}
-              {s.answered && <span className="small muted">Answered {s.answered}</span>}
-            </li>
-          ))}
-        </ul>
+        <section className="stack" aria-live="polite">
+          <span className="small strong subtle">{res.suggestions.length === 1 ? 'Already answered' : `${res.suggestions.length} answers already published`}</span>
+          <ul className="list">
+            {res.suggestions.map((s) => (
+              <li key={s.pageId} className={`portal-answer${s.strong ? ' portal-answer-strong' : ''}`}>
+                <div className="row-between" style={{ alignItems: 'flex-start' }}>
+                  <PageLink url={s.url} onOpen={() => open(s)}><span className="strong">{s.title}</span></PageLink>
+                  {s.answered && <span className="small subtlest nowrap">Answered {s.answered}</span>}
+                </div>
+                {s.summary && <p className="small">{s.summary}</p>}
+                {!!s.missing?.length && (
+                  <p className="small portal-years">This answer doesn't cover {s.missing.join(' and ')}. For {s.missing.length > 1 ? 'those years' : 'that year'}, send your request.</p>
+                )}
+                <div className="row">
+                  <PageLink url={s.url} onOpen={() => open(s)}><span className="btn btn-sm">Read the answer</span></PageLink>
+                  {!s.missing?.length && <button type="button" className="btn btn-sm btn-subtle" onClick={() => helped(s)}>This answers my question</button>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
-      {!loading && res?.enabled && q.trim().length >= 4 && !res.suggestions.length && <span className="small muted">Nothing published matches yet. Go ahead and send your request.</span>}
+      {!loading && res?.enabled && typed && !res.suggestions.length && (
+        <div className="portal-none small">Nothing we've published matches that yet. Send your request below and we'll answer it.</div>
+      )}
     </div>
   );
 }

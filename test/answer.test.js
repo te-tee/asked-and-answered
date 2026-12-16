@@ -159,14 +159,21 @@ test('the portal suggests published answers while someone types, and nothing abo
     assert.equal(s.enabled, true);
     assert.match(s.suggestions[0].title, /Pothole/);
     assert.equal(s.suggestions[0].strong, true);
-    assert.deepEqual(Object.keys(s.suggestions[0]).sort(), ['answered', 'pageId', 'strong', 'summary', 'title', 'url', 'years']);
+    assert.deepEqual(Object.keys(s.suggestions[0]).sort(), ['answered', 'missing', 'pageId', 'strong', 'summary', 'title', 'url', 'years']);
     assert.equal((await portalSuggest({ query: 'zz', typeId: cfg.requestTypeId })).suggestions.length, 0);
     await portalTrack({ event: 'shown', pageIds: s.suggestions.map((x) => x.pageId) });
     await portalTrack({ event: 'opened', pageIds: [s.suggestions[0].pageId] });
     await portalTrack({ event: 'opened', pageIds: ['../evil'] });
+    await portalTrack({ event: 'helped', pageIds: [s.suggestions[0].pageId] });
+    assert.equal((await portalTrack({ event: 'sent', pageIds: [s.suggestions[0].pageId] })).ok, false);
     const stats = await portalStats();
     assert.equal(stats.shown, 1);
     assert.equal(stats.opened, 1);
+    assert.equal(stats.helped, 1);
+    // a year the published answers don't cover is named, so nobody reads 2025's figures as 2027's
+    const later = await portalSuggest({ query: 'parking fines 2027', typeId: cfg.requestTypeId });
+    assert.ok(later.suggestions.length >= 1);
+    assert.ok(later.suggestions.every((x) => x.missing.includes(2027) || x.missing.includes('2027')), JSON.stringify(later.suggestions.map((x) => x.missing)));
 
     const open = await portalStatus({ issueKey: hero.parking });
     assert.match(open.text, /We aim to reply by \d+ \w+ 2027|We aim to reply by \d+ \w+ 2026/);
