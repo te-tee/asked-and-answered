@@ -26,10 +26,12 @@ the answer.
 | | |
 |---|---|
 | ![Asked before](docs/img/asked-before.png) | **Asked before, on every request.** Earlier answers that look like this request, best first, with what was released, the exemptions used, the words that matched and the years each answer covers. Labelled *Asked and answered*, *Partly answered* ("covers 2021–2024; 2025 is new"), *Same question, other years* or *Related*. Matching only suggests; the officer decides. |
+| ![Context panel](docs/img/context.png) | **Known before anyone opens it.** A label in the request's right-hand panel says *Asked before*, *Round-robin of 12*, *Answered* or *Overdue*, worked out on the site without a click. Inside: the legal deadline, the earlier answer and one button that drafts the reply in a large dialog. |
 | ![Draft from the earlier answer](docs/img/draft.png) | **Answer from what's already out there.** One press drafts the response in the law's own terms: a pointer to the disclosure log (UK FOIA s.21, EIR reg 6(1)(b), FOISA s.25, the US reading room), a re-send of what was released, or the same refusal. Years the earlier answer doesn't cover are marked, and the letter can't be sent until they're filled. A round-robin of twelve is answered once and sent to all twelve. |
-| ![Portal](docs/img/portal.png) | **Before they ask.** On the customer portal's request form, people search what's already published and read it before they send a request. Portal code only ever returns published answers. |
+| ![Portal](docs/img/portal.png) | **Before they ask.** On the customer portal's request form, people search what's already published and read it before they send a request; **This answers my question** saves the request and the desk counts it. A year that isn't published yet is named, so nobody takes last year's figures for this year's. Requesters see where their own request is and when it's due. Portal code only ever returns published answers. |
 | ![Rovo](docs/img/rovo.png) | **Records Officer, a Rovo agent.** "What's due this week, and what's been asked before?" reads the whole desk in one call. On a request it finds earlier answers, explains the deadline rule by rule and drafts the reply. It never sends or publishes, and it never sees who asked. The same tools are an MCP server. |
-| ![Replay](docs/img/replay.png) | **Replay: what it would have found.** Every request in the project replayed on the day it arrived, using only answers given before that day. The real-data test on a council's published request log is [pre-registered](docs/proof/PREREGISTRATION.md). |
+| ![Replay](docs/img/replay.png) | **Replay: what it would have found.** Every request in the project replayed on the day it arrived, using only answers given before that day. A month-by-month chart shows how many were already answered the day they arrived. The real-data test on a council's published request log is [pre-registered](docs/proof/PREREGISTRATION.md). |
+| ![Try it on your own log](docs/img/import.png) | **Try it on your own log.** Any council can drop in a CSV export of its own FOI log and see the same replay, right in the page. Columns are guessed and can be changed; nothing is uploaded or saved. |
 
 And underneath:
 
@@ -121,7 +123,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 99 tests, no site needed
+npm test                            # 106 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)
@@ -154,17 +156,19 @@ go to **Distribution**, start sharing and copy the installation link.
 With the demo loaded:
 
 1. **Records desk**: open requests by legal deadline. The round-robin of twelve shows as one row.
-2. **"All consultant contracts signed in 2025"** (linked from the loader): the panel shows the same request answered
-   earlier as *Asked and answered*. Press **Draft answer from this**, read the letter, and press **Send now**.
+2. **"All consultant contracts signed in 2025"** (linked from the loader): the right-hand panel says *Asked before*, and the panel under the description shows the same request answered
+   earlier as *Asked and answered*. Press **Draft answer from FOI-…**, read the letter, and press **Send to requester**, then **Send now**.
 3. **"Cyber attacks on the council 2021-2025"**: one of twelve near-identical requests. The earlier answer covers
    2020–2024, so the draft marks 2025 as missing. Fill it in, tick **Then send the same answer to the other 11
    requests in this round-robin**, and send.
 4. **Desk, "Asked three times or more, nothing published"**: pothole compensation. Press **Publish to disclosure log**,
    check the preview and publish: a page appears in the Confluence space, without anyone's name.
-5. **Portal, Information request**: type "parking fines 2025". The published answer shows before a request is sent.
+5. **Portal, Information request**: type "parking fines 2025". The published answer shows before a request is sent;
+   press **This answers my question**. Then try "parking fines 2027": the portal says 2027 isn't published yet.
 6. **Rovo, Records Officer**: "What's due this week, and what's been asked before?", then on a request "When is this
    due, and why?"
 7. **Desk, "Replay: what it would have found"**: every request replayed with only the answers known the day it arrived.
+   At the end, **Try it on your own log** takes a CSV export of any FOI log.
 
 The [browser sandbox](https://te-tee.github.io/asked-and-answered/) runs the same tour without a site.
 
