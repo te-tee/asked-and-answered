@@ -1,0 +1,71 @@
+# Submission checklist
+
+Entries close **Tuesday, December 22, 2026 at 12:00 PT (21:00 Berlin)**. Each step here needs your own accounts, so
+it's yours to do. Steps 1 to 3 take a few minutes; leave the most time for the video.
+
+## 1. Merge the pull requests
+
+Merge #1 to #8 in order, each with **Create a merge commit**. Each pull request contains the ones before it, so a
+squash merge would make the next one conflict. If you'd rather keep it short, merging #8 alone brings in everything
+and you can close the others.
+
+## 2. Turn on the sandbox site
+
+Repository **Settings > Pages > Build and deployment > Source: GitHub Actions**. The next push to main (or
+**Actions > Sandbox on GitHub Pages > Run workflow**) publishes https://te-tee.github.io/asked-and-answered/.
+Open it once to check the tour runs.
+
+## 3. Get a demo site
+
+```bash
+npm install -g @forge/cli@latest
+forge login
+forge site provision
+```
+
+`forge login` asks for your Atlassian email and an API token from id.atlassian.com. The demo site has Jira, Jira
+Service Management, Confluence and Rovo, and stays active for 90 days.
+
+## 4. Deploy and install
+
+From the repository folder, on main after merging:
+
+```bash
+npm install && npm --prefix ui install && npm test && npm run build
+forge register                       # once; commit the changed app.id in manifest.yml
+forge deploy -e development
+forge install -d -p Jira -e development
+forge install -d -p Confluence -e development
+```
+
+When the install shows the scopes, read them before you confirm: they're the ones in `manifest.yml`.
+
+## 5. Check Runs on Atlassian
+
+```bash
+forge eligibility -e development
+```
+
+If it passes, the video and the write-up can say "Runs on Atlassian". If it doesn't, send me what it printed.
+
+## 6. Try it on the site
+
+Jira settings > Apps > Asked & Answered > **Load the demo**, then walk "Test it as a judge" in the README. Tell me
+anything that looks wrong and I'll fix it.
+
+## 7. Share the installation link
+
+[Developer console](https://developer.atlassian.com/console/myapps/) > Asked & Answered > **Distribution** > start
+sharing. The form asks about privacy and security; the answers are yours to give. What's true of the code: it stores
+nothing outside the Atlassian site, makes no outside calls, keeps settings in an app property and request records in
+issue properties, and writes Confluence pages only when an officer presses Publish. Copy the installation link.
+
+## 8. Record the video
+
+Follow [DEMO_SCRIPT.md](DEMO_SCRIPT.md). Upload to YouTube as **public**, under 5 minutes.
+
+## 9. Submit on Devpost
+
+Copy from [DEVPOST.md](DEVPOST.md), fill in the video and installation links, choose **Apps for Specialized
+Industries**, tick **Best Rovo Agent** and **Best app with Atlassian MCP**, and add the GitHub link. Read the rules
+and terms on the submission form before you agree to them, then submit before the deadline.
