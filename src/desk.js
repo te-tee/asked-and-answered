@@ -1,0 +1,126 @@
+import { getConfig } from './store.js';
+import { loadCorpus, assertProjectKey } from './corpus.js';
+import { assertIssueKey, loadIssue, publicConfig } from './service.js';
+import { findMatches, whySentence } from './engine/matcher.js';
+import { formatYears } from './engine/text.js';
+import { askedCount, publishCandidates } from './engine/groups.js';
+import { computeClock } from './engine/clock.js';
+import { addDays } from './engine/dates.js';
+import { today as todayFor } from './now.js';
+
+// The two read models the officer works from: "Asked before" on one request, and the records desk for the project.
+
+const answered = (r) => !r.open && !!r.release;
+
+/** One line on the years, when they differ: what the earlier answer covers and what is new. */
+export function periodNote(m) {
+  if (m.period === 'partial') return `Covers ${formatYears(m.yearsCovered)}. ${formatYears(m.yearsMissing)} ${m.yearsMissing.length > 1 ? 'are' : 'is'} new.`;
+  if (m.period === 'other') return `Answered for ${formatYears(m.yearsAnswered)}. This asks about ${formatYears(m.yearsAsked)}.`;
+  return null;
+}
+
+/** Strip what the UI doesn't need from a record (matching vectors, raw doc). */
+function slim(r, extra = {}) {
+  return {
+    key: r.key,
+    title: r.title,
+    received: r.received,
+    status: r.status,
+    open: r.open,
+    requester: r.requester,
+    law: r.law,
+    release: r.release,
+    published: r.published,
+    group: r.group,
+    assignee: r.assignee,
+    ...extra,
+  };
+}
+
+/** "Asked before" for one request: earlier answers, open look-alikes, and how often the subject has been asked. */
+export async function askedBefore(issueKey) {
+  const config = await getConfig();
+  const issue = await loadIssue(assertIssueKey(issueKey), config);
+  const corpus = await loadCorpus(issue.projectKey, config);
+  const q = corpus.index.byKey.get(issue.key);
+  if (!q) return { matches: [], roundRobin: null, asked: { count: 1 }, publish: null, corpusSize: corpus.records.length };
+
+  // Requests answered together (an earlier round-robin) show once, as the one they were answered from.
+  const seen = new Map();
+  const matches = [];
+  for (const m of findMatches(corpus.index, q, { filter: answered, limit: 15 })) {
+    const g = corpus.index.byKey.get(m.key)?.group;
+    if (g && seen.has(g)) {
+      seen.get(g).answeredWith.push(m.key);
+      continue;
+    }
+    const out = { ...m, why: whySentence(m), answeredWith: [], periodNote: periodNote(m) };
+    if (g) seen.set(g, out);
+    matches.push(out);
+    if (matches.length === 5) break;
+  }
+  const rr = corpus.rr.find((g) => g.members.some((m) => m.key === issue.key)) ?? null;
+  const { count, cluster } = askedCount(corpus.clusters, issue.key, { rr: corpus.rr, byKey: corpus.index.byKey });
+  const candidate = cluster && publishCandidates([cluster], config.ruleOfThree).length ? cluster : null;
+  return {
+    matches,
+    roundRobin: rr && { ...rr, isLead: rr.lead === issue.key },
+    asked: { count, total: cluster?.count ?? 1, keys: cluster?.keys ?? [issue.key], published: cluster?.published ?? null, source: cluster?.source ?? null },
+    publish: candidate && { threshold: config.ruleOfThree, count: candidate.count, source: candidate.source, title: candidate.title, keys: candidate.keys },
+    corpusSize: corpus.records.length,
+  };
+}
+
+/** The records desk: open requests by deadline, with what's been asked before, groups and publish candidates. */
+export async function desk(projectKey) {
+  const config = await getConfig();
+  const key = assertProjectKey(projectKey ?? config.projectKey);
+  const corpus = await loadCorpus(key, config);
+  const today = todayFor(config.timeZone);
+  const weekEnd = addDays(today, 7);
+  const rrOf = new Map();
+  for (const g of corpus.rr) for (const m of g.members) rrOf.set(m.key, g);
+
+  const open = corpus.records
+    .filter((r) => r.open)
+    .map((r) => {
+      const clock = computeClock({ law: r.law, received: r.received, events: r.events, today, closures: config.closures });
+      const q = corpus.index.byKey.get(r.key);
+      const [best] = findMatches(corpus.index, q, { filter: answered, limit: 1 });
+      const g = rrOf.get(r.key);
+      return slim(r, {
+        clock: { state: clock.state, dueDate: clock.dueDate, daysLeft: clock.daysLeft, badge: clock.badge, lawShort: clock.lawShort },
+        best: best ? { key: best.key, kind: best.kind, label: best.label, score: best.score, title: best.title, published: best.published } : null,
+        roundRobin: g ? { lead: g.lead, size: g.size, isLead: g.lead === r.key } : null,
+      });
+    })
+    .sort((a, b) => {
+      const da = a.clock.state === 'paused' ? '9999' : a.clock.dueDate ?? '9999';
+      const db = b.clock.state === 'paused' ? '9999' : b.clock.dueDate ?? '9999';
+      return da < db ? -1 : da > db ? 1 : a.received < b.received ? -1 : 1;
+    });
+
+  const live = open.filter((o) => o.clock.state !== 'paused');
+  const stats = {
+    open: open.length,
+    overdue: live.filter((o) => o.clock.state === 'overdue').length,
+    dueThisWeek: live.filter((o) => o.clock.state !== 'overdue' && o.clock.dueDate && o.clock.dueDate <= weekEnd).length,
+    paused: open.length - live.length,
+    // a round-robin counts once here, as on the desk's table
+    askedBefore: open.filter((o) => o.best && (o.best.kind === 'same' || o.best.kind === 'partial') && (!o.roundRobin || o.roundRobin.isLead)).length,
+    inRoundRobin: open.filter((o) => o.roundRobin).length,
+    answered: corpus.records.filter(answered).length,
+  };
+  const candidates = publishCandidates(corpus.clusters, config.ruleOfThree).map((c) => ({ ...c, sourceTitle: corpus.index.byKey.get(c.source)?.title ?? c.title }));
+  return {
+    projectKey: key,
+    today,
+    config: publicConfig(config),
+    stats,
+    open,
+    roundRobins: corpus.rr.map((g) => ({ ...g, open: g.members.length })),
+    publishCandidates: candidates,
+    repeats: corpus.clusters.filter((c) => c.count >= 2).slice(0, 12),
+  };
+}
+

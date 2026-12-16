@@ -12,6 +12,34 @@ modules:
       resolver:
         function: resolver
       title: Asked & Answered
+  jira:projectPage:
+    - key: aa-desk
+      resource: ui
+      resolver:
+        function: resolver
+      title: Records desk
+      icon: resource:icons;asked-answered.svg
+      layout: basic
+  jira:entityProperty:
+    - key: aa-request-index
+      entityType: issue
+      propertyKey: aa.request
+      values:
+        - path: pub
+          type: number
+          searchAlias: aaPublished
+        - path: demo
+          type: number
+          searchAlias: aaDemo
+        - path: law
+          type: string
+          searchAlias: aaLaw
+        - path: received
+          type: date
+          searchAlias: aaReceived
+        - path: release.outcome
+          type: string
+          searchAlias: aaOutcome
   function:
     - key: resolver
       handler: index.handler
@@ -25,6 +53,13 @@ permissions:
     - read:jira-work
     - write:jira-work
     - read:jira-user
+    - manage:jira-project
+    - manage:jira-configuration
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - manage:servicedesk-customer
+    - read:requesttype:jira-service-management
+    - write:requesttype:jira-service-management
     - storage:app
 app:
   runtime:

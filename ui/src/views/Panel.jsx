@@ -2,16 +2,22 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { call, errorText } from '../api.js';
 import Clock from '../components/Clock.jsx';
 import ClockActions from '../components/ClockActions.jsx';
+import AskedBefore from '../components/AskedBefore.jsx';
 
 export default function Panel() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
 
+  const [asked, setAsked] = useState(null);
+  const [askedError, setAskedError] = useState(null);
+
   const load = useCallback(() => call('getRequest').then(setData, (e) => setError(errorText(e))), []);
+  const loadAsked = useCallback(() => call('askedBefore').then(setAsked, (e) => setAskedError(errorText(e))), []);
   useEffect(() => {
     load();
-  }, [load]);
+    loadAsked();
+  }, [load, loadAsked]);
 
   const record = async (event) => {
     setBusy(true);
@@ -33,6 +39,8 @@ export default function Panel() {
       <Clock clock={data.clock}>
         <ClockActions clock={data.clock} onRecord={record} busy={busy} />
       </Clock>
+      {askedError && <div className="banner banner-error">{askedError}</div>}
+      {asked ? <AskedBefore data={asked} /> : !askedError && <div className="stack"><div className="skeleton" style={{ width: '30%' }} /><div className="skeleton" style={{ height: 60 }} /></div>}
     </div>
   );
 }

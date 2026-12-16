@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { call, errorText } from '../api.js';
+import DemoLoader from '../components/DemoLoader.jsx';
 
 export default function Admin() {
   const [settings, setSettings] = useState(null);
@@ -53,6 +54,7 @@ export default function Admin() {
         <textarea className="input" value={closuresText} onChange={(e) => setClosuresText(e.target.value)} placeholder="2026-12-24 Christmas Eve closure" />
       </label>
       <div><button className="btn btn-primary" type="submit">Save settings</button></div>
+      <DemoLoader />
     </form>
   );
 }
