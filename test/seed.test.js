@@ -1,7 +1,7 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { fakeAtlassian } from './fakeAtlassian.js';
-import { runNextStep, seedStatus, STEPS, __setBudgetForTests } from '../src/seed/seed.js';
+import { runNextStep, seedStatus, STEPS, __setBudgetForTests, sendTestRequest, TEST_REQUESTS } from '../src/seed/seed.js';
 import { __pinTodayForTests } from '../src/now.js';
 import { getConfig } from '../src/store.js';
 import { desk, askedBefore } from '../src/desk.js';
@@ -135,4 +135,27 @@ test('an earlier round-robin shows once, with the requests it was sent to', asyn
   assert.equal(cyber.length, 1);
   assert.equal(cyber[0].answeredWith.length, 3);
   assert.equal(cyber[0].periodNote, 'Covers 2021–2024. 2025 is new.');
+});
+
+test('a test request lands in the demo project and is recognised as asked before at once', async () => {
+  await assert.rejects(sendTestRequest(), /Load the demo first/);
+  await seedAll();
+  const seen = [];
+  for (let i = 0; i < TEST_REQUESTS.length; i++) {
+    const { key, title } = await sendTestRequest();
+    assert.equal(title, TEST_REQUESTS[i].title);
+    const ab = await askedBefore(key);
+    seen.push([title, ab.matches[0]?.kind, !!ab.matches[0]?.published?.url]);
+    const d = await desk();
+    const row = d.open.find((o) => o.key === key);
+    assert.ok(row, `${key} is on the desk`);
+    assert.equal(row.received, '2026-12-16');
+    assert.ok(['same', 'partial'].includes(row.best?.kind), `${title}: ${row.best?.kind}`);
+  }
+  assert.deepEqual(seen.map((x) => x[1]), ['same', 'same', 'same']);
+  // the first is already on the disclosure log, so the desk can point the requester straight to it
+  assert.equal(seen[0][2], true);
+  // the portal in the sandbox sends what the visitor typed
+  const own = await sendTestRequest({ title: 'Pothole compensation paid out in 2025', text: 'How many pothole compensation claims did the council pay in 2025, and how much was paid out in total?' });
+  assert.ok(['same', 'partial'].includes((await desk()).open.find((o) => o.key === own.key).best?.kind));
 });

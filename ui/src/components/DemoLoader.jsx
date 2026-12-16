@@ -7,6 +7,8 @@ export default function DemoLoader() {
   const [status, setStatus] = useState(null);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState(null);
+  const [sent, setSent] = useState([]);
+  const [sending, setSending] = useState(false);
   const stop = useRef(false);
 
   useEffect(() => {
@@ -31,6 +33,20 @@ export default function DemoLoader() {
       setError(errorText(e));
     } finally {
       setRunning(false);
+    }
+  };
+
+  // a new request, filed as a member of the public would, so the team can watch it be recognised as it lands
+  const sendTest = async () => {
+    setSending(true);
+    setError(null);
+    try {
+      const r = await call('seedTestRequest');
+      setSent((x) => [r, ...x].slice(0, 3));
+    } catch (e) {
+      setError(errorText(e));
+    } finally {
+      setSending(false);
     }
   };
 
@@ -63,6 +79,19 @@ export default function DemoLoader() {
             )}
             {s.note && <span className="small">{s.note}</span>}
           </div>
+        </div>
+      )}
+      {s?.done && !running && (
+        <div className="stack-xs test-request">
+          <div className="row">
+            <button type="button" className="btn" onClick={sendTest} disabled={sending}>{sending ? 'Sending…' : 'Send a test request'}</button>
+            <span className="small muted">Files a new request as a member of the public would.</span>
+          </div>
+          {sent.map((r) => (
+            <span key={r.key} className="small test-request-row">
+              <span className="lozenge lz-ok">Arrived</span> <IssueLink issueKey={r.key} /> {r.title}
+            </span>
+          ))}
         </div>
       )}
       <div className="row">

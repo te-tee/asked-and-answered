@@ -94,6 +94,7 @@ textarea.input { resize: vertical; min-height: 72px; }
 .lz-late { background: var(--warn-bg); color: var(--warn); }
 .lz-accent { background: var(--accent-bg); color: var(--accent); }
 .lz-info { background: var(--info-bg); color: var(--info); }
+.lz-new { background: var(--ds-background-discovery-bold, #6e5dc6); color: var(--ds-text-inverse, #fff); margin-left: 6px; }
 
 .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 13px; white-space: nowrap; }
 .pill-ok { background: var(--ok-bg); color: var(--ok); }
@@ -543,3 +544,6 @@ details[open] > summary { margin-bottom: 8px; }
 .verdict-pill { flex: none; background: var(--surface); }
 .verdict .stack.grow { min-width: 0; }
 .portal-popular { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: -4px; }
+.test-request { padding: 10px 12px; border-radius: 8px; background: var(--sunken); }
+.test-request-row { animation: row-in 0.35s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .test-request-row { animation: none; } }

@@ -96,6 +96,7 @@ export async function desk(projectKey) {
         best: best ? { key: best.key, kind: best.kind, label: best.label, score: best.score, title: best.title, published: best.published, answeredAt: best.release?.answeredAt ?? null, outcome: best.release?.outcome ?? null, periodNote: periodNote(best) } : null,
         roundRobin: g ? { lead: g.lead, size: g.size, isLead: g.lead === r.key } : null,
         drafted: (r.doc?.log ?? []).some((l) => l.what === 'draft-note'),
+        isNew: r.received === today,
       });
     })
     .sort((a, b) => {

@@ -8,6 +8,7 @@ import './sandbox.css';
 import RovoPage from './RovoPage.jsx';
 import { formatDate } from '../src/format.js';
 import { contextStatus } from '../../src/context.js';
+import { sendTestRequest } from '../../src/seed/seed.js';
 
 // The sandbox dresses the app's real views in a Jira-like page, so judges see the app where it lives: the request
 // panel in the work item's main column, the records desk as a project page, the portal panel on the request form.
@@ -213,6 +214,25 @@ function PortalHeader({ crumb }) {
 }
 
 function PortalPage() {
+  const panel = React.useRef(null);
+  const [sent, setSent] = useState(null);
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const send = async () => {
+    const q = panel.current?.querySelector('input')?.value?.trim() ?? '';
+    if (q.length < 4) {
+      setError('Type what you would like to know first.');
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      setSent(await sendTestRequest({ title: q.charAt(0).toUpperCase() + q.slice(1), text: q }));
+    } catch (e) {
+      setError(e.message);
+    }
+    setBusy(false);
+  };
   return (
     <div className="sb-portal-wrap">
       <PortalHeader crumb="Information request" />
@@ -224,17 +244,24 @@ function PortalPage() {
             <span className="small muted">Ask for recorded information held by the council (FOI or EIR).</span>
           </div>
         </div>
-        <div className="sb-portal-panel">
+        <div className="sb-portal-panel" ref={panel}>
           <App key="portal" context={{ extension: nav.extension() }} />
         </div>
-        <label className="field">
-          <span>Your email</span>
-          <input className="input" placeholder="you@example.com" disabled />
-        </label>
-        <div className="row">
-          <button type="button" className="btn btn-primary" disabled>Send</button>
-          <span className="small muted">Sending is switched off in the sandbox.</span>
-        </div>
+        {sent ? (
+          <div className="sb-sent" role="status">
+            <span className="lozenge lz-ok">Sent</span>
+            <span><span className="strong">{sent.key}</span> {sent.title}</span>
+            <span className="row" style={{ gap: 8 }}>
+              <button type="button" className="btn btn-primary btn-sm" onClick={() => nav.set({ kind: 'issue', key: sent.key })}>See it as the records team</button>
+              <button type="button" className="btn btn-sm" onClick={() => nav.set({ kind: 'portal-request', key: sent.key })}>Follow it as the requester</button>
+            </span>
+          </div>
+        ) : (
+          <div className="row">
+            <button type="button" className="btn btn-primary" onClick={send} disabled={busy}>{busy ? 'Sending' : 'Send'}</button>
+            <span className={`small ${error ? 'text-danger' : 'muted'}`}>{error ?? 'Sends your question as a new request, as a member of the public would.'}</span>
+          </div>
+        )}
         <p className="small muted">
           Already asked? See how a requester follows their request:{' '}
           <button type="button" className="btn btn-link" onClick={() => nav.set({ kind: 'portal-request', key: site.hero.parking })}>{site.hero.parking}</button>
@@ -271,7 +298,7 @@ function tourSteps() {
     { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year, send it, and the other eleven get the same answer.`, page: { kind: 'issue', key: h.cyber } },
     { title: 'Deadlines', text: 'The on-time rate, rated with the ICO\'s bands. Two requests this week decide whether the council stays Adequate, and the twelve-request round-robin lands straight after Christmas, ready to answer once.', page: { kind: 'desk' }, tab: 'compliance' },
     { title: 'Rule of three', text: 'Pothole compensation has been asked three times with nothing published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
-    { title: 'Before they ask', text: 'Type "parking fines 2025": the published answer shows up before a request is sent, and "This answers my question" saves one. Try "parking fines 2027" too.', page: { kind: 'portal' } },
+    { title: 'Before they ask', text: 'Type "parking fines 2025": the published answer shows before anyone has to wait. Then type "parking fines 2024 by street" and press Send. It lands on the records desk with its earlier answer ready.', page: { kind: 'portal' } },
     { title: 'Ask Rovo', text: "Ask the Records Officer whether the team is on track, then \"Draft everything that's ready\": it drafts each request an earlier answer covers, checks each draft for personal details and saves them as internal notes when you say yes.", page: { kind: 'rovo' } },
     { title: 'Your own log', text: 'Under the repeat map, press "Use a sample log", or choose a CSV export of your own FOI log: you get its repeat map in seconds, and the file never leaves the page.', page: { kind: 'desk' }, tab: 'map' },
   ];
