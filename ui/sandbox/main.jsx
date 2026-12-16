@@ -267,7 +267,7 @@ function tourSteps() {
   return [
     { title: 'The records desk', text: 'Six open requests repeat ones already answered. Each has its draft one click away, soonest deadline first.', page: { kind: 'desk' } },
     { title: 'The repeat map', text: 'Every arc is a request that was already answered the day it arrived, drawn back to its first answer. Press a lane to see its chain, or "Replay the year" to watch it build.', page: { kind: 'desk' }, tab: 'map' },
-    { title: 'Asked before', text: `${h.consultants} was answered in March as another request. The panel says so, and so does the badge in the right column, on every request. Press "Draft answer", check the letter and send it.`, page: { kind: 'issue', key: h.consultants } },
+    { title: 'Asked before', text: `${h.consultants} was answered in March as another request. The AI check lists what this request asks for and ticks what that answer covers. Press "Draft answer", try "Rewrite in plain English", and send it.`, page: { kind: 'issue', key: h.consultants } },
     { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year, send it, and the other eleven get the same answer.`, page: { kind: 'issue', key: h.cyber } },
     { title: 'Rule of three', text: 'Pothole compensation has been asked three times with nothing published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
     { title: 'Before they ask', text: 'Type "parking fines 2025": the published answer shows up before a request is sent, and "This answers my question" saves one. Try "parking fines 2027" too.', page: { kind: 'portal' } },

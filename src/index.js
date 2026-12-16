@@ -11,6 +11,7 @@ import { publishPreview, publishAnswer } from './publish.js';
 import { portalSuggest, portalTrack, portalStatus } from './portal.js';
 import { proof } from './proof.js';
 import { repeatMapFor } from './map.js';
+import { aiStatus, checkMatch, polishLetter } from './ai.js';
 
 // Resolver functions called from the Custom UI via @forge/bridge invoke().
 const resolver = new Resolver();
@@ -69,6 +70,9 @@ resolver.define('portalTrack', portal(PORTAL_CREATE, async (req) => portalTrack(
 resolver.define('portalStatus', portal(PORTAL_DETAIL, async (req) => portalStatus({ issueKey: assertIssueKey(req.context.extension.request?.key) })));
 resolver.define('repeatMap', safe(async (req) => repeatMapFor(req.context?.extension?.project?.key ?? req.payload?.projectKey)));
 resolver.define('proof', safe(async (req) => proof(req.context?.extension?.project?.key ?? req.payload?.projectKey)));
+resolver.define('aiStatus', safe(async (req) => aiStatus({ fresh: !!req.payload?.fresh })));
+resolver.define('aiCheck', safe(async (req) => checkMatch(issueKeyOf(req), assertIssueKey(req.payload?.sourceKey))));
+resolver.define('aiPolish', safe(async (req) => polishLetter(issueKeyOf(req), req.payload?.letter)));
 resolver.define('laws', safe(async () => Object.values(LAWS).map(({ id, label, name, base, extensions }) => ({ id, label, name, base, extensions }))));
 resolver.define('getSettings', safe(adminOnly(async () => ({ settings: await getConfig(), defaults: DEFAULT_CONFIG }))));
 resolver.define('saveSettings', safe(adminOnly(async (req) => setConfig(cleanConfig(req.payload?.settings ?? {})))));

@@ -380,3 +380,42 @@ details[open] > summary { margin-bottom: 8px; }
 .map-dot-other.md-first { stroke-width: 2.2; }
 .map-playdate { fill: var(--brand); font-size: 12px; font-weight: 600; }
 .map-play { min-width: 124px; justify-content: center; }
+
+/* AI checks (Claude through Forge LLMs): the discovery purple Atlassian uses for AI */
+.ok-text { color: var(--ok); }
+.ai-spark { fill: currentColor; flex: none; vertical-align: -2px; }
+.ai-check {
+  border: 1px solid color-mix(in srgb, var(--accent-bold) 35%, transparent);
+  background: linear-gradient(135deg, var(--accent-bg), color-mix(in srgb, var(--accent-bg) 30%, var(--raised)));
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+  animation: ai-in 0.35s var(--ease) both;
+}
+.ai-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--accent); }
+.ai-label { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.ai-verdict { font-weight: 600; color: var(--text); }
+.ai-reason { margin: 0; color: var(--text); }
+.ai-asks { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 13px; }
+.ai-asks li { display: flex; gap: 8px; align-items: baseline; }
+.ai-tick { width: 16px; height: 16px; flex: none; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; transform: translateY(2px); }
+.ai-yes .ai-tick { background: var(--ok-bold); color: var(--ds-text-inverse, #fff); }
+.ai-no .ai-tick { background: var(--neutral-bg); color: var(--subtle); }
+.ai-no { color: var(--subtle); }
+.ai-foot { font-size: 11px; color: var(--subtlest); }
+.ai-different, .ai-disagree { border-color: color-mix(in srgb, var(--warn) 45%, transparent); background: var(--warn-bg); }
+.ai-different .ai-head, .ai-disagree .ai-head { color: var(--warn); }
+.ai-loading .skeleton { height: 10px; }
+.ai-asks li { animation: ai-in 0.3s var(--ease) both; }
+.ai-asks li:nth-child(2) { animation-delay: 0.06s; }
+.ai-asks li:nth-child(3) { animation-delay: 0.12s; }
+.ai-asks li:nth-child(4) { animation-delay: 0.18s; }
+.ai-asks li:nth-child(5) { animation-delay: 0.24s; }
+@keyframes ai-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.btn-ai { color: var(--accent); border-color: color-mix(in srgb, var(--accent-bold) 40%, transparent); display: inline-flex; align-items: center; gap: 6px; }
+.btn-ai:hover:not(:disabled) { background: var(--accent-bg); }
+.banner-ai { background: var(--accent-bg); color: var(--text); border-left: 3px solid var(--accent-bold); }
+.banner-ai .ai-spark { color: var(--accent); }
+.settings-title .ai-spark { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .ai-check, .ai-asks li { animation: none; } }
