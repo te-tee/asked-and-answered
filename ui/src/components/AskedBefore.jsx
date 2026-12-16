@@ -25,7 +25,7 @@ function Match({ m, first, onDraft, drafting }) {
     );
   }
   return (
-    <li className={`card match${first && m.kind === 'same' ? ' card-accent' : ''}`}>
+    <li className={`card match${first && m.kind === 'same' ? ' card-best' : ''}`}>
       <div className="row-between">
         <span className={lz(KIND_TONE[m.kind])}>{m.label}</span>
         <span className="small subtlest">{strength(m.score)}</span>
@@ -66,7 +66,7 @@ function Match({ m, first, onDraft, drafting }) {
       )}
       {onDraft && r && (m.kind === 'same' || m.kind === 'partial') && (
         <div>
-          <button type="button" className={`btn btn-sm${first ? ' btn-primary' : ''}`} onClick={() => onDraft(m.key)} disabled={drafting}>
+          <button type="button" className="btn btn-sm" onClick={() => onDraft(m.key)} disabled={drafting}>
             {m.published?.url ? 'Draft a reply pointing to it' : 'Draft answer from this'}
           </button>
         </div>
@@ -86,10 +86,12 @@ function Match({ m, first, onDraft, drafting }) {
 export default function AskedBefore({ data, onDraft, drafting, onPublished }) {
   if (!data) return null;
   const { matches, roundRobin, asked, publish } = data;
+  const main = matches.filter((m) => m.kind !== 'related');
+  const related = matches.filter((m) => m.kind === 'related');
   return (
     <section className="stack" aria-labelledby="ab-title">
       <div className="row-between">
-        <h2 id="ab-title" className="section-title">Asked before</h2>
+        <h2 id="ab-title" className="section-title">Earlier answers</h2>
         {asked.count > 1 && <span className="small muted">This subject: asked {plural(asked.count, 'time')}</span>}
       </div>
 
@@ -116,10 +118,19 @@ export default function AskedBefore({ data, onDraft, drafting, onPublished }) {
         </div>
       )}
 
-      {matches.length ? (
-        <ul className="matches">{matches.map((m, i) => <Match key={m.key} m={m} first={i === 0} onDraft={onDraft} drafting={drafting} />)}</ul>
+      {main.length ? (
+        <ul className="matches">{main.map((m, i) => <Match key={m.key} m={m} first={i === 0} onDraft={onDraft} drafting={drafting} />)}</ul>
       ) : (
-        <p className="muted small">Nothing like this has been answered before, out of {plural(data.corpusSize, 'request')} in this project.</p>
+        <div className="empty small">
+          <span className="strong">Nothing answered before covers this.</span>
+          <span className="muted">Checked {plural(data.corpusSize, 'request')} in this project{related.length ? `; ${plural(related.length, 'related one')} below` : ''}.</span>
+        </div>
+      )}
+      {!!related.length && (
+        <details className="small" open={!main.length}>
+          <summary>{plural(related.length, 'related request')}</summary>
+          <ul className="matches">{related.map((m) => <Match key={m.key} m={m} onDraft={onDraft} drafting={drafting} />)}</ul>
+        </details>
       )}
       <p className="cite">Matches are suggestions from shared words and years. Check the earlier answer before relying on it.</p>
     </section>

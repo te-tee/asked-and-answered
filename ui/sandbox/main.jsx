@@ -6,64 +6,193 @@ import { nav } from './nav.js';
 import '../src/styles.css';
 import './sandbox.css';
 import RovoPage from './RovoPage.jsx';
+import { formatDate } from '../src/format.js';
+
+// The sandbox dresses the app's real views in a Jira-like page, so judges see the app where it lives: the request
+// panel in the work item's main column, the records desk as a project page, the portal panel on the request form.
+
+const adfText = (d) => (typeof d === 'string' ? d : (d?.content ?? []).map((p) => (p.content ?? []).map((t) => t.text ?? '').join('')).join('\n\n'));
+const STATUS_TONE = { new: 'sb-status-new', indeterminate: 'sb-status-progress', done: 'sb-status-done' };
+
+export function AppIcon({ size = 16 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" style={{ flex: 'none' }}>
+      <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h8A2.5 2.5 0 0 1 16 5.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3A2.5 2.5 0 0 1 3 10.5v-5Z" fill="#1868DB" />
+      <path d="M18 8h.5A2.5 2.5 0 0 1 21 10.5v5a2.5 2.5 0 0 1-2.5 2.5V21L15 18h-4.5A2.5 2.5 0 0 1 8 15.5V15h5.5A4.5 4.5 0 0 0 18 10.5V8Z" fill="#1F845A" />
+    </svg>
+  );
+}
+const Icon = {
+  queue: <path d="M4 6h16M4 12h16M4 18h10" />,
+  portal: <path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Zm0 0h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z" />,
+  rovo: <path d="M12 3l2.2 5.3L20 9l-4.5 3.8L17 19l-5-3-5 3 1.5-6.2L4 9l5.8-.7z" />,
+  settings: <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4-3a7.4 7.4 0 0 0-.1-1.3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.2-1.3L14.3 3h-4l-.4 2.4a7.6 7.6 0 0 0-2.2 1.3l-2.4-1-2 3.4 2 1.6a7.4 7.4 0 0 0 0 2.6l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.2 1.3l.4 2.4h4l.4-2.4a7.6 7.6 0 0 0 2.2-1.3l2.4 1 2-3.4-2-1.6c.1-.4.1-.9.1-1.3Z" />,
+  moon: <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />,
+  sun: <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" />,
+  reset: <path d="M4 4v6h6M20 20v-6h-6M5.5 15a7 7 0 0 0 12.2 2.2M18.5 9A7 7 0 0 0 6.3 6.8" />,
+  tour: <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM9.5 9a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1V14M12 17.5v.01" />,
+};
+const Svg = ({ d, size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}>{d}</svg>
+);
+
+function Breadcrumbs({ items }) {
+  return (
+    <nav className="sb-crumbs" aria-label="Breadcrumbs">
+      {items.map((it, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {it.page ? <button type="button" className="sb-crumb" onClick={() => nav.set(it.page)}>{it.label}</button> : <span>{it.label}</span>}
+        </React.Fragment>
+      ))}
+    </nav>
+  );
+}
+
+const projectCrumbs = (extra = []) => [{ label: 'Projects' }, { label: site.projectName, page: { kind: 'queue' } }, ...extra];
 
 function IssuePage({ issueKey }) {
   const issue = site.fake.db.issues.get(issueKey);
-  if (!issue) return <p>Not found</p>;
-  const desc = issue.fields.description;
-  const text = typeof desc === 'string' ? desc : (desc?.content ?? []).map((p) => (p.content ?? []).map((t) => t.text).join('')).join('\n\n');
+  const [open, setOpen] = useState(true);
+  if (!issue) return <div className="sb-page"><p>This request isn't in the sandbox.</p></div>;
+  const f = issue.fields;
+  const doc = issue.properties?.['aa.request'] ?? {};
+  const comments = issue.comments.filter((c) => c.body);
   return (
-    <div className="sb-issue">
+    <div className="sb-page sb-issue">
       <div className="sb-issue-main">
-        <div className="small muted">{site.projectKey} / {issueKey}</div>
-        <h1>{issue.fields.summary}</h1>
-        <div className="row"><span className="lozenge">{issue.fields.status.name}</span>{issue.fields.duedate && <span className="small muted">Due {issue.fields.duedate}</span>}</div>
-        <h3 className="section-title">Description</h3>
-        <p className="sb-desc">{text}</p>
+        <Breadcrumbs items={projectCrumbs([{ label: issueKey }])} />
+        <h1>{f.summary}</h1>
+        <div className="row sb-quick">
+          <button type="button" className={`sb-quick-btn${open ? ' sb-quick-on' : ''}`} onClick={() => setOpen(!open)} aria-pressed={open}>
+            <AppIcon /> Asked &amp; Answered
+          </button>
+        </div>
+        <h2 className="sb-h2">Description</h2>
+        <p className="sb-desc">{adfText(f.description)}</p>
+        {open && (
+          <section className="sb-app-panel" aria-label="Asked & Answered">
+            <header className="sb-app-panel-head">
+              <AppIcon /> <span className="strong grow">Asked &amp; Answered</span>
+              <button type="button" className="sb-icon-btn" aria-label="Hide the panel" onClick={() => setOpen(false)}>✕</button>
+            </header>
+            <App key={issueKey} context={{ extension: nav.extension() }} />
+          </section>
+        )}
+        <h2 className="sb-h2">Activity</h2>
+        {comments.length ? (
+          <ul className="sb-activity">
+            {comments.map((c) => (
+              <li key={c.id}>
+                <div className="sb-avatar">SR</div>
+                <div className="stack grow" style={{ gap: 4 }}>
+                  <div className="row small" style={{ gap: 6 }}>
+                    <span className="strong">Sam Records</span>
+                    <span className={`lozenge ${c.public === false ? 'lz-warn' : 'lz-info'}`}>{c.public === false ? 'Internal note' : 'Reply to customer'}</span>
+                  </div>
+                  <div className={`sb-comment${c.public === false ? ' sb-comment-internal' : ''}`}>{adfText(c.body)}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="small subtlest">No comments yet.</p>
+        )}
       </div>
       <aside className="sb-issue-side">
-        <div className="sb-panel-head">Asked &amp; Answered</div>
-        <App key={issueKey} context={{ extension: nav.extension() }} />
+        <span className={`sb-status ${STATUS_TONE[f.status.statusCategory.key] ?? ''}`}>{f.status.name}</span>
+        <div className="sb-details">
+          <div className="sb-details-head">Details</div>
+          <dl>
+            <dt>Request type</dt><dd><span className="row" style={{ gap: 6 }}><AppIcon size={14} /> Information request</span></dd>
+            <dt>Reporter</dt><dd>{doc.requester?.name ?? 'Requester'}{doc.requester?.org ? <div className="small subtlest">{doc.requester.org}</div> : null}</dd>
+            <dt>Assignee</dt><dd><span className="row" style={{ gap: 6 }}><span className="sb-avatar sb-avatar-sm">SR</span> Sam Records</span></dd>
+            <dt>Due date</dt><dd>{f.duedate ? formatDate(f.duedate, { year: true }) : 'None'}</dd>
+            <dt>Received</dt><dd>{formatDate(doc.received ?? f.created, { year: true })}</dd>
+          </dl>
+        </div>
       </aside>
+    </div>
+  );
+}
+
+function QueuePage() {
+  const all = [...site.fake.db.issues.values()].filter((i) => i.key.startsWith(`${site.projectKey}-`));
+  const rows = all.filter((i) => i.fields.status.statusCategory.key !== 'done').sort((a, b) => String(a.fields.duedate ?? '9').localeCompare(String(b.fields.duedate ?? '9')));
+  return (
+    <div className="sb-page">
+      <Breadcrumbs items={projectCrumbs([{ label: 'Queues' }])} />
+      <h1 className="sb-h1">All open requests</h1>
+      <div className="table-wrap">
+        <table className="table">
+          <thead><tr><th>Key</th><th>Summary</th><th>Status</th><th>Due</th></tr></thead>
+          <tbody>
+            {rows.map((i) => (
+              <tr key={i.key}>
+                <td><button type="button" className="btn btn-link" onClick={() => nav.set({ kind: 'issue', key: i.key })}>{i.key}</button></td>
+                <td>{i.fields.summary}</td>
+                <td><span className="lozenge">{i.fields.status.name}</span></td>
+                <td className="nowrap">{i.fields.duedate ? formatDate(i.fields.duedate) : ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
 
 function WikiPage({ pageId }) {
   const p = site.fake.db.pages.get(pageId);
-  if (!p) return <div className="sb-wiki"><p>This page isn't in the sandbox.</p></div>;
+  if (!p) return <div className="sb-page sb-narrow"><p>This page isn't in the sandbox.</p></div>;
   const space = [...site.fake.db.spaces.values()].find((s) => s.id === p.spaceId);
   return (
-    <div className="sb-wiki">
-      <div className="small muted">Confluence / {space?.name ?? 'Disclosure log'}</div>
-      <h1>{p.title}</h1>
+    <div className="sb-page sb-narrow">
+      <Breadcrumbs items={[{ label: 'Confluence' }, { label: space?.name ?? 'Disclosure log' }]} />
+      <h1 className="sb-h1">{p.title}</h1>
       <div className="row">{p.labels.map((l) => <span key={l} className="lozenge">{l}</span>)}</div>
       <div className="sb-wiki-body" dangerouslySetInnerHTML={{ __html: p.body }} />
     </div>
   );
 }
 
-function PortalPage() {
-  const [summary, setSummary] = useState('');
+function PortalHeader({ crumb }) {
   return (
-    <div className="sb-portal">
-      <div className="small muted">Wrenmouth City Council help centre / Information request</div>
-      <h1>Ask for information</h1>
-      <label className="field">
-        <span className="small strong">What information do you want?</span>
-        <input className="input" value={summary} onChange={(e) => setSummary(e.target.value)} placeholder="Summary" />
-      </label>
-      <div className="sb-portal-panel">
-        <App key="portal" context={{ extension: nav.extension() }} />
+    <div className="sb-portal-hero">
+      <div className="sb-portal-org"><span className="sb-portal-logo">W</span> Wrenmouth City Council</div>
+      <div className="small">Help centre{crumb ? ` / ${crumb}` : ''}</div>
+    </div>
+  );
+}
+
+function PortalPage() {
+  return (
+    <div className="sb-portal-wrap">
+      <PortalHeader crumb="Information request" />
+      <div className="sb-portal">
+        <div className="row" style={{ gap: 12 }}>
+          <span className="sb-portal-type"><AppIcon size={22} /></span>
+          <div className="stack" style={{ gap: 0 }}>
+            <h1 className="sb-h1">Information request</h1>
+            <span className="small muted">Ask for recorded information held by the council (FOI or EIR).</span>
+          </div>
+        </div>
+        <div className="sb-portal-panel">
+          <App key="portal" context={{ extension: nav.extension() }} />
+        </div>
+        <label className="field">
+          <span>Your email</span>
+          <input className="input" placeholder="you@example.com" disabled />
+        </label>
+        <div className="row">
+          <button type="button" className="btn btn-primary" disabled>Send</button>
+          <span className="small muted">Sending is switched off in the sandbox.</span>
+        </div>
+        <p className="small muted">
+          Already asked? See how a requester follows their request:{' '}
+          <button type="button" className="btn btn-link" onClick={() => nav.set({ kind: 'portal-request', key: site.hero.parking })}>{site.hero.parking}</button>
+        </p>
       </div>
-      <div className="row">
-        <button type="button" className="btn btn-primary" disabled>Send</button>
-        <span className="small muted">Sending is switched off in the sandbox.</span>
-      </div>
-      <p className="small">
-        A requester's view of their request:{' '}
-        <button type="button" className="btn btn-link" onClick={() => nav.set({ kind: 'portal-request', key: site.hero.parking })}>{site.hero.parking}</button>
-      </p>
     </div>
   );
 }
@@ -71,30 +200,31 @@ function PortalPage() {
 function PortalRequestPage({ issueKey }) {
   const issue = site.fake.db.issues.get(issueKey);
   return (
-    <div className="sb-portal">
-      <div className="small muted">Wrenmouth City Council help centre / My requests / {issueKey}</div>
-      <h1>{issue?.fields.summary}</h1>
-      <div className="sb-portal-panel">
-        <div className="sb-panel-head">When to expect a reply</div>
-        <App key={`pr-${issueKey}`} context={{ extension: nav.extension() }} />
+    <div className="sb-portal-wrap">
+      <PortalHeader crumb={`My requests / ${issueKey}`} />
+      <div className="sb-portal">
+        <h1 className="sb-h1">{issue?.fields.summary}</h1>
+        <div className="sb-portal-panel">
+          <div className="strong" style={{ marginBottom: 8 }}>When to expect a reply</div>
+          <App key={`pr-${issueKey}`} context={{ extension: nav.extension() }} />
+        </div>
+        <button type="button" className="btn btn-link small" onClick={() => nav.set({ kind: 'portal' })}>Back to the request form</button>
       </div>
-      <button type="button" className="btn btn-link small" onClick={() => nav.set({ kind: 'portal' })}>Back to the request form</button>
     </div>
   );
 }
-
 
 // A short guided path through the demo story, for judges. Each step opens a page and says what to try there.
 function tourSteps() {
   const h = site.hero;
   return [
-    { title: 'The records desk', text: "Open requests by legal deadline, and which were asked and answered before.", page: { kind: 'desk' } },
-    { title: 'Asked before', text: `${h.consultants} was answered in March as another request. Press "Draft answer from this", then send it.`, page: { kind: 'issue', key: h.consultants } },
-    { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year in the draft, send it, then send the same answer to the other eleven.`, page: { kind: 'issue', key: h.cyber } },
-    { title: 'Rule of three', text: 'On the desk, pothole compensation has been asked three times with nothing published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
-    { title: 'Before they ask', text: 'On the portal form, type "parking fines 2025": the published answer shows up before a request is sent.', page: { kind: 'portal' } },
+    { title: 'The records desk', text: 'Every open request by its legal deadline, and which ones were already asked and answered.', page: { kind: 'desk' } },
+    { title: 'Asked before', text: `${h.consultants} was answered in March as another request. Press "Draft answer", check the letter and send it.`, page: { kind: 'issue', key: h.consultants } },
+    { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year, send it, and the other eleven get the same answer.`, page: { kind: 'issue', key: h.cyber } },
+    { title: 'Rule of three', text: 'Pothole compensation has been asked three times with nothing published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
+    { title: 'Before they ask', text: 'Type "parking fines 2025" in the summary: the published answer shows up before a request is sent.', page: { kind: 'portal' } },
     { title: 'Ask Rovo', text: "Ask the Records Officer what's due this week and what's been asked before.", page: { kind: 'rovo' } },
-    { title: 'The replay', text: 'On the desk, open "Replay: what it would have found": every request replayed with only the answers known the day it arrived.', page: { kind: 'desk' } },
+    { title: 'The replay', text: 'Open "Replay": every past request replayed with only the answers known the day it arrived.', page: { kind: 'desk' } },
   ];
 }
 
@@ -107,65 +237,122 @@ function Tour({ onClose }) {
   };
   const s = steps[i];
   return (
-    <div className="sb-tour" role="region" aria-label="Guided tour">
-      <span className="sb-tour-n">{i + 1} / {steps.length}</span>
-      <span className="strong">{s.title}</span>
-      <span className="grow">{s.text}</span>
-      <button type="button" className="btn btn-sm btn-subtle" disabled={i === 0} onClick={() => go(i - 1)}>Back</button>
-      {i < steps.length - 1 ? (
-        <button type="button" className="btn btn-sm btn-primary" onClick={() => go(i + 1)}>Next</button>
-      ) : (
-        <button type="button" className="btn btn-sm btn-primary" onClick={onClose}>Done</button>
-      )}
-      <button type="button" className="btn btn-sm btn-subtle" aria-label="Close the tour" onClick={onClose}>✕</button>
+    <div className="sb-tour" role="dialog" aria-label="Guided tour">
+      <div className="row-between">
+        <span className="sb-tour-n">Step {i + 1} of {steps.length}</span>
+        <button type="button" className="sb-icon-btn sb-tour-x" aria-label="Close the tour" onClick={onClose}>✕</button>
+      </div>
+      <div className="sb-tour-title">{s.title}</div>
+      <p>{s.text}</p>
+      <div className="row-between">
+        <span className="sb-tour-dots" aria-hidden="true">{steps.map((_, n) => <i key={n} className={n === i ? 'on' : ''} />)}</span>
+        <span className="row">
+          {i > 0 && <button type="button" className="btn btn-sm sb-tour-back" onClick={() => go(i - 1)}>Back</button>}
+          {i < steps.length - 1 ? (
+            <button type="button" className="btn btn-sm sb-tour-next" onClick={() => go(i + 1)}>Next</button>
+          ) : (
+            <button type="button" className="btn btn-sm sb-tour-next" onClick={onClose}>Done</button>
+          )}
+        </span>
+      </div>
     </div>
   );
 }
 
+const savedTheme = () => new URLSearchParams(location.search).get('theme') ?? (() => { try { return localStorage.getItem('aa-theme'); } catch { return null; } })() ?? 'light';
+
+function useTheme() {
+  const [theme, setTheme] = useState(savedTheme);
+  useEffect(() => {
+    document.documentElement.dataset.colorMode = theme;
+    try { localStorage.setItem('aa-theme', theme); } catch { /* private mode */ }
+  }, [theme]);
+  return [theme, () => setTheme(theme === 'dark' ? 'light' : 'dark')];
+}
+
 function Shell() {
   const [page, setPage] = useState(nav.page);
-  const [touring, setTouring] = useState(true);
+  const [touring, setTouring] = useState(!/notour/.test(location.search));
+  const [theme, toggleTheme] = useTheme();
   useEffect(() => nav.subscribe((p) => setPage({ ...p })), []);
-  const tab = (kind, label, extra = {}) => (
-    <button type="button" className={`sb-tab${page.kind === kind ? ' sb-tab-on' : ''}`} onClick={() => nav.set({ kind, ...extra })}>{label}</button>
-  );
+  const onIssue = page.kind === 'issue';
+  const item = (kind, label, icon) => {
+    const on = page.kind === kind || (kind === 'portal' && page.kind === 'portal-request') || (kind === 'queue' && onIssue);
+    return (
+      <button type="button" className={`sb-side-item${on ? ' sb-side-on' : ''}`} onClick={() => nav.set({ kind })} aria-current={on ? 'page' : undefined}>
+        {icon}
+        <span className="grow sb-ellipsis">{label}</span>
+      </button>
+    );
+  };
+  const portal = page.kind === 'portal' || page.kind === 'portal-request';
   return (
     <div className="sb">
       <header className="sb-top">
-        <span className="sb-brand">Asked &amp; Answered <span className="sb-tag">sandbox</span></span>
-        <nav className="row">
-          {tab('desk', 'Records desk')}
-          {tab('issue', `Request ${page.kind === 'issue' ? page.key : site.hero.consultants}`, { key: page.kind === 'issue' ? page.key : site.hero.consultants })}
-          {tab('portal', 'Customer portal')}
-          {tab('rovo', 'Rovo')}
-          {tab('admin', 'Settings')}
-        </nav>
-        <span className="small sb-note">Real app, in-memory Jira. Wrenmouth is fictional.</span>
-        {!touring && <button type="button" className="sb-tab" onClick={() => setTouring(true)}>Tour</button>}
-        <button type="button" className="sb-tab" onClick={() => location.reload()} title="Start the demo again from the beginning">Reset</button>
+        <span className="sb-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1868DB" /><path d="M12.2 5.5h5.8v5.8a5.8 5.8 0 0 1-5.8-5.8ZM6 11.7h5.8v5.8A5.8 5.8 0 0 1 6 11.7Z" fill="#fff" /><path d="M9.1 8.6h5.8v5.8a5.8 5.8 0 0 1-5.8-5.8Z" fill="#fff" opacity=".7" /></svg>
+        </span>
+        <span className="sb-product">Jira</span>
+        <span className="sb-sandbox" title="The app's real code, running on an in-memory Jira and Confluence. Wrenmouth is fictional.">Sandbox · fictional council</span>
+        <span className="grow" />
+        <button type="button" className={`sb-top-btn${touring ? ' sb-top-on' : ''}`} onClick={() => setTouring(!touring)} aria-pressed={touring}><Svg d={Icon.tour} /> <span>Tour</span></button>
+        <button type="button" className="sb-top-btn" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}><Svg d={theme === 'dark' ? Icon.sun : Icon.moon} /> <span>{theme === 'dark' ? 'Light' : 'Dark'}</span></button>
+        <button type="button" className="sb-top-btn" onClick={() => location.reload()} title="Start the demo again from the beginning"><Svg d={Icon.reset} /> <span>Reset</span></button>
+        <span className="sb-avatar" title="Sam Records, information governance officer">SR</span>
       </header>
+      <div className="sb-body">
+        <aside className="sb-side" aria-label="Project">
+          <div className="sb-project">
+            <span className="sb-project-avatar">W</span>
+            <div className="stack" style={{ gap: 0, minWidth: 0 }}>
+              <span className="strong sb-ellipsis">{site.projectName}</span>
+              <span className="small subtlest">Service project</span>
+            </div>
+          </div>
+          {item('queue', 'Queues', <Svg d={Icon.queue} />)}
+          <div className="sb-side-label">Apps</div>
+          {item('desk', 'Records desk', <AppIcon />)}
+          {item('portal', 'Customer portal', <Svg d={Icon.portal} />)}
+          {item('rovo', 'Rovo: Records Officer', <Svg d={Icon.rovo} />)}
+          <div className="sb-side-label">Settings</div>
+          {item('admin', 'Asked & Answered', <Svg d={Icon.settings} />)}
+          <div className="sb-side-foot small subtlest">The app's real code on an in-memory Jira. Nothing leaves your browser.</div>
+        </aside>
+        <main className={`sb-main${portal ? ' sb-main-portal' : ''}`}>
+          {page.kind === 'issue' ? (
+            <IssuePage key={page.key} issueKey={page.key} />
+          ) : page.kind === 'queue' ? (
+            <QueuePage />
+          ) : page.kind === 'wiki' ? (
+            <WikiPage pageId={page.pageId} />
+          ) : page.kind === 'portal' ? (
+            <PortalPage />
+          ) : page.kind === 'rovo' ? (
+            <RovoPage />
+          ) : page.kind === 'portal-request' ? (
+            <PortalRequestPage issueKey={page.key} />
+          ) : page.kind === 'admin' ? (
+            <div className="sb-page"><Breadcrumbs items={[{ label: 'Jira settings' }, { label: 'Apps' }, { label: 'Asked & Answered' }]} /><App key="admin" context={{ extension: nav.extension() }} /></div>
+          ) : (
+            <div className="sb-page"><Breadcrumbs items={projectCrumbs([{ label: 'Records desk' }])} /><App key={page.kind} context={{ extension: nav.extension() }} /></div>
+          )}
+        </main>
+      </div>
       {touring && <Tour onClose={() => setTouring(false)} />}
-      <main className="sb-main">
-        {page.kind === 'issue' ? (
-          <IssuePage issueKey={page.key} />
-        ) : page.kind === 'wiki' ? (
-          <WikiPage pageId={page.pageId} />
-        ) : page.kind === 'portal' ? (
-          <PortalPage />
-        ) : page.kind === 'rovo' ? (
-          <RovoPage />
-        ) : page.kind === 'portal-request' ? (
-          <PortalRequestPage issueKey={page.key} />
-        ) : (
-          <App key={page.kind} context={{ extension: nav.extension() }} />
-        )}
-      </main>
     </div>
   );
 }
 
 const root = createRoot(document.getElementById('root'));
-root.render(<div className="sb-loading">Loading the Wrenmouth demo…</div>);
+document.documentElement.dataset.colorMode = savedTheme();
+root.render(
+  <div className="sb-loading" role="status">
+    <AppIcon size={40} />
+    <div className="strong">Setting up the Wrenmouth demo site</div>
+    <div className="small muted">Loading past and open requests into an in-memory Jira and Confluence.</div>
+    <div className="sb-loading-bar"><i /></div>
+  </div>,
+);
 boot().then(
   () => {
     nav.requestTypeId = site.requestTypeId;
@@ -176,6 +363,7 @@ boot().then(
     if (m) nav.page = { kind: 'issue', key: m[1], projectKey: site.projectKey };
     if (location.hash === '#admin') nav.page = { kind: 'admin', projectKey: site.projectKey };
     if (location.hash === '#rovo') nav.page = { kind: 'rovo', projectKey: site.projectKey };
+    if (location.hash === '#queue') nav.page = { kind: 'queue', projectKey: site.projectKey };
     root.render(<Shell />);
   },
   (e) => root.render(<pre>{String(e?.stack ?? e)}</pre>),

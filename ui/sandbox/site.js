@@ -4,8 +4,9 @@ import { fakeAtlassian } from '../../test/fakeAtlassian.js';
 import { runNextStep } from '../../src/seed/seed.js';
 import { handler } from '../../src/index.js';
 import { getConfig } from '../../src/store.js';
+import { PROJECT } from '../../src/seed/scenario.js';
 
-export const site = { fake: null, resolvers: handler, hero: null, projectKey: null, requestTypeId: null, serviceDeskId: null };
+export const site = { fake: null, resolvers: handler, hero: null, projectKey: null, projectName: PROJECT.name, requestTypeId: null, serviceDeskId: null };
 
 export async function boot() {
   site.fake = fakeAtlassian({ accountId: 'acc-sandbox', displayName: 'Sam Records' });

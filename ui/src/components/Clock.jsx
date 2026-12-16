@@ -45,7 +45,7 @@ function subline(clock) {
 }
 
 /** The legal clock: badge, due date, working-day meter and the cited explanation. */
-export default function Clock({ clock, compact = false, children }) {
+export default function Clock({ clock, compact = false, pill = true, children }) {
   const [open, setOpen] = useState(false);
   const tone = TONE[clock.badge.tone] ?? 'ok';
   return (
@@ -55,7 +55,7 @@ export default function Clock({ clock, compact = false, children }) {
           <div className="clock-due">{headline(clock)}</div>
           <div className="muted small">{subline(clock)}</div>
         </div>
-        <span className={`pill pill-${tone}`}>{clock.badge.text}</span>
+        {pill && <span className={`pill pill-${tone}`}>{clock.badge.text}</span>}
       </div>
       {!compact && <Meter clock={clock} />}
       {!compact && (

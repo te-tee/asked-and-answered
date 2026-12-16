@@ -114,27 +114,37 @@ export default function RovoPage() {
   };
   return (
     <div className="sb-rovo">
-      <div className="small muted">Rovo / Records Officer</div>
-      <h1>Records Officer</h1>
-      <div className="banner banner-info">
-        Rovo isn't in the sandbox. These are the agent's real actions running on the demo; in Jira, Rovo writes its reply
-        from exactly what you see here. It can read and draft, and only adds internal notes or clock dates after you say
-        yes. Sending and publishing stay on the officer's buttons.
+      <div className="sb-rovo-head">
+        <span className="sb-rovo-avatar" aria-hidden="true">RO</span>
+        <div className="stack" style={{ gap: 2 }}>
+          <h1>Records Officer</h1>
+          <span className="small muted">Rovo agent from Asked &amp; Answered. Answers from your own records: deadlines, earlier answers, drafts.</span>
+        </div>
+      </div>
+      <div className="banner banner-info small">
+        Rovo itself isn't in the sandbox. Each question below runs the agent's real action on the demo site and shows what it
+        returns; in Jira, Rovo writes its reply from exactly this. The agent reads and drafts. Sending and publishing stay with the officer.
       </div>
       {turns.map((t, i) => (
         <div key={i} className="stack">
           <div className="sb-bubble sb-bubble-me">{t.q}</div>
-          <div className="sb-bubble">
-            <div className="small muted">Called {t.tool}</div>
-            {t.r.error ? <p className="banner banner-error">{t.r.error}</p> : <t.View r={t.r} />}
-            <details className="small"><summary>What the tool returned</summary><pre className="sb-json">{JSON.stringify(t.r, null, 2)}</pre></details>
+          <div className="row" style={{ alignItems: 'flex-start', gap: 10, flexWrap: 'nowrap' }}>
+            <span className="sb-rovo-avatar sb-rovo-avatar-sm" aria-hidden="true">RO</span>
+            <div className="sb-bubble grow">
+              <div className="small subtlest">Used the action “{t.tool}”</div>
+              {t.r.error ? <p className="banner banner-error">{t.r.error}</p> : <t.View r={t.r} />}
+              <details className="small"><summary>What the action returned</summary><pre className="sb-json">{JSON.stringify(t.r, null, 2)}</pre></details>
+            </div>
           </div>
         </div>
       ))}
-      <div className="row sb-starters">
-        {ASKS.map((a) => (
-          <button key={a.q} type="button" className="btn btn-subtle" disabled={busy} onClick={() => ask(a)}>{a.q}</button>
-        ))}
+      <div className="sb-composer">
+        <div className="small subtlest">{turns.length ? 'Ask something else' : 'Try one of these'}</div>
+        <div className="row sb-starters">
+          {ASKS.map((a) => (
+            <button key={a.q} type="button" className="sb-chip" disabled={busy} onClick={() => ask(a)}>{a.q}</button>
+          ))}
+        </div>
       </div>
     </div>
   );
