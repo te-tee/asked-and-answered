@@ -5,6 +5,8 @@ import { runNextStep } from '../../src/seed/seed.js';
 import { handler } from '../../src/index.js';
 import { getConfig } from '../../src/store.js';
 import { PROJECT } from '../../src/seed/scenario.js';
+import { onRequestCreated } from '../../src/arrival.js';
+import { nav } from './nav.js';
 
 export const site = { fake: null, resolvers: handler, hero: null, projectKey: null, projectName: PROJECT.name, requestTypeId: null, serviceDeskId: null };
 
@@ -21,5 +23,7 @@ export async function boot() {
   const cfg = await getConfig();
   site.requestTypeId = Number(cfg.requestTypeId);
   site.serviceDeskId = Number(cfg.serviceDeskId);
+  // From now on, every new request goes through the app's arrival trigger, as avi:jira:created:issue would on a site.
+  site.fake.db.onCreated = (event) => onRequestCreated(event).then(() => nav.changed());
   return site;
 }

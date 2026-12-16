@@ -48,7 +48,7 @@ uses the published average cost of a request, and the team can change it in sett
 | ![Portal](docs/img/portal.png) | **Before they ask.** On the customer portal's request form, people search what's already published and read it before they send a request; **This answers my question** saves the request and the desk counts it. A year that isn't published yet is named, so nobody takes last year's figures for this year's. Requesters see where their own request is and when it's due. Portal code only ever returns published answers. |
 | ![Rovo](docs/img/rovo.png) | **Records Officer, a Rovo agent.** "Are we on track with our deadlines?" gives the rate, its band and the requests that decide it. "Draft everything that's ready" drafts the ready pile, privacy-checks each letter and saves them as internal notes once you say yes. On a request it finds earlier answers, explains the deadline rule by rule and drafts the reply. It never sends or publishes, and it never sees who asked. The same eleven tools are an MCP server. |
 | ![Your own log on the repeat map](docs/img/own-log.png) | **Your own log, mapped.** Below the map, any council can drop in a CSV export of its own FOI log and see its own repeat map in seconds, built the same way: each request checked only against answers given before it arrived. Columns are guessed and can be changed; the file is read in the browser and nothing is uploaded or saved. A fictional three-year sample log is one press away. The real-data test on a council's published log is [pre-registered](docs/proof/PREREGISTRATION.md). |
-| ![A request arrives live](docs/img/live-request.png) | **A request arrives live.** In settings, **Send a test request** files a new request as a member of the public would, and in the sandbox the portal's **Send** files whatever you typed. It lands on the desk marked *New today*, already matched, AI-checked and ready to draft. |
+| ![A request arrives live](docs/img/live-request.png) | **Matched the moment it arrives.** When a request is filed, a Forge trigger sets Jira's Due date to the legal deadline, adds the label `answered-before`, `partly-answered` or `round-robin`, and leaves one internal note naming the earlier answer, so the team sees it in Jira's own queue before anyone opens the app. The requester sees nothing. To try it, **Send a test request** in settings, or **Send** on the sandbox portal: it lands on the desk marked *New today*, already matched and ready to draft. |
 
 And underneath:
 
@@ -107,7 +107,8 @@ flowchart LR
   Confluence pages. There is no external storage and no call to anywhere outside Atlassian, so the app is built to
   qualify for Runs on Atlassian.
 - **People only see what they can browse.** Officer screens and Rovo actions read as the user. The app writes only its
-  own properties, and only after a read as the user proved access. Portal code runs as the app and returns only
+  own properties, and only after a read as the user proved access. The arrival trigger has no user, so it runs as the app,
+  only on the records project, and writes only the due date, one label and one internal note. Portal code runs as the app and returns only
   published answers. When an MCP client can't act as the user yet, a single request is read as the app only after Jira's
   permission check says the caller can browse it; desk-wide reads never fall back.
 - **Matching is deterministic and explainable** (`src/engine/matcher.js`, `text.js`): requests become bags of concepts

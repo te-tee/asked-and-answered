@@ -44,7 +44,7 @@ export async function askedBefore(issueKey) {
   const issue = await loadIssue(assertIssueKey(issueKey), config);
   const corpus = await loadCorpus(issue.projectKey, config);
   const q = corpus.index.byKey.get(issue.key);
-  if (!q) return { matches: [], roundRobin: null, asked: { count: 1 }, publish: null, corpusSize: corpus.records.length };
+  if (!q) return { matches: [], roundRobin: null, asked: { count: 1 }, publish: null, corpusSize: corpus.records.length, notIndexed: true };
 
   // Requests answered together (an earlier round-robin) show once, as the one they were answered from.
   const seen = new Map();
