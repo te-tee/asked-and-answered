@@ -1,0 +1,178 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { fakeAtlassian } from './fakeAtlassian.js';
+import { runNextStep } from '../src/seed/seed.js';
+import { __pinTodayForTests } from '../src/now.js';
+import { getConfig } from '../src/store.js';
+import { desk, askedBefore } from '../src/desk.js';
+import { draftFrom, sendAnswer, answerMember } from '../src/answer.js';
+import { publishPreview, publishAnswer } from '../src/publish.js';
+import { portalSuggest, portalTrack, portalStats, portalStatus } from '../src/portal.js';
+import { runAsApp, runAsUser } from '../src/data/http.js';
+
+// One demo world for the whole file: the tests run in order and build on each other, like the demo does.
+let fake;
+let hero;
+const prop = (k) => fake.db.issues.get(k).properties['aa.request'];
+
+before(async () => {
+  fake = fakeAtlassian();
+  runAsUser();
+  __pinTodayForTests('2026-12-16');
+  let st;
+  for (let i = 0; i < 400; i++) {
+    st = await runNextStep();
+    if (st.state.done || st.state.error) break;
+  }
+  assert.equal(st.state.error, null);
+  hero = st.state.hero;
+});
+after(() => {
+  fake.restore();
+  __pinTodayForTests(null);
+});
+
+test('the demo starts with six answers on the disclosure log', async () => {
+  const cfg = await getConfig();
+  assert.equal(cfg.spaceKey, 'WRENFOI');
+  assert.equal(fake.db.pages.size, 6);
+  const page = [...fake.db.pages.values()].find((p) => p.title.includes('Parking fines issued in 2025'));
+  assert.ok(page.labels.includes('disclosure-log') && page.labels.includes('year-2025'));
+  // what was released is on the page; who asked is not
+  assert.match(page.body, /What we released/);
+  const requester = fake.db.issues.get(page.title.split(':')[0]).properties['aa.request'].requester;
+  assert.ok(requester?.name && !page.body.includes(requester.name));
+  const d = await desk();
+  assert.deepEqual(d.publishCandidates.map((c) => c.sourceTitle), ['Pothole compensation claims paid in 2025']);
+});
+
+test('a request asked before gets a draft built from the earlier answer', async () => {
+  const a = await askedBefore(hero.consultants);
+  const src = a.matches[0];
+  assert.equal(src.kind, 'same');
+  const { draft, match } = await draftFrom(hero.consultants, src.key);
+  assert.equal(draft.kind, 'reuse');
+  assert.match(draft.body, new RegExp(`our reference ${src.key}`));
+  assert.match(match.why, /similarity/);
+  assert.equal(draft.release.outcome, 'part-released');
+});
+
+test('an already-published answer drafts a pointer to the disclosure log', async () => {
+  const a = await askedBefore(hero.parking);
+  const { draft } = await draftFrom(hero.parking, a.matches[0].key);
+  assert.equal(draft.kind, 'already-published');
+  assert.match(draft.body, /FOIA s\.21/);
+  assert.match(draft.body, /https:\/\/example\.atlassian\.net\/wiki\//);
+});
+
+test('sending the answer replies on the portal, records it and closes the request', async () => {
+  const a = await askedBefore(hero.consultants);
+  const { draft } = await draftFrom(hero.consultants, a.matches[0].key);
+  const out = await sendAnswer(hero.consultants, { sourceKey: a.matches[0].key, body: draft.body, release: draft.release, mode: 'reply' }, 'acc-officer');
+  assert.equal(out.posted, 'portal');
+  assert.equal(out.resolved, true);
+  assert.equal(out.clock.state, 'answered');
+  const issue = fake.db.issues.get(hero.consultants);
+  assert.equal(issue.comments.at(-1).public, true);
+  assert.equal(issue.fields.status.statusCategory.key, 'done');
+  const doc = prop(hero.consultants);
+  assert.equal(doc.answeredFrom.key, a.matches[0].key);
+  assert.equal(doc.answeredFrom.kind, 'same');
+  assert.equal(doc.release.answeredAt, '2026-12-16');
+  assert.equal(doc.log.at(-1).what, 'answered');
+  assert.equal(doc.note, prop(a.matches[0].key).note, 'demo marks survive a write');
+  await assert.rejects(sendAnswer(hero.consultants, { body: draft.body, release: draft.release }), /already answered/);
+});
+
+test('an internal note records nothing as answered', async () => {
+  const a = await askedBefore(hero.potholes);
+  const { draft } = await draftFrom(hero.potholes, a.matches[0].key);
+  const out = await sendAnswer(hero.potholes, { sourceKey: a.matches[0].key, body: draft.body, mode: 'note' });
+  assert.equal(out.resolved, false);
+  assert.equal(fake.db.issues.get(hero.potholes).comments.at(-1).public, false);
+  assert.equal(prop(hero.potholes).release, null);
+});
+
+test('a draft with new years left to fill in cannot be sent', async () => {
+  const a = await askedBefore(hero.cyber);
+  const { draft } = await draftFrom(hero.cyber, a.matches[0].key);
+  assert.equal(draft.needsEdit, true);
+  await assert.rejects(sendAnswer(hero.cyber, { body: draft.body, release: draft.release }), /Fill in the new years/);
+});
+
+test('a round-robin is answered once, then the same letter goes to the other eleven', async () => {
+  const a = await askedBefore(hero.cyber);
+  assert.equal(a.roundRobin.size, 12);
+  const { draft } = await draftFrom(hero.cyber, a.matches[0].key);
+  const body = draft.body.replace('[add the new information here before sending]', 'two incidents, both phishing, neither caused data loss.');
+  const out = await sendAnswer(hero.cyber, { sourceKey: a.matches[0].key, body, release: draft.release, group: true }, 'acc-officer');
+  assert.equal(out.group.members.length, 11);
+  for (const m of out.group.members) {
+    const r = await answerMember(hero.cyber, m, 'acc-officer');
+    assert.equal(r.resolved, true);
+  }
+  const one = fake.db.issues.get(out.group.members[3]);
+  assert.match(one.comments.at(-1).body, /from several people/);
+  assert.match(one.comments.at(-1).body, /two incidents, both phishing/);
+  assert.equal(prop(out.group.members[3]).group.lead, hero.cyber);
+  // sending twice is harmless; a request outside the group is refused
+  assert.equal((await answerMember(hero.cyber, out.group.members[0])).skipped, 'already answered');
+  await assert.rejects(answerMember(hero.cyber, hero.parking), /isn't in the round-robin/);
+  // its own round-robin no longer shows as "asked before" on any of its requests
+  const after = await askedBefore(out.group.members[5]);
+  assert.ok(after.matches.every((x) => x.key !== hero.cyber && !out.group.members.includes(x.key)));
+  const d = await desk();
+  assert.equal(d.roundRobins.length, 0);
+  assert.equal(d.stats.inRoundRobin, 0);
+});
+
+test('the third ask is published to the disclosure log, and later requests point to it', async () => {
+  const d = await desk();
+  const cand = d.publishCandidates[0];
+  const pre = await publishPreview(cand.source);
+  assert.equal(pre.spaceKey, 'WRENFOI');
+  assert.match(pre.preview.join('\n'), /asked 3 times/);
+  const out = await publishAnswer(cand.source, 'acc-officer');
+  assert.match(out.published.url, /^https:\/\//);
+  assert.equal(prop(cand.source).pub, 1);
+  assert.equal((await publishAnswer(cand.source)).already, true);
+  const after = await desk();
+  assert.equal(after.publishCandidates.length, 0);
+  const a = await askedBefore(hero.potholes);
+  assert.equal(a.asked.published.pageId, out.published.pageId);
+  const { draft } = await draftFrom(hero.potholes, cand.source);
+  assert.equal(draft.kind, 'already-published');
+});
+
+test('refusals are not published', async () => {
+  const refused = [...fake.db.issues.values()].find((i) => i.properties['aa.request']?.release?.outcome === 'refused');
+  await assert.rejects(publishAnswer(refused.key), /nothing to publish/);
+});
+
+test('the portal suggests published answers while someone types, and nothing about who asked', async () => {
+  const cfg = await getConfig();
+  runAsApp();
+  try {
+    const off = await portalSuggest({ query: 'pothole claims 2025', typeId: '999' });
+    assert.equal(off.enabled, false);
+    const s = await portalSuggest({ query: 'How many pothole compensation claims did you pay in 2025?', typeId: cfg.requestTypeId });
+    assert.equal(s.enabled, true);
+    assert.match(s.suggestions[0].title, /Pothole/);
+    assert.equal(s.suggestions[0].strong, true);
+    assert.deepEqual(Object.keys(s.suggestions[0]).sort(), ['answered', 'pageId', 'strong', 'summary', 'title', 'url', 'years']);
+    assert.equal((await portalSuggest({ query: 'zz', typeId: cfg.requestTypeId })).suggestions.length, 0);
+    await portalTrack({ event: 'shown', pageIds: s.suggestions.map((x) => x.pageId) });
+    await portalTrack({ event: 'opened', pageIds: [s.suggestions[0].pageId] });
+    await portalTrack({ event: 'opened', pageIds: ['../evil'] });
+    const stats = await portalStats();
+    assert.equal(stats.shown, 1);
+    assert.equal(stats.opened, 1);
+
+    const open = await portalStatus({ issueKey: hero.parking });
+    assert.match(open.text, /We aim to reply by \d+ \w+ 2027|We aim to reply by \d+ \w+ 2026/);
+    const done = await portalStatus({ issueKey: hero.consultants });
+    assert.equal(done.state, 'answered');
+  } finally {
+    runAsUser();
+  }
+});

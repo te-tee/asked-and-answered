@@ -105,6 +105,16 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         }
         if (method === 'GET') return res(200, { comments: i.comments, total: i.comments.length });
       }
+      // service desk comments (public reply or internal note)
+      if ((m = path.match(/^\/rest\/servicedeskapi\/request\/([^/]+)\/comment$/)) && method === 'POST') {
+        const i = issueOf(decodeURIComponent(m[1]));
+        if (!i) return notFound();
+        if (i === 'forbidden') return forbidden();
+        if (!i.fields.requestTypeId) return notFound(); // not a customer request
+        const c = { id: String(db.nextId++), body: body.body, public: !!body.public, author: me, asUser, servicedesk: true };
+        i.comments.push(c);
+        return res(201, c);
+      }
       // issue links
       if (path === '/rest/api/3/issueLink' && method === 'POST') {
         db.links = db.links ?? [];
@@ -248,6 +258,13 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         db.spaces.set(s.key, s);
         return res(200, s);
       }
+      if (path === '/wiki/rest/api/space' && method === 'POST') {
+        if (db.denySpaceCreate) return forbidden();
+        if (db.spaces.has(body.key)) return res(400, { message: 'A space with this key already exists' });
+        const s = { id: String(db.nextId++), key: body.key, name: body.name };
+        db.spaces.set(s.key, s);
+        return res(200, s);
+      }
       if (path === '/wiki/api/v2/pages' && method === 'POST') {
         const dup = [...db.pages.values()].find((p) => p.spaceId === body.spaceId && p.title === body.title);
         if (dup) return res(400, { errors: [{ title: 'A page with this title already exists' }] });
@@ -259,6 +276,10 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         const p = db.pages.get(m[1]);
         if (!p) return notFound();
         if (method === 'GET') return res(200, { ...p, body: { storage: { value: p.body } } });
+        if (method === 'DELETE') {
+          db.pages.delete(m[1]);
+          return res(204);
+        }
         if (method === 'PUT') {
           Object.assign(p, { title: body.title, body: body.body?.value ?? p.body, version: { number: body.version.number } });
           return res(200, p);

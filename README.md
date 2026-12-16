@@ -31,8 +31,26 @@ Built for Atlassian Codegeist 2026 (Apps for Specialized Industries).
   has been asked three times with nothing published.
 - **Records desk** (project page): open requests by legal deadline, what's due in the next seven days, which were
   asked and answered before, round-robins to answer once, and subjects to publish. A round-robin shows as one row.
+- **Answer from what's already out there** (issue panel): one press drafts the response from the earlier answer, in
+  the law's own terms (`src/engine/draft.js`). A published answer gets a pointer to the disclosure log under UK FOIA
+  s.21, EIR reg 6(1)(b), FOISA s.25 or the US reading room; an unpublished one re-sends what was released, with the same
+  exemptions; a refusal repeats the same position. When the earlier answer doesn't cover every year asked for, the draft
+  marks the gap and can't be sent until it's filled. Every letter ends with the requester's review and appeal rights.
+  The officer edits the letter and sends it as a portal reply (or keeps it as an internal note); the request records
+  what was released, which earlier answer it came from and why it matched, and who decided.
+- **Round-robins answered once**: send the first request's letter, then the same answer goes to the other eleven,
+  each addressed to its own requester and reference.
+- **Record the answer** for requests answered another way, with the law's exemption checklist.
+- **Disclosure log** (`src/publish.js`): publishing an answer creates a page in the team's Confluence disclosure log
+  space, after the officer has seen exactly what it will say. Who asked is never published. The desk shows subjects
+  asked three times with nothing published, with a Publish button, and the log's latest entries.
+- **Portal deflection** (`src/portal.js`): on the customer portal's "Information request" form, people can search what's
+  already published and read it before they send a request; each request's page tells the requester when to expect a
+  reply. Portal code runs as the app and only ever returns published answers. The desk counts how often the portal
+  showed a published answer and how often one was opened.
 - **Demo loader** (Settings page): creates the Wrenmouth service project, an "Information request" request type and
-  82 requests with their dates, requesters and answers, step by step with progress. Loading again replaces only what
+  82 requests with their dates, requesters and answers, and a disclosure log space with six answers already
+  published, step by step with progress. Loading again replaces only what
   the loader made.
 - **Browser sandbox** (`ui/sandbox`): the real backend code and UI running against the in-memory Jira the tests use,
   with the demo loaded by the real loader. `npm --prefix ui run sandbox` to try it.

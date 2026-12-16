@@ -3,10 +3,12 @@ import Marks from './Marks.jsx';
 import IssueLink from './IssueLink.jsx';
 import { KIND_TONE, OUTCOME, OUTCOME_TONE, lz } from './kinds.js';
 import { formatDate, plural } from '../format.js';
+import Publish from './Publish.jsx';
+import PageLink from './PageLink.jsx';
 
 const strength = (s) => (s >= 0.75 ? 'Strong match' : s >= 0.5 ? 'Good match' : 'Some words in common');
 
-function Match({ m, first }) {
+function Match({ m, first, onDraft, drafting }) {
   const r = m.release;
   // Related matches stay on one line: worth a glance, not a read.
   if (m.kind === 'related') {
@@ -59,7 +61,14 @@ function Match({ m, first }) {
       )}
       {m.published?.url && (
         <div className="small">
-          On the disclosure log: <a href={m.published.url} target="_blank" rel="noreferrer">{m.published.title ?? 'published answer'}</a>
+          On the disclosure log: <PageLink url={m.published.url}>{m.published.title ?? 'published answer'}</PageLink>
+        </div>
+      )}
+      {onDraft && r && (m.kind === 'same' || m.kind === 'partial') && (
+        <div>
+          <button type="button" className={`btn btn-sm${first ? ' btn-primary' : ''}`} onClick={() => onDraft(m.key)} disabled={drafting}>
+            {m.published?.url ? 'Draft a reply pointing to it' : 'Draft answer from this'}
+          </button>
         </div>
       )}
       <details className="small">
@@ -74,7 +83,7 @@ function Match({ m, first }) {
 }
 
 /** "Asked before" on one request: earlier answers, the round-robin it's part of, and how often it's been asked. */
-export default function AskedBefore({ data }) {
+export default function AskedBefore({ data, onDraft, drafting, onPublished }) {
   if (!data) return null;
   const { matches, roundRobin, asked, publish } = data;
   return (
@@ -98,14 +107,17 @@ export default function AskedBefore({ data }) {
 
       {publish && (
         <div className="banner banner-warn">
-          <span>
-            <span className="strong">Asked {plural(publish.count, 'time')} and nothing published.</span> Publishing the answer from <IssueLink issueKey={publish.source} /> would point the next requester to it before they file.
-          </span>
+          <div className="stack">
+            <span>
+              <span className="strong">Asked {plural(publish.count, 'time')} and nothing published.</span> Publishing the answer from <IssueLink issueKey={publish.source} /> would point the next requester to it before they file.
+            </span>
+            <Publish sourceKey={publish.source} label={`Publish ${publish.source} to the disclosure log`} compact onPublished={onPublished} />
+          </div>
         </div>
       )}
 
       {matches.length ? (
-        <ul className="matches">{matches.map((m, i) => <Match key={m.key} m={m} first={i === 0} />)}</ul>
+        <ul className="matches">{matches.map((m, i) => <Match key={m.key} m={m} first={i === 0} onDraft={onDraft} drafting={drafting} />)}</ul>
       ) : (
         <p className="muted small">Nothing like this has been answered before, out of {plural(data.corpusSize, 'request')} in this project.</p>
       )}

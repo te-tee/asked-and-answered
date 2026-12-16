@@ -169,3 +169,13 @@ details[open] > summary::before { transform: rotate(90deg); }
 .table tr:last-child td { border-bottom: 0; }
 .progress { height: 8px; border-radius: 4px; background: var(--neutral-bg); overflow: hidden; }
 .progress > i { display: block; height: 100%; background: var(--brand); transition: width 300ms var(--ease); }
+
+/* Answering and publishing */
+.draft textarea.letter { font-family: var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12px; line-height: 18px; resize: vertical; min-height: 220px; }
+.publish-preview { gap: 6px; }
+.exemptions { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.exemptions legend { margin-bottom: 4px; }
+details > summary { cursor: pointer; color: var(--link); }
+details[open] > summary { margin-bottom: 8px; }
+.portal { padding: 4px 0 8px; }
+.portal-stats { max-width: 300px; }

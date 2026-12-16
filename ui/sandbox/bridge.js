@@ -3,6 +3,7 @@
 import { site } from './site.js';
 import { nav } from './nav.js';
 
+const WRITES = new Set(['sendAnswer', 'answerMember', 'publish', 'recordEvent', 'setTerms']);
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function invoke(name, payload = {}) {
@@ -10,6 +11,8 @@ export async function invoke(name, payload = {}) {
   const fn = site.resolvers[name];
   if (!fn) return { ok: false, error: `"${name}" isn't available in the sandbox.`, user: true };
   const res = await fn({ payload, context: { accountId: 'acc-sandbox', extension: nav.extension() } });
+  // a write changes what the mock Jira page around the app shows (status, due date): redraw it
+  if (WRITES.has(name)) setTimeout(() => nav.changed(), 0);
   return JSON.parse(JSON.stringify(res));
 }
 
