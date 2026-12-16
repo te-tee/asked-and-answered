@@ -1,0 +1,8 @@
+node_modules/
+dist/
+ui/sandbox-dist/
+/.forge/
+*.log
+.DS_Store
+coverage/
+data/raw/
