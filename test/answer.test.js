@@ -176,3 +176,17 @@ test('the portal suggests published answers while someone types, and nothing abo
     runAsUser();
   }
 });
+
+test('the desk lists what an earlier answer covers, and counts what was answered today', async () => {
+  const d = await desk();
+  const ready = d.open.filter((o) => o.best && ['same', 'partial'].includes(o.best.kind) && (!o.roundRobin || o.roundRobin.isLead));
+  assert.ok(ready.length >= 1);
+  for (const o of ready) {
+    assert.ok(o.best.answeredAt, `${o.key} shows when the earlier answer went out`);
+    assert.ok(o.best.outcome);
+  }
+  const partial = ready.find((o) => o.best.kind === 'partial');
+  if (partial) assert.match(partial.best.periodNote, /new/);
+  assert.equal(typeof d.stats.answeredToday, 'number');
+  assert.ok(d.stats.answeredToday >= 1, 'answers sent earlier in this run count as today');
+});

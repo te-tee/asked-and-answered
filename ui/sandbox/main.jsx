@@ -218,7 +218,7 @@ function PortalRequestPage({ issueKey }) {
 function tourSteps() {
   const h = site.hero;
   return [
-    { title: 'The records desk', text: 'Every open request by its legal deadline, and which ones were already asked and answered.', page: { kind: 'desk' } },
+    { title: 'The records desk', text: 'Six open requests repeat ones already answered. Each has its draft one click away, soonest deadline first.', page: { kind: 'desk' } },
     { title: 'Asked before', text: `${h.consultants} was answered in March as another request. Press "Draft answer", check the letter and send it.`, page: { kind: 'issue', key: h.consultants } },
     { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year, send it, and the other eleven get the same answer.`, page: { kind: 'issue', key: h.cyber } },
     { title: 'Rule of three', text: 'Pothole compensation has been asked three times with nothing published. Press "Publish to disclosure log".', page: { kind: 'desk' } },

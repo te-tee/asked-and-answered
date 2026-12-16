@@ -93,7 +93,7 @@ export async function desk(projectKey) {
       const g = rrOf.get(r.key);
       return slim(r, {
         clock: { state: clock.state, dueDate: clock.dueDate, daysLeft: clock.daysLeft, badge: clock.badge, lawShort: clock.lawShort },
-        best: best ? { key: best.key, kind: best.kind, label: best.label, score: best.score, title: best.title, published: best.published } : null,
+        best: best ? { key: best.key, kind: best.kind, label: best.label, score: best.score, title: best.title, published: best.published, answeredAt: best.release?.answeredAt ?? null, outcome: best.release?.outcome ?? null, periodNote: periodNote(best) } : null,
         roundRobin: g ? { lead: g.lead, size: g.size, isLead: g.lead === r.key } : null,
       });
     })
@@ -113,6 +113,7 @@ export async function desk(projectKey) {
     askedBefore: open.filter((o) => o.best && (o.best.kind === 'same' || o.best.kind === 'partial') && (!o.roundRobin || o.roundRobin.isLead)).length,
     inRoundRobin: open.filter((o) => o.roundRobin).length,
     answered: corpus.records.filter(answered).length,
+    answeredToday: corpus.records.filter((r) => r.release?.answeredAt === today).length,
   };
   const candidates = publishCandidates(corpus.clusters, config.ruleOfThree).map((c) => ({ ...c, sourceTitle: corpus.index.byKey.get(c.source)?.title ?? c.title }));
   const portal = await portalStats().catch(() => ({ shown: 0, opened: 0 }));

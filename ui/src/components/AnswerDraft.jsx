@@ -22,7 +22,7 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
   const letter = useRef(null);
 
   useEffect(() => {
-    call('draftAnswer', { sourceKey }).then(
+    call('draftAnswer', { issueKey, sourceKey }).then(
       (d) => {
         setState(d);
         setBody(d.draft.body);
@@ -30,7 +30,7 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
       },
       (e) => setError(errorText(e)),
     );
-  }, [sourceKey]);
+  }, [issueKey, sourceKey]);
 
   const gaps = body.split(GAP).length - 1;
   const hasGap = gaps > 0;
@@ -48,13 +48,13 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
     setStep('sending');
     setError(null);
     try {
-      const out = await call('sendAnswer', { sourceKey, body, release: { ...state.draft.release, summary }, mode, resolve, group: mode === 'reply' && toGroup });
+      const out = await call('sendAnswer', { issueKey, sourceKey, body, release: { ...state.draft.release, summary }, mode, resolve, group: mode === 'reply' && toGroup });
       if (mode === 'reply' && out.group?.members?.length) {
         setStep('group');
         const total = out.group.members.length;
         setProgress({ done: 0, total });
         for (let i = 0; i < total; i++) {
-          await call('answerMember', { memberKey: out.group.members[i] });
+          await call('answerMember', { issueKey, memberKey: out.group.members[i] });
           setProgress({ done: i + 1, total });
         }
       }
