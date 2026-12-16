@@ -1,0 +1,168 @@
+import { concepts, bigrams, yearsIn, MONEY_CONCEPTS, highlight, formatYears } from './text.js';
+
+// "Asked before" matching. Each request becomes a weighted bag of concepts (title counts double); two requests are
+// compared by cosine similarity of their TF-IDF vectors, plus a small bonus when they share word pairs. Years are
+// compared separately so "consultant spend 2025" against "consultant spend 2024" reads as the same question for a
+// different period, not as the same request. Matching only ever suggests: the officer sees the shared words and decides.
+
+export const THRESHOLDS = {
+  same: 0.5, // same subject, same (or unstated) period: the earlier answer may answer this one
+  period: 0.42, // same subject, different period: reuse the approach, not the documents
+  related: 0.22, // worth a look
+};
+
+export const KIND_LABEL = {
+  same: 'Asked and answered',
+  partial: 'Partly answered',
+  period: 'Same question, other years',
+  related: 'Related',
+};
+
+const TITLE_WEIGHT = 2;
+const MONEY_WEIGHT = 1.3;
+
+/** Turn one request into what matching needs. */
+export function prepare(r) {
+  const title = String(r.title ?? '');
+  const text = String(r.text ?? '');
+  const tc = concepts(title);
+  const bc = concepts(text);
+  const tf = new Map();
+  const surface = new Map();
+  const add = (list, w) => {
+    for (const { c, w: word } of list) {
+      tf.set(c, (tf.get(c) ?? 0) + w);
+      if (!surface.has(c)) surface.set(c, new Set());
+      surface.get(c).add(word);
+    }
+  };
+  add(tc, TITLE_WEIGHT);
+  add(bc, 1);
+  return { ...r, title, text, tf, surface, bi: new Set([...bigrams(tc), ...bigrams(bc)]), years: yearsIn(`${title} ${text}`) };
+}
+
+/** Index a corpus of prepared (or raw) requests. */
+export function buildIndex(requests) {
+  const items = requests.map((r) => (r.tf ? r : prepare(r)));
+  const df = new Map();
+  for (const it of items) for (const c of it.tf.keys()) df.set(c, (df.get(c) ?? 0) + 1);
+  const N = items.length;
+  const idf = (c) => Math.log((N + 1) / ((df.get(c) ?? 0) + 1)) + 1;
+  for (const it of items) it.vec = vectorOf(it, idf);
+  return { items, idf, N, byKey: new Map(items.map((i) => [i.key, i])) };
+}
+
+function vectorOf(it, idf) {
+  const v = new Map();
+  let norm = 0;
+  for (const [c, f] of it.tf) {
+    const w = (1 + Math.log(f)) * idf(c) * (MONEY_CONCEPTS.has(c) ? MONEY_WEIGHT : 1);
+    v.set(c, w);
+    norm += w * w;
+  }
+  return { v, norm: Math.sqrt(norm) || 1 };
+}
+
+/** Period relation between two year lists. */
+export function periodOf(qYears, dYears) {
+  if (!qYears.length || !dYears.length) return { period: 'unstated', covered: [], missing: [] };
+  const d = new Set(dYears);
+  const covered = qYears.filter((y) => d.has(y));
+  const missing = qYears.filter((y) => !d.has(y));
+  if (!covered.length) return { period: 'other', covered, missing };
+  return { period: missing.length ? 'partial' : 'same', covered, missing };
+}
+
+/** Similarity of two prepared requests (query vector built with the index's idf). */
+export function compare(index, q, d) {
+  const qv = q.vec ?? vectorOf(q, index.idf);
+  const dv = d.vec ?? vectorOf(d, index.idf);
+  let dot = 0;
+  const shared = [];
+  const [small, big] = qv.v.size <= dv.v.size ? [qv.v, dv.v] : [dv.v, qv.v];
+  for (const [c, w] of small) {
+    const w2 = big.get(c);
+    if (w2) {
+      dot += w * w2;
+      shared.push({ c, weight: w * w2 });
+    }
+  }
+  const cos = dot / (qv.norm * dv.norm);
+  let bi = 0;
+  if (q.bi.size && d.bi.size) {
+    let n = 0;
+    for (const b of q.bi) if (d.bi.has(b)) n++;
+    bi = n / Math.min(q.bi.size, d.bi.size);
+  }
+  const score = Math.min(1, cos + 0.08 * bi);
+  shared.sort((a, b) => b.weight - a.weight);
+  return { score, shared, ...periodOf(q.years, d.years) };
+}
+
+/** Classify a comparison into what the officer sees. */
+export function kindOf({ score, period }) {
+  if (period === 'other') return score >= THRESHOLDS.period ? 'period' : score >= THRESHOLDS.related ? 'related' : null;
+  if (score >= THRESHOLDS.same) return period === 'partial' ? 'partial' : 'same';
+  return score >= THRESHOLDS.related ? 'related' : null;
+}
+
+const KIND_RANK = { same: 0, partial: 1, period: 2, related: 3 };
+
+/**
+ * Earlier requests that look like `query`, best first.
+ * @param opts.filter   (item) => boolean, e.g. only answered requests, or only those released before a date
+ * @param opts.limit    how many to return
+ */
+export function findMatches(index, query, { filter = () => true, limit = 5 } = {}) {
+  const q = query.tf ? query : prepare(query);
+  const out = [];
+  for (const d of index.items) {
+    if (d.key && d.key === q.key) continue;
+    if (!filter(d)) continue;
+    const cmp = compare(index, q, d);
+    const kind = kindOf(cmp);
+    if (!kind) continue;
+    out.push({ item: d, kind, ...cmp });
+  }
+  out.sort((a, b) => KIND_RANK[a.kind] - KIND_RANK[b.kind] || b.score - a.score || String(b.item.received ?? '').localeCompare(String(a.item.received ?? '')));
+  return out.slice(0, limit).map((m) => explain(q, m));
+}
+
+/** What the UI and Rovo get for one match: why it matched, in the requests' own words. */
+export function explain(q, m) {
+  const terms = m.shared.slice(0, 8).map((s) => s.c);
+  const words = (item) => [...new Set(terms.flatMap((c) => [...(item.surface.get(c) ?? [])]))];
+  return {
+    key: m.item.key,
+    kind: m.kind,
+    label: KIND_LABEL[m.kind],
+    score: Math.round(m.score * 100) / 100,
+    period: m.period,
+    yearsAsked: q.years,
+    yearsAnswered: m.item.years,
+    yearsCovered: m.covered,
+    yearsMissing: m.missing,
+    sharedConcepts: terms,
+    wordsInRequest: words(q),
+    wordsInMatch: words(m.item),
+    title: m.item.title,
+    titleMarks: highlight(m.item.title, terms),
+    queryTitleMarks: highlight(q.title, terms),
+    received: m.item.received ?? null,
+    release: m.item.release ?? null,
+    published: m.item.published ?? null,
+    status: m.item.status ?? null,
+    requester: m.item.requester ?? null,
+  };
+}
+
+/** One sentence on why a match matched, for Rovo and the decision log. */
+export function whySentence(m) {
+  const words = m.wordsInMatch.slice(0, 5).map((w) => `"${w}"`).join(', ');
+  const yrs = formatYears;
+  let period = '';
+  if (m.period === 'same') period = ` Both ask about ${yrs(m.yearsAsked)}.`;
+  else if (m.period === 'partial') period = ` The earlier answer covers ${yrs(m.yearsCovered)}; ${yrs(m.yearsMissing)} ${m.yearsMissing.length > 1 ? 'are' : 'is'} new.`;
+  else if (m.period === 'other') period = ` It covered ${yrs(m.yearsAnswered)}; this asks about ${yrs(m.yearsAsked)}.`;
+  return `${m.key} shares ${words} (similarity ${Math.round(m.score * 100)}%).${period}`;
+}

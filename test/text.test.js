@@ -1,0 +1,59 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { concepts, yearsIn, formatYears, highlight, stem, bigrams } from '../src/engine/text.js';
+
+const cs = (t) => concepts(t).map((c) => c.c);
+
+test('boilerplate and stop words drop out', () => {
+  assert.deepEqual(cs('Dear Sir, under the Freedom of Information Act please provide a breakdown of the number of'), []);
+});
+
+test('synonyms and stems join different wordings of one subject', () => {
+  assert.deepEqual(cs('consultancy spending'), cs('consultants costs'));
+  assert.deepEqual(cs('interpreters'), cs('translation'));
+  assert.equal(stem('libraries'), 'library');
+  assert.equal(stem('addresses'), 'address');
+  assert.equal(stem('analysis'), 'analysis');
+});
+
+test('phrases become one concept, so different words for the same thing match', () => {
+  for (const t of ['penalty charge notices', 'parking fines', 'parking tickets', 'PCNs']) assert.deepEqual(cs(t), ['pcn'], t);
+  for (const t of ['ransomware', 'cyber attacks', 'cyber-incidents']) assert.deepEqual(cs(t), ['cyberattack'], t);
+  for (const t of ['ChatGPT', 'Copilot', 'generative AI']) assert.deepEqual(cs(t), ['ai'], t);
+  for (const t of ['empty residential properties', 'empty homes', 'vacant dwellings']) assert.deepEqual(cs(t), ['emptyhomes'], t);
+  assert.deepEqual(cs('NDAs'), cs('settlement agreements'));
+});
+
+test('money symbols count as spend', () => {
+  assert.ok(cs('paid over £100,000').includes('spend'));
+});
+
+test('years: calendar, financial and ranges, kept apart', () => {
+  assert.deepEqual(yearsIn('in 2025'), ['2025']);
+  assert.deepEqual(yearsIn('in 2024/25'), ['2024/25']);
+  assert.deepEqual(yearsIn('in 2024-25'), ['2024/25']);
+  assert.deepEqual(yearsIn('in 2024/2025'), ['2024/25']);
+  assert.deepEqual(yearsIn('from 2020 to 2024'), ['2020', '2021', '2022', '2023', '2024']);
+  assert.deepEqual(yearsIn('2021-2025'), ['2021', '2022', '2023', '2024', '2025']);
+  assert.deepEqual(yearsIn('£100,000'), []);
+  assert.deepEqual(yearsIn('last year'), []);
+});
+
+test('formatYears reads like a person wrote it', () => {
+  assert.equal(formatYears(['2021', '2022', '2023', '2024', '2025']), '2021–2025');
+  assert.equal(formatYears(['2024', '2025']), '2024 and 2025');
+  assert.equal(formatYears(['2023/24', '2024/25']), '2023/24 and 2024/25');
+  assert.equal(formatYears(['2019', '2021', '2023']), '2019, 2021 and 2023');
+  assert.equal(formatYears([]), '');
+});
+
+test('highlight marks the matched words in the original text', () => {
+  const segs = highlight('Councillors’ allowances and Café parking fines', ['councillor', 'allowance', 'pcn']);
+  assert.deepEqual(segs.filter((s) => s.hit).map((s) => s.t), ['Councillors’', 'allowances', 'parking fines']);
+  assert.equal(segs.map((s) => s.t).join(''), 'Councillors’ allowances and Café parking fines');
+  assert.deepEqual(highlight('nothing here', ['pcn']), [{ t: 'nothing here', hit: false }]);
+});
+
+test('bigrams pair neighbouring concepts', () => {
+  assert.ok(bigrams(concepts('consultant contracts signed')).has('consultant contract'));
+});
