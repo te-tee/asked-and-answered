@@ -116,7 +116,7 @@ export async function desk(projectKey) {
     answeredToday: corpus.records.filter((r) => r.release?.answeredAt === today).length,
   };
   const candidates = publishCandidates(corpus.clusters, config.ruleOfThree).map((c) => ({ ...c, sourceTitle: corpus.index.byKey.get(c.source)?.title ?? c.title }));
-  const portal = await portalStats().catch(() => ({ shown: 0, opened: 0 }));
+  const portal = await portalStats().catch(() => ({ shown: 0, opened: 0, helped: 0 }));
   const published = corpus.records.filter((r) => r.published?.url);
   return {
     projectKey: key,
@@ -125,7 +125,7 @@ export async function desk(projectKey) {
       spaceKey: config.spaceKey,
       published: published.length,
       recent: published.sort((a, b) => String(b.published.at).localeCompare(String(a.published.at))).slice(0, 5).map((r) => ({ key: r.key, title: r.title, url: r.published.url, at: r.published.at })),
-      portal: { shown: portal.shown, opened: portal.opened },
+      portal: { shown: portal.shown, opened: portal.opened, helped: portal.helped ?? 0 },
     },
     config: publicConfig(config),
     stats,

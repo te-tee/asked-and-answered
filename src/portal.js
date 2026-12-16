@@ -43,6 +43,8 @@ export async function portalSuggest({ query, typeId }) {
       summary: clip(m.release?.summary, 220),
       strong: m.kind === 'same' || m.kind === 'partial',
       years: m.yearsAnswered,
+      // when the person named years the answer doesn't cover, say so, so nobody reads last year's figures as this year's
+      missing: m.period === 'other' ? m.yearsAsked : m.period === 'partial' ? m.yearsMissing : [],
     })),
   };
 }
@@ -56,17 +58,20 @@ async function readStats() {
   }
 }
 
-/** Count what the portal showed and what people opened, for the deflection numbers on the desk. */
+/**
+ * Count what the portal showed, what people opened, and when someone said a published answer was what they needed
+ * (so their request was never sent), for the numbers on the desk.
+ */
+const EVENTS = ['shown', 'opened', 'helped'];
 export async function portalTrack({ event, pageIds = [] }) {
-  if (!['shown', 'opened'].includes(event)) return { ok: false };
+  if (!EVENTS.includes(event)) return { ok: false };
   const ids = (Array.isArray(pageIds) ? pageIds : []).map(String).filter((x) => /^\d{1,20}$/.test(x)).slice(0, 3);
   if (!ids.length) return { ok: false };
   const s = await readStats();
-  const next = { shown: s.shown ?? 0, opened: s.opened ?? 0, pages: { ...(s.pages ?? {}) } };
-  if (event === 'shown') next.shown += 1;
-  else next.opened += 1;
+  const next = { shown: s.shown ?? 0, opened: s.opened ?? 0, helped: s.helped ?? 0, pages: { ...(s.pages ?? {}) } };
+  next[event] += 1;
   for (const id of ids) {
-    const p = next.pages[id] ?? { shown: 0, opened: 0 };
+    const p = { shown: 0, opened: 0, helped: 0, ...next.pages[id] };
     p[event] += 1;
     next.pages[id] = p;
   }
@@ -78,7 +83,7 @@ export async function portalTrack({ event, pageIds = [] }) {
 
 export async function portalStats() {
   const s = await readStats();
-  return { shown: s.shown ?? 0, opened: s.opened ?? 0, pages: s.pages ?? {} };
+  return { shown: s.shown ?? 0, opened: s.opened ?? 0, helped: s.helped ?? 0, pages: s.pages ?? {} };
 }
 
 /** The request's own clock, in words for the requester: when to expect a reply. */
@@ -88,7 +93,14 @@ export async function portalStatus({ issueKey }) {
   if (!config.projectKey || issue.projectKey !== config.projectKey) return { enabled: false };
   const L = lawOf(issue.doc.law);
   if (issue.doc.release) {
-    return { enabled: true, state: 'answered', text: `We answered on ${longDate(issue.doc.release.answeredAt)}.`, published: issue.doc.published?.url ? { url: issue.doc.published.url, title: issue.doc.published.title } : null };
+    return {
+      enabled: true,
+      state: 'answered',
+      text: `We answered on ${longDate(issue.doc.release.answeredAt)}.`,
+      received: longDate(issue.doc.received),
+      answered: longDate(issue.doc.release.answeredAt),
+      published: issue.doc.published?.url ? { url: issue.doc.published.url, title: issue.doc.published.title } : null,
+    };
   }
   const c = computeClock({ law: issue.doc.law, received: issue.doc.received, events: issue.doc.events, today: todayFor(config.timeZone), closures: config.closures });
   const text =
@@ -97,5 +109,5 @@ export async function portalStatus({ issueKey }) {
       : c.state === 'overdue'
         ? `Our reply was due on ${longDate(c.dueDate)}. We are sorry it is late; you can ask us for an update in a comment here.`
         : `We aim to reply by ${longDate(c.dueDate)}, the time limit under the ${L.name}.`;
-  return { enabled: true, state: c.state, text, received: longDate(issue.doc.received) };
+  return { enabled: true, state: c.state, text, received: longDate(issue.doc.received), due: c.dueDate ? longDate(c.dueDate) : null, daysLeft: c.state === 'running' || c.state === 'due-today' ? c.daysLeft : null, law: L.name };
 }

@@ -266,7 +266,7 @@ export default function Desk({ context }) {
                 </ul>
                 <div className="small muted rail-foot">
                   {data.disclosure.portal.shown
-                    ? `On the portal, published answers were shown to ${plural(data.disclosure.portal.shown, 'person', 'people')} while they wrote a request; ${plural(data.disclosure.portal.opened, 'answer')} opened.`
+                    ? `On the portal, published answers were shown to ${plural(data.disclosure.portal.shown, 'person', 'people')} while they wrote a request; ${plural(data.disclosure.portal.opened, 'answer')} opened${data.disclosure.portal.helped ? `, and ${plural(data.disclosure.portal.helped, 'person', 'people')} found what they needed without sending a request` : ''}.`
                     : 'Requesters see these answers on the portal as they type. Nobody has seen one yet.'}
                 </div>
               </div>
