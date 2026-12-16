@@ -7,6 +7,7 @@ import { askedCount, publishCandidates } from './engine/groups.js';
 import { computeClock } from './engine/clock.js';
 import { addDays } from './engine/dates.js';
 import { today as todayFor } from './now.js';
+import { portalStats } from './portal.js';
 
 // The two read models the officer works from: "Asked before" on one request, and the records desk for the project.
 
@@ -48,7 +49,9 @@ export async function askedBefore(issueKey) {
   // Requests answered together (an earlier round-robin) show once, as the one they were answered from.
   const seen = new Map();
   const matches = [];
-  for (const m of findMatches(corpus.index, q, { filter: answered, limit: 15 })) {
+  // the request's own round-robin isn't "asked before": those are the same request, answered together
+  const own = q.group ?? null;
+  for (const m of findMatches(corpus.index, q, { filter: (d) => answered(d) && !(own && d.group === own), limit: 15 })) {
     const g = corpus.index.byKey.get(m.key)?.group;
     if (g && seen.has(g)) {
       seen.get(g).answeredWith.push(m.key);
@@ -112,9 +115,17 @@ export async function desk(projectKey) {
     answered: corpus.records.filter(answered).length,
   };
   const candidates = publishCandidates(corpus.clusters, config.ruleOfThree).map((c) => ({ ...c, sourceTitle: corpus.index.byKey.get(c.source)?.title ?? c.title }));
+  const portal = await portalStats().catch(() => ({ shown: 0, opened: 0 }));
+  const published = corpus.records.filter((r) => r.published?.url);
   return {
     projectKey: key,
     today,
+    disclosure: {
+      spaceKey: config.spaceKey,
+      published: published.length,
+      recent: published.sort((a, b) => String(b.published.at).localeCompare(String(a.published.at))).slice(0, 5).map((r) => ({ key: r.key, title: r.title, url: r.published.url, at: r.published.at })),
+      portal: { shown: portal.shown, opened: portal.opened },
+    },
     config: publicConfig(config),
     stats,
     open,

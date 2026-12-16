@@ -10,6 +10,7 @@ import { EVENT_TYPES } from './clock.js';
 //   answeredFrom         the earlier request this one was answered from, and why it matched
 //   group                round-robin group: the lead request and the others
 //   published            disclosure log page for this answer
+//   log, reply           what the officer decided and sent
 //   demo                 1 when the demo loader made the request
 export const REQUEST_PROP = 'aa.request';
 export const OUTCOMES = {
@@ -38,6 +39,11 @@ export function requestDoc(stored, { defaultLaw, created }) {
     group: doc.group ?? null,
     published: doc.published ?? null,
     pub: doc.published?.url ? 1 : 0, // indexed for JQL: issue.property[aa.request].pub = 1
+    log: Array.isArray(doc.log) ? doc.log.slice(-50) : [], // decisions: answered from, published, sent to a group
+    reply: doc.reply ?? null, // the letter that was sent, so a round-robin can send the same answer
+    ...(doc.note ? { note: doc.note } : {}),
+    ...(doc.publishPlanned ? { publishPlanned: 1 } : {}),
+    ...(doc.termsBy ? { termsBy: doc.termsBy } : {}),
     ...(doc.demo ? { demo: 1 } : {}), // made by the demo loader; only these are removed by a demo reset
   };
 }

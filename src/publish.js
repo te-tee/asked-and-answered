@@ -1,0 +1,88 @@
+import { confluence, route } from './data/http.js';
+import { getConfig, writeRequestProp } from './store.js';
+import { assertIssueKey, loadIssue } from './service.js';
+import { loadCorpus } from './corpus.js';
+import { disclosurePage } from './engine/disclosure.js';
+
+// Publishing an answer to the disclosure log: one Confluence page per answer in the team's disclosure log space. Once a
+// request's answer is published, "Asked before" points later requests at the page, and the portal shows it to people
+// before they ask (when the space is linked to the service project as a knowledge base, JSM search shows it too).
+
+const user = (m) => Object.assign(new Error(m), { user: true });
+
+/** The numeric id of a space (v2 pages need it). Creates the space when asked to and it doesn't exist yet. */
+export async function spaceIdOf(spaceKey, { create = null } = {}) {
+  const found = (await confluence.get(route`/wiki/api/v2/spaces?keys=${spaceKey}`)).results?.[0];
+  if (found) return String(found.id);
+  if (!create) throw user(`The disclosure log space ${spaceKey} doesn't exist, or you can't see it.`);
+  await confluence.post(route`/wiki/rest/api/space`, { key: spaceKey, name: create.name, description: { plain: { value: create.description ?? '', representation: 'plain' } } });
+  const made = (await confluence.get(route`/wiki/api/v2/spaces?keys=${spaceKey}`)).results?.[0];
+  if (!made) throw new Error(`Space ${spaceKey} was created but can't be found yet`);
+  return String(made.id);
+}
+
+async function askedTimes(issue, config) {
+  try {
+    const corpus = await loadCorpus(issue.projectKey, config);
+    return corpus.clusters.find((c) => c.keys.includes(issue.key))?.count ?? 1;
+  } catch {
+    return 1;
+  }
+}
+
+function pageFor(issue, config, asked) {
+  return disclosurePage({
+    key: issue.key,
+    title: issue.summary,
+    received: issue.doc.received,
+    law: issue.doc.law,
+    release: issue.doc.release,
+    asked,
+    orgName: config.orgName,
+    note: issue.doc.demo ? issue.doc.note : null,
+  });
+}
+
+function checkPublishable(issue) {
+  if (!issue.doc.release) throw user(`${issue.key} has no recorded answer yet. Record what was released first.`);
+  if (['refused', 'not-held'].includes(issue.doc.release.outcome)) throw user(`${issue.key} was ${issue.doc.release.outcome === 'refused' ? 'refused' : 'answered as not held'}, so there's nothing to publish.`);
+}
+
+/** What the page will say, for the officer to check before publishing. Read-only. */
+export async function publishPreview(sourceKey) {
+  const config = await getConfig();
+  const issue = await loadIssue(assertIssueKey(sourceKey), config);
+  checkPublishable(issue);
+  const page = pageFor(issue, config, await askedTimes(issue, config));
+  return { key: issue.key, spaceKey: config.spaceKey, title: page.title, preview: page.preview, published: issue.doc.published };
+}
+
+/**
+ * Create the page and mark the request as published. Idempotent: an answer already published returns its page.
+ * @param opts.spaceId  known space id (the demo loader passes it); otherwise looked up from config.spaceKey
+ * @param opts.at       publish date to record (the demo loader backdates)
+ */
+export async function publishAnswer(sourceKey, account, opts = {}) {
+  const config = opts.config ?? (await getConfig());
+  const issue = await loadIssue(assertIssueKey(sourceKey), config);
+  if (issue.doc.published?.url) return { key: issue.key, published: issue.doc.published, already: true };
+  checkPublishable(issue);
+  const spaceKey = opts.spaceKey ?? config.spaceKey;
+  if (!spaceKey) throw user('No disclosure log space is set. Add its key on the Asked & Answered settings page.');
+  const spaceId = opts.spaceId ?? (await spaceIdOf(spaceKey));
+  const page = pageFor(issue, config, opts.asked ?? (await askedTimes(issue, config)));
+  const body = { representation: 'storage', value: page.storage };
+  let created;
+  try {
+    created = await confluence.post(route`/wiki/api/v2/pages`, { spaceId, status: 'current', title: page.title, body });
+  } catch (e) {
+    if (e.status !== 400 || !/title/i.test(e.message)) throw e;
+    created = await confluence.post(route`/wiki/api/v2/pages`, { spaceId, status: 'current', title: `${page.title} (${new Date().toISOString().slice(0, 10)})`, body });
+  }
+  await confluence.post(route`/wiki/rest/api/content/${created.id}/label`, page.labels.map((name) => ({ prefix: 'global', name }))).catch((e) => console.warn('labels not added', e.message));
+  const url = created._links?.base && created._links?.webui ? `${created._links.base}${created._links.webui}` : created._links?.webui ?? null;
+  const published = { url, pageId: String(created.id), title: created.title ?? page.title, spaceKey, at: opts.at ?? new Date().toISOString().slice(0, 10), by: account ?? null };
+  const doc = { ...issue.doc, published, pub: 1, log: [...(issue.doc.log ?? []), { what: 'published', at: new Date().toISOString(), by: account ?? null, pageId: published.pageId }] };
+  await writeRequestProp(issue.key, doc);
+  return { key: issue.key, published };
+}

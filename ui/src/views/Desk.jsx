@@ -3,6 +3,8 @@ import { call, errorText } from '../api.js';
 import IssueLink from '../components/IssueLink.jsx';
 import { KIND_TONE, lz } from '../components/kinds.js';
 import { formatDate, plural } from '../format.js';
+import Publish from '../components/Publish.jsx';
+import PageLink from '../components/PageLink.jsx';
 
 const TONE_PILL = { ok: 'pill pill-ok', warn: 'pill pill-warn', danger: 'pill pill-danger', paused: 'pill pill-paused', done: 'pill pill-ok', late: 'pill pill-warn' };
 const FILTERS = [
@@ -72,10 +74,33 @@ export default function Desk({ context }) {
                     Asked {plural(c.count, 'time')} since {formatDate(c.first, { year: true })}: {c.keys.map((k, i) => <React.Fragment key={k}>{i ? ', ' : ''}<IssueLink issueKey={k} /></React.Fragment>)}
                   </span>
                 </div>
-                <span className="lozenge lz-warn">Publish candidate</span>
+                <Publish sourceKey={c.source} compact onPublished={load} />
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {data.disclosure && (
+        <section className="stack">
+          <h2 className="section-title">Disclosure log</h2>
+          <div className="card row-between">
+            <div className="stack-xs grow">
+              <span>
+                <span className="strong">{plural(data.disclosure.published, 'answer')}</span> published{data.disclosure.spaceKey ? ` in the ${data.disclosure.spaceKey} space` : ''}.
+              </span>
+              {data.disclosure.recent.map((p) => (
+                <span key={p.key} className="small">
+                  <PageLink url={p.url}>{p.title}</PageLink> <span className="muted">· {formatDate(p.at, { year: true })}</span>
+                </span>
+              ))}
+            </div>
+            <div className="stack-xs portal-stats">
+              <span className="small strong">On the portal</span>
+              <span className="small">Published answers shown to {plural(data.disclosure.portal.shown, 'person', 'people')} while they wrote a request</span>
+              <span className="small">{plural(data.disclosure.portal.opened, 'answer')} opened from there</span>
+            </div>
+          </div>
         </section>
       )}
 

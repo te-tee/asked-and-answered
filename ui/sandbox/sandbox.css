@@ -14,3 +14,8 @@ body { margin: 0; background: var(--ds-surface, #f7f8f9); }
 .sb-issue-side { border-left: 1px solid var(--border, #dcdfe4); padding-left: 20px; }
 .sb-panel-head { font-weight: 600; margin-bottom: 8px; }
 @media (max-width: 900px) { .sb-issue { grid-template-columns: 1fr; } .sb-issue-side { border-left: 0; padding-left: 0; } }
+.sb-wiki, .sb-portal { max-width: 760px; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 12px; }
+.sb-wiki h1, .sb-portal h1 { font-size: 24px; line-height: 28px; font-weight: 600; margin: 4px 0; }
+.sb-wiki-body table { border-collapse: collapse; margin: 8px 0; }
+.sb-wiki-body th, .sb-wiki-body td { border: 1px solid var(--border, #dcdfe4); padding: 4px 10px; text-align: left; font-size: 13px; }
+.sb-portal-panel { border: 1px dashed var(--border-bold, #8590a2); border-radius: 8px; padding: 12px 14px; }

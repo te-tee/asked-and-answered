@@ -20,6 +20,24 @@ modules:
       title: Records desk
       icon: resource:icons;asked-answered.svg
       layout: basic
+  jiraServiceManagement:portalRequestCreatePropertyPanel:
+    - key: aa-portal-suggest
+      resource: ui
+      resolver:
+        function: resolver
+      unlicensedAccess:
+        - customer
+        - anonymous
+        - unlicensed
+  jiraServiceManagement:portalRequestDetail:
+    - key: aa-portal-status
+      resource: ui
+      resolver:
+        function: resolver
+      title: When to expect a reply
+      unlicensedAccess:
+        - customer
+        - unlicensed
   jira:entityProperty:
     - key: aa-request-index
       entityType: issue
@@ -61,6 +79,12 @@ permissions:
     - read:requesttype:jira-service-management
     - write:requesttype:jira-service-management
     - storage:app
+    - read:space:confluence
+    - write:confluence-space
+    - read:page:confluence
+    - write:page:confluence
+    - delete:page:confluence
+    - write:confluence-content
 app:
   runtime:
     name: nodejs24.x

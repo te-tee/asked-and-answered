@@ -1,11 +1,14 @@
 import Resolver from '@forge/resolver';
-import { runAsUser } from './data/http.js';
+import { runAsUser, runAsApp } from './data/http.js';
 import { assertIssueKey, getRequest, recordEvent, setTerms } from './service.js';
 import { getConfig, setConfig } from './store.js';
 import { cleanConfig, DEFAULT_CONFIG } from './engine/config.js';
 import { LAWS } from './engine/laws.js';
 import { askedBefore, desk } from './desk.js';
 import { runNextStep, seedStatus } from './seed/seed.js';
+import { draftFrom, sendAnswer, answerMember, exemptionsFor } from './answer.js';
+import { publishPreview, publishAnswer } from './publish.js';
+import { portalSuggest, portalTrack, portalStatus } from './portal.js';
 
 // Resolver functions called from the Custom UI via @forge/bridge invoke().
 const resolver = new Resolver();
@@ -24,6 +27,23 @@ const safe = (fn) => async (req) => {
   }
 };
 
+// Portal modules: customers have no Jira access, so these run as the app and only return published answers and the
+// clock of the request being viewed. Each only answers the module it was built for.
+const PORTAL_CREATE = 'jiraServiceManagement:portalRequestCreatePropertyPanel';
+const PORTAL_DETAIL = 'jiraServiceManagement:portalRequestDetail';
+const portal = (type, fn) => async (req) => {
+  runAsApp();
+  try {
+    if (req.context?.extension?.type !== type) return { ok: false, error: 'Not available here' };
+    return { ok: true, data: await fn(req) };
+  } catch (e) {
+    console.error(e);
+    return { ok: false, error: 'Something went wrong' };
+  } finally {
+    runAsUser();
+  }
+};
+
 const adminOnly = (fn) => async (req) => {
   if (req.context?.extension?.type !== 'jira:adminPage') throw Object.assign(new Error('Settings can only be changed from the Asked & Answered admin page'), { user: true });
   return fn(req);
@@ -36,6 +56,15 @@ resolver.define('askedBefore', safe(async (req) => askedBefore(issueKeyOf(req)))
 resolver.define('desk', safe(async (req) => desk(req.context?.extension?.project?.key ?? req.payload?.projectKey)));
 resolver.define('seedStatus', safe(adminOnly(async () => seedStatus())));
 resolver.define('seedNext', safe(adminOnly(async (req) => runNextStep({ restart: !!req.payload?.restart }))));
+resolver.define('draftAnswer', safe(async (req) => draftFrom(issueKeyOf(req), assertIssueKey(req.payload?.sourceKey))));
+resolver.define('sendAnswer', safe(async (req) => sendAnswer(issueKeyOf(req), req.payload ?? {}, req.context.accountId)));
+resolver.define('answerMember', safe(async (req) => answerMember(issueKeyOf(req), assertIssueKey(req.payload?.memberKey), req.context.accountId)));
+resolver.define('exemptions', safe(async (req) => exemptionsFor(req.payload?.law)));
+resolver.define('publishPreview', safe(async (req) => publishPreview(assertIssueKey(req.payload?.sourceKey))));
+resolver.define('publish', safe(async (req) => publishAnswer(assertIssueKey(req.payload?.sourceKey), req.context.accountId)));
+resolver.define('portalSuggest', portal(PORTAL_CREATE, async (req) => portalSuggest({ query: req.payload?.query, typeId: req.context.extension.request?.typeId })));
+resolver.define('portalTrack', portal(PORTAL_CREATE, async (req) => portalTrack(req.payload ?? {})));
+resolver.define('portalStatus', portal(PORTAL_DETAIL, async (req) => portalStatus({ issueKey: assertIssueKey(req.context.extension.request?.key) })));
 resolver.define('laws', safe(async () => Object.values(LAWS).map(({ id, label, name, base, extensions }) => ({ id, label, name, base, extensions }))));
 resolver.define('getSettings', safe(adminOnly(async () => ({ settings: await getConfig(), defaults: DEFAULT_CONFIG }))));
 resolver.define('saveSettings', safe(adminOnly(async (req) => setConfig(cleanConfig(req.payload?.settings ?? {})))));

@@ -3,8 +3,9 @@
 import { fakeAtlassian } from '../../test/fakeAtlassian.js';
 import { runNextStep } from '../../src/seed/seed.js';
 import { handler } from '../../src/index.js';
+import { getConfig } from '../../src/store.js';
 
-export const site = { fake: null, resolvers: handler, hero: null, projectKey: null };
+export const site = { fake: null, resolvers: handler, hero: null, projectKey: null, requestTypeId: null, serviceDeskId: null };
 
 export async function boot() {
   site.fake = fakeAtlassian({ accountId: 'acc-sandbox', displayName: 'Sam Records' });
@@ -16,5 +17,8 @@ export async function boot() {
   if (st.state.error) throw new Error(st.state.error);
   site.hero = st.state.hero;
   site.projectKey = st.state.projectKey;
+  const cfg = await getConfig();
+  site.requestTypeId = Number(cfg.requestTypeId);
+  site.serviceDeskId = Number(cfg.serviceDeskId);
   return site;
 }

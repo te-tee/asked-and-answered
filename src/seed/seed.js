@@ -1,11 +1,12 @@
-import { jira, jiraApp, route } from '../data/http.js';
+import { jira, jiraApp, confluence, route } from '../data/http.js';
 import { textToAdf } from '../data/adf.js';
 import { getConfig, setConfig, writeRequestProp } from '../store.js';
 import { cleanRelease } from '../engine/request.js';
 import { today as todayFor } from '../now.js';
-import { pickDoneTransition } from './transitions.js';
+import { resolveIssue } from '../workflow.js';
 import { computeClock } from '../engine/clock.js';
-import { ORG, PROJECT, REQUEST_TYPE, SYNTH_NOTE, scenarioRequests } from './scenario.js';
+import { ORG, PROJECT, SPACE, REQUEST_TYPE, SYNTH_NOTE, scenarioRequests } from './scenario.js';
+import { spaceIdOf, publishAnswer } from '../publish.js';
 
 // "Load the demo": a sequence of small steps the admin page calls one by one, so each stays well inside the resolver
 // time limit and the admin sees progress. Progress lives in a Forge app property. Everything runs as the admin who
@@ -20,6 +21,7 @@ export const STEPS = [
   { id: 'records', label: 'Recording dates, requesters and answers' },
   { id: 'close', label: 'Closing the answered requests' },
   { id: 'clocks', label: 'Setting due dates on the open requests' },
+  { id: 'disclosure', label: 'Publishing earlier answers to the disclosure log' },
   { id: 'finish', label: 'Pointing Asked & Answered at the demo' },
 ];
 
@@ -76,24 +78,6 @@ async function findProjectByName(name) {
 async function pickProjectKey(base) {
   for (const k of [base, `${base}W`, `${base}X`, `${base}Z`]) if (!(await exists(route`/rest/api/3/project/${k}`))) return k;
   throw new Error(`Project keys ${base}… are all taken`);
-}
-
-/** Close a request properly (not "Canceled"): up to 3 steps through the workflow. */
-async function resolveIssue(issueKey) {
-  for (let hop = 0; hop < 3; hop++) {
-    const { transitions } = await jira.get(route`/rest/api/3/issue/${issueKey}/transitions`);
-    const pick = pickDoneTransition(transitions);
-    if (!pick) return false;
-    const body = { transition: { id: pick.transition.id } };
-    if (pick.final) {
-      await jira
-        .post(route`/rest/api/3/issue/${issueKey}/transitions`, { ...body, fields: { resolution: { name: 'Done' } } })
-        .catch(() => jira.post(route`/rest/api/3/issue/${issueKey}/transitions`, body));
-      return true;
-    }
-    await jira.post(route`/rest/api/3/issue/${issueKey}/transitions`, body);
-  }
-  return false;
 }
 
 /** Delete a demo request; where deleting isn't allowed, take it out of matching instead. */
@@ -252,15 +236,47 @@ const steps = {
     });
   },
 
+  // Six answers that were asked for three times or more are already on the disclosure log, so the demo starts with a
+  // log to point at. Without Confluence (or permission to make a space) the demo still works; the admin sees a note.
+  async disclosure(state) {
+    await once(state, 'old-pages', async () => {
+      for (const id of state.prev?.pageIds ?? []) await confluence.del(route`/wiki/api/v2/pages/${id}`).catch(() => {});
+    });
+    await once(state, 'space', async () => {
+      const create = { name: SPACE.name, description: SYNTH_NOTE };
+      const candidates = [...new Set([state.prev?.spaceKey, SPACE.key, `${SPACE.key}${Math.floor(Math.random() * 900 + 100)}`].filter(Boolean))];
+      let lastError;
+      for (const key of candidates) {
+        try {
+          state.spaceId = await spaceIdOf(key, { create });
+          state.spaceKey = key;
+          return;
+        } catch (e) {
+          lastError = e;
+        }
+      }
+      state.disclosureNote = `Couldn't make the disclosure log space (${String(lastError?.message ?? lastError).slice(0, 160)}). Everything else works; set a space key in settings to publish answers.`;
+    });
+    if (!state.spaceId) return;
+    const cfg = { ...(await getConfig()), orgName: ORG.name, projectKey: state.projectKey, law: 'uk-foia', timeZone: 'Europe/London' };
+    const planned = scenarioRequests(state.today).filter((r) => r.publish && !r.open);
+    state.pageIds ??= [];
+    await eachOnce(state, 'publish', planned, async (r) => {
+      const out = await publishAnswer(state.keys[r.id], state.me?.accountId, { config: cfg, spaceKey: state.spaceKey, spaceId: state.spaceId, at: r.answeredAt });
+      if (out.published?.pageId) state.pageIds.push(out.published.pageId);
+    });
+  },
+
   async finish(state) {
     await setConfig({
+      ...(state.spaceKey ? { spaceKey: state.spaceKey } : {}),
       projectKey: state.projectKey,
       serviceDeskId: state.serviceDeskId,
       requestTypeId: state.requestTypeId,
       orgName: ORG.name,
       law: 'uk-foia',
       timeZone: 'Europe/London',
-      demo: { projectKey: state.projectKey, keys: Object.values(state.keys), loadedOn: state.today },
+      demo: { projectKey: state.projectKey, keys: Object.values(state.keys), loadedOn: state.today, spaceKey: state.spaceKey ?? null, pageIds: state.pageIds ?? [] },
     });
     state.hero = { consultants: state.keys.O01, potholes: state.keys.O03, cyber: state.keys.R01, parking: state.keys.O04 };
     state.done = true;
@@ -271,7 +287,7 @@ export async function seedStatus() {
   const s = await getSeed();
   return {
     steps: STEPS,
-    state: s ? { next: s.next, done: !!s.done, error: s.error ?? null, projectKey: s.projectKey ?? null, hero: s.hero ?? null, note: s.requestTypeNote ?? null, created: Object.keys(s.keys ?? {}).length } : null,
+    state: s ? { next: s.next, done: !!s.done, error: s.error ?? null, projectKey: s.projectKey ?? null, hero: s.hero ?? null, note: [s.requestTypeNote, s.disclosureNote].filter(Boolean).join(' ') || null, created: Object.keys(s.keys ?? {}).length } : null,
   };
 }
 
