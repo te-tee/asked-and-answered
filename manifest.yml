@@ -1,0 +1,35 @@
+modules:
+  jira:issuePanel:
+    - key: aa-panel
+      resource: ui
+      resolver:
+        function: resolver
+      title: Asked & Answered
+      icon: resource:icons;asked-answered.svg
+  jira:adminPage:
+    - key: aa-admin
+      resource: ui
+      resolver:
+        function: resolver
+      title: Asked & Answered
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: ui
+    path: ui/dist
+  - key: icons
+    path: icons
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  # Replace with your own app id: run `forge register` once (see README).
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000

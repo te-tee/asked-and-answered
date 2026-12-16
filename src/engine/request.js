@@ -1,0 +1,73 @@
+import { isIsoDate } from './dates.js';
+import { LAWS } from './laws.js';
+import { EVENT_TYPES } from './clock.js';
+
+// The record Asked & Answered keeps on each information request (Jira issue property `aa.request`).
+//   law, received        which clock runs, from when
+//   events               what happened since (clarification, fees, extensions, answered)
+//   requester            name, organisation, kind (as entered by the officer or the seeder)
+//   release              what was released when it was answered: outcome, documents, exemptions, summary
+//   answeredFrom         the earlier request this one was answered from, and why it matched
+//   group                round-robin group: the lead request and the others
+//   published            disclosure log page for this answer
+export const REQUEST_PROP = 'aa.request';
+export const OUTCOMES = {
+  released: 'Released in full',
+  'part-released': 'Released in part',
+  refused: 'Refused',
+  'not-held': 'Information not held',
+  'already-published': 'Pointed to a published answer',
+};
+
+const bad = (m) => {
+  throw Object.assign(new Error(m), { user: true });
+};
+
+/** A request record with defaults, for an issue that may not have one yet. */
+export function requestDoc(stored, { defaultLaw, created }) {
+  const doc = stored && typeof stored === 'object' ? stored : {};
+  return {
+    v: 1,
+    law: LAWS[doc.law] ? doc.law : defaultLaw,
+    received: isIsoDate(doc.received) ? doc.received : created,
+    events: Array.isArray(doc.events) ? doc.events : [],
+    requester: doc.requester ?? null,
+    release: doc.release ?? null,
+    answeredFrom: doc.answeredFrom ?? null,
+    group: doc.group ?? null,
+    published: doc.published ?? null,
+    pub: doc.published?.url ? 1 : 0, // indexed for JQL: issue.property[aa.request].pub = 1
+  };
+}
+
+/** Validate one clock event coming from the UI or Rovo. */
+export function cleanEvent(e, { law, today }) {
+  if (!e || !EVENT_TYPES.includes(e.type)) bad('Unknown event');
+  if (!isIsoDate(e.at)) bad('Date must be YYYY-MM-DD');
+  if (e.at > today) bad('That date is in the future');
+  const out = { type: e.type, at: e.at };
+  if (e.type === 'extension') {
+    const ext = LAWS[law].extensions.find((x) => x.kind === e.kind);
+    if (!ext) bad(`${LAWS[law].label} has no such extension`);
+    out.kind = ext.kind;
+  }
+  if (e.note) out.note = String(e.note).slice(0, 300);
+  return out;
+}
+
+/** Validate what was released, from the "Record the answer" form. */
+export function cleanRelease(r = {}) {
+  if (!OUTCOMES[r.outcome]) bad('Pick an outcome');
+  const documents = (Array.isArray(r.documents) ? r.documents : [])
+    .map((d) => (typeof d === 'string' ? { title: d } : d))
+    .filter((d) => d?.title && String(d.title).trim())
+    .slice(0, 20)
+    .map((d) => {
+      const url = d.url && /^https:\/\/\S+$/.test(String(d.url)) ? String(d.url) : null;
+      return { title: String(d.title).trim().slice(0, 140), ...(url ? { url } : {}) };
+    });
+  const exemptions = (Array.isArray(r.exemptions) ? r.exemptions : []).map((x) => String(x).slice(0, 80)).slice(0, 10);
+  const summary = String(r.summary ?? '').trim().slice(0, 2000);
+  if (r.outcome !== 'not-held' && r.outcome !== 'refused' && !summary && !documents.length) bad('Say what was released, or list a document');
+  return { outcome: r.outcome, documents, exemptions, summary };
+}
