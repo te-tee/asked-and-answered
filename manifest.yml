@@ -58,14 +58,223 @@ modules:
         - path: release.outcome
           type: string
           searchAlias: aaOutcome
+  rovo:agent:
+    - key: records-officer
+      name: Records Officer
+      description: Answers freedom of information questions from your own records. Explains each legal deadline, finds what was asked and answered before, drafts replies from earlier answers and runs the weekly review.
+      icon: resource:icons;asked-answered.svg
+      prompt: resource:rovo;prompt.txt
+      followUpPrompt: Suggest up to three short follow-up questions about deadlines, earlier answers or drafting that the Records Officer can answer with its actions.
+      conversationStarters:
+        - What's due this week, and what's been asked before?
+        - Has this request been asked before?
+        - Draft a reply from the earlier answer
+        - When is this request due, and why?
+        - Which answers should we publish next?
+      actions:
+        - find-asked-before
+        - search-answers
+        - desk-summary
+        - request-clock
+        - draft-response
+        - save-draft-note
+        - record-clock-event
+      skills:
+        - answer-from-earlier
+        - weekly-records-review
+  rovo:skill:
+    - key: answer-from-earlier
+      source:
+        dir: skills/answer-from-earlier
+      dependencies:
+        tools:
+          - find-asked-before
+          - request-clock
+          - draft-response
+          - save-draft-note
+    - key: weekly-records-review
+      source:
+        dir: skills/weekly-records-review
+      dependencies:
+        tools:
+          - desk-summary
+          - find-asked-before
+          - request-clock
+  rovo:mcp:
+    - key: asked-answered-mcp
+      name: Asked & Answered
+      tools:
+        - find-asked-before
+        - search-answers
+        - desk-summary
+        - request-clock
+        - draft-response
+        - save-draft-note
+        - record-clock-event
+  action:
+    - key: find-asked-before
+      name: Find what was asked before
+      function: rovo-find-asked-before
+      actionVerb: GET
+      description: >
+        Finds earlier answered requests like this one, with the match, the reason, what was released and the
+        disclosure log link; also round-robins and whether to publish. Changes nothing.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: false
+          description: The Jira key of the request, for example FOI-61. Defaults to the current request.
+    - key: search-answers
+      name: Search earlier answers
+      function: rovo-search-answers
+      actionVerb: GET
+      description: >
+        Searches answered freedom of information requests in a project by a few words, for "has anyone asked about
+        ...?" questions. Returns matching requests with what was released and disclosure log links. Changes nothing.
+      inputs:
+        query:
+          title: Words to search for
+          type: string
+          required: true
+          description: A few words about the information, for example "consultant contracts 2025".
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example FOI. Defaults to the configured records project.
+    - key: desk-summary
+      name: Summarise the records desk
+      function: rovo-desk-summary
+      actionVerb: GET
+      description: >
+        Records desk for a project: overdue and soon-due requests with deadlines, open requests an earlier answer
+        covers, round-robins and answers to publish next. For "what's due this week?". Changes nothing.
+      inputs:
+        days:
+          title: Days ahead
+          type: integer
+          required: false
+          description: How many days ahead count as due soon. Defaults to 7.
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example FOI. Defaults to the configured records project.
+    - key: request-clock
+      name: Explain a request's deadline
+      function: rovo-request-clock
+      actionVerb: GET
+      description: >
+        The legal clock for one request: deadline, working days left, state (running, paused, overdue, answered) and
+        each step that set the date with the section of the law it cites, plus extensions still available. Changes
+        nothing.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: false
+          description: The Jira key of the request, for example FOI-61. Defaults to the current request.
+    - key: draft-response
+      name: Draft a reply from an earlier answer
+      function: rovo-draft-response
+      actionVerb: GET
+      description: >
+        Drafts a reply letter for a request from an earlier answer: a pointer to the published page, the same position
+        as before, or the earlier release with a gap marked for new years. Picks the best earlier answer unless one is
+        named. Sends and saves nothing.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: false
+          description: The Jira key of the request to answer, for example FOI-61. Defaults to the current request.
+        sourceKey:
+          title: Earlier request
+          type: string
+          required: false
+          description: The key of the earlier answered request to draft from, for example FOI-5. Optional.
+    - key: save-draft-note
+      name: Save a draft as an internal note
+      function: rovo-save-draft-note
+      actionVerb: UPDATE
+      description: >
+        Adds a draft reply to a request as an internal note that the requester cannot see. Does not send or answer the
+        request. Only call after the user asked for it and said yes to the exact text.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: true
+          description: The Jira key of the request, for example FOI-61.
+        letter:
+          title: Letter
+          type: string
+          required: true
+          description: The draft letter exactly as the user agreed it.
+        sourceKey:
+          title: Earlier request
+          type: string
+          required: false
+          description: The key of the earlier request the draft came from, for example FOI-5.
+    - key: record-clock-event
+      name: Record a date on a request's clock
+      function: rovo-record-clock-event
+      actionVerb: UPDATE
+      description: >
+        Records a dated event that changes a request's legal clock: clarification-requested, clarification-received,
+        fee-notice, fee-paid or extension (with its kind). Returns the new deadline. Only call after the user gave the
+        date and said yes.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: true
+          description: The Jira key of the request, for example FOI-61.
+        type:
+          title: Event
+          type: string
+          required: true
+          description: One of clarification-requested, clarification-received, fee-notice, fee-paid, extension.
+        date:
+          title: Date
+          type: string
+          required: true
+          description: The date it happened, as YYYY-MM-DD. Not in the future.
+        kind:
+          title: Extension kind
+          type: string
+          required: false
+          description: For an extension, its kind as listed by request-clock (for example pit for the FOIA public interest extension).
+        note:
+          title: Note
+          type: string
+          required: false
+          description: A short note to keep with the event.
   function:
     - key: resolver
       handler: index.handler
+    - key: rovo-find-asked-before
+      handler: rovo.findAskedBeforeTool
+    - key: rovo-search-answers
+      handler: rovo.searchAnswersTool
+    - key: rovo-desk-summary
+      handler: rovo.deskSummaryTool
+    - key: rovo-request-clock
+      handler: rovo.requestClockTool
+    - key: rovo-draft-response
+      handler: rovo.draftResponseTool
+    - key: rovo-save-draft-note
+      handler: rovo.saveDraftNoteTool
+    - key: rovo-record-clock-event
+      handler: rovo.recordClockEventTool
 resources:
   - key: ui
     path: ui/dist
   - key: icons
     path: icons
+  - key: rovo
+    path: rovo
 permissions:
   scopes:
     - read:jira-work

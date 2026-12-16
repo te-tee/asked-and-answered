@@ -228,6 +228,15 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         }
       }
       if (path === '/rest/api/3/myself') return res(200, me);
+      // permission check for another account (the Rovo fallback): BROWSE_PROJECTS on the listed issues
+      if (path === '/rest/api/3/permissions/check' && method === 'POST') {
+        const ids = (body.projectPermissions ?? []).flatMap((p) => p.issues ?? []).map(String);
+        const ok = ids.filter((id) => {
+          const i = [...db.issues.values()].find((x) => x.id === id);
+          return i && (db.browseFor ?? (() => true))(body.accountId, i.key);
+        });
+        return res(200, { projectPermissions: [{ permission: 'BROWSE_PROJECTS', issues: ok.map(Number) }] });
+      }
       if ((m = path.match(/^\/rest\/api\/3\/project\/([^/]+)$/)) && method === 'GET') {
         const p = db.projects.get(decodeURIComponent(m[1]));
         return p ? res(200, p) : notFound();
@@ -299,7 +308,12 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
     };
   }
 
-  const userApi = { requestJira: jira(true), requestConfluence: confluence(true) };
+  // db.userNeedsAuth simulates an external MCP client before the user has consented: asUser throws before any HTTP call
+  const gate = (fn) => async (...a) => {
+    if (db.userNeedsAuth) throw Object.assign(new Error('NEEDS_AUTHENTICATION_ERR: Authentication required'), { status: 401 });
+    return fn(...a);
+  };
+  const userApi = { requestJira: gate(jira(true)), requestConfluence: gate(confluence(true)) };
   const appApi = { requestJira: jira(false), requestConfluence: confluence(false) };
   __setForgeForTests({ asUser: () => userApi, asApp: () => appApi });
   return { db, addIssue, me, restore: () => __setForgeForTests(null) };

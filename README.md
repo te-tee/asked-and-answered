@@ -48,6 +48,18 @@ Built for Atlassian Codegeist 2026 (Apps for Specialized Industries).
   already published and read it before they send a request; each request's page tells the requester when to expect a
   reply. Portal code runs as the app and only ever returns published answers. The desk counts how often the portal
   showed a published answer and how often one was opened.
+- **Rovo agent "Records Officer"** (`src/rovo.js`, `rovo/prompt.txt`): ask "What's due this week, and what's been
+  asked before?" and it reads the desk; ask "Has this been asked before?", "When is this due, and why?" or "Draft a
+  reply from the earlier answer" on a request and it calls the same code the panel uses. Seven actions: five read
+  (`find-asked-before`, `search-answers`, `desk-summary`, `request-clock`, `draft-response`) and two that only change
+  a request internally after the user says yes (`save-draft-note` as an internal note, `record-clock-event` for a
+  clarification, fee or extension date). The agent never sends a letter to a requester and never publishes: those
+  stay on the officer's buttons in the panel. Requester names are kept out of everything the agent sees.
+- **Rovo skills** (`skills/`): `answer-from-earlier` (match, deadline, draft, optional note) and
+  `weekly-records-review` (the weekly meeting from one desk call), attached to the agent as `rovo:skill` modules.
+- **MCP server** (`rovo:mcp`): the same seven tools for MCP clients such as Claude Code or Rovo Dev. Tools run as the
+  user; when a client can't act as the user yet, a request is read as the app only after Jira confirms the caller can
+  browse it, and desk-wide reads don't fall back at all.
 - **Demo loader** (Settings page): creates the Wrenmouth service project, an "Information request" request type and
   82 requests with their dates, requesters and answers, and a disclosure log space with six answers already
   published, step by step with progress. Loading again replaces only what
