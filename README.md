@@ -3,87 +3,185 @@
 A public-records request desk for Jira Service Management. Every Freedom of Information request is checked against
 everything you've already released, and every answer you release stops the next identical request before it's filed.
 
-Built for Atlassian Codegeist 2026 (Apps for Specialized Industries).
+Built for Atlassian Codegeist 2026, Apps for Specialized Industries. Runs entirely on Atlassian: no data leaves the site.
 
-> Work in progress, built milestone by milestone. Each milestone is its own pull request; merge them in order.
+**Try it without a site:** the [browser sandbox](https://te-tee.github.io/asked-and-answered/) runs the real backend and
+UI against an in-memory Jira, with a seven-step tour of the demo story.
 
-## What's in so far
+![Records desk](docs/img/desk.png)
 
-- **The legal clock** (`src/engine/clock.js`): due dates in working days with each law's own rules and holidays.
-  UK FOIA and EIR (bank holidays in any part of the UK, as s.10(6) says), Scotland FOISA, US FOIA (federal holidays,
-  tolling, unusual circumstances) and Germany's IFG (one calendar month). Clarification, fees notices and extensions
-  re-time the request, and every line of the explanation cites the rule it applied.
-- **Holiday calendars** computed from rules for any year (`src/engine/holidays.js`), checked against GOV.UK and OPM.
-- **Issue panel** with the clock, and **settings** (default law, time zone, office closures). The clock also keeps
-  Jira's own Due date field in step, so queues, filters and SLAs see the legal deadline.
-- **"Asked before" matching** (`src/engine/matcher.js`, `src/engine/text.js`): deterministic and explainable. Each
-  request becomes a bag of concepts (phrases like "parking fines" = "PCNs" = "penalty charge notices", synonyms,
-  light stemming, FOI boilerplate dropped), compared by TF-IDF cosine with the title weighted double. Years are
-  compared separately, calendar and financial, so a match is labelled *Asked and answered*, *Partly answered*
-  ("covers 2021–2024; 2025 is new"), *Same question, other years* or *Related*, with the shared words highlighted.
-  Matching only suggests; the officer decides.
-- **Round-robin and repeat detection** (`src/engine/groups.js`): near-identical requests arriving within three weeks
-  form one group to answer once; subjects asked again and again form repeat clusters (a round-robin counts once),
-  and a cluster with three asks and nothing published is a "publish it" candidate (the US FOIA rule of three).
-- **"Asked before" on every request** (issue panel): earlier answers that look like this request, best first, with
-  what was released, the exemptions used, the matched words highlighted and the years each answer covers. An earlier
-  round-robin shows once. The panel also says when the request is part of a round-robin now, and when its subject
-  has been asked three times with nothing published.
-- **Records desk** (project page): open requests by legal deadline, what's due in the next seven days, which were
-  asked and answered before, round-robins to answer once, and subjects to publish. A round-robin shows as one row.
-- **Answer from what's already out there** (issue panel): one press drafts the response from the earlier answer, in
-  the law's own terms (`src/engine/draft.js`). A published answer gets a pointer to the disclosure log under UK FOIA
-  s.21, EIR reg 6(1)(b), FOISA s.25 or the US reading room; an unpublished one re-sends what was released, with the same
-  exemptions; a refusal repeats the same position. When the earlier answer doesn't cover every year asked for, the draft
-  marks the gap and can't be sent until it's filled. Every letter ends with the requester's review and appeal rights.
-  The officer edits the letter and sends it as a portal reply (or keeps it as an internal note); the request records
-  what was released, which earlier answer it came from and why it matched, and who decided.
-- **Round-robins answered once**: send the first request's letter, then the same answer goes to the other eleven,
-  each addressed to its own requester and reference.
-- **Record the answer** for requests answered another way, with the law's exemption checklist.
-- **Disclosure log** (`src/publish.js`): publishing an answer creates a page in the team's Confluence disclosure log
-  space, after the officer has seen exactly what it will say. Who asked is never published. The desk shows subjects
-  asked three times with nothing published, with a Publish button, and the log's latest entries.
-- **Portal deflection** (`src/portal.js`): on the customer portal's "Information request" form, people can search what's
-  already published and read it before they send a request; each request's page tells the requester when to expect a
-  reply. Portal code runs as the app and only ever returns published answers. The desk counts how often the portal
-  showed a published answer and how often one was opened.
-- **Rovo agent "Records Officer"** (`src/rovo.js`, `rovo/prompt.txt`): ask "What's due this week, and what's been
-  asked before?" and it reads the desk; ask "Has this been asked before?", "When is this due, and why?" or "Draft a
-  reply from the earlier answer" on a request and it calls the same code the panel uses. Seven actions: five read
-  (`find-asked-before`, `search-answers`, `desk-summary`, `request-clock`, `draft-response`) and two that only change
-  a request internally after the user says yes (`save-draft-note` as an internal note, `record-clock-event` for a
-  clarification, fee or extension date). The agent never sends a letter to a requester and never publishes: those
-  stay on the officer's buttons in the panel. Requester names are kept out of everything the agent sees.
-- **Rovo skills** (`skills/`): `answer-from-earlier` (match, deadline, draft, optional note) and
-  `weekly-records-review` (the weekly meeting from one desk call), attached to the agent as `rovo:skill` modules.
-- **MCP server** (`rovo:mcp`): the same seven tools for MCP clients such as Claude Code or Rovo Dev. Tools run as the
-  user; when a client can't act as the user yet, a request is read as the app only after Jira confirms the caller can
-  browse it, and desk-wide reads don't fall back at all.
-- **Replay: what it would have found** (Records desk tab, `src/engine/replay.js`): every request in the project
-  replayed on the day it arrived, using only answers given before that day: how many had an earlier answer, how many
-  could have been pointed to a published one, round-robins, and subjects that reached three asks, with a timeline.
-  On the demo it is labelled as an illustration. The real-data test is pre-registered in
-  [docs/proof](docs/proof/README.md) and its result is shown beside it once run.
-- **Demo loader** (Settings page): creates the Wrenmouth service project, an "Information request" request type and
-  82 requests with their dates, requesters and answers, and a disclosure log space with six answers already
-  published, step by step with progress. Loading again replaces only what
-  the loader made.
-- **Browser sandbox** (`ui/sandbox`): the real backend code and UI running against the in-memory Jira the tests use,
-  with the demo loaded by the real loader. A seven-step tour walks the demo story; a Rovo page runs the Records
-  Officer's real actions and shows what they return; Reset starts again. `npm --prefix ui run sandbox` to try it, and
-  `.github/workflows/pages.yml` publishes it to GitHub Pages from main.
-- **Demo world** (`src/seed/scenario.js`): Wrenmouth City Council (fictional), 60 answered requests and 22 open ones,
-  dated relative to the day it's loaded. The tests use it to keep the matcher honest: true repeats, the same question
-  for other years, and subjects that share words but aren't the same question.
+## Why
+
+Public bodies answer more information requests every year, and many of them have been asked and answered before.
+The US government received a record 1,707,197 FOIA requests in fiscal year 2025, up 13.7%
+([DOJ Office of Information Policy](https://www.justice.gov/oip/blog/summary-fiscal-year-2025-annual-foia-reports-published)).
+UK bodies monitored by the government received 94,526 FOI requests in 2025, up 14%
+([GOV.UK](https://www.gov.uk/government/statistics/freedom-of-information-statistics-annual-2025/freedom-of-information-statistics-annual-2025-bulletin)).
+A records team usually learns that a request is a repeat only when someone remembers it. Journalists send the same
+request to every council at once (a round-robin), and subjects get asked again and again without anyone publishing
+the answer.
+
+## What it does
+
+| | |
+|---|---|
+| ![Asked before](docs/img/asked-before.png) | **Asked before, on every request.** Earlier answers that look like this request, best first, with what was released, the exemptions used, the words that matched and the years each answer covers. Labelled *Asked and answered*, *Partly answered* ("covers 2021–2024; 2025 is new"), *Same question, other years* or *Related*. Matching only suggests; the officer decides. |
+| ![Draft from the earlier answer](docs/img/draft.png) | **Answer from what's already out there.** One press drafts the response in the law's own terms: a pointer to the disclosure log (UK FOIA s.21, EIR reg 6(1)(b), FOISA s.25, the US reading room), a re-send of what was released, or the same refusal. Years the earlier answer doesn't cover are marked, and the letter can't be sent until they're filled. A round-robin of twelve is answered once and sent to all twelve. |
+| ![Portal](docs/img/portal.png) | **Before they ask.** On the customer portal's request form, people search what's already published and read it before they send a request. Portal code only ever returns published answers. |
+| ![Rovo](docs/img/rovo.png) | **Records Officer, a Rovo agent.** "What's due this week, and what's been asked before?" reads the whole desk in one call. On a request it finds earlier answers, explains the deadline rule by rule and drafts the reply. It never sends or publishes, and it never sees who asked. The same tools are an MCP server. |
+| ![Replay](docs/img/replay.png) | **Replay: what it would have found.** Every request in the project replayed on the day it arrived, using only answers given before that day. The real-data test on a council's published request log is [pre-registered](docs/proof/PREREGISTRATION.md). |
+
+And underneath:
+
+- **The legal clock** (`src/engine/clock.js`): due dates in working days with each law's own rules and holidays. UK FOIA
+  and EIR (bank holidays in any part of the UK, as s.10(6) says), Scotland's FOISA, US FOIA (federal holidays, tolling,
+  unusual circumstances) and Germany's IFG. Clarification, fee notices and extensions re-time the request, and every
+  line of the explanation cites the rule it applied. Jira's Due date field is kept in step, so queues, filters and SLAs
+  see the legal deadline. Dates are operational deadlines, not legal advice: see [docs/LEGAL_NOTES.md](docs/LEGAL_NOTES.md).
+- **Records desk** (project page): open requests by legal deadline, what's due this week, which were asked before,
+  round-robins to answer once, and subjects asked three times with nothing published, with a Publish button.
+- **Disclosure log**: publishing creates a page in a Confluence space after the officer has seen exactly what it will
+  say. Who asked is never published.
+- **Demo loader** (Settings page): creates the fictional Wrenmouth City Council's service project, request type,
+  82 requests with their dates and answers, and a disclosure log space with six published answers.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph site[Atlassian site]
+    Panel[Issue panel]
+    Desk[Records desk]
+    Admin[Settings and demo loader]
+    Portal[Portal form and request page]
+    Rovo[Rovo: Records Officer agent and 2 skills]
+    MCP[MCP clients]
+    JiraData[(Jira issues, issue properties, app properties)]
+    Conf[(Confluence disclosure log)]
+  end
+  subgraph forge[Forge functions]
+    Resolver[resolver: src/index.js]
+    Actions[7 actions: src/rovo.js]
+    Engine[engine: clock, matcher, groups, draft, replay]
+  end
+  Panel --> Resolver
+  Desk --> Resolver
+  Admin --> Resolver
+  Portal --> Resolver
+  Rovo --> Actions
+  MCP --> Actions
+  Resolver --> Engine
+  Actions --> Engine
+  Resolver --> JiraData
+  Actions --> JiraData
+  Resolver --> Conf
+```
+
+- **Forge Custom UI** (React 18, Vite) for the issue panel, project page, admin page and two portal modules; one
+  **resolver** function behind them.
+- **Everything is stored in the site itself.** Team settings are a Forge app property. Each request's record (clock
+  events, what was released, which earlier answer it came from and why, round-robin group, publication) is the
+  `aa.request` issue property, indexed through `jira:entityProperty` so JQL can find it. Published answers are
+  Confluence pages. There is no external storage and no call to anywhere outside Atlassian, so the app is built to
+  qualify for Runs on Atlassian.
+- **People only see what they can browse.** Officer screens and Rovo actions read as the user. The app writes only its
+  own properties, and only after a read as the user proved access. Portal code runs as the app and returns only
+  published answers. When an MCP client can't act as the user yet, a single request is read as the app only after Jira's
+  permission check says the caller can browse it; desk-wide reads never fall back.
+- **Matching is deterministic and explainable** (`src/engine/matcher.js`, `text.js`): requests become bags of concepts
+  ("parking fines" = "PCNs" = "penalty charge notices", synonyms, light stemming, FOI boilerplate dropped), compared by
+  TF-IDF cosine with the title weighted double and years compared separately. No model call, no data sent anywhere,
+  and every match shows the words it matched on.
+
+| Module | Manifest | Code |
+|---|---|---|
+| Issue panel | `jira:issuePanel` | `ui/src/views/Panel.jsx`, `src/service.js`, `src/answer.js` |
+| Records desk and replay | `jira:projectPage` | `ui/src/views/Desk.jsx`, `Proof.jsx`, `src/desk.js`, `src/proof.js` |
+| Settings and demo loader | `jira:adminPage` | `ui/src/views/Admin.jsx`, `src/seed/` |
+| Portal search before sending | `jiraServiceManagement:portalRequestCreatePropertyPanel` | `ui/src/views/PortalCreate.jsx`, `src/portal.js` |
+| Portal "when to expect a reply" | `jiraServiceManagement:portalRequestDetail` | `ui/src/views/PortalDetail.jsx` |
+| Records Officer agent | `rovo:agent` | `rovo/prompt.txt`, `src/rovo.js` |
+| Skills | `rovo:skill` ×2 | `skills/answer-from-earlier`, `skills/weekly-records-review` |
+| MCP server | `rovo:mcp` | the same seven actions |
+| Actions | `action` ×7 | read: `find-asked-before`, `search-answers`, `desk-summary`, `request-clock`, `draft-response`; internal changes after the user says yes: `save-draft-note`, `record-clock-event` |
+
+## Deploy
+
+You need an Atlassian account and Node.js 22 or later. Rovo chat may not show on a free developer site, so use a
+**Forge demo site**: it comes with enterprise editions of Jira, Jira Service Management, Confluence and Rovo, and stays
+active for 90 days ([Atlassian's guide](https://developer.atlassian.com/platform/forge/provision-a-demo-development-site/)).
+
+```bash
+npm install -g @forge/cli@latest
+forge login                         # your Atlassian email and an API token from id.atlassian.com
+
+git clone https://github.com/te-tee/asked-and-answered.git
+cd asked-and-answered
+npm install
+npm --prefix ui install
+npm test                            # 99 tests, no site needed
+npm run build                       # builds the Custom UI into ui/dist
+
+forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)
+forge deploy -e development
+forge site provision                # once: your demo site, or the one you already have
+forge install -d -p Jira -e development
+forge install -d -p Confluence -e development   # the disclosure log is written to Confluence
+forge eligibility -e development    # checks Runs on Atlassian
+```
+
+To install on a site of your own instead, replace `-d` with `-s your-site.atlassian.net`. That site needs Jira Service
+Management, Confluence and, for the agent, Rovo. After changing the manifest, run `forge deploy -e development` again,
+then `forge install -d -p Jira -e development --upgrade` and the same for Confluence.
+
+Then, on the site:
+
+1. **Jira settings > Apps > Asked & Answered > Load the demo.** It creates the Wrenmouth Information Requests project
+   (key FOI), the "Information request" request type, 82 requests and the Wrenmouth FOI Disclosure Log space, with
+   progress as it goes. When it's done it links three requests to start with.
+2. Open the project and choose **Records desk** in its sidebar.
+3. Open any request: the **Asked & Answered** panel is on the right.
+4. Open the project's portal and choose **Information request** to see the search before sending.
+5. Open Rovo chat, choose **Records Officer** under agents and ask "What's due this week, and what's been asked before?"
+
+To let others install it, open the app in the [developer console](https://developer.atlassian.com/console/myapps/),
+go to **Distribution**, start sharing and copy the installation link.
+
+## Test it as a judge
+
+With the demo loaded:
+
+1. **Records desk**: open requests by legal deadline. The round-robin of twelve shows as one row.
+2. **"All consultant contracts signed in 2025"** (linked from the loader): the panel shows the same request answered
+   earlier as *Asked and answered*. Press **Draft answer from this**, read the letter, and press **Send now**.
+3. **"Cyber attacks on the council 2021-2025"**: one of twelve near-identical requests. The earlier answer covers
+   2020–2024, so the draft marks 2025 as missing. Fill it in, tick **Then send the same answer to the other 11
+   requests in this round-robin**, and send.
+4. **Desk, "Asked three times or more, nothing published"**: pothole compensation. Press **Publish to disclosure log**,
+   check the preview and publish: a page appears in the Confluence space, without anyone's name.
+5. **Portal, Information request**: type "parking fines 2025". The published answer shows before a request is sent.
+6. **Rovo, Records Officer**: "What's due this week, and what's been asked before?", then on a request "When is this
+   due, and why?"
+7. **Desk, "Replay: what it would have found"**: every request replayed with only the answers known the day it arrived.
+
+The [browser sandbox](https://te-tee.github.io/asked-and-answered/) runs the same tour without a site.
 
 ## Develop
 
 ```bash
-npm install
-npm test                      # engine + backend tests (in-memory Jira, no site needed)
-npm --prefix ui install
-npm run build                 # builds the Custom UI into ui/dist
+npm test                            # engine and backend tests against an in-memory Jira and Confluence
+npm --prefix ui run sandbox         # the sandbox in your browser
+npm --prefix ui run build:sandbox   # static build in ui/sandbox-dist (what GitHub Pages serves)
 ```
 
-Deploy steps come with the last milestone.
+- `src/engine/`: pure logic, no Atlassian calls (clock, holidays, laws, matcher, groups, draft, disclosure, replay).
+- `src/`: Forge functions (resolver handlers, Rovo actions, portal, publish, demo loader).
+- `test/fakeAtlassian.js`: the in-memory Jira, Service Management and Confluence that the tests and the sandbox use.
+- `docs/proof/`: the pre-registered real-data test and the script that runs it.
+- `docs/DEMO_SCRIPT.md`, `docs/DEVPOST.md`, `docs/SUBMISSION_CHECKLIST.md`: the video script and the submission.
+
+CI runs the tests and both builds on every pull request. Wrenmouth City Council and everyone in it are fictional.
+
+## License
+
+MIT
