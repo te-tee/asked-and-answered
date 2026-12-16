@@ -12,6 +12,7 @@ import { portalSuggest, portalTrack, portalStatus } from './portal.js';
 import { proof } from './proof.js';
 import { repeatMapFor } from './map.js';
 import { complianceFor } from './compliance.js';
+import { readyPreview, saveReadyDrafts } from './batch.js';
 import { aiStatus, checkMatch, polishLetter } from './ai.js';
 import { privacyCheck } from './privacy.js';
 
@@ -59,6 +60,12 @@ resolver.define('recordEvent', safe(async (req) => recordEvent(issueKeyOf(req), 
 resolver.define('setTerms', safe(async (req) => setTerms(issueKeyOf(req), req.payload ?? {}, req.context.accountId)));
 resolver.define('askedBefore', safe(async (req) => askedBefore(issueKeyOf(req))));
 resolver.define('desk', safe(async (req) => desk(req.context?.extension?.project?.key ?? req.payload?.projectKey)));
+resolver.define('readyPreview', safe(async (req) => readyPreview(req.context?.extension?.project?.key ?? req.payload?.projectKey)));
+resolver.define('saveReadyDrafts', safe(async (req) => {
+  const keys = Array.isArray(req.payload?.keys) ? req.payload.keys.map((k) => assertIssueKey(String(k))) : [];
+  if (!keys.length) throw Object.assign(new Error('Pick at least one request.'), { user: true });
+  return saveReadyDrafts(keys, req.context.accountId, req.context?.extension?.project?.key ?? req.payload?.projectKey);
+}));
 resolver.define('seedStatus', safe(adminOnly(async () => seedStatus())));
 resolver.define('seedNext', safe(adminOnly(async (req) => runNextStep({ restart: !!req.payload?.restart }))));
 resolver.define('draftAnswer', safe(async (req) => draftFrom(issueKeyOf(req), assertIssueKey(req.payload?.sourceKey))));

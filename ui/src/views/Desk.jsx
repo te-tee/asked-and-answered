@@ -19,10 +19,30 @@ const FILTERS = [
   ['rr', 'Round-robin'],
 ];
 
+const REDUCED = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** Counts up to n once, quickly, so the numbers land with the page rather than pop in. */
+function useCountUp(n, ms = 600) {
+  const [v, setV] = useState(REDUCED ? n : 0);
+  useEffect(() => {
+    if (REDUCED || !n) { setV(n); return undefined; }
+    let raf; const t0 = performance.now();
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / ms);
+      setV(Math.round(n * (1 - (1 - p) ** 3)));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [n, ms]);
+  return v;
+}
+
 function Kpi({ n, label, tone, onClick, active }) {
+  const shown = useCountUp(n);
   return (
     <button type="button" className={`kpi${tone ? ` kpi-${tone}` : ''}${active ? ' kpi-active' : ''}`} onClick={onClick} aria-pressed={active}>
-      <span className="kpi-n">{n}</span>
+      <span className="kpi-n" aria-label={String(n)}>{shown}</span>
       <span className="kpi-label">{label}</span>
     </button>
   );
@@ -32,11 +52,11 @@ const TABS = ['desk', 'map', 'compliance', 'proof'];
 const draftable = (o) => o.best && (o.best.kind === 'same' || o.best.kind === 'partial') && (!o.roundRobin || o.roundRobin.isLead);
 
 /** One request an earlier answer covers: the request, the earlier answer, the deadline, and the draft inline. */
-function ReadyRow({ o, onDone }) {
+function ReadyRow({ o, onDone, i = 0 }) {
   const [open, setOpen] = useState(false);
   const b = o.best;
   return (
-    <li className={`ready${open ? ' ready-open' : ''}`}>
+    <li className={`ready${open ? ' ready-open' : ''}`} style={{ '--i': i }}>
       <div className="ready-row">
         <div className="stack-xs ready-req">
           <span className="ready-title"><IssueLink issueKey={o.key} /> {o.title}</span>
@@ -58,6 +78,7 @@ function ReadyRow({ o, onDone }) {
           {o.clock.dueDate && o.clock.state !== 'paused' && <span className="small muted">Due {formatDate(o.clock.dueDate, { weekday: true })}</span>}
         </div>
         <div className="ready-act">
+          {o.drafted && !open && <span className="lozenge lz-ok ready-drafted">Draft saved</span>}
           {!open && (
             <button type="button" className="btn btn-primary btn-sm" onClick={() => setOpen(true)}>
               {o.roundRobin ? `Answer all ${o.roundRobin.size}` : 'Draft answer'}
@@ -81,6 +102,50 @@ function ReadyRow({ o, onDone }) {
   );
 }
 
+/** "Draft all": a draft from the earlier answer on every ready request, saved as internal notes after one yes. */
+function DraftAll({ batch, setBatch, onSaved }) {
+  useEffect(() => {
+    if (batch.step !== 'loading') return;
+    call('readyPreview').then(
+      (r) => setBatch({ step: 'confirm', items: r.items.filter((x) => !x.drafted) }),
+      (e) => setBatch({ step: 'error', error: errorText(e) }),
+    );
+  }, [batch.step]); // eslint-disable-line react-hooks/exhaustive-deps
+  const save = () => {
+    setBatch({ ...batch, step: 'saving' });
+    call('saveReadyDrafts', { keys: batch.items.map((x) => x.key) }).then(
+      (r) => onSaved(r.saved.length),
+      (e) => setBatch({ ...batch, step: 'confirm', error: errorText(e) }),
+    );
+  };
+  if (batch.step === 'loading') return <div className="card batch batch-loading" aria-busy="true"><span className="ai-spin" aria-hidden="true" />Drafting from earlier answers and checking each for personal details…</div>;
+  if (batch.step === 'error') return <div className="banner banner-error">{batch.error} <button type="button" className="btn btn-link" onClick={() => setBatch(null)}>Close</button></div>;
+  const flagged = batch.items.filter((x) => x.privacy).length;
+  return (
+    <div className="card batch" role="dialog" aria-label="Draft all ready requests">
+      <div className="stack-xs">
+        <span className="strong">Save {plural(batch.items.length, 'draft')} as internal notes?</span>
+        <span className="small muted">Each draft reuses the earlier answer. The requesters see nothing: you still read and send each one.</span>
+      </div>
+      <ul className="batch-list">
+        {batch.items.map((x) => (
+          <li key={x.key}>
+            <span><IssueLink issueKey={x.key} /> {x.title}</span>
+            <span className="small muted">from {x.from}{x.roundRobin ? `, answers all ${x.roundRobin}` : ''}</span>
+            {x.privacy ? <span className="lozenge lz-warn">{x.privacy}</span> : x.needsEdit ? <span className="lozenge lz-info">New years to fill in</span> : <span className="lozenge lz-ok">Clean</span>}
+          </li>
+        ))}
+      </ul>
+      {flagged > 0 && <p className="small">{flagged === 1 ? 'One draft has' : `${flagged} drafts have`} personal details about someone else. The privacy check will ask to remove them when you send.</p>}
+      {batch.error && <div className="banner banner-error small">{batch.error}</div>}
+      <div className="row">
+        <button type="button" className="btn btn-primary" onClick={save} disabled={batch.step === 'saving'}>{batch.step === 'saving' ? 'Saving…' : `Save ${plural(batch.items.length, 'draft')}`}</button>
+        <button type="button" className="btn btn-subtle" onClick={() => setBatch(null)} disabled={batch.step === 'saving'}>Cancel</button>
+      </div>
+    </div>
+  );
+}
+
 export default function Desk({ context }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -101,6 +166,7 @@ export default function Desk({ context }) {
   }, []);
   const [notice, setNotice] = useState(null);
   const [all, setAll] = useState(false);
+  const [batch, setBatch] = useState(null);
 
   const load = useCallback(() => call('desk', { projectKey: context?.extension?.project?.key }).then(setData, (e) => setError(errorText(e))), [context]);
   useEffect(() => {
@@ -165,11 +231,19 @@ export default function Desk({ context }) {
           <section className="stack" aria-labelledby="ready-title">
             <div className="row-between">
               <h2 id="ready-title" className="desk-h2">Ready to answer from an earlier answer</h2>
-              {!!ready.length && <span className="small muted">{plural(ready.length, 'request')}, soonest deadline first</span>}
+              {!!ready.length && (
+                <span className="row">
+                  <span className="small muted">{plural(ready.length, 'request')}, soonest deadline first</span>
+                  {ready.some((o) => !o.drafted) && !batch && <button type="button" className="btn btn-sm btn-ai" onClick={() => setBatch({ step: 'loading' })}>Draft all {ready.filter((o) => !o.drafted).length}</button>}
+                </span>
+              )}
             </div>
             {notice && <div className="banner banner-ok" role="status">{notice}</div>}
             {ready.length ? (
-              <ul className="ready-list">{ready.map((o) => <ReadyRow key={o.key} o={o} onDone={answeredOne} />)}</ul>
+              <>
+                {batch && <DraftAll batch={batch} setBatch={setBatch} onSaved={(n) => { setBatch(null); setNotice(`Saved ${plural(n, 'draft')} as internal notes. The requesters see nothing until you send each one.`); load(); }} />}
+                <ul className="ready-list">{ready.map((o, i) => <ReadyRow key={o.key} o={o} i={i} onDone={answeredOne} />)}</ul>
+              </>
             ) : (
               <div className="empty">
                 <span className="strong">Nothing waiting that an earlier answer covers.</span>

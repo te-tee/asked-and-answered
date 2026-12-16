@@ -6,6 +6,7 @@ import { addDays } from './engine/dates.js';
 import { EVENT_TYPES } from './engine/clock.js';
 import { complianceFor } from './compliance.js';
 import { privacyCheckText } from './privacy.js';
+import { readyRequests, saveReadyDrafts, MAX_BATCH } from './batch.js';
 import { describe, redact } from './engine/privacy.js';
 
 // Rovo agent actions, also served as MCP tools (rovo:mcp lists the same action modules).
@@ -76,8 +77,6 @@ const NOT_ADVICE = 'Dates are operational deadlines worked out from the law the 
 const pct = (r) => (r == null ? null : `${Math.round(r * 1000) / 10}%`);
 const BAND = { good: 'Good', adequate: 'Adequate', unsatisfactory: 'Unsatisfactory' };
 const scenarioOut = (x) => (x ? { rate: pct(x.rate), band: BAND[x.band] ?? null } : null);
-const REUSABLE = ['same', 'partial'];
-const MAX_BATCH = 10;
 const SUGGEST_ONLY = 'Matches are suggestions: the officer checks the earlier answer before reusing it.';
 
 // Requester names stay out of what the agent sees: it has no need for them and they are personal data.
@@ -248,12 +247,6 @@ export const deadlineForecastTool = tool('deadline-forecast', async (payload, co
   });
 });
 
-/** Open requests an earlier answer covers, a round-robin once, soonest deadline first. */
-async function readyRequests(projectKey) {
-  const d = await desk(projectKey);
-  return d.open.filter((o) => o.best && REUSABLE.includes(o.best.kind) && (!o.roundRobin || o.roundRobin.isLead) && o.clock.state !== 'paused');
-}
-
 /** The letter for the agent: the requester's name swapped for a placeholder (the panel keeps the name). */
 async function draftForAgent(key, sourceKey) {
   const { draft, source, match } = await draftFrom(key, sourceKey);
@@ -323,24 +316,7 @@ export const saveReadyDraftsTool = tool('save-ready-drafts', async (payload, con
   if (keys.length > MAX_BATCH) return { error: `At most ${MAX_BATCH} requests at a time.` };
   keys.forEach((k) => assertIssueKey(k));
   return withAccess(payload, context, null, async () => {
-    const ready = new Map((await readyRequests(projectKeyOf(payload))).map((o) => [o.key, o]));
-    const saved = [];
-    const skipped = [];
-    for (const key of keys) {
-      const o = ready.get(key);
-      if (!o) {
-        skipped.push({ issueKey: key, why: 'No earlier answer covers it, or it is paused, answered, or not the lead of its round-robin.' });
-        continue;
-      }
-      const { issue } = await getRequest(key);
-      if ((issue.doc.log ?? []).some((l) => l.what === 'draft-note')) {
-        skipped.push({ issueKey: key, why: 'It already has a draft note.' });
-        continue;
-      }
-      const { draft } = await draftFrom(key, o.best.key);
-      await sendAnswer(key, { mode: 'note', body: draft.body, sourceKey: o.best.key }, accountIdOf(payload, context));
-      saved.push({ issueKey: key, from: o.best.key, needsEdit: !!draft.needsEdit });
-    }
+    const { saved, skipped } = await saveReadyDrafts(keys, accountIdOf(payload, context), projectKeyOf(payload));
     return {
       saved,
       skipped,

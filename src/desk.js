@@ -95,6 +95,7 @@ export async function desk(projectKey) {
         clock: { state: clock.state, dueDate: clock.dueDate, daysLeft: clock.daysLeft, badge: clock.badge, lawShort: clock.lawShort },
         best: best ? { key: best.key, kind: best.kind, label: best.label, score: best.score, title: best.title, published: best.published, answeredAt: best.release?.answeredAt ?? null, outcome: best.release?.outcome ?? null, periodNote: periodNote(best) } : null,
         roundRobin: g ? { lead: g.lead, size: g.size, isLead: g.lead === r.key } : null,
+        drafted: (r.doc?.log ?? []).some((l) => l.what === 'draft-note'),
       });
     })
     .sort((a, b) => {
