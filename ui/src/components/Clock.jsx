@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { formatDate, plural } from '../format.js';
 
-const TONE = { ok: 'ok', warn: 'warn', danger: 'danger', paused: 'paused', done: 'done', late: 'late' };
+const TONE = { ok: 'calm', warn: 'warn', danger: 'danger', paused: 'paused', done: 'done', late: 'late' };
+
+/** A deadline badge stays quiet while there's time; colour starts at 5 working days left. */
+export const clockPill = (tone) => `pill pill-${TONE[tone] ?? 'calm'}`;
 
 function Meter({ clock }) {
   if (!clock.period) return null;
@@ -47,7 +50,7 @@ function subline(clock) {
 /** The legal clock: badge, due date, working-day meter and the cited explanation. */
 export default function Clock({ clock, compact = false, pill = true, children }) {
   const [open, setOpen] = useState(false);
-  const tone = TONE[clock.badge.tone] ?? 'ok';
+  const tone = TONE[clock.badge.tone] ?? 'calm';
   return (
     <div className="stack">
       <div className="row-between">

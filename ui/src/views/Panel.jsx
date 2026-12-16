@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { call, errorText, announceChange, onChange } from '../api.js';
-import Clock from '../components/Clock.jsx';
+import Clock, { clockPill } from '../components/Clock.jsx';
 import ClockActions from '../components/ClockActions.jsx';
 import AskedBefore from '../components/AskedBefore.jsx';
 import AnswerDraft from '../components/AnswerDraft.jsx';
@@ -85,7 +85,7 @@ export function Verdict({ v, clock, onDraft, drafting, ai = false }) {
       <div className="stack grow" style={{ gap: 2 }}>
         <div className="verdict-head">
           <h2 className="verdict-title">{v.title}</h2>
-          {clock && <span className={`pill pill-${clock.badge.tone} verdict-pill`}>{clock.badge.text}</span>}
+          {clock && <span className={`${clockPill(clock.badge.tone)} verdict-pill`}>{clock.badge.text}</span>}
         </div>
         <p className="verdict-text">{v.text}</p>
         {ai && v.cta && v.kind && <AiCheck sourceKey={v.cta.key} kind={v.kind} compact />}

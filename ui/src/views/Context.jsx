@@ -1,3 +1,4 @@
+import { clockPill } from '../components/Clock.jsx';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Modal, view } from '@forge/bridge';
 import { call, errorText, announceChange, onChange } from '../api.js';
@@ -69,7 +70,7 @@ export default function Context() {
       {notice && <div className="banner banner-ok small" role="status">{notice}</div>}
       <dl className="ctx-facts">
         <Fact label="Deadline">
-          <span className={`pill pill-${data.clock.badge.tone}`}>{data.clock.badge.text}</span>
+          <span className={clockPill(data.clock.badge.tone)}>{data.clock.badge.text}</span>
           {data.clock.dueDate && !answered && <div className="small subtlest">{formatDate(data.clock.dueDate, { weekday: true })}</div>}
         </Fact>
         {answered ? (
