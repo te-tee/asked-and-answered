@@ -1,4 +1,4 @@
-import { invoke } from '@forge/bridge';
+import { invoke, events } from '@forge/bridge';
 
 /** Call a resolver; resolvers return { ok, data | error } so failures surface as readable messages. */
 export async function call(name, payload) {
@@ -11,4 +11,17 @@ export async function call(name, payload) {
 export function errorText(e) {
   if (e?.user) return e.message;
   return `Jira didn't answer as expected. Try again in a moment. (${e?.message ?? 'unknown error'})`;
+}
+
+/** The request panel and the context panel are separate frames: each tells the other when a request changed. */
+const CHANGED = 'aa-request-changed';
+export const announceChange = (issueKey) => events.emit(CHANGED, { issueKey }).catch(() => {});
+export function onChange(fn) {
+  let sub;
+  let gone = false;
+  events.on(CHANGED, fn).then((s) => (gone ? s.unsubscribe() : (sub = s)), () => {});
+  return () => {
+    gone = true;
+    sub?.unsubscribe();
+  };
 }

@@ -190,3 +190,15 @@ test('the desk lists what an earlier answer covers, and counts what was answered
   assert.equal(typeof d.stats.answeredToday, 'number');
   assert.ok(d.stats.answeredToday >= 1, 'answers sent earlier in this run count as today');
 });
+
+test('the context panel lozenge says what matters most on each request', async () => {
+  const { contextStatus, contextLozenge } = await import('../src/context.js');
+  const r = await contextStatus({ extension: { type: 'jira:issueContext', issue: { key: hero.parking } } });
+  assert.equal(r.status.type, 'lozenge');
+  assert.ok(['Already published', 'Asked before', 'Answered'].includes(r.status.value.label), r.status.value.label);
+  assert.deepEqual(await contextStatus({ extension: { issue: { key: 'not a key' } } }), {});
+  assert.deepEqual(contextLozenge({ answered: true }), { label: 'Answered', type: 'success' });
+  assert.equal(contextLozenge({ clock: { state: 'overdue' } }).type, 'removed');
+  assert.equal(contextLozenge({ clock: { state: 'running', daysLeft: 2 }, asked: { matches: [] } }).label, '2 working days left');
+  assert.equal(contextLozenge({ clock: { state: 'running', daysLeft: 9 }, asked: { matches: [{ kind: 'partial', release: {} }] } }).label, 'Partly asked before');
+});

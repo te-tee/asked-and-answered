@@ -248,3 +248,12 @@ details[open] > summary { margin-bottom: 8px; }
   .ready-due { align-items: flex-start; }
   .ready-act { justify-content: flex-start; }
 }
+
+/* Context panel: the right-hand column on every request */
+.ctx { display: flex; flex-direction: column; gap: 12px; }
+.ctx-facts { display: grid; grid-template-columns: 96px 1fr; gap: 12px 10px; margin: 0; }
+.ctx-fact { display: contents; }
+.ctx-fact dt { color: var(--subtle); font-weight: 600; font-size: 12px; line-height: 20px; }
+.ctx-fact dd { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.ctx-cta { width: 100%; justify-content: center; }
+.modal-draft { padding: 20px 24px 24px; }

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { call, errorText } from '../api.js';
+import { call, errorText, announceChange, onChange } from '../api.js';
 import Clock from '../components/Clock.jsx';
 import ClockActions from '../components/ClockActions.jsx';
 import AskedBefore from '../components/AskedBefore.jsx';
@@ -74,7 +74,7 @@ const VERDICT_ICON = {
   neutral: <path d="M12 8v5M12 16v.01" />,
 };
 
-function Verdict({ v, clock, onDraft, drafting }) {
+export function Verdict({ v, clock, onDraft, drafting }) {
   if (!v) return <div className="verdict"><div className="skeleton" style={{ width: 36, height: 36, borderRadius: 18 }} /><div className="stack grow"><div className="skeleton" style={{ width: '45%', height: 18 }} /><div className="skeleton" style={{ width: '80%' }} /></div></div>;
   return (
     <section className={`verdict verdict-${v.tone}`} aria-label="Summary">
@@ -114,12 +114,15 @@ export default function Panel() {
     load();
     loadAsked();
   }, [load, loadAsked]);
+  useEffect(() => onChange(() => { load(); loadAsked(); }), [load, loadAsked]);
 
   const record = async (event) => {
     setBusy(true);
     setError(null);
     try {
-      setData(await call('recordEvent', { event }));
+      const next = await call('recordEvent', { event });
+      setData(next);
+      announceChange(next.issue.key);
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -131,6 +134,7 @@ export default function Panel() {
     if (msg) setNotice(msg);
     load();
     loadAsked();
+    if (data) announceChange(data.issue.key);
   };
 
   if (error && !data) return <div className="panel"><div className="banner banner-error">{error}</div></div>;

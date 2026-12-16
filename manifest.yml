@@ -6,6 +6,15 @@ modules:
         function: resolver
       title: Asked & Answered
       icon: resource:icons;asked-answered.svg
+  jira:issueContext:
+    - key: aa-context
+      resource: ui
+      resolver:
+        function: resolver
+      title: Asked & Answered
+      label: Asked & Answered
+      dynamicProperties:
+        function: context-status
   jira:adminPage:
     - key: aa-admin
       resource: ui
@@ -254,6 +263,8 @@ modules:
   function:
     - key: resolver
       handler: index.handler
+    - key: context-status
+      handler: context.contextStatus
     - key: rovo-find-asked-before
       handler: rovo.findAskedBeforeTool
     - key: rovo-search-answers
