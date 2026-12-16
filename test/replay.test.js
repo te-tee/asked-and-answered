@@ -102,6 +102,10 @@ test('the proof page replays the demo project and says it is demo data', async (
     // one example per round-robin
     assert.equal(p.examples.filter((e) => /cyber/i.test(e.title)).length, 1);
     assert.ok(!JSON.stringify(p).includes('requester'));
+    // the month-by-month chart counts every replayed request once
+    const total = p.buckets.rows.reduce((n, r) => n + r.same + r.partial + r.other, 0);
+    assert.equal(total, p.requests);
+    assert.equal(p.buckets.rows.reduce((n, r) => n + r.same + r.partial, 0), p.matched);
   } finally {
     fake.restore();
     __pinTodayForTests(null);

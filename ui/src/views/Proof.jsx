@@ -3,53 +3,94 @@ import { call, errorText } from '../api.js';
 import IssueLink from '../components/IssueLink.jsx';
 import { formatDate, plural } from '../format.js';
 import { REAL_DATA } from '../proofResults.js';
+import { lz } from '../components/kinds.js';
 
 // The proof page: the project's own history replayed request by request, using only answers given before each
 // request arrived. On the demo it illustrates the method; the real-data result is shown beside it, as measured.
 
-const DOT = { same: 'var(--ok-bold)', partial: 'var(--accent-bold)', period: 'var(--border-bold)', related: 'var(--border-bold)' };
 const DAY = 864e5;
 const t = (d) => Date.parse(`${d}T00:00:00Z`);
 const pct = (n, d) => (d ? `${Math.round((n / d) * 100)}%` : '0%');
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const SERIES = [
+  { k: 'same', label: 'Answered before', cls: 'bar-same' },
+  { k: 'partial', label: 'Partly answered before', cls: 'bar-partial' },
+  { k: 'other', label: 'New question', cls: 'bar-other' },
+];
 
-function Timeline({ points }) {
-  if (!points.length) return null;
-  const W = 720;
-  const H = 64;
-  const start = t(points[0].received);
-  const end = Math.max(t(points.at(-1).received), start + DAY);
-  const x = (d) => 8 + ((t(d) - start) / (end - start)) * (W - 16);
-  // stack requests that arrived on nearby days so a round-robin reads as a column
-  const used = new Map();
-  const dots = points.map((p) => {
-    const col = Math.round(x(p.received) / 7);
-    const n = used.get(col) ?? 0;
-    used.set(col, n + 1);
-    return { ...p, cx: col * 7, cy: H - 10 - n * 7 };
-  });
-  const years = [];
-  for (let y = new Date(start).getUTCFullYear() + 1; t(`${y}-01-01`) <= end; y++) years.push(y);
+const periodName = (id, unit, long = false) => {
+  const [y, rest] = id.split('-');
+  if (unit === 'quarter') return `${rest} ${y}`;
+  return long ? `${MONTHS[Number(rest) - 1]} ${y}` : MONTHS[Number(rest) - 1];
+};
+
+/** Requests per month, stacked by what was already answered the day each arrived. */
+function MonthChart({ buckets }) {
+  const [hover, setHover] = useState(null);
+  const rows = buckets.rows;
+  if (!rows.length) return null;
+  const max = Math.max(1, ...rows.map((r) => r.same + r.partial + r.other));
+  const step = max > 20 ? 10 : max > 8 ? 5 : 2;
+  const top = Math.ceil(max / step) * step;
+  const ticks = [];
+  for (let v = 0; v <= top; v += step) ticks.push(v);
+  const per = buckets.unit === 'quarter' ? 'quarter' : 'month';
+  const h = rows[hover];
   return (
-    <figure className="proof-timeline">
-      <svg viewBox={`0 0 ${W} ${H + 16}`} role="img" aria-label={`${points.length} requests over time; green and purple ones had an earlier answer when they arrived`}>
-        {years.map((y) => (
-          <g key={y}>
-            <line x1={x(`${y}-01-01`)} x2={x(`${y}-01-01`)} y1={4} y2={H} stroke="var(--border)" />
-            <text x={x(`${y}-01-01`) + 3} y={H + 12} fontSize="10" fill="var(--subtlest)">{y}</text>
-          </g>
-        ))}
-        {dots.map((d) => (
-          <circle key={d.key} cx={d.cx} cy={Math.max(d.cy, 4)} r={3} fill={DOT[d.kind] ?? 'var(--neutral-bg)'} stroke={d.kind ? 'none' : 'var(--border-bold)'} strokeWidth={0.6}>
-            <title>{`${d.key}, ${formatDate(d.received, { year: true })}${d.source ? `: answered before as ${d.source}` : ''}`}</title>
-          </circle>
-        ))}
-      </svg>
-      <figcaption className="row small muted">
-        <span><i className="dot" style={{ background: DOT.same }} /> Asked and answered</span>
-        <span><i className="dot" style={{ background: DOT.partial }} /> Partly answered</span>
-        <span><i className="dot" style={{ background: DOT.period }} /> Same subject, other years, or related</span>
-        <span><i className="dot dot-empty" /> New subject</span>
-      </figcaption>
+    <figure className="chart" aria-label={`Requests per ${per}, by whether they had been answered before`}>
+      <div className="chart-legend small">
+        {SERIES.map((s) => <span key={s.k}><i className={`swatch ${s.cls}`} />{s.label}</span>)}
+      </div>
+      <div className="chart-plot">
+        <div className="chart-y" aria-hidden="true">
+          {ticks.slice().reverse().map((v) => <span key={v}>{v}</span>)}
+        </div>
+        <div className="chart-area">
+          {ticks.map((v) => <i key={v} className="chart-grid" style={{ bottom: `${(v / top) * 100}%` }} />)}
+          <div className="chart-bars" style={{ gridTemplateColumns: `repeat(${rows.length}, 1fr)` }} onMouseLeave={() => setHover(null)}>
+            {rows.map((r, i) => {
+              const total = r.same + r.partial + r.other;
+              return (
+                <button
+                  type="button"
+                  key={r.id}
+                  className={`chart-col${hover === i ? ' chart-col-on' : ''}`}
+                  onMouseEnter={() => setHover(i)}
+                  onFocus={() => setHover(i)}
+                  onBlur={() => setHover(null)}
+                  aria-label={`${periodName(r.id, buckets.unit, true)}: ${total} requests, ${r.same} answered before, ${r.partial} partly`}
+                >
+                  <span className="chart-stack" style={{ height: `${(total / top) * 100}%` }}>
+                    {SERIES.map((s) => r[s.k] > 0 && <i key={s.k} className={`bar ${s.cls}`} style={{ flexGrow: r[s.k] }} />)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          {h && (
+            <div className={`chart-tip${hover > rows.length * 0.7 ? ' chart-tip-end' : hover < rows.length * 0.3 ? ' chart-tip-start' : ''}`} role="status" style={{ left: `${((hover + 0.5) / rows.length) * 100}%` }}>
+              <div className="strong">{periodName(h.id, buckets.unit, true)}</div>
+              {SERIES.map((s) => <div key={s.k} className="chart-tip-row"><span><i className={`swatch ${s.cls}`} />{s.label}</span><span className="strong num">{h[s.k]}</span></div>)}
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="chart-x small subtlest" style={{ gridTemplateColumns: `repeat(${rows.length}, 1fr)` }} aria-hidden="true">
+        {rows.map((r, i) => {
+          const m = r.id.split('-')[1];
+          const show = buckets.unit === 'quarter' ? m === 'Q1' || i === 0 : i === 0 || m === '01' || (rows.length <= 14) || ['04', '07', '10'].includes(m);
+          return <span key={r.id}>{show ? (m === '01' || m === 'Q1' || i === 0 ? periodName(r.id, buckets.unit, true) : periodName(r.id, buckets.unit)) : ''}</span>;
+        })}
+      </div>
+      <details className="small">
+        <summary>Show as a table</summary>
+        <div className="table-wrap" style={{ marginTop: 8 }}>
+          <table className="table">
+            <thead><tr><th>{per === 'quarter' ? 'Quarter' : 'Month'}</th>{SERIES.map((s) => <th key={s.k} className="num">{s.label}</th>)}</tr></thead>
+            <tbody>{rows.map((r) => <tr key={r.id}><td>{periodName(r.id, buckets.unit, true)}</td>{SERIES.map((s) => <td key={s.k} className="num">{r[s.k]}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      </details>
     </figure>
   );
 }
@@ -87,48 +128,68 @@ function RealData() {
 export default function Proof({ projectKey }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
+  const [all, setAll] = useState(false);
   useEffect(() => {
     call('proof', { projectKey }).then(setData, (e) => setError(errorText(e)));
   }, [projectKey]);
 
   if (error) return <div className="banner banner-error">{error}</div>;
-  if (!data) return <div className="stack"><div className="skeleton" style={{ height: 80 }} /><div className="skeleton" style={{ height: 120 }} /></div>;
+  if (!data) return <div className="stack"><div className="skeleton" style={{ height: 96 }} /><div className="skeleton" style={{ height: 220 }} /></div>;
 
   const d = data;
+  const examples = all ? d.examples : d.examples.slice(0, 4);
   return (
     <div className="stack-lg">
-      <p>
-        Every request in {d.projectKey}, replayed on the day it arrived, using only answers given <em>before</em> that day.
-        Nothing later is known to it.
-      </p>
       {d.demo && (
-        <div className="banner banner-info">
-          This project is the Wrenmouth demo, which is made up. Here the replay shows how the method works; it proves
-          nothing. The real-data result is below.
+        <div className="banner banner-info small">
+          Wrenmouth is a made-up council, so this replay shows how the method works and proves nothing. The real-data
+          result is at the end of this page.
         </div>
       )}
+      <section className="proof-hero">
+        <div className="proof-hero-n">{pct(d.matched, d.requests)}</div>
+        <div className="stack-xs">
+          <h2 className="proof-hero-title">{d.matched} of {plural(d.requests, 'request')} had already been answered the day they arrived</h2>
+          <p className="muted">
+            Every request in {d.projectKey}, replayed in the order it came in, with only the answers given before that day.
+            Each of these {d.matched} would have started from a draft instead of a search.
+          </p>
+        </div>
+      </section>
       <div className="kpis">
-        <div className="kpi kpi-static kpi-ok"><span className="kpi-n">{pct(d.matched, d.requests)}</span><span className="kpi-label">{d.matched} of {plural(d.requests, 'request')} had an earlier answer the day they arrived</span></div>
-        <div className="kpi kpi-static kpi-info"><span className="kpi-n">{d.pointToPublished}</span><span className="kpi-label">could have been pointed to a published answer</span></div>
-        <div className="kpi kpi-static"><span className="kpi-n">{d.roundRobins.requests}</span><span className="kpi-label">came in {plural(d.roundRobins.groups, 'round-robin')}, answerable once each</span></div>
-        <div className="kpi kpi-static"><span className="kpi-n">{d.repeats.subjects}</span><span className="kpi-label">subjects reached three asks</span></div>
+        <div className="kpi kpi-static kpi-info"><span className="kpi-n">{d.pointToPublished}</span><span className="kpi-label">could have been pointed to an answer already on the disclosure log</span></div>
+        <div className="kpi kpi-static"><span className="kpi-n">{d.roundRobins.requests}</span><span className="kpi-label">came in {plural(d.roundRobins.groups, 'round-robin')}, so {plural(d.roundRobins.groups, 'answer')} could have covered them</span></div>
+        <div className="kpi kpi-static"><span className="kpi-n">{d.repeats.subjects}</span><span className="kpi-label">subjects were asked three times, the point to publish them</span></div>
       </div>
-      <Timeline points={d.timeline} />
+      <section className="card stack">
+        <h2 className="section-title">Each {d.buckets?.unit === 'quarter' ? 'quarter' : 'month'}, what had been answered before</h2>
+        {d.buckets && <MonthChart buckets={d.buckets} />}
+      </section>
       {!!d.examples.length && (
         <section className="stack">
           <h2 className="section-title">What it would have said</h2>
-          <ul className="list">
-            {d.examples.map((e) => (
-              <li key={e.key} className="card stack-xs">
-                <span><IssueLink issueKey={e.key} /> {e.title} <span className="small muted">· arrived {formatDate(e.received, { year: true })}</span></span>
-                <span className="small">
-                  {e.best.kind === 'partial' ? 'Partly answered' : 'Asked and answered'} as <IssueLink issueKey={e.best.key} /> {e.best.title},{' '}
-                  {plural(Math.round((t(e.received) - t(e.best.answeredOn)) / DAY), 'day')} before.
-                  {e.best.publishedThen ? ' Already on the disclosure log.' : ''}
-                </span>
-              </li>
-            ))}
+          <ul className="replay-list">
+            {examples.map((e) => {
+              const days = Math.round((t(e.received) - t(e.best.answeredOn)) / DAY);
+              return (
+                <li key={e.key} className="replay-row">
+                  <div className="stack-xs replay-q">
+                    <span><IssueLink issueKey={e.key} /> {e.title}</span>
+                    <span className="small subtlest">Arrived {formatDate(e.received, { year: true })}</span>
+                  </div>
+                  <span className="replay-arrow" aria-hidden="true">→</span>
+                  <div className="stack-xs replay-a">
+                    <span className="row" style={{ gap: 6 }}>
+                      <span className={lz(e.best.kind === 'partial' ? 'accent' : 'ok')}>{e.best.kind === 'partial' ? 'Partly answered' : 'Answered'}</span>
+                      <span><IssueLink issueKey={e.best.key} /> {e.best.title}</span>
+                    </span>
+                    <span className="small subtlest">{plural(days, 'day')} earlier{e.best.publishedThen ? ', already on the disclosure log' : ''}</span>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
+          {d.examples.length > 4 && !all && <button type="button" className="btn btn-subtle" onClick={() => setAll(true)}>Show {d.examples.length - 4} more</button>}
         </section>
       )}
       <RealData />
