@@ -38,8 +38,8 @@ export default function DemoLoader() {
   const steps = status?.steps ?? [];
   const pct = s ? Math.round(((s.done ? steps.length : s.next) / Math.max(1, steps.length)) * 100) : 0;
   return (
-    <section className="card stack">
-      <h2 className="strong">Demo: Wrenmouth City Council</h2>
+    <section className="card stack settings-group">
+      <h2 className="settings-title">Demo: Wrenmouth City Council</h2>
       <p className="small muted">
         Creates a service project with a fictional council's records team: 60 answered requests and 22 open ones, including a round-robin of 12 and a
         subject asked for the third time. Loading again replaces the earlier demo and touches nothing else.

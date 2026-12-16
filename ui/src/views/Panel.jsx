@@ -19,7 +19,7 @@ function Answered({ doc, onPublished }) {
   return (
     <section className="card stack" aria-label="Answer">
       <div className="row-between">
-        <h2 className="section-title">Answered {formatDate(r.answeredAt, { year: true })}</h2>
+        <h2 className="section-title">What was released</h2>
         <span className={lz(OUTCOME_TONE[r.outcome])}>{OUTCOME[r.outcome]}</span>
       </div>
       {r.summary && <div className="small">{r.summary}</div>}
@@ -38,6 +38,62 @@ function Answered({ doc, onPublished }) {
         </div>
       ) : (
         PUBLISHABLE.includes(r.outcome) && doc.answeredFrom?.kind !== 'round-robin' && <Publish sourceKey={doc.key} onPublished={onPublished} compact />
+      )}
+    </section>
+  );
+}
+
+/** The one-line answer to "what do I do with this request?", with the next step on a button. */
+export function verdictOf({ asked, doc, clock }) {
+  if (doc?.release) {
+    return { tone: 'done', title: `Answered ${formatDate(doc.release.answeredAt, { year: true })}`, text: OUTCOME[doc.release.outcome] + (doc.published?.url ? ', and on the disclosure log.' : '.') };
+  }
+  if (!asked) return null;
+  const best = asked.matches[0];
+  const rr = asked.roundRobin;
+  const rrText = rr ? ` It's one of ${rr.size} near-identical requests: one answer can go to all of them.` : '';
+  if (best?.release && best.kind === 'same' && best.published?.url) {
+    return { tone: 'ok', title: 'Already answered and published', text: `${best.key} answered the same question and it's on the disclosure log. Point the requester to it.${rrText}`, cta: { key: best.key, label: 'Draft a reply pointing to it' } };
+  }
+  if (best?.release && best.kind === 'same') {
+    return { tone: 'ok', title: 'Asked and answered before', text: `${best.key} answered the same question on ${formatDate(best.release.answeredAt, { year: true })}: ${OUTCOME[best.release.outcome].toLowerCase()}.${rrText}`, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
+  }
+  if (best?.release && best.kind === 'partial') {
+    return { tone: 'accent', title: 'Partly answered before', text: `${best.key} answered most of this. ${best.periodNote ?? ''}${rrText}`.trim(), cta: { key: best.key, label: `Draft answer from ${best.key}` } };
+  }
+  if (rr) return { tone: 'info', title: `One of ${rr.size} near-identical requests`, text: 'Nothing answered before covers it, but one answer can go to all of them.' };
+  if (best) return { tone: 'neutral', title: 'A new question', text: `Nothing answered before covers it. The nearest is ${best.key}, ${best.label.toLowerCase()}.` };
+  return { tone: 'neutral', title: 'A new question', text: `Nothing like this has been answered before, out of ${asked.corpusSize} requests.` };
+}
+
+const VERDICT_ICON = {
+  ok: <path d="m7 12.5 3.2 3.2L17 8.8" />,
+  done: <path d="m7 12.5 3.2 3.2L17 8.8" />,
+  accent: <path d="M5 12h3m3 0h2m3 0h3" />,
+  info: <path d="M8 9h8M8 12h8M8 15h5" />,
+  neutral: <path d="M12 8v5M12 16v.01" />,
+};
+
+function Verdict({ v, clock, onDraft, drafting }) {
+  if (!v) return <div className="verdict"><div className="skeleton" style={{ width: 36, height: 36, borderRadius: 18 }} /><div className="stack grow"><div className="skeleton" style={{ width: '45%', height: 18 }} /><div className="skeleton" style={{ width: '80%' }} /></div></div>;
+  return (
+    <section className={`verdict verdict-${v.tone}`} aria-label="Summary">
+      <span className="verdict-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">{VERDICT_ICON[v.tone]}</svg>
+      </span>
+      <div className="stack grow" style={{ gap: 2 }}>
+        <h2 className="verdict-title">{v.title}</h2>
+        <p className="verdict-text">{v.text}</p>
+        {v.cta && onDraft && (
+          <div style={{ marginTop: 8 }}>
+            <button type="button" className="btn btn-primary" onClick={() => onDraft(v.cta.key)} disabled={drafting}>{v.cta.label}</button>
+          </div>
+        )}
+      </div>
+      {clock && (
+        <div className="verdict-clock">
+          <span className={`pill pill-${clock.badge.tone}`}>{clock.badge.text}</span>
+        </div>
       )}
     </section>
   );
@@ -78,16 +134,16 @@ export default function Panel() {
   };
 
   if (error && !data) return <div className="panel"><div className="banner banner-error">{error}</div></div>;
-  if (!data) return <div className="panel"><div className="skeleton" style={{ width: '60%', height: 22 }} /><div className="skeleton" /></div>;
+  if (!data) return <div className="panel"><Verdict v={null} /><div className="skeleton" style={{ height: 120 }} /></div>;
   const doc = { ...data.issue.doc, key: data.issue.key };
   const answered = !!doc.release;
   const open = data.issue.statusCategory !== 'done' && !answered;
+  const v = verdictOf({ asked, doc, clock: data.clock });
   return (
     <div className="panel">
       {error && <div className="banner banner-error">{error}</div>}
       {notice && <div className="banner banner-ok" role="status">{notice}</div>}
-      <Clock clock={data.clock}>{open && <ClockActions clock={data.clock} onRecord={record} busy={busy} />}</Clock>
-      {answered && <Answered doc={doc} onPublished={() => refresh('Published to the disclosure log.')} />}
+      <Verdict v={askedError && !answered ? { tone: 'neutral', title: 'Earlier answers are unavailable', text: askedError } : v} clock={data.clock} onDraft={open && !draftFrom ? setDraftFrom : null} drafting={!!draftFrom} />
       {draftFrom && (
         <AnswerDraft
           key={draftFrom}
@@ -99,18 +155,26 @@ export default function Panel() {
           onDone={(mode) => refresh(mode === 'note' ? 'Saved as an internal note.' : 'Sent and recorded.')}
         />
       )}
-      {askedError && <div className="banner banner-error">{askedError}</div>}
-      {asked ? (
-        <AskedBefore data={asked} onDraft={open ? setDraftFrom : null} drafting={!!draftFrom} onPublished={() => refresh('Published to the disclosure log.')} />
-      ) : (
-        !askedError && <div className="stack"><div className="skeleton" style={{ width: '30%' }} /><div className="skeleton" style={{ height: 60 }} /></div>
-      )}
-      {open && (
-        <details className="small">
-          <summary>Answered another way? Record it</summary>
-          <RecordAnswer law={doc.law} onDone={() => refresh('Answer recorded.')} />
-        </details>
-      )}
+      <div className="panel-grid">
+        <div className="stack-lg panel-main">
+          {answered && <Answered doc={doc} onPublished={() => refresh('Published to the disclosure log.')} />}
+          {asked ? (
+            <AskedBefore data={asked} onDraft={open ? setDraftFrom : null} drafting={!!draftFrom} onPublished={() => refresh('Published to the disclosure log.')} />
+          ) : (
+            !askedError && <div className="stack"><div className="skeleton" style={{ width: '30%' }} /><div className="skeleton" style={{ height: 96 }} /></div>
+          )}
+        </div>
+        <aside className="panel-side" aria-label="Legal deadline">
+          <h2 className="section-title">Legal deadline</h2>
+          <Clock clock={data.clock} pill={false}>{open && <ClockActions clock={data.clock} onRecord={record} busy={busy} />}</Clock>
+          {open && (
+            <details className="small">
+              <summary>Answered another way? Record it</summary>
+              <RecordAnswer law={doc.law} onDone={() => refresh('Answer recorded.')} />
+            </details>
+          )}
+        </aside>
+      </div>
     </div>
   );
 }

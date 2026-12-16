@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { call, errorText } from '../api.js';
 import IssueLink from './IssueLink.jsx';
 import { OUTCOME, OUTCOME_TONE, lz } from './kinds.js';
@@ -19,6 +19,7 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
   const [resolve, setResolve] = useState(true);
   const [toGroup, setToGroup] = useState(!!roundRobin?.isLead);
   const [progress, setProgress] = useState({ done: 0, total: 0 });
+  const letter = useRef(null);
 
   useEffect(() => {
     call('draftAnswer', { sourceKey }).then(
@@ -31,7 +32,18 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
     );
   }, [sourceKey]);
 
-  const hasGap = body.includes(GAP);
+  const gaps = body.split(GAP).length - 1;
+  const hasGap = gaps > 0;
+  // Select the next gap in the letter, so typing replaces it.
+  const goToGap = () => {
+    const el = letter.current;
+    const at = body.indexOf(GAP);
+    if (!el || at < 0) return;
+    el.focus();
+    el.setSelectionRange(at, at + GAP.length);
+    const lines = body.slice(0, at).split('\n').length;
+    el.scrollTop = Math.max(0, (lines - 3) * 22);
+  };
   const send = async (mode) => {
     setStep('sending');
     setError(null);
@@ -79,10 +91,15 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
       </div>
       {match?.why && <div className="small muted">{match.why}</div>}
       {error && <div className="banner banner-error small">{error}</div>}
-      {hasGap && <div className="banner banner-warn small">The earlier answer doesn't cover every year asked for. Fill in the part in square brackets before sending.</div>}
+      {hasGap && (
+        <div className="banner banner-warn small row-between">
+          <span>The earlier answer doesn't cover every year asked for. {gaps > 1 ? `Fill in the ${gaps} parts` : 'Fill in the part'} in square brackets before sending.</span>
+          <button type="button" className="btn btn-sm" onClick={goToGap}>Go to the gap</button>
+        </div>
+      )}
       <label className="field">
         <span className="small strong">Letter to {requester?.name ?? 'the requester'}</span>
-        <textarea className="input letter" rows={14} value={body} onChange={(e) => setBody(e.target.value)} disabled={step !== 'edit'} />
+        <textarea ref={letter} className="input letter" rows={14} value={body} onChange={(e) => setBody(e.target.value)} disabled={step !== 'edit'} />
       </label>
       <label className="field">
         <span className="small strong">For the record (and the disclosure log, if it's published)</span>
