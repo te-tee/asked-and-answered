@@ -21,14 +21,35 @@ export const view = {
   getContext: async () => ({ accountId: 'acc-sandbox', extension: nav.extension() }),
   refresh: async () => nav.changed(),
   submit: async () => {},
-  close: async () => {},
+  close: async (payload) => nav.closeModal(payload),
 };
 export const router = {
   navigate: async (p) => nav.go(p),
   open: async (p) => nav.go(p),
 };
-export const events = { on: async () => ({ unsubscribe() {} }), emit: async () => {} };
+// Forge's events: one app's views on the same page tell each other when something changed.
+const subs = new Map();
+export const events = {
+  on: async (name, fn) => {
+    if (!subs.has(name)) subs.set(name, new Set());
+    subs.get(name).add(fn);
+    return { unsubscribe: () => subs.get(name)?.delete(fn) };
+  },
+  emit: async (name, payload) => {
+    for (const fn of [...(subs.get(name) ?? [])]) setTimeout(() => fn(payload), 0);
+  },
+};
 export const rovo = { isEnabled: async () => false, open: async () => {} };
 export const requestJira = async () => {
   throw new Error('Not in the sandbox');
 };
+
+// Forge's Modal: the sandbox draws the same app bundle in an overlay, with the modal's context, as Jira does.
+export class Modal {
+  constructor(opts) {
+    this.opts = opts;
+  }
+  async open() {
+    nav.openModal(this.opts);
+  }
+}

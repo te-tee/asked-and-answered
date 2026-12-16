@@ -2,6 +2,18 @@
 const listeners = new Set();
 export const nav = {
   page: { kind: 'desk' },
+  modal: null,
+  openModal(opts) {
+    this.modal = opts;
+    this.changed();
+  },
+  closeModal(payload) {
+    const m = this.modal;
+    if (!m) return;
+    this.modal = null;
+    this.changed();
+    m.onClose?.(payload);
+  },
   extension() {
     const p = this.page;
     if (p.kind === 'issue') return { type: 'jira:issuePanel', issue: { key: p.key }, project: { key: p.key.split('-')[0] } };

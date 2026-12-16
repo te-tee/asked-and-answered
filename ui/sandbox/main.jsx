@@ -7,6 +7,7 @@ import '../src/styles.css';
 import './sandbox.css';
 import RovoPage from './RovoPage.jsx';
 import { formatDate } from '../src/format.js';
+import { contextStatus } from '../../src/context.js';
 
 // The sandbox dresses the app's real views in a Jira-like page, so judges see the app where it lives: the request
 // panel in the work item's main column, the records desk as a project page, the portal panel on the request form.
@@ -50,6 +51,51 @@ function Breadcrumbs({ items }) {
 }
 
 const projectCrumbs = (extra = []) => [{ label: 'Projects' }, { label: site.projectName, page: { kind: 'queue' } }, ...extra];
+
+// Jira draws the app's status lozenge (from dynamicProperties) in the context panel's header, collapsed or open.
+const LZ = { success: 'lz-ok', removed: 'lz-danger', inprogress: 'lz-info', new: 'lz-accent', moved: 'lz-warn', default: '' };
+
+function ContextBox({ issueKey }) {
+  const [open, setOpen] = useState(true);
+  const [status, setStatus] = useState(null);
+  useEffect(() => {
+    let live = true;
+    const load = () => contextStatus({ extension: { type: 'jira:issueContext', issue: { key: issueKey } } }).then((r) => live && setStatus(r.status ?? null));
+    load();
+    const off = nav.subscribe(load);
+    return () => { live = false; off(); };
+  }, [issueKey]);
+  return (
+    <section className="sb-context" aria-label="Asked & Answered">
+      <button type="button" className="sb-context-head" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <AppIcon />
+        <span className="strong grow sb-ellipsis">Asked &amp; Answered</span>
+        {status?.value && <span className={`lozenge ${LZ[status.value.type] ?? ''}`}>{status.value.label}</span>}
+        <span className="sb-chevron" aria-hidden="true">{open ? '▾' : '▸'}</span>
+      </button>
+      {open && <div className="sb-context-body"><App key={issueKey} context={{ extension: { ...nav.extension(), type: 'jira:issueContext' } }} /></div>}
+    </section>
+  );
+}
+
+function ModalHost() {
+  const [m, setM] = useState(nav.modal);
+  useEffect(() => nav.subscribe(() => setM(nav.modal)), []);
+  useEffect(() => {
+    if (!m) return undefined;
+    const esc = (e) => e.key === 'Escape' && nav.closeModal();
+    addEventListener('keydown', esc);
+    return () => removeEventListener('keydown', esc);
+  }, [m]);
+  if (!m) return null;
+  return (
+    <div className="sb-modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && nav.closeModal()}>
+      <div className={`sb-modal sb-modal-${m.size ?? 'medium'}`} role="dialog" aria-modal="true" aria-label="Asked & Answered">
+        <App context={{ extension: { ...nav.extension(), type: 'jira:issueContext', modal: m.context } }} />
+      </div>
+    </div>
+  );
+}
 
 function IssuePage({ issueKey }) {
   const issue = site.fake.db.issues.get(issueKey);
@@ -101,6 +147,7 @@ function IssuePage({ issueKey }) {
       </div>
       <aside className="sb-issue-side">
         <span className={`sb-status ${STATUS_TONE[f.status.statusCategory.key] ?? ''}`}>{f.status.name}</span>
+        <ContextBox issueKey={issueKey} />
         <div className="sb-details">
           <div className="sb-details-head">Details</div>
           <dl>
@@ -339,6 +386,7 @@ function Shell() {
         </main>
       </div>
       {touring && <Tour onClose={() => setTouring(false)} />}
+      <ModalHost />
     </div>
   );
 }

@@ -77,7 +77,7 @@ flowchart LR
   Resolver --> Conf
 ```
 
-- **Forge Custom UI** (React 18, Vite) for the issue panel, project page, admin page and two portal modules; one
+- **Forge Custom UI** (React 18, Vite) for the issue panel, the issue context panel, project page, admin page and two portal modules; one
   **resolver** function behind them.
 - **Everything is stored in the site itself.** Team settings are a Forge app property. Each request's record (clock
   events, what was released, which earlier answer it came from and why, round-robin group, publication) is the
@@ -96,6 +96,7 @@ flowchart LR
 | Module | Manifest | Code |
 |---|---|---|
 | Issue panel | `jira:issuePanel` | `ui/src/views/Panel.jsx`, `src/service.js`, `src/answer.js` |
+| Context panel and its lozenge ("Asked before", "Round-robin of 12", "Overdue") on every request, draft in a modal | `jira:issueContext` | `ui/src/views/Context.jsx`, `src/context.js` |
 | Records desk and replay | `jira:projectPage` | `ui/src/views/Desk.jsx`, `Proof.jsx`, `src/desk.js`, `src/proof.js` |
 | Settings and demo loader | `jira:adminPage` | `ui/src/views/Admin.jsx`, `src/seed/` |
 | Portal search before sending | `jiraServiceManagement:portalRequestCreatePropertyPanel` | `ui/src/views/PortalCreate.jsx`, `src/portal.js` |
