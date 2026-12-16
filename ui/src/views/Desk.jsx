@@ -5,7 +5,6 @@ import { KIND_TONE, lz } from '../components/kinds.js';
 import { formatDate, plural } from '../format.js';
 import Publish from '../components/Publish.jsx';
 import PageLink from '../components/PageLink.jsx';
-import Proof from './Proof.jsx';
 import RepeatMap from './RepeatMap.jsx';
 import Compliance from './Compliance.jsx';
 import AnswerDraft from '../components/AnswerDraft.jsx';
@@ -85,7 +84,9 @@ function DeskHero({ stats, ready, rr, hours, batch, onDraftAll, onFilter }) {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const monthYear = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 
-const TABS = ['desk', 'map', 'compliance', 'proof'];
+const TABS = ['desk', 'map', 'compliance'];
+// the replay now lives on the repeat map; an old link to it opens the map
+const tabOf = (t) => (t === 'proof' ? 'map' : TABS.includes(t) ? t : null);
 const draftable = (o) => o.best && (o.best.kind === 'same' || o.best.kind === 'partial') && (!o.roundRobin || o.roundRobin.isLead);
 
 /** One request an earlier answer covers: the request, the earlier answer, the deadline, and the draft inline. */
@@ -188,13 +189,13 @@ export default function Desk({ context }) {
     try {
       const t = window.sessionStorage?.getItem('aa-desk-tab');
       if (t) window.sessionStorage.removeItem('aa-desk-tab');
-      return TABS.includes(t) ? t : 'desk';
+      return tabOf(t) ?? 'desk';
     } catch {
       return 'desk';
     }
   });
   useEffect(() => {
-    const onTab = (e) => TABS.includes(e.detail) && setTab(e.detail);
+    const onTab = (e) => tabOf(e.detail) && setTab(tabOf(e.detail));
     window.addEventListener('aa-desk-tab', onTab);
     return () => window.removeEventListener('aa-desk-tab', onTab);
   }, []);
@@ -249,9 +250,8 @@ export default function Desk({ context }) {
         <button type="button" role="tab" className="tab" aria-selected={tab === 'desk'} onClick={() => setTab('desk')}>Open requests</button>
         <button type="button" role="tab" className="tab" aria-selected={tab === 'map'} onClick={() => setTab('map')}>Repeat map</button>
         <button type="button" role="tab" className="tab" aria-selected={tab === 'compliance'} onClick={() => setTab('compliance')}>Deadlines</button>
-        <button type="button" role="tab" className="tab" aria-selected={tab === 'proof'} onClick={() => setTab('proof')}>Replay: what it would have found</button>
       </div>
-      {tab === 'map' ? <RepeatMap projectKey={data.projectKey} /> : tab === 'compliance' ? <Compliance projectKey={data.projectKey} /> : tab === 'proof' ? <Proof projectKey={data.projectKey} /> : <>
+      {tab === 'map' ? <RepeatMap projectKey={data.projectKey} /> : tab === 'compliance' ? <Compliance projectKey={data.projectKey} /> : <>
 
       <DeskHero stats={stats} ready={ready} rr={roundRobins} hours={data.config.hoursPerRequest} batch={batch} onDraftAll={() => setBatch({ step: 'loading' })} onFilter={(f) => { setFilter(f); document.getElementById('all-title')?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); }} />
 

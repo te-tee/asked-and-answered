@@ -4,6 +4,8 @@ import { call, errorText } from '../api.js';
 import IssueLink from '../components/IssueLink.jsx';
 import PageLink from '../components/PageLink.jsx';
 import Publish from '../components/Publish.jsx';
+import ImportMap from '../components/ImportMap.jsx';
+import { REAL_DATA } from '../proofResults.js';
 import { formatDate, plural } from '../format.js';
 
 // The repeat map: a year of requests on one timeline, one row per subject people keep asking about, with a thread
@@ -70,16 +72,18 @@ function layout(m) {
   }
   for (const list of byRow.values()) {
     list.sort((a, b) => (a.received < b.received ? -1 : a.received > b.received ? 1 : 0));
+    // a long log puts hundreds of requests in one row: let them sit closer rather than run off the chart
+    const gap = Math.min(GAP, (xMax - LABEL - 4) / Math.max(1, list.length));
     const xs = [];
     let last = -Infinity;
     for (const d of list) {
-      last = Math.max(xOf(d.received), last + GAP);
+      last = Math.max(xOf(d.received), last + gap);
       xs.push(last);
     }
     // a crowd near today would run off the right edge: walk back and pull it left
     let next = Infinity;
     for (let i = xs.length - 1; i >= 0; i--) {
-      xs[i] = Math.min(xs[i], xMax, next - GAP);
+      xs[i] = Math.max(LABEL + 4, Math.min(xs[i], xMax, next - gap));
       next = xs[i];
     }
     list.forEach((d, i) => pos.set(d.key, { x: xs[i], y: yOf(d.lane) }));
@@ -114,7 +118,7 @@ function arc(a, b) {
 
 const short = (s, n = 34) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 
-function MapSvg({ m, play, onPick, picked, hover, setHover }) {
+function MapSvg({ m, play, onPick, picked, hover, setHover, external }) {
   const L = useMemo(() => layout(m), [m]);
   const until = play == null ? Infinity : L.t0 + play * L.span;
   const seen = (d) => t(d.received) <= until;
@@ -127,11 +131,15 @@ function MapSvg({ m, play, onPick, picked, hover, setHover }) {
       {m.ticks.map((d) => {
         const x = L.xOf(d);
         const mo = Number(d.slice(5, 7));
+        const n = m.ticks.length;
+        // past a year and a half, only some months get a name and a line, or they run into each other
+        const every = n > 48 ? 12 : n > 18 ? 3 : 1;
+        if ((mo - 1) % every && d !== m.ticks[0]) return null;
         return (
           <g key={d} aria-hidden="true">
             <line className="map-grid" x1={x} x2={x} y1={TOP - 6} y2={L.height - AXIS + 4} />
-            <text className="map-tick" x={x + 3} y={L.height - AXIS + 20}>{MONTHS[mo - 1]}</text>
-            {(mo === 1 || d === m.ticks[0]) && <text className="map-tick map-tick-year" x={x + 3} y={L.height - AXIS + 36}>{d.slice(0, 4)}</text>}
+            {every < 12 && <text className="map-tick" x={x + 3} y={L.height - AXIS + 20}>{MONTHS[mo - 1]}</text>}
+            {(mo === 1 || d === m.ticks[0]) && <text className={`map-tick${every < 12 ? ' map-tick-year' : ''}`} x={x + 3} y={L.height - AXIS + (every < 12 ? 36 : 20)}>{d.slice(0, 4)}</text>}
           </g>
         );
       })}
@@ -183,7 +191,7 @@ function MapSvg({ m, play, onPick, picked, hover, setHover }) {
               onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(d.key)}
               onBlur={() => setHover(null)}
-              onClick={() => router.navigate(`/browse/${d.key}`).catch(() => {})}
+              onClick={external ? undefined : () => router.navigate(`/browse/${d.key}`).catch(() => {})}
               aria-label={`${d.key}, ${formatDate(d.received, { year: true })}: ${what(d)}${d.roundRobin ? `, one of ${d.roundRobin.size} near-identical requests` : ''}`}
             />
           );
@@ -231,7 +239,10 @@ function Tip({ m, hover }) {
   );
 }
 
-function LaneDetail({ m, lane, onClose }) {
+/** A request reference: a Jira link for this project's requests, plain text for a log someone brought in. */
+const Ref = ({ id, external }) => (external ? <span className="strong">{id}</span> : <IssueLink issueKey={id} />);
+
+function LaneDetail({ m, lane, onClose, external }) {
   const dots = m.dots.filter((d) => lane.keys.includes(d.key));
   return (
     <section className="card map-detail stack" aria-label={lane.title}>
@@ -240,7 +251,7 @@ function LaneDetail({ m, lane, onClose }) {
           <h3>{lane.title}</h3>
           <span className="small muted">
             Asked {lane.asks} times since {formatDate(lane.firstReceived, { year: true })}
-            {lane.firstAnswer ? <>, first answered in <IssueLink issueKey={lane.firstAnswer} /></> : ', never answered'}
+            {lane.firstAnswer ? <>, first answered in <Ref id={lane.firstAnswer} external={external} /></> : ', never answered'}
             {lane.repeatsAnswered ? `. ${plural(lane.repeatsAnswered, 'later request')} could reuse that answer.` : '.'}
           </span>
         </div>
@@ -250,13 +261,15 @@ function LaneDetail({ m, lane, onClose }) {
         {dots.map((d) => (
           <li key={d.key}>
             <i className={`map-key ${DOT[d.kind].cls}`} aria-hidden="true" />
-            <span className="small"><IssueLink issueKey={d.key} /> <span className="subtlest">{formatDate(d.received, { year: true })}</span></span>
+            <span className="small"><Ref id={d.key} external={external} /> <span className="subtlest">{formatDate(d.received, { year: true })}</span></span>
             <span className="small muted">{what(d)}</span>
           </li>
         ))}
       </ol>
       {lane.published ? (
         <span className="small">On the disclosure log: <PageLink url={lane.published.url}>{lane.published.title ?? 'published answer'}</PageLink></span>
+      ) : lane.shouldPublish && external ? (
+        <span className="small">Asked {lane.asks} times and not on the disclosure log.</span>
       ) : lane.shouldPublish ? (
         <div className="banner banner-warn stack-xs">
           <span className="small">Asked {lane.asks} times and not on the disclosure log. Publishing it lets the next requester be pointed there.</span>
@@ -267,7 +280,7 @@ function LaneDetail({ m, lane, onClose }) {
   );
 }
 
-export function MapView({ m, autoplay = true }) {
+export function MapView({ m, autoplay = true, external = false }) {
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const [play, setPlay] = useState(autoplay && !reduced ? 0 : null);
   const [hover, setHover] = useState(null);
@@ -323,21 +336,21 @@ export function MapView({ m, autoplay = true }) {
           </div>
           <div className="row" style={{ gap: 8 }}>
             <button type="button" className="btn btn-sm map-play" onClick={() => { setPlay(0); start(); }} disabled={running}>
-              {running ? 'Replaying…' : 'Replay the year'}
+              {running ? 'Replaying…' : t(m.to) - t(m.from) > 400 * DAY ? 'Replay it' : 'Replay the year'}
             </button>
           </div>
         </div>
         <div className="map-canvas">
-          <MapSvg m={m} play={play} onPick={setPicked} picked={picked} hover={hover} setHover={setHover} />
+          <MapSvg m={m} play={play} onPick={setPicked} picked={picked} hover={hover} setHover={setHover} external={external} />
           {hover && <Tip m={m} hover={hover} />}
         </div>
         <figcaption className="small subtlest">
-          Each row is a subject asked more than once; select one to see its requests. Each line runs from a request back to
-          the earlier answer it could have reused, using only answers given before it arrived.
+          Each row is a subject asked more than once. Each line runs back to the earlier answer a request could have
+          reused, counting only answers given before it arrived.
         </figcaption>
       </figure>
 
-      {picked != null && m.lanes[picked] && <LaneDetail m={m} lane={m.lanes[picked]} onClose={() => setPicked(null)} />}
+      {picked != null && m.lanes[picked] && <LaneDetail m={m} lane={m.lanes[picked]} onClose={() => setPicked(null)} external={external} />}
 
       <details className="small">
         <summary>Show as a table</summary>
@@ -349,7 +362,7 @@ export function MapView({ m, autoplay = true }) {
                 <tr key={l.id}>
                   <td>{l.title}</td>
                   <td className="num">{l.asks}{l.requests > l.asks ? ` (${l.requests})` : ''}</td>
-                  <td>{l.firstAnswer ? <IssueLink issueKey={l.firstAnswer} /> : '–'}</td>
+                  <td>{l.firstAnswer ? <Ref id={l.firstAnswer} external={external} /> : '–'}</td>
                   <td className="num">{l.repeatsAnswered}</td>
                   <td>{l.published ? 'Published' : l.shouldPublish ? 'Not published' : '–'}</td>
                 </tr>
@@ -375,6 +388,16 @@ export default function RepeatMap({ projectKey }) {
   }, [projectKey]);
   if (error) return <div className="banner banner-error">{error}</div>;
   if (!m) return <div className="skeleton" style={{ height: 420, borderRadius: 8 }} aria-busy="true" />;
-  if (!m.dots.length) return <div className="card card-sunken small">No requests yet. The map fills in as requests arrive.</div>;
-  return <MapView m={m} />;
+  return (
+    <div className="stack-lg">
+      {m.dots.length ? <MapView m={m} /> : <div className="card card-sunken small">No requests yet. The map fills in as requests arrive.</div>}
+      <ImportMap sample={m.demo} hoursPerRequest={m.headline?.hoursPerRequest} />
+      {REAL_DATA && (
+        <p className="cite">
+          On real data ({REAL_DATA.source}, {REAL_DATA.period}): {REAL_DATA.estimate} of requests had already been answered
+          once, by hand-check ({REAL_DATA.interval}). {REAL_DATA.note}
+        </p>
+      )}
+    </div>
+  );
 }

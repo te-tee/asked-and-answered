@@ -273,7 +273,7 @@ function tourSteps() {
     { title: 'Rule of three', text: 'Pothole compensation has been asked three times with nothing published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
     { title: 'Before they ask', text: 'Type "parking fines 2025": the published answer shows up before a request is sent, and "This answers my question" saves one. Try "parking fines 2027" too.', page: { kind: 'portal' } },
     { title: 'Ask Rovo', text: "Ask the Records Officer whether the team is on track, then \"Draft everything that's ready\": it drafts each request an earlier answer covers, checks each draft for personal details and saves them as internal notes when you say yes.", page: { kind: 'rovo' } },
-    { title: 'The replay', text: 'Open "Replay": every past request replayed with only the answers known the day it arrived. At the end, try it on a CSV of your own log: it never leaves the page.', page: { kind: 'desk' } },
+    { title: 'Your own log', text: 'Under the repeat map, press "Use a sample log", or choose a CSV export of your own FOI log: you get its repeat map in seconds, and the file never leaves the page.', page: { kind: 'desk' }, tab: 'map' },
   ];
 }
 
