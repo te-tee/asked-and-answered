@@ -542,3 +542,4 @@ details[open] > summary { margin-bottom: 8px; }
 .verdict-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
 .verdict-pill { flex: none; background: var(--surface); }
 .verdict .stack.grow { min-width: 0; }
+.portal-popular { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: -4px; }

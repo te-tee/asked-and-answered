@@ -11,6 +11,7 @@ export default function PortalCreate() {
   const [res, setRes] = useState(null);
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(null);
+  const [popular, setPopular] = useState([]);
   const seen = useRef(new Set());
   const opened = useRef(new Set());
 
@@ -21,6 +22,7 @@ export default function PortalCreate() {
       .catch(() => {});
   useEffect(() => {
     save();
+    call('portalSuggest', { query: '' }).then((r) => setPopular(r.popular ?? []), () => {});
   }, []);
 
   useEffect(() => {
@@ -58,6 +60,7 @@ export default function PortalCreate() {
     call('portalTrack', { event: 'helped', pageIds: [s.pageId] }).catch(() => {});
   };
 
+  const typed = q.trim().length >= 4;
   if (res && !res.enabled) return null;
   if (done) {
     return (
@@ -73,14 +76,19 @@ export default function PortalCreate() {
       </div>
     );
   }
-  const typed = q.trim().length >= 4;
   return (
     <div className="portal stack">
       <label className="field">
         <span className="strong">Search our published answers first</span>
         <input className="input input-lg" value={q} onChange={(e) => setQ(e.target.value)} placeholder="For example: consultancy contracts 2025" aria-describedby="pc-help" />
-        <span id="pc-help" className="small muted">We check our published answers as you type. If yours is there, you can read it now instead of waiting up to 20 working days.</span>
+        <span id="pc-help" className="small muted">If it's been answered, you can read it now instead of waiting up to 20 working days.</span>
       </label>
+      {!typed && popular.length > 0 && (
+        <div className="portal-popular small">
+          <span className="subtle">Asked most:</span>
+          {popular.map((p) => <button key={p} type="button" className="chip" onClick={() => setQ(p)}>{p}</button>)}
+        </div>
+      )}
       {loading && <div className="stack"><div className="skeleton" style={{ height: 72 }} /><div className="skeleton" style={{ height: 72 }} /></div>}
       {!loading && res?.suggestions?.length > 0 && (
         <section className="stack" aria-live="polite">

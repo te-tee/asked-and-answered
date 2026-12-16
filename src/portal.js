@@ -22,11 +22,12 @@ export async function portalSuggest({ query, typeId }) {
   const config = await getConfig();
   if (!config.projectKey || !config.requestTypeId || String(typeId) !== String(config.requestTypeId)) return { enabled: false, suggestions: [] };
   const q = String(query ?? '').trim().slice(0, 500);
-  if (q.length < 4) return { enabled: true, suggestions: [] };
+  if (q.length && q.length < 4) return { enabled: true, suggestions: [] };
   // Word weights come from everything the project has been asked (so common words count for little); only published
   // answers can be suggested, and only their published details leave this function.
   const records = await loadRecords(config.projectKey, config, { client: jiraApp });
   const index = buildIndex(records);
+  if (!q) return { enabled: true, suggestions: [], popular: popular(index) };
   const matches = findMatches(index, prepare({ key: '__portal', title: q, text: '' }), {
     filter: (d) => !!d.published?.url,
     limit: 5,
@@ -47,6 +48,20 @@ export async function portalSuggest({ query, typeId }) {
       missing: m.period === 'other' ? m.yearsAsked : m.period === 'partial' ? m.yearsMissing : [],
     })),
   };
+}
+
+/**
+ * Before anything is typed: the published answers people ask for most, as examples to search for. Only the titles of
+ * published answers leave this function.
+ */
+export function popular(index, n = 3) {
+  return index.items
+    .filter((d) => d.published?.url)
+    .map((d) => ({ title: d.title, asks: 1 + findMatches(index, d, { limit: 40 }).filter((m) => m.kind === 'same' || m.kind === 'partial').length }))
+    .filter((p) => p.asks > 1)
+    .sort((a, b) => b.asks - a.asks || a.title.localeCompare(b.title))
+    .slice(0, n)
+    .map((p) => clip(p.title, 48));
 }
 
 async function readStats() {
