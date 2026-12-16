@@ -1,7 +1,7 @@
 import { getConfig } from './store.js';
 import { loadCorpus, assertProjectKey } from './corpus.js';
 import { assertIssueKey, loadIssue, publicConfig } from './service.js';
-import { findMatches, whySentence } from './engine/matcher.js';
+import { findMatches, whySentence, prepare } from './engine/matcher.js';
 import { formatYears } from './engine/text.js';
 import { askedCount, publishCandidates } from './engine/groups.js';
 import { computeClock } from './engine/clock.js';
@@ -135,3 +135,14 @@ export async function desk(projectKey) {
   };
 }
 
+
+/** "Has anyone asked about …?": answered requests in the project that look like some words. Read as the user. */
+export async function searchAnswers(projectKey, query) {
+  const config = await getConfig();
+  const key = assertProjectKey(projectKey ?? config.projectKey);
+  const q = String(query ?? '').trim().slice(0, 500);
+  if (q.length < 3) throw Object.assign(new Error('Say a few words about the information, for example "consultant contracts 2025".'), { user: true });
+  const corpus = await loadCorpus(key, config);
+  const matches = findMatches(corpus.index, prepare({ key: '__search', title: q, text: '' }), { filter: answered, limit: 8 });
+  return { projectKey: key, query: q, corpusSize: corpus.records.length, matches: matches.map((m) => ({ ...m, why: whySentence(m) })) };
+}
