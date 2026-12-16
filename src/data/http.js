@@ -1,0 +1,63 @@
+import { asUser, asApp, route, assumeTrustedRoute } from '@forge/api';
+
+// Thin wrappers that throw readable errors. Product reads run asUser() by default so Jira/Confluence
+// permissions apply to whoever is looking. Contexts without a user (portal, triggers) switch to asApp.
+
+const path = (r) => r?.value ?? String(r); // Route objects stringify as [object Object]
+
+async function handle(res, what) {
+  if (res.status === 204) return null;
+  const text = await res.text();
+  if (!res.ok) {
+    const err = new Error(`${what} failed (${res.status}): ${text.slice(0, 300)}`);
+    err.status = res.status;
+    throw err;
+  }
+  return text ? JSON.parse(text) : null;
+}
+
+const json = (body) => ({
+  headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+});
+
+// Default is asUser. Contexts without a user (portal panel, triggers) switch to asApp for the invocation.
+// Forge runs one invocation per runtime at a time, so a module-level flag is safe.
+let mode = 'user';
+export const runAsApp = () => (mode = 'app');
+export const runAsUser = () => (mode = 'user');
+// Tests swap in a fake Jira/Confluence (test/fakeAtlassian.js); production uses @forge/api.
+let forge = { asUser, asApp };
+export const __setForgeForTests = (impl) => (forge = impl ?? { asUser, asApp });
+const who = () => (mode === 'app' ? forge.asApp() : forge.asUser());
+
+export const jira = {
+  get: async (r) => handle(await who().requestJira(r, { headers: { Accept: 'application/json' } }), `GET ${path(r)}`),
+  post: async (r, body) => handle(await who().requestJira(r, { method: 'POST', ...json(body) }), `POST ${path(r)}`),
+  put: async (r, body) => handle(await who().requestJira(r, { method: 'PUT', ...json(body) }), `PUT ${path(r)}`),
+  del: async (r) => handle(await who().requestJira(r, { method: 'DELETE' }), `DELETE ${path(r)}`),
+};
+
+// Always asApp: writes to Asked & Answered's own Jira properties (request record, settings). Callers check access first.
+export const jiraApp = {
+  get: async (r) => handle(await forge.asApp().requestJira(r, { headers: { Accept: 'application/json' } }), `GET ${path(r)}`),
+  post: async (r, body) => handle(await forge.asApp().requestJira(r, { method: 'POST', ...json(body) }), `POST ${path(r)}`),
+  put: async (r, body) => handle(await forge.asApp().requestJira(r, { method: 'PUT', ...json(body) }), `PUT ${path(r)}`),
+  del: async (r) => handle(await forge.asApp().requestJira(r, { method: 'DELETE' }), `DELETE ${path(r)}`),
+};
+
+// Forge throws some errors (e.g. NEEDS_AUTHENTICATION_ERR) before any HTTP response; name the call so logs say which.
+const tag = (what) => (e) => {
+  e.message = `${what}: ${e.message}`;
+  throw e;
+};
+const send = (r, opts) => who().requestConfluence(r, opts).catch(tag(`${opts?.method ?? 'GET'} ${path(r)}`));
+
+export const confluence = {
+  get: async (r) => handle(await send(r, { headers: { Accept: 'application/json' } }), `GET ${path(r)}`),
+  post: async (r, body) => handle(await send(r, { method: 'POST', ...json(body) }), `POST ${path(r)}`),
+  put: async (r, body) => handle(await send(r, { method: 'PUT', ...json(body) }), `PUT ${path(r)}`),
+  del: async (r) => handle(await send(r, { method: 'DELETE' }), `DELETE ${path(r)}`),
+};
+
+export { route, assumeTrustedRoute };
