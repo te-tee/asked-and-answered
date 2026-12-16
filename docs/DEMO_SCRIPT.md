@@ -49,7 +49,7 @@ On screen: the portal in the private window, Information request form. Type "pot
 published answers first**: nothing is published. Fill the form's own fields: summary "Pothole compensation paid in
 2025", description "How many pothole compensation claims did the council pay in 2025, and how much was paid out in
 total?". Send it. Switch to the desk tab and reload: the count goes up and the new request is in **Ready to answer**,
-marked **New today**. Open it: **Asked and answered before**, AI check "3 of 3 covered", and the note "Asked 4 times
+marked **New today**. Open it: **Answered before**, AI check "3 of 3 covered", and the note "Asked 4 times
 and nothing published". Press **Publish … to the disclosure log**, check the preview and publish. Back in the private
 window, type "pothole compensation 2025" again: the published answer now shows.
 

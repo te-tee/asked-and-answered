@@ -12,8 +12,8 @@ export function contextLozenge({ clock, asked, answered }) {
   if (answered) return { label: 'Answered', type: 'success' };
   if (clock?.state === 'overdue') return { label: 'Overdue', type: 'removed' };
   const best = asked?.matches?.[0];
-  if (best?.release && best.kind === 'same') return { label: best.published?.url ? 'Already published' : 'Asked before', type: 'success' };
-  if (best?.release && best.kind === 'partial') return { label: 'Partly asked before', type: 'new' };
+  if (best?.release && best.kind === 'same') return { label: best.published?.url ? 'Already published' : 'Answered before', type: 'success' };
+  if (best?.release && best.kind === 'partial') return { label: 'Partly answered', type: 'new' };
   if (asked?.roundRobin) return { label: `Round-robin of ${asked.roundRobin.size}`, type: 'inprogress' };
   if (clock?.state === 'paused') return { label: 'Clock stopped', type: 'default' };
   if (clock?.state === 'due-today') return { label: 'Due today', type: 'removed' };

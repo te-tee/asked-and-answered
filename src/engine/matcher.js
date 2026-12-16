@@ -12,7 +12,7 @@ export const THRESHOLDS = {
 };
 
 export const KIND_LABEL = {
-  same: 'Asked and answered',
+  same: 'Answered before',
   partial: 'Partly answered',
   period: 'Same question, other years',
   related: 'Related',

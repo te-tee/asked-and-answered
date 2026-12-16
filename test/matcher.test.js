@@ -16,7 +16,7 @@ test('the demo request finds the spring answer as the same question', () => {
   const [m] = top('O01');
   assert.equal(m.key, 'P05');
   assert.equal(m.kind, 'same');
-  assert.equal(m.label, 'Asked and answered');
+  assert.equal(m.label, 'Answered before');
   assert.equal(m.period, 'same');
   assert.deepEqual(m.yearsAsked, ['2025']);
   assert.ok(m.sharedConcepts.includes('consultant') && m.sharedConcepts.includes('contract'));

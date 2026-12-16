@@ -294,7 +294,7 @@ function tourSteps() {
   return [
     { title: 'The records desk', text: '17 of 22 open requests were answered before. Press "Draft all 6": each draft reuses its earlier answer and is checked for personal details.', page: { kind: 'desk' } },
     { title: 'The repeat map', text: 'Each arc is a request that was already answered the day it arrived. Press "Replay it", then a lane to see its chain.', page: { kind: 'desk' }, tab: 'map' },
-    { title: 'Asked before', text: `${h.consultants} was answered in March. Press "Draft answer", then send it: a privacy check catches the staff name and phone number.`, page: { kind: 'issue', key: h.consultants } },
+    { title: 'Answered before', text: `${h.consultants} was answered in March. Press "Draft answer", then send it: a privacy check catches the staff name and phone number.`, page: { kind: 'issue', key: h.consultants } },
     { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year once and all twelve get the answer.`, page: { kind: 'issue', key: h.cyber } },
     { title: 'Deadlines', text: "The on-time rate in the ICO's bands. Two requests this week decide whether the council stays Adequate.", page: { kind: 'desk' }, tab: 'compliance' },
     { title: 'Publish next', text: 'Pothole compensation was asked three times and never published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
