@@ -61,7 +61,7 @@ export async function getRequest(issueKey) {
 }
 
 export function publicConfig(c) {
-  return { law: c.law, timeZone: c.timeZone, orgName: c.orgName, ruleOfThree: c.ruleOfThree, projectKey: c.projectKey, spaceKey: c.spaceKey };
+  return { law: c.law, timeZone: c.timeZone, orgName: c.orgName, ruleOfThree: c.ruleOfThree, hoursPerRequest: c.hoursPerRequest, projectKey: c.projectKey, spaceKey: c.spaceKey };
 }
 
 /** Record a clock event (clarification, fees, extension) and re-time the request. */
