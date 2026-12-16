@@ -310,3 +310,9 @@ details[open] > summary { margin-bottom: 8px; }
 .is-done .portal-step-dot { background: var(--ok-bold); border-color: var(--ok-bold); color: var(--ds-text-inverse, #fff); }
 .is-now .portal-step-dot { border-color: var(--brand); box-shadow: 0 0 0 4px var(--selected-bg); }
 .is-now.is-warn .portal-step-dot { border-color: var(--warn-bold); box-shadow: 0 0 0 4px var(--warn-bg); }
+
+/* Try it on your own log */
+.import-drop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 18px; border: 1px dashed var(--border-bold); border-radius: 8px; background: var(--sunken); }
+.import-drop .small { flex-basis: 100%; }
+.import-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 12px; }
+.replay-ref { font-variant-numeric: tabular-nums; color: var(--subtle); font-weight: 600; }

@@ -98,6 +98,7 @@ flowchart LR
 | Issue panel | `jira:issuePanel` | `ui/src/views/Panel.jsx`, `src/service.js`, `src/answer.js` |
 | Context panel and its lozenge ("Asked before", "Round-robin of 12", "Overdue") on every request, draft in a modal | `jira:issueContext` | `ui/src/views/Context.jsx`, `src/context.js` |
 | Records desk and replay | `jira:projectPage` | `ui/src/views/Desk.jsx`, `Proof.jsx`, `src/desk.js`, `src/proof.js` |
+| Replay on your own log (CSV read in the browser, nothing uploaded) | `jira:projectPage` | `ui/src/components/ImportReplay.jsx`, `src/engine/csv.js` |
 | Settings and demo loader | `jira:adminPage` | `ui/src/views/Admin.jsx`, `src/seed/` |
 | Portal search before sending | `jiraServiceManagement:portalRequestCreatePropertyPanel` | `ui/src/views/PortalCreate.jsx`, `src/portal.js` |
 | Portal "when to expect a reply" | `jiraServiceManagement:portalRequestDetail` | `ui/src/views/PortalDetail.jsx` |
