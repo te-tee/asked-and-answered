@@ -1,6 +1,6 @@
 # Demo video script
 
-About 3 minutes 40 seconds. Devpost allows up to 5 minutes; staying under 4 keeps it tight. Upload it to YouTube as
+About 3 minutes 50 seconds. Devpost allows up to 5 minutes; staying under 4 keeps it tight. Upload it to YouTube as
 public and put the link in the submission.
 
 ## Before you record
@@ -35,21 +35,24 @@ annual 2025.
 
 ### 2. The desk (0:20–0:45)
 
-On screen: Records desk. Point at the "due in 7 days" and "asked and answered before" counts, then the deadline column.
+On screen: Records desk. Point at the four counts, then the **Ready to answer from an earlier answer** list: each row
+shows the request, the earlier answer that covers it and the legal deadline, with **Draft answer** on the right.
 
 > Wrenmouth City Council is fictional, but its requests look real. Every open request has its legal deadline, worked
-> out in working days with UK bank holidays, and every line of that date cites the rule it applied. And the desk
-> already knows which of these were asked before.
+> out in working days with UK bank holidays. And the desk opens on what matters: six requests that repeat ones
+> already answered, soonest deadline first, each with its draft one press away.
 
 ### 3. Asked and answered (0:45–1:20)
 
-On screen: "All consultant contracts signed in 2025". The panel's top match, its highlighted words, "Asked and
-answered". Press **Draft answer from this**. Scroll the letter. Press **Send now**.
+On screen: "All consultant contracts signed in 2025". Point at the **Asked before** label in the right-hand
+Asked & Answered panel first, then the green "Asked and answered before" summary and the top match with its highlighted
+words. Press **Draft answer from FOI-…** (the key the loader shows). Scroll the letter. Press **Send to requester**,
+then **Send now**. The label on the right turns to **Answered**.
 
 > This journalist wants every consultant contract signed in 2025. A colleague answered the same request in the spring.
-> Asked & Answered shows the earlier answer, what was released and exactly which words matched. One press drafts the
-> reply in the law's own terms, with the requester's review rights, and sends it as a portal reply. It suggests; the
-> officer decides.
+> The label on every request says so before anyone opens anything. Asked & Answered shows the earlier answer, what was
+> released and exactly which words matched. One press drafts the reply in the law's own terms, with the requester's
+> review rights, and sends it as a portal reply. It suggests; the officer decides.
 
 ### 4. Twelve requests, one answer (1:20–1:55)
 
@@ -70,13 +73,15 @@ log**, show the preview, publish. Switch to the Confluence tab and refresh to sh
 
 ### 6. Before they ask (2:20–2:45)
 
-On screen: portal in the private window. Information request form. Type "parking fines 2025". The published answer
-appears; open it.
+On screen: portal in the private window. Information request form. Type "parking fines 2025" in **Search our
+published answers first**. The published answers appear; press **This answers my question**. Then press **I still want
+to send a request**, clear the box and type "parking fines 2027" to show the warning.
 
 > And on the portal, before a resident sends a request, they see what's already published. "Parking fines" finds the
-> answer about PCNs, because the matcher knows they're the same thing.
+> answer about PCNs, because the matcher knows they're the same thing. If it answers them, they don't send a request at
+> all, and the desk counts it. Ask about a year that isn't published yet, and it says so plainly.
 
-### 7. Rovo and the replay (2:45–3:25)
+### 7. Rovo and the replay (2:45–3:35)
 
 On screen: Rovo chat, Records Officer. Ask "What's due this week, and what's been asked before?" Let it answer. Then
 the Records desk's **Replay** tab.
@@ -84,7 +89,11 @@ the Records desk's **Replay** tab.
 > The Records Officer is a Rovo agent. It reads the desk in one call: what's due, what was asked before, what to publish
 > next. It drafts, but it never sends or publishes, and it never sees who asked. The same tools are an MCP server.
 >
-> The replay runs every request on the day it arrived, with only the answers known that day.
+> The replay runs every request on the day it arrived, with only the answers known that day. And any council can try
+> it on its own log: export it as a CSV, and it runs right here in the page. Nothing is uploaded.
+
+On screen for that line: the replay's headline and monthly chart, then scroll to **Try it on your own log** and press
+**Choose a CSV file** (or, on a demo site, **Use the sample log** and **Replay 82 requests**).
 
 Then one of these, whichever is true when you record:
 
@@ -93,7 +102,7 @@ Then one of these, whichever is true when you record:
 - If not: "We pre-registered a test on a real council's published request log before running it; the method is in the
   repo."
 
-### 8. Close (3:25–3:40)
+### 8. Close (3:35–3:50)
 
 On screen: the desk, then the README's architecture diagram.
 

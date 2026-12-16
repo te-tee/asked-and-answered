@@ -5,8 +5,8 @@ it's yours to do. Steps 1 to 3 take a few minutes; leave the most time for the v
 
 ## 1. Merge the pull requests
 
-Merge #1 to #8 in order, each with **Create a merge commit**. Each pull request contains the ones before it, so a
-squash merge would make the next one conflict. If you'd rather keep it short, merging #8 alone brings in everything
+Merge #1 to #15 in order, each with **Create a merge commit**. Each pull request contains the ones before it, so a
+squash merge would make the next one conflict. If you'd rather keep it short, merging #15 alone brings in everything
 and you can close the others.
 
 ## 2. Turn on the sandbox site
@@ -50,8 +50,10 @@ If it passes, the video and the write-up can say "Runs on Atlassian". If it does
 
 ## 6. Try it on the site
 
-Jira settings > Apps > Asked & Answered > **Load the demo**, then walk "Test it as a judge" in the README. Tell me
-anything that looks wrong and I'll fix it.
+Jira settings > Apps > Asked & Answered > **Load the demo**, then walk "Test it as a judge" in the README. Check
+these first, because they're the parts that only a real site can show: the *Asked before* label in a request's
+right-hand panel, the large draft dialog, the portal search on the request form, and the Records Officer in Rovo.
+Tell me anything that looks wrong, with a screenshot if you can, and I'll fix it.
 
 ## 7. Share the installation link
 

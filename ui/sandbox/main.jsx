@@ -266,12 +266,12 @@ function tourSteps() {
   const h = site.hero;
   return [
     { title: 'The records desk', text: 'Six open requests repeat ones already answered. Each has its draft one click away, soonest deadline first.', page: { kind: 'desk' } },
-    { title: 'Asked before', text: `${h.consultants} was answered in March as another request. Press "Draft answer", check the letter and send it.`, page: { kind: 'issue', key: h.consultants } },
+    { title: 'Asked before', text: `${h.consultants} was answered in March as another request. The panel says so, and so does the badge in the right column, on every request. Press "Draft answer", check the letter and send it.`, page: { kind: 'issue', key: h.consultants } },
     { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year, send it, and the other eleven get the same answer.`, page: { kind: 'issue', key: h.cyber } },
     { title: 'Rule of three', text: 'Pothole compensation has been asked three times with nothing published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
-    { title: 'Before they ask', text: 'Type "parking fines 2025": the published answer shows up before a request is sent. Try "parking fines 2027" too.', page: { kind: 'portal' } },
+    { title: 'Before they ask', text: 'Type "parking fines 2025": the published answer shows up before a request is sent, and "This answers my question" saves one. Try "parking fines 2027" too.', page: { kind: 'portal' } },
     { title: 'Ask Rovo', text: "Ask the Records Officer what's due this week and what's been asked before.", page: { kind: 'rovo' } },
-    { title: 'The replay', text: 'Open "Replay": every past request replayed with only the answers known the day it arrived.', page: { kind: 'desk' } },
+    { title: 'The replay', text: 'Open "Replay": every past request replayed with only the answers known the day it arrived. At the end, try it on a CSV of your own log: it never leaves the page.', page: { kind: 'desk' } },
   ];
 }
 
