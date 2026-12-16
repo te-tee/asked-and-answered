@@ -23,7 +23,7 @@ const VERDICT = {
  * The AI's second opinion on one match: what the new request asks for, ticked where the earlier answer covers it.
  * Shows nothing when Forge LLMs isn't available, so the panel looks the same without it.
  */
-export default function AiCheck({ sourceKey, kind }) {
+export default function AiCheck({ sourceKey, kind, compact = false }) {
   const [state, setState] = useState({ loading: true });
   useEffect(() => {
     let live = true;
@@ -47,6 +47,32 @@ export default function AiCheck({ sourceKey, kind }) {
     );
   const disagrees = kind === 'same' && state.verdict === 'different';
   const covered = state.asks.filter((a) => a.covered).length;
+  if (compact) {
+    // in the summary at the top: the verdict and a tick for each thing asked; the reasoning only when it isn't a yes
+    return (
+      <div className={`ai-check ai-compact ai-${state.verdict}${disagrees ? ' ai-disagree' : ''}`} aria-live="polite">
+        <div className="ai-head" title={byLine(state.model)}>
+          <Spark />
+          <span className="ai-label">AI check</span>
+          <span className="ai-verdict">{disagrees ? 'Disagrees: a different question' : VERDICT[state.verdict]}</span>
+          {state.asks.length > 1 && <span className="small subtlest">{covered} of {state.asks.length} covered</span>}
+        </div>
+        {state.asks.length > 0 && (
+          <ul className="ai-chips" aria-label="What this request asks for">
+            {state.asks.map((a) => (
+              <li key={a.text} className={a.covered ? 'ai-yes' : 'ai-no'}>
+                <span className="ai-tick" aria-hidden="true">{a.covered ? '✓' : '–'}</span>
+                <span>{a.text}</span>
+                <span className="sr-only">{a.covered ? ', covered by the earlier answer' : ', not covered'}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {state.verdict !== 'same' && <p className="ai-reason small">{state.reason}</p>}
+        <div className="ai-foot">{byLine(state.model)}</div>
+      </div>
+    );
+  }
   return (
     <div className={`ai-check ai-${state.verdict}${disagrees ? ' ai-disagree' : ''}`} aria-live="polite">
       <div className="ai-head">

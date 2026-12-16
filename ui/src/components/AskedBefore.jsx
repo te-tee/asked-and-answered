@@ -5,11 +5,10 @@ import { KIND_TONE, OUTCOME, OUTCOME_TONE, lz } from './kinds.js';
 import { formatDate, plural } from '../format.js';
 import Publish from './Publish.jsx';
 import PageLink from './PageLink.jsx';
-import AiCheck from './AiCheck.jsx';
 
 const strength = (s) => (s >= 0.75 ? 'Strong match' : s >= 0.5 ? 'Good match' : 'Some words in common');
 
-function Match({ m, first, onDraft, drafting, ai }) {
+function Match({ m, first, onDraft, drafting, lead }) {
   const r = m.release;
   // Related matches stay on one line: worth a glance, not a read.
   if (m.kind === 'related') {
@@ -25,6 +24,7 @@ function Match({ m, first, onDraft, drafting, ai }) {
       </li>
     );
   }
+  const more = !!(r?.exemptions?.length || r?.documents?.length || m.answeredWith?.length || m.why);
   return (
     <li className={`card match${first && m.kind === 'same' ? ' card-best' : ''}`}>
       <div className="row-between">
@@ -35,30 +35,14 @@ function Match({ m, first, onDraft, drafting, ai }) {
         <IssueLink issueKey={m.key} /> <Marks segs={m.titleMarks} text={m.title} />
       </div>
       <div className="small muted">
-        Received {formatDate(m.received)}
-        {r?.answeredAt ? `, answered ${formatDate(r.answeredAt)}` : ''}
+        {r?.answeredAt ? `Answered ${formatDate(r.answeredAt, { year: true })}` : `Received ${formatDate(m.received, { year: true })}`}
         {m.requester?.org ? ` · ${m.requester.org}` : ''}
       </div>
-      {m.periodNote && <div className="small strong">{m.periodNote}</div>}
-      {ai && r && (m.kind === 'same' || m.kind === 'partial') && <AiCheck sourceKey={m.key} kind={m.kind} />}
-      {!!m.answeredWith?.length && (
-        <div className="small muted">
-          Sent to {m.answeredWith.length} more request{m.answeredWith.length > 1 ? 's' : ''} in the same round-robin:{' '}
-          {m.answeredWith.map((k, i) => <React.Fragment key={k}>{i ? ', ' : ''}<IssueLink issueKey={k} /></React.Fragment>)}
-        </div>
-      )}
+      {m.periodNote && !lead && <div className="small strong">{m.periodNote}</div>}
       {r && (
-        <div className="stack small">
-          <div className="row">
-            <span className={lz(OUTCOME_TONE[r.outcome])}>{OUTCOME[r.outcome]}</span>
-            {r.exemptions?.map((x) => <span key={x} className="lozenge">{x}</span>)}
-          </div>
-          {r.summary && <div>{r.summary}</div>}
-          {!!r.documents?.length && (
-            <ul className="docs">
-              {r.documents.map((d) => <li key={d.title}>{d.url ? <a href={d.url} target="_blank" rel="noreferrer">{d.title}</a> : d.title}</li>)}
-            </ul>
-          )}
+        <div className="small match-answer">
+          <span className={lz(OUTCOME_TONE[r.outcome])}>{OUTCOME[r.outcome]}</span>
+          {r.summary && <span>{r.summary}</span>}
         </div>
       )}
       {m.published?.url && (
@@ -66,26 +50,42 @@ function Match({ m, first, onDraft, drafting, ai }) {
           On the disclosure log: <PageLink url={m.published.url}>{m.published.title ?? 'published answer'}</PageLink>
         </div>
       )}
-      {onDraft && r && (m.kind === 'same' || m.kind === 'partial') && (
+      {onDraft && !lead && r && (m.kind === 'same' || m.kind === 'partial') && (
         <div>
           <button type="button" className="btn btn-sm" onClick={() => onDraft(m.key)} disabled={drafting}>
             {m.published?.url ? 'Draft a reply pointing to it' : 'Draft answer from this'}
           </button>
         </div>
       )}
-      <details className="small">
-        <summary>Why this matched</summary>
-        <p className="muted">{m.why}</p>
-        {m.period === 'partial' && <p className="muted">You may only need to answer the new years and point to the earlier answer for the rest.</p>}
-        {m.period === 'other' && <p className="muted">Same subject for a different period: the earlier answer shows how it was handled, not this period's figures.</p>}
-        <div className="row">{m.wordsInRequest.map((w) => <mark key={w}>{w}</mark>)}</div>
-      </details>
+      {more && (
+        <details className="small">
+          <summary>Why it matched{r?.documents?.length ? ', and what was sent' : ''}</summary>
+          <div className="stack-xs" style={{ marginTop: 6 }}>
+            {m.why && <p className="muted">{m.why}</p>}
+            {m.period === 'partial' && <p className="muted">You may only need to answer the new years and point to the earlier answer for the rest.</p>}
+            {m.period === 'other' && <p className="muted">Same subject for a different period: the earlier answer shows how it was handled, not this period's figures.</p>}
+            {!!m.wordsInRequest?.length && <div className="row">{m.wordsInRequest.map((w) => <mark key={w}>{w}</mark>)}</div>}
+            {!!r?.exemptions?.length && <div className="row">{r.exemptions.map((x) => <span key={x} className="lozenge">{x}</span>)}</div>}
+            {!!r?.documents?.length && (
+              <ul className="docs">
+                {r.documents.map((d) => <li key={d.title}>{d.url ? <a href={d.url} target="_blank" rel="noreferrer">{d.title}</a> : d.title}</li>)}
+              </ul>
+            )}
+            {!!m.answeredWith?.length && (
+              <div className="muted">
+                Also sent to{' '}
+                {m.answeredWith.map((k, i) => <React.Fragment key={k}>{i ? ', ' : ''}<IssueLink issueKey={k} /></React.Fragment>)}
+              </div>
+            )}
+          </div>
+        </details>
+      )}
     </li>
   );
 }
 
 /** "Asked before" on one request: earlier answers, the round-robin it's part of, and how often it's been asked. */
-export default function AskedBefore({ data, onDraft, drafting, onPublished }) {
+export default function AskedBefore({ data, lead, onDraft, drafting, onPublished }) {
   if (!data) return null;
   const { matches, roundRobin, asked, publish } = data;
   const main = matches.filter((m) => m.kind !== 'related');
@@ -98,14 +98,10 @@ export default function AskedBefore({ data, onDraft, drafting, onPublished }) {
       </div>
 
       {roundRobin && (
-        <div className="banner banner-info">
-          <div className="stack">
-            <span className="strong">Round-robin: {roundRobin.size} near-identical requests arrived between {formatDate(roundRobin.firstReceived)} and {formatDate(roundRobin.lastReceived)}.</span>
-            <span>
-              {roundRobin.isLead ? 'This is the first of them. ' : <>The first is <IssueLink issueKey={roundRobin.lead} />. </>}
-              One answer can go to all {roundRobin.size} requesters.
-            </span>
-          </div>
+        <div className="small muted">
+          <span className="lozenge lz-info">Round-robin of {roundRobin.size}</span>{' '}
+          Arrived {formatDate(roundRobin.firstReceived)} to {formatDate(roundRobin.lastReceived)}.
+          {roundRobin.isLead ? ' This is the first.' : <> The first is <IssueLink issueKey={roundRobin.lead} />.</>}
         </div>
       )}
 
@@ -121,7 +117,7 @@ export default function AskedBefore({ data, onDraft, drafting, onPublished }) {
       )}
 
       {main.length ? (
-        <ul className="matches">{main.map((m, i) => <Match key={m.key} m={m} first={i === 0} ai={i < 2} onDraft={onDraft} drafting={drafting} />)}</ul>
+        <ul className="matches">{main.map((m, i) => <Match key={m.key} m={m} first={i === 0} lead={m.key === lead} onDraft={onDraft} drafting={drafting} />)}</ul>
       ) : (
         <div className="empty small">
           <span className="strong">Nothing answered before covers this.</span>
