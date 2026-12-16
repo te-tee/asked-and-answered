@@ -5,9 +5,9 @@ it's yours to do. Steps 1 to 3 take a few minutes; leave the most time for the v
 
 ## 1. Merge the pull requests
 
-Merge #1 to #15 in order, each with **Create a merge commit**. Each pull request contains the ones before it, so a
-squash merge would make the next one conflict. If you'd rather keep it short, merging #15 alone brings in everything
-and you can close the others.
+#1 to #15 are merged. Merge #16 to #22 into main in order, each with **Create a merge commit**. Each one contains the
+ones before it, so a squash merge would make the next one conflict. If you'd rather keep it short, merging #22 alone
+brings in everything and you can close the others.
 
 ## 2. Turn on the sandbox site
 
@@ -38,6 +38,10 @@ forge install -d -p Jira -e development
 forge install -d -p Confluence -e development
 ```
 
+If the app is already installed from the earlier version, run the two install lines with `--upgrade` instead. The new
+`llm` module (Claude through Forge LLMs) is a change of permissions, so approve the upgrade once in Jira settings >
+Apps > Manage apps if the site asks.
+
 When the install shows the scopes, read them before you confirm: they're the ones in `manifest.yml`.
 
 ## 5. Check Runs on Atlassian
@@ -51,8 +55,9 @@ If it passes, the video and the write-up can say "Runs on Atlassian". If it does
 ## 6. Try it on the site
 
 Jira settings > Apps > Asked & Answered > **Load the demo**, then walk "Test it as a judge" in the README. Check
-these first, because they're the parts that only a real site can show: the *Asked before* label in a request's
-right-hand panel, the large draft dialog, the portal search on the request form, and the Records Officer in Rovo.
+these first, because they're the parts that only a real site can show: the AI check box on "All consultant contracts
+signed in 2025" (real Claude, not the sandbox's stand-in), the *Asked before* label in a request's right-hand panel,
+the large draft dialog, the portal search on the request form, and the Records Officer in Rovo.
 Tell me anything that looks wrong, with a screenshot if you can, and I'll fix it.
 
 ## 7. Share the installation link
@@ -60,7 +65,8 @@ Tell me anything that looks wrong, with a screenshot if you can, and I'll fix it
 [Developer console](https://developer.atlassian.com/console/myapps/) > Asked & Answered > **Distribution** > start
 sharing. The form asks about privacy and security; the answers are yours to give. What's true of the code: it stores
 nothing outside the Atlassian site, makes no outside calls, keeps settings in an app property and request records in
-issue properties, and writes Confluence pages only when an officer presses Publish. Copy the installation link.
+issue properties, writes Confluence pages only when an officer presses Publish, and sends request text to Claude only
+through Forge LLMs, on Atlassian's platform. Copy the installation link.
 
 ## 8. Record the video
 

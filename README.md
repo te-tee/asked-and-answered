@@ -6,9 +6,9 @@ everything you've already released, and every answer you release stops the next 
 Built for Atlassian Codegeist 2026, Apps for Specialized Industries. Runs entirely on Atlassian: no data leaves the site.
 
 **Try it without a site:** the [browser sandbox](https://te-tee.github.io/asked-and-answered/) runs the real backend and
-UI against an in-memory Jira, with a seven-step tour of the demo story.
+UI against an in-memory Jira, with a nine-step tour of the demo story.
 
-![Records desk](docs/img/desk.png)
+![Asked & Answered](docs/img/cover.png)
 
 ## Why
 
@@ -23,14 +23,25 @@ the answer.
 
 ## What it does
 
+![Repeat map](docs/img/repeat-map.png)
+
+**The repeat map.** The records desk opens with the year at a glance: 31 of the demo council's 82 requests had already
+been answered the day they arrived. Each lane is a subject asked more than once, and each arc runs from a request back to
+the earlier answer it could have reused, using only answers given before it arrived. "Replay the year" draws it month by
+month. The hours figure uses the published average cost of a request, and the team can change it in settings.
+
 | | |
 |---|---|
 | ![Asked before](docs/img/asked-before.png) | **Asked before, on every request.** Earlier answers that look like this request, best first, with what was released, the exemptions used, the words that matched and the years each answer covers. Labelled *Asked and answered*, *Partly answered* ("covers 2021–2024; 2025 is new"), *Same question, other years* or *Related*. Matching only suggests; the officer decides. |
+| ![AI check](docs/img/ai-check.png) | **AI check, with Claude on Atlassian.** Through Forge LLMs, the app lists what the new request asks for and ticks what the earlier answer covers ("5 of 5 covered"), so the officer sees at once whether the old answer is enough. **Rewrite in plain English** tidies a draft letter and is accepted only if every date, number and reference survives. The model runs on Atlassian's platform, and the app works the same without it. |
+| ![Privacy check](docs/img/privacy.png) | **Privacy check before anything goes out.** Before a letter is sent or an answer published, names, phone numbers, emails, addresses and other personal details about anyone other than the requester are found (by pattern, and by the AI check for names), shown crossed out, and replaced with a note on one press. |
+| ![Draft all](docs/img/draft-all.png) | **Draft all.** Every open request an earlier answer covers, drafted at once from that answer, each with what the privacy check found, and saved as internal notes after one yes. Requesters see nothing until the officer sends each one. |
+| ![Deadlines](docs/img/deadlines.png) | **Deadlines, rated with the ICO's bands.** The share of requests answered within 20 working days over the last 12 months, rated Good, Adequate or Unsatisfactory with the bands in the ICO's FOI self-assessment toolkit. It names the requests this week that decide the band, what the rate becomes if they go late, and a 20-working-day strip with bank holidays marked, so a round-robin landing after Christmas is seen in time. |
 | ![Context panel](docs/img/context.png) | **Known before anyone opens it.** A label in the request's right-hand panel says *Asked before*, *Round-robin of 12*, *Answered* or *Overdue*, worked out on the site without a click. Inside: the legal deadline, the earlier answer and one button that drafts the reply in a large dialog. |
 | ![Draft from the earlier answer](docs/img/draft.png) | **Answer from what's already out there.** One press drafts the response in the law's own terms: a pointer to the disclosure log (UK FOIA s.21, EIR reg 6(1)(b), FOISA s.25, the US reading room), a re-send of what was released, or the same refusal. Years the earlier answer doesn't cover are marked, and the letter can't be sent until they're filled. A round-robin of twelve is answered once and sent to all twelve. |
 | ![Portal](docs/img/portal.png) | **Before they ask.** On the customer portal's request form, people search what's already published and read it before they send a request; **This answers my question** saves the request and the desk counts it. A year that isn't published yet is named, so nobody takes last year's figures for this year's. Requesters see where their own request is and when it's due. Portal code only ever returns published answers. |
-| ![Rovo](docs/img/rovo.png) | **Records Officer, a Rovo agent.** "What's due this week, and what's been asked before?" reads the whole desk in one call. On a request it finds earlier answers, explains the deadline rule by rule and drafts the reply. It never sends or publishes, and it never sees who asked. The same tools are an MCP server. |
-| ![Replay](docs/img/replay.png) | **Replay: what it would have found.** Every request in the project replayed on the day it arrived, using only answers given before that day. A month-by-month chart shows how many were already answered the day they arrived. The real-data test on a council's published request log is [pre-registered](docs/proof/PREREGISTRATION.md). |
+| ![Rovo](docs/img/rovo.png) | **Records Officer, a Rovo agent.** "Are we on track with our deadlines?" gives the rate, its band and the requests that decide it. "Draft everything that's ready" drafts the ready pile, privacy-checks each letter and saves them as internal notes once you say yes. On a request it finds earlier answers, explains the deadline rule by rule and drafts the reply. It never sends or publishes, and it never sees who asked. The same eleven tools are an MCP server. |
+| ![Replay](docs/img/replay.png) | **Replay: what it would have found.** Every request in the project replayed on the day it arrived, using only answers given before that day. The real-data test on a council's published request log is [pre-registered](docs/proof/PREREGISTRATION.md). |
 | ![Try it on your own log](docs/img/import.png) | **Try it on your own log.** Any council can drop in a CSV export of its own FOI log and see the same replay, right in the page. Columns are guessed and can be changed; nothing is uploaded or saved. |
 
 And underneath:
@@ -63,8 +74,9 @@ flowchart LR
   end
   subgraph forge[Forge functions]
     Resolver[resolver: src/index.js]
-    Actions[7 actions: src/rovo.js]
-    Engine[engine: clock, matcher, groups, draft, replay]
+    Actions[11 actions: src/rovo.js]
+    Engine[engine: clock, matcher, groups, draft, replay, map, compliance, privacy]
+    LLM[Forge LLMs: Claude on Atlassian]
   end
   Panel --> Resolver
   Desk --> Resolver
@@ -77,6 +89,8 @@ flowchart LR
   Resolver --> JiraData
   Actions --> JiraData
   Resolver --> Conf
+  Resolver --> LLM
+  Actions --> LLM
 ```
 
 - **Forge Custom UI** (React 18, Vite) for the issue panel, the issue context panel, project page, admin page and two portal modules; one
@@ -92,14 +106,22 @@ flowchart LR
   permission check says the caller can browse it; desk-wide reads never fall back.
 - **Matching is deterministic and explainable** (`src/engine/matcher.js`, `text.js`): requests become bags of concepts
   ("parking fines" = "PCNs" = "penalty charge notices", synonyms, light stemming, FOI boilerplate dropped), compared by
-  TF-IDF cosine with the title weighted double and years compared separately. No model call, no data sent anywhere,
-  and every match shows the words it matched on.
+  TF-IDF cosine with the title weighted double and years compared separately. Every match shows the words it matched
+  on, and the matcher needs no model.
+- **AI as a second opinion, on Atlassian** (`src/ai.js`, `src/engine/ai.js`): Claude through Forge LLMs (the `llm`
+  module) checks what an earlier answer covers, finds names the patterns can't, and rewrites letters in plain English.
+  A rewrite is thrown away if any date, number or reference changes. Results are cached on the issue until the text
+  changes. If the model isn't available, every screen works without it.
 
 | Module | Manifest | Code |
 |---|---|---|
 | Issue panel | `jira:issuePanel` | `ui/src/views/Panel.jsx`, `src/service.js`, `src/answer.js` |
 | Context panel and its lozenge ("Asked before", "Round-robin of 12", "Overdue") on every request, draft in a modal | `jira:issueContext` | `ui/src/views/Context.jsx`, `src/context.js` |
-| Records desk and replay | `jira:projectPage` | `ui/src/views/Desk.jsx`, `Proof.jsx`, `src/desk.js`, `src/proof.js` |
+| Records desk, Draft all and replay | `jira:projectPage` | `ui/src/views/Desk.jsx`, `Proof.jsx`, `src/desk.js`, `src/batch.js`, `src/proof.js` |
+| Repeat map | `jira:projectPage` | `ui/src/views/RepeatMap.jsx`, `src/map.js`, `src/engine/map.js` |
+| Deadlines, rated with the ICO's bands | `jira:projectPage` | `ui/src/views/Compliance.jsx`, `src/compliance.js`, `src/engine/compliance.js` |
+| AI check and plain-English rewrite | `llm` | `ui/src/components/AiCheck.jsx`, `src/ai.js`, `src/engine/ai.js` |
+| Privacy check before sending and publishing | | `ui/src/components/Privacy.jsx`, `src/privacy.js`, `src/engine/privacy.js` |
 | Replay on your own log (CSV read in the browser, nothing uploaded) | `jira:projectPage` | `ui/src/components/ImportReplay.jsx`, `src/engine/csv.js` |
 | Settings and demo loader | `jira:adminPage` | `ui/src/views/Admin.jsx`, `src/seed/` |
 | Portal search before sending | `jiraServiceManagement:portalRequestCreatePropertyPanel` | `ui/src/views/PortalCreate.jsx`, `src/portal.js` |
@@ -123,7 +145,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 106 tests, no site needed
+npm test                            # 135 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)
@@ -135,8 +157,10 @@ forge eligibility -e development    # checks Runs on Atlassian
 ```
 
 To install on a site of your own instead, replace `-d` with `-s your-site.atlassian.net`. That site needs Jira Service
-Management, Confluence and, for the agent, Rovo. After changing the manifest, run `forge deploy -e development` again,
-then `forge install -d -p Jira -e development --upgrade` and the same for Confluence.
+Management, Confluence and, for the agent, Rovo. The AI check uses Forge LLMs; on a site without them, every screen
+works the same without it. After changing the manifest, run `forge deploy -e development` again,
+then `forge install -d -p Jira -e development --upgrade` and the same for Confluence. Adding the `llm` module counts
+as a change of permissions, so the site admin approves the upgrade once (Jira settings > Apps > Manage apps).
 
 Then, on the site:
 
@@ -155,19 +179,26 @@ go to **Distribution**, start sharing and copy the installation link.
 
 With the demo loaded:
 
-1. **Records desk**: open requests by legal deadline. The round-robin of twelve shows as one row.
-2. **"All consultant contracts signed in 2025"** (linked from the loader): the right-hand panel says *Asked before*, and the panel under the description shows the same request answered
-   earlier as *Asked and answered*. Press **Draft answer from FOI-…**, read the letter, and press **Send to requester**, then **Send now**.
-3. **"Cyber attacks on the council 2021-2025"**: one of twelve near-identical requests. The earlier answer covers
+1. **Records desk, Repeat map**: 31 of 82 requests already answered the day they arrived. Press **Replay the year**,
+   then a lane to see its chain.
+2. **Records desk, Open requests**: six requests ready to answer from an earlier answer. Press **Draft all 6**, read
+   the list (one draft has a staff member's name, phone and email), and save.
+3. **"All consultant contracts signed in 2025"** (linked from the loader): the right-hand panel says *Asked before*;
+   below the description, the AI check shows "5 of 5 covered". Press **Draft answer from FOI-…**, try **Rewrite in
+   plain English**, then **Send to requester**: the privacy check crosses out the staff member's details. Press
+   **Remove 3 and continue**, then **Send now**.
+4. **"Cyber attacks on the council 2021-2025"**: one of twelve near-identical requests. The earlier answer covers
    2020–2024, so the draft marks 2025 as missing. Fill it in, tick **Then send the same answer to the other 11
    requests in this round-robin**, and send.
-4. **Desk, "Asked three times or more, nothing published"**: pothole compensation. Press **Publish to disclosure log**,
+5. **Desk, Deadlines**: 91.1% on time, Adequate. Two requests this week decide whether it drops to Unsatisfactory, and
+   the round-robin of twelve lands after Christmas.
+6. **Desk, "Asked three times or more, nothing published"**: pothole compensation. Press **Publish to disclosure log**,
    check the preview and publish: a page appears in the Confluence space, without anyone's name.
-5. **Portal, Information request**: type "parking fines 2025". The published answer shows before a request is sent;
+7. **Portal, Information request**: type "parking fines 2025". The published answer shows before a request is sent;
    press **This answers my question**. Then try "parking fines 2027": the portal says 2027 isn't published yet.
-6. **Rovo, Records Officer**: "What's due this week, and what's been asked before?", then on a request "When is this
-   due, and why?"
-7. **Desk, "Replay: what it would have found"**: every request replayed with only the answers known the day it arrived.
+8. **Rovo, Records Officer**: "Are we on track with our deadlines?", then "Draft everything that's ready from earlier
+   answers", and on a request "When is this due, and why?"
+9. **Desk, "Replay: what it would have found"**: every request replayed with only the answers known the day it arrived.
    At the end, **Try it on your own log** takes a CSV export of any FOI log.
 
 The [browser sandbox](https://te-tee.github.io/asked-and-answered/) runs the same tour without a site.
@@ -180,7 +211,8 @@ npm --prefix ui run sandbox         # the sandbox in your browser
 npm --prefix ui run build:sandbox   # static build in ui/sandbox-dist (what GitHub Pages serves)
 ```
 
-- `src/engine/`: pure logic, no Atlassian calls (clock, holidays, laws, matcher, groups, draft, disclosure, replay).
+- `src/engine/`: pure logic, no Atlassian calls (clock, holidays, laws, matcher, groups, draft, disclosure, replay,
+  map, compliance, privacy, AI prompts and checks).
 - `src/`: Forge functions (resolver handlers, Rovo actions, portal, publish, demo loader).
 - `test/fakeAtlassian.js`: the in-memory Jira, Service Management and Confluence that the tests and the sandbox use.
 - `docs/proof/`: the pre-registered real-data test and the script that runs it.

@@ -265,7 +265,7 @@ function PortalRequestPage({ issueKey }) {
 function tourSteps() {
   const h = site.hero;
   return [
-    { title: 'The records desk', text: 'Six open requests repeat ones already answered. Each has its draft one click away, soonest deadline first.', page: { kind: 'desk' } },
+    { title: 'The records desk', text: 'Six open requests repeat ones already answered, soonest deadline first. Draft one, or press "Draft all 6": every draft is made from its earlier answer, checked for personal details, and saved as an internal note on one yes.', page: { kind: 'desk' } },
     { title: 'The repeat map', text: 'Every arc is a request that was already answered the day it arrived, drawn back to its first answer. Press a lane to see its chain, or "Replay the year" to watch it build.', page: { kind: 'desk' }, tab: 'map' },
     { title: 'Asked before', text: `${h.consultants} was answered in March as another request. The AI check lists what this request asks for and ticks what that answer covers. Press "Draft answer", try "Rewrite in plain English", and send it. A privacy check catches the staff name and phone number before anything goes out.`, page: { kind: 'issue', key: h.consultants } },
     { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year, send it, and the other eleven get the same answer.`, page: { kind: 'issue', key: h.cyber } },
