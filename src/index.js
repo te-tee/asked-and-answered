@@ -11,6 +11,7 @@ import { publishPreview, publishAnswer } from './publish.js';
 import { portalSuggest, portalTrack, portalStatus } from './portal.js';
 import { proof } from './proof.js';
 import { repeatMapFor } from './map.js';
+import { complianceFor } from './compliance.js';
 import { aiStatus, checkMatch, polishLetter } from './ai.js';
 import { privacyCheck } from './privacy.js';
 
@@ -70,6 +71,7 @@ resolver.define('portalSuggest', portal(PORTAL_CREATE, async (req) => portalSugg
 resolver.define('portalTrack', portal(PORTAL_CREATE, async (req) => portalTrack(req.payload ?? {})));
 resolver.define('portalStatus', portal(PORTAL_DETAIL, async (req) => portalStatus({ issueKey: assertIssueKey(req.context.extension.request?.key) })));
 resolver.define('repeatMap', safe(async (req) => repeatMapFor(req.context?.extension?.project?.key ?? req.payload?.projectKey)));
+resolver.define('compliance', safe(async (req) => complianceFor(req.context?.extension?.project?.key ?? req.payload?.projectKey)));
 resolver.define('proof', safe(async (req) => proof(req.context?.extension?.project?.key ?? req.payload?.projectKey)));
 resolver.define('aiStatus', safe(async (req) => aiStatus({ fresh: !!req.payload?.fresh })));
 resolver.define('aiCheck', safe(async (req) => checkMatch(issueKeyOf(req), assertIssueKey(req.payload?.sourceKey))));
