@@ -5,6 +5,7 @@ import { KIND_TONE, lz } from '../components/kinds.js';
 import { formatDate, plural } from '../format.js';
 import Publish from '../components/Publish.jsx';
 import PageLink from '../components/PageLink.jsx';
+import Proof from './Proof.jsx';
 
 const TONE_PILL = { ok: 'pill pill-ok', warn: 'pill pill-warn', danger: 'pill pill-danger', paused: 'pill pill-paused', done: 'pill pill-ok', late: 'pill pill-warn' };
 const FILTERS = [
@@ -27,6 +28,7 @@ export default function Desk({ context }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [filter, setFilter] = useState('all');
+  const [tab, setTab] = useState('desk');
 
   const load = useCallback(() => call('desk', { projectKey: context?.extension?.project?.key }).then(setData, (e) => setError(errorText(e))), [context]);
   useEffect(() => {
@@ -54,6 +56,11 @@ export default function Desk({ context }) {
         <h1>Records desk</h1>
         <p className="muted">{data.config.orgName} · {data.projectKey} · {formatDate(data.today, { weekday: true, year: true })}</p>
       </header>
+      <div className="tabs" role="tablist">
+        <button type="button" role="tab" className="tab" aria-selected={tab === 'desk'} onClick={() => setTab('desk')}>Open requests</button>
+        <button type="button" role="tab" className="tab" aria-selected={tab === 'proof'} onClick={() => setTab('proof')}>Replay: what it would have found</button>
+      </div>
+      {tab === 'proof' ? <Proof projectKey={data.projectKey} /> : <>
 
       <div className="kpis">
         <Kpi n={stats.open} label="open requests" onClick={() => setFilter('all')} active={filter === 'all'} />
@@ -180,6 +187,7 @@ export default function Desk({ context }) {
         </div>
       </section>
       <p className="cite">Deadlines are operational, worked out from each law's rules and your settings. They are not legal advice.</p>
+      </>}
     </div>
   );
 }

@@ -1,0 +1,18 @@
+# Proof
+
+Two pieces of evidence, kept apart on purpose.
+
+1. **The replay, in the app** (Records desk → "Replay: what it would have found"). Every request in the project is
+   replayed on the day it arrived, with only the answers given before that day. On a real service project this is
+   the team's own history. On the Wrenmouth demo it shows how the method works and proves nothing, and the page says so.
+2. **The real-data test**, written down before it was run: [PREREGISTRATION.md](PREREGISTRATION.md). It runs the same
+   replay (`src/engine/replay.js`) on five years of a London council's published FOI log (Open Government Licence
+   v3.0) and hand-checks a random sample of the suggestions. Results land in `RESULTS.md` as measured.
+
+To run it:
+
+```bash
+node scripts/proof/replay-csv.mjs path/to/FOI-requests-received-2021-26.csv            # replay + sample to judge
+# judge docs/proof/barnet-sample.csv into docs/proof/barnet-judged.csv (yes/no in the last column), then
+node scripts/proof/replay-csv.mjs path/to/FOI-requests-received-2021-26.csv --judged   # writes RESULTS.md
+```
