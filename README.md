@@ -70,7 +70,9 @@ Built for Atlassian Codegeist 2026 (Apps for Specialized Industries).
   published, step by step with progress. Loading again replaces only what
   the loader made.
 - **Browser sandbox** (`ui/sandbox`): the real backend code and UI running against the in-memory Jira the tests use,
-  with the demo loaded by the real loader. `npm --prefix ui run sandbox` to try it.
+  with the demo loaded by the real loader. A seven-step tour walks the demo story; a Rovo page runs the Records
+  Officer's real actions and shows what they return; Reset starts again. `npm --prefix ui run sandbox` to try it, and
+  `.github/workflows/pages.yml` publishes it to GitHub Pages from main.
 - **Demo world** (`src/seed/scenario.js`): Wrenmouth City Council (fictional), 60 answered requests and 22 open ones,
   dated relative to the day it's loaded. The tests use it to keep the matcher honest: true repeats, the same question
   for other years, and subjects that share words but aren't the same question.
