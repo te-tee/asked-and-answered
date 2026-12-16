@@ -20,6 +20,9 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
     pages: new Map(), // id -> { id, title, spaceId, body, labels: [], version }
     spaces: new Map(), // key -> { id, key, name }
     calls: [],
+    serviceDesks: [],
+    counters: {},
+    requestTypes: [],
     nextId: 10000,
   };
   const me = { accountId, displayName };
@@ -122,6 +125,11 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
           Object.assign(i.fields, body.fields ?? {});
           return res(204);
         }
+        if (method === 'DELETE') {
+          if (asUser && db.denyDelete) return forbidden();
+          db.issues.delete(i.key);
+          return res(204);
+        }
       }
       // search
       if (path === '/rest/api/3/search/jql' && method === 'GET') {
@@ -141,6 +149,73 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
           issues: page.map((i) => ({ id: i.id, key: i.key, fields: i.fields, properties: Object.fromEntries(props.filter((p) => p in i.properties).map((p) => [p, i.properties[p]])) })),
           ...(next ? { nextPageToken: next } : { isLast: true }),
         });
+      }
+      // projects
+      if (path === '/rest/api/3/project/search' && method === 'GET') {
+        const qq = (q.get('query') ?? '').toLowerCase();
+        return res(200, { values: [...db.projects.values()].filter((p) => !qq || p.name.toLowerCase().includes(qq) || p.key.toLowerCase().includes(qq)) });
+      }
+      if (path === '/rest/api/3/project' && method === 'POST') {
+        if (db.projects.has(body.key)) return res(400, { errors: { projectKey: 'taken' } });
+        const p = { id: String(db.nextId++), key: body.key, name: body.name, projectTypeKey: body.projectTypeKey };
+        db.projects.set(p.key, p);
+        if (body.projectTypeKey === 'service_desk') {
+          db.serviceDesks.push({ id: String(db.nextId++), projectKey: p.key, projectId: p.id });
+          const sd = db.serviceDesks.at(-1);
+          db.requestTypes.push({ id: String(db.nextId++), serviceDeskId: sd.id, name: 'Ask a question', issueTypeId: '10100' });
+        }
+        return res(201, { id: p.id, key: p.key });
+      }
+      // service desks, request types, customer requests
+      if (path === '/rest/servicedeskapi/servicedesk' && method === 'GET') return res(200, { values: db.serviceDesks, isLastPage: true });
+      if ((m = path.match(/^\/rest\/servicedeskapi\/servicedesk\/(\d+)\/requesttype$/))) {
+        if (method === 'GET') return res(200, { values: db.requestTypes.filter((t) => t.serviceDeskId === m[1]), isLastPage: true });
+        if (method === 'POST') {
+          if (db.failRequestTypeCreate) return res(403, { errorMessage: 'no' });
+          const t = { id: String(db.nextId++), serviceDeskId: m[1], name: body.name, issueTypeId: body.issueTypeId, description: body.description };
+          db.requestTypes.push(t);
+          return res(201, t);
+        }
+      }
+      if ((m = path.match(/^\/rest\/servicedeskapi\/servicedesk\/(\d+)\/requesttype\/(\d+)$/)) && method === 'GET') {
+        const t = db.requestTypes.find((x) => x.id === m[2]);
+        return t ? res(200, t) : notFound();
+      }
+      if (path === '/rest/servicedeskapi/request' && method === 'POST') {
+        const sd = db.serviceDesks.find((x) => x.id === String(body.serviceDeskId));
+        if (!sd) return res(400, { errorMessage: 'no desk' });
+        const n = (db.counters[sd.projectKey] = (db.counters[sd.projectKey] ?? 0) + 1);
+        const i = addIssue({ key: `${sd.projectKey}-${n}`, summary: body.requestFieldValues.summary, description: body.requestFieldValues.description });
+        i.fields.requestTypeId = String(body.requestTypeId);
+        return res(201, { issueId: i.id, issueKey: i.key });
+      }
+      if (path === '/rest/api/3/issue' && method === 'POST') {
+        const pk = body.fields.project.key;
+        const n = (db.counters[pk] = (db.counters[pk] ?? 0) + 1);
+        const i = addIssue({ key: `${pk}-${n}`, summary: body.fields.summary });
+        i.fields.description = body.fields.description ?? null;
+        return res(201, { id: i.id, key: i.key });
+      }
+      // workflow: Open -> In Progress -> Resolved, plus Canceled
+      if ((m = path.match(/^\/rest\/api\/3\/issue\/([^/]+)\/transitions$/))) {
+        const i = issueOf(decodeURIComponent(m[1]));
+        if (!i) return notFound();
+        if (i === 'forbidden') return forbidden();
+        const T = {
+          21: { id: '21', name: 'Start work', to: { name: 'In Progress', statusCategory: { key: 'indeterminate' } } },
+          31: { id: '31', name: 'Resolve', to: { name: 'Resolved', statusCategory: { key: 'done' } } },
+          41: { id: '41', name: 'Cancel request', to: { name: 'Canceled', statusCategory: { key: 'done' } } },
+        };
+        const cat = i.fields.status.statusCategory.key;
+        const avail = cat === 'new' ? [T[41], T[21]] : cat === 'indeterminate' ? [T[41], T[31]] : [];
+        if (method === 'GET') return res(200, { transitions: avail });
+        if (method === 'POST') {
+          const t = avail.find((x) => x.id === body.transition.id);
+          if (!t) return res(400, { errorMessages: ['bad transition'] });
+          i.fields.status = { name: t.to.name, statusCategory: t.to.statusCategory };
+          if (t.to.statusCategory.key === 'done') i.fields.resolutiondate = new Date().toISOString();
+          return res(204);
+        }
       }
       if (path === '/rest/api/3/myself') return res(200, me);
       if ((m = path.match(/^\/rest\/api\/3\/project\/([^/]+)$/)) && method === 'GET') {

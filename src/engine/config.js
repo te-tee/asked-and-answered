@@ -8,6 +8,7 @@ export const DEFAULT_CONFIG = {
   timeZone: 'Europe/London',
   closures: [], // extra non-working days: [{ date, name }]
   projectKey: null, // the JSM project that holds information requests
+  serviceDeskId: null, // that project's service desk id (portal)
   requestTypeId: null, // the portal request type "Information request"
   spaceKey: null, // Confluence space of the disclosure log
   orgName: 'Records team',

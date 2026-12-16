@@ -138,3 +138,34 @@ details[open] > summary::before { transform: rotate(90deg); }
 .admin { max-width: 760px; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 20px; }
 .admin h1 { font-size: 24px; line-height: 28px; font-weight: 600; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 16px; }
+
+/* Asked before */
+.matches, .list, .docs { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.docs { gap: 2px; padding-left: 14px; list-style: disc; }
+.match { display: flex; flex-direction: column; gap: 6px; }
+.match-title { font-weight: 600; }
+.issue-link { color: var(--link); text-decoration: none; font-weight: 500; white-space: nowrap; }
+.issue-link:hover { text-decoration: underline; }
+.stack-xs { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+
+/* Records desk */
+.desk { padding: 20px 24px 40px; display: flex; flex-direction: column; gap: 20px; max-width: 1180px; }
+.desk h1 { font-size: 24px; line-height: 28px; font-weight: 600; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.kpi { appearance: none; text-align: left; font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--border); border-radius: 8px; background: var(--raised); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; border-top: 3px solid var(--border-bold); transition: background 120ms var(--ease); }
+.kpi:hover { background: var(--neutral-bg); }
+.kpi-active { box-shadow: 0 0 0 2px var(--brand) inset; }
+.kpi-n { font-size: 28px; line-height: 32px; font-weight: 650; letter-spacing: -0.02em; }
+.kpi-label { font-size: 12px; color: var(--subtle); }
+.kpi-ok { border-top-color: var(--ok-bold); }
+.kpi-warn { border-top-color: var(--warn-bold, #e2b203); }
+.kpi-danger { border-top-color: var(--danger-bold); }
+.kpi-info { border-top-color: var(--ds-background-information-bold, #1d7afc); }
+.btn-selected { background: var(--brand); color: var(--ds-text-inverse, #fff); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--subtlest); padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--sunken); }
+.table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.table tr:last-child td { border-bottom: 0; }
+.progress { height: 8px; border-radius: 4px; background: var(--neutral-bg); overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--brand); transition: width 300ms var(--ease); }

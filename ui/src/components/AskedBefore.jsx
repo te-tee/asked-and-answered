@@ -1,0 +1,115 @@
+import React from 'react';
+import Marks from './Marks.jsx';
+import IssueLink from './IssueLink.jsx';
+import { KIND_TONE, OUTCOME, OUTCOME_TONE, lz } from './kinds.js';
+import { formatDate, plural } from '../format.js';
+
+const strength = (s) => (s >= 0.75 ? 'Strong match' : s >= 0.5 ? 'Good match' : 'Some words in common');
+
+function Match({ m, first }) {
+  const r = m.release;
+  // Related matches stay on one line: worth a glance, not a read.
+  if (m.kind === 'related') {
+    return (
+      <li className="card card-sunken match match-compact">
+        <div className="row-between">
+          <span className={lz(KIND_TONE[m.kind])}>{m.label}</span>
+          {r && <span className="small subtlest">{OUTCOME[r.outcome]}</span>}
+        </div>
+        <div>
+          <IssueLink issueKey={m.key} /> <Marks segs={m.titleMarks} text={m.title} />
+        </div>
+      </li>
+    );
+  }
+  return (
+    <li className={`card match${first && m.kind === 'same' ? ' card-accent' : ''}`}>
+      <div className="row-between">
+        <span className={lz(KIND_TONE[m.kind])}>{m.label}</span>
+        <span className="small subtlest">{strength(m.score)}</span>
+      </div>
+      <div className="match-title">
+        <IssueLink issueKey={m.key} /> <Marks segs={m.titleMarks} text={m.title} />
+      </div>
+      <div className="small muted">
+        Received {formatDate(m.received)}
+        {r?.answeredAt ? `, answered ${formatDate(r.answeredAt)}` : ''}
+        {m.requester?.org ? ` · ${m.requester.org}` : ''}
+      </div>
+      {m.periodNote && <div className="small strong">{m.periodNote}</div>}
+      {!!m.answeredWith?.length && (
+        <div className="small muted">
+          Sent to {m.answeredWith.length} more request{m.answeredWith.length > 1 ? 's' : ''} in the same round-robin:{' '}
+          {m.answeredWith.map((k, i) => <React.Fragment key={k}>{i ? ', ' : ''}<IssueLink issueKey={k} /></React.Fragment>)}
+        </div>
+      )}
+      {r && (
+        <div className="stack small">
+          <div className="row">
+            <span className={lz(OUTCOME_TONE[r.outcome])}>{OUTCOME[r.outcome]}</span>
+            {r.exemptions?.map((x) => <span key={x} className="lozenge">{x}</span>)}
+          </div>
+          {r.summary && <div>{r.summary}</div>}
+          {!!r.documents?.length && (
+            <ul className="docs">
+              {r.documents.map((d) => <li key={d.title}>{d.url ? <a href={d.url} target="_blank" rel="noreferrer">{d.title}</a> : d.title}</li>)}
+            </ul>
+          )}
+        </div>
+      )}
+      {m.published?.url && (
+        <div className="small">
+          On the disclosure log: <a href={m.published.url} target="_blank" rel="noreferrer">{m.published.title ?? 'published answer'}</a>
+        </div>
+      )}
+      <details className="small">
+        <summary>Why this matched</summary>
+        <p className="muted">{m.why}</p>
+        {m.period === 'partial' && <p className="muted">You may only need to answer the new years and point to the earlier answer for the rest.</p>}
+        {m.period === 'other' && <p className="muted">Same subject for a different period: the earlier answer shows how it was handled, not this period's figures.</p>}
+        <div className="row">{m.wordsInRequest.map((w) => <mark key={w}>{w}</mark>)}</div>
+      </details>
+    </li>
+  );
+}
+
+/** "Asked before" on one request: earlier answers, the round-robin it's part of, and how often it's been asked. */
+export default function AskedBefore({ data }) {
+  if (!data) return null;
+  const { matches, roundRobin, asked, publish } = data;
+  return (
+    <section className="stack" aria-labelledby="ab-title">
+      <div className="row-between">
+        <h2 id="ab-title" className="section-title">Asked before</h2>
+        {asked.count > 1 && <span className="small muted">This subject: asked {plural(asked.count, 'time')}</span>}
+      </div>
+
+      {roundRobin && (
+        <div className="banner banner-info">
+          <div className="stack">
+            <span className="strong">Round-robin: {roundRobin.size} near-identical requests arrived between {formatDate(roundRobin.firstReceived)} and {formatDate(roundRobin.lastReceived)}.</span>
+            <span>
+              {roundRobin.isLead ? 'This is the first of them. ' : <>The first is <IssueLink issueKey={roundRobin.lead} />. </>}
+              One answer can go to all {roundRobin.size} requesters.
+            </span>
+          </div>
+        </div>
+      )}
+
+      {publish && (
+        <div className="banner banner-warn">
+          <span>
+            <span className="strong">Asked {plural(publish.count, 'time')} and nothing published.</span> Publishing the answer from <IssueLink issueKey={publish.source} /> would point the next requester to it before they file.
+          </span>
+        </div>
+      )}
+
+      {matches.length ? (
+        <ul className="matches">{matches.map((m, i) => <Match key={m.key} m={m} first={i === 0} />)}</ul>
+      ) : (
+        <p className="muted small">Nothing like this has been answered before, out of {plural(data.corpusSize, 'request')} in this project.</p>
+      )}
+      <p className="cite">Matches are suggestions from shared words and years. Check the earlier answer before relying on it.</p>
+    </section>
+  );
+}

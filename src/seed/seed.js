@@ -1,0 +1,305 @@
+import { jira, jiraApp, route } from '../data/http.js';
+import { textToAdf } from '../data/adf.js';
+import { getConfig, setConfig, writeRequestProp } from '../store.js';
+import { cleanRelease } from '../engine/request.js';
+import { today as todayFor } from '../now.js';
+import { pickDoneTransition } from './transitions.js';
+import { computeClock } from '../engine/clock.js';
+import { ORG, PROJECT, REQUEST_TYPE, SYNTH_NOTE, scenarioRequests } from './scenario.js';
+
+// "Load the demo": a sequence of small steps the admin page calls one by one, so each stays well inside the resolver
+// time limit and the admin sees progress. Progress lives in a Forge app property. Everything runs as the admin who
+// pressed the button, so the demo can only be loaded into a site they administer. Every request it makes is marked
+// demo: 1 in its record, and only those are removed by the next load.
+
+export const STEPS = [
+  { id: 'reset', label: 'Clearing the previous demo' },
+  { id: 'project', label: 'Creating the Wrenmouth service project' },
+  { id: 'request-type', label: 'Adding the "Information request" request type' },
+  { id: 'requests', label: 'Filing 82 requests' },
+  { id: 'records', label: 'Recording dates, requesters and answers' },
+  { id: 'close', label: 'Closing the answered requests' },
+  { id: 'clocks', label: 'Setting due dates on the open requests' },
+  { id: 'finish', label: 'Pointing Asked & Answered at the demo' },
+];
+
+const SEED_PROP = 'asked-answered-seed';
+const BUDGET_MS = 15000;
+let deadline = Infinity;
+let budget = BUDGET_MS;
+class Yield extends Error {}
+const checkTime = () => {
+  if (Date.now() > deadline) throw new Yield('time budget used, resuming');
+};
+
+async function getSeed() {
+  try {
+    return (await jiraApp.get(route`/rest/forge/1/app/properties/${SEED_PROP}`))?.value ?? null;
+  } catch (e) {
+    if (e.status === 404) return null;
+    throw e;
+  }
+}
+const setSeed = (s) => jiraApp.put(route`/rest/forge/1/app/properties/${SEED_PROP}`, s);
+
+async function once(state, name, fn) {
+  state.cursor ??= {};
+  if (state.cursor[name]) return;
+  checkTime();
+  await fn();
+  state.cursor[name] = 1;
+}
+async function eachOnce(state, name, items, fn) {
+  state.cursor ??= {};
+  for (let i = state.cursor[name] ?? 0; i < items.length; i++) {
+    checkTime();
+    await fn(items[i], i);
+    state.cursor[name] = i + 1;
+  }
+}
+
+async function exists(r) {
+  try {
+    await jira.get(r);
+    return true;
+  } catch (e) {
+    if (e.status === 404) return false;
+    throw e;
+  }
+}
+
+async function findProjectByName(name) {
+  const res = await jira.get(route`/rest/api/3/project/search?query=${name}&maxResults=50`);
+  return (res.values ?? []).find((p) => p.name === name) ?? null;
+}
+
+async function pickProjectKey(base) {
+  for (const k of [base, `${base}W`, `${base}X`, `${base}Z`]) if (!(await exists(route`/rest/api/3/project/${k}`))) return k;
+  throw new Error(`Project keys ${base}… are all taken`);
+}
+
+/** Close a request properly (not "Canceled"): up to 3 steps through the workflow. */
+async function resolveIssue(issueKey) {
+  for (let hop = 0; hop < 3; hop++) {
+    const { transitions } = await jira.get(route`/rest/api/3/issue/${issueKey}/transitions`);
+    const pick = pickDoneTransition(transitions);
+    if (!pick) return false;
+    const body = { transition: { id: pick.transition.id } };
+    if (pick.final) {
+      await jira
+        .post(route`/rest/api/3/issue/${issueKey}/transitions`, { ...body, fields: { resolution: { name: 'Done' } } })
+        .catch(() => jira.post(route`/rest/api/3/issue/${issueKey}/transitions`, body));
+      return true;
+    }
+    await jira.post(route`/rest/api/3/issue/${issueKey}/transitions`, body);
+  }
+  return false;
+}
+
+/** Delete a demo request; where deleting isn't allowed, take it out of matching instead. */
+async function retireIssue(key) {
+  try {
+    await jira.del(route`/rest/api/3/issue/${key}`);
+  } catch (e) {
+    if (e.status === 404) return;
+    if (e.status !== 403) throw e;
+    await jira.del(route`/rest/api/3/issue/${key}/properties/aa.request`).catch(() => {});
+    const { fields } = await jira.get(route`/rest/api/3/issue/${key}?fields=summary`);
+    if (!fields.summary.startsWith('[old demo]')) await jira.put(route`/rest/api/3/issue/${key}`, { fields: { summary: `[old demo] ${fields.summary}`.slice(0, 255) } });
+    await resolveIssue(key).catch(() => {});
+  }
+}
+
+// The request text only: the requester lives in the record (the portal reporter is the admin who loaded the demo).
+const describe = (r) => r.text;
+
+const steps = {
+  async reset(state) {
+    await once(state, 'prev', async () => {
+      state.prev = (await getConfig()).demo ?? null;
+    });
+    await eachOnce(state, 'delete', state.prev?.keys ?? [], (key) => retireIssue(key));
+  },
+
+  async project(state) {
+    await once(state, 'me', async () => {
+      const me = await jira.get(route`/rest/api/3/myself`);
+      state.me = { accountId: me.accountId, displayName: me.displayName };
+    });
+    await once(state, 'project', async () => {
+      const found = await findProjectByName(PROJECT.name);
+      if (found) {
+        if (found.projectTypeKey && found.projectTypeKey !== 'service_desk') throw new Error(`A project named "${PROJECT.name}" exists but isn't a service project. Rename it and load the demo again.`);
+        state.projectKey = found.key;
+        return;
+      }
+      const key = await pickProjectKey(PROJECT.key);
+      await jira.post(route`/rest/api/3/project`, {
+        key,
+        name: PROJECT.name,
+        projectTypeKey: 'service_desk',
+        projectTemplateKey: 'com.atlassian.servicedesk:simplified-general-service-desk',
+        leadAccountId: state.me.accountId,
+        assigneeType: 'UNASSIGNED',
+      }).catch(async (e) => {
+        // older sites only offer the IT template
+        if (e.status !== 400) throw e;
+        await jira.post(route`/rest/api/3/project`, {
+          key,
+          name: PROJECT.name,
+          projectTypeKey: 'service_desk',
+          projectTemplateKey: 'com.atlassian.servicedesk:simplified-it-service-management',
+          leadAccountId: state.me.accountId,
+          assigneeType: 'UNASSIGNED',
+        });
+      });
+      state.projectKey = key;
+    });
+    await once(state, 'servicedesk', async () => {
+      const res = await jira.get(route`/rest/servicedeskapi/servicedesk?limit=100`);
+      const sd = (res.values ?? []).find((s) => s.projectKey === state.projectKey);
+      if (!sd) throw new Error(`No service desk found for project ${state.projectKey}`);
+      state.serviceDeskId = String(sd.id);
+    });
+  },
+
+  async 'request-type'(state) {
+    await once(state, 'type', async () => {
+      const res = await jira.get(route`/rest/servicedeskapi/servicedesk/${state.serviceDeskId}/requesttype?limit=100`);
+      const types = res.values ?? [];
+      const mine = types.find((t) => t.name === REQUEST_TYPE.name);
+      if (mine) {
+        state.requestTypeId = String(mine.id);
+        return;
+      }
+      const like = types.find((t) => /question|general|ask|information|inquiry|enquiry/i.test(t.name)) ?? types[0];
+      try {
+        const created = await jira.post(route`/rest/servicedeskapi/servicedesk/${state.serviceDeskId}/requesttype`, {
+          issueTypeId: like?.issueTypeId,
+          name: REQUEST_TYPE.name,
+          description: REQUEST_TYPE.description,
+          helpText: 'Tell us what recorded information you want. Before you send it, check whether it is already published.',
+        });
+        state.requestTypeId = String(created.id);
+        state.requestTypeCreated = true;
+      } catch (e) {
+        // Creating request types needs a newer API on some sites; file the demo under the closest one instead.
+        console.warn('request type not created, using', like?.name, e.message);
+        if (!like) throw new Error('This service project has no request types. Add one called "Information request" and load the demo again.');
+        state.requestTypeId = String(like.id);
+        state.requestTypeNote = `Couldn't add "${REQUEST_TYPE.name}", so the demo uses "${like.name}". You can rename it in the project's request types.`;
+      }
+    });
+  },
+
+  async requests(state) {
+    state.today ??= todayFor((await getConfig()).timeZone || 'Europe/London');
+    state.keys ??= {};
+    const all = scenarioRequests(state.today);
+    await eachOnce(state, 'create', all, async (r) => {
+      let created;
+      try {
+        created = await jira.post(route`/rest/servicedeskapi/request`, {
+          serviceDeskId: state.serviceDeskId,
+          requestTypeId: state.requestTypeId,
+          requestFieldValues: { summary: r.title, description: describe(r) },
+        });
+        state.keys[r.id] = created.issueKey;
+      } catch (e) {
+        if (e.status !== 400) throw e;
+        // request type without a description field: create the issue directly
+        state.issueTypeId ??= (await jira.get(route`/rest/servicedeskapi/servicedesk/${state.serviceDeskId}/requesttype/${state.requestTypeId}`)).issueTypeId;
+        created = await jira.post(route`/rest/api/3/issue`, { fields: { project: { key: state.projectKey }, issuetype: { id: state.issueTypeId }, summary: r.title, description: textToAdf(describe(r)) } });
+        state.keys[r.id] = created.key;
+      }
+    });
+  },
+
+  async records(state) {
+    const all = scenarioRequests(state.today);
+    const k = state.keys;
+    await eachOnce(state, 'props', all, async (r) => {
+      const doc = {
+        v: 1,
+        law: r.law,
+        received: r.received,
+        events: r.open ? r.events : [...(r.events ?? []), { type: 'answered', at: r.answeredAt }],
+        requester: r.requester,
+        release: r.open ? null : { ...cleanRelease(r.release), answeredAt: r.answeredAt },
+        answeredFrom: r.answeredFrom ? { key: k[r.answeredFrom], why: 'Same request from the same network (round-robin)', by: null, at: r.answeredAt } : null,
+        group: r.group ? { lead: k[r.group] } : null,
+        published: null,
+        pub: 0,
+        demo: 1,
+        note: SYNTH_NOTE,
+        publishPlanned: r.publish ? 1 : 0,
+      };
+      await writeRequestProp(k[r.id], doc);
+    });
+  },
+
+  async close(state) {
+    const past = scenarioRequests(state.today).filter((r) => !r.open);
+    await eachOnce(state, 'resolve', past, (r) => resolveIssue(state.keys[r.id]).catch((e) => console.warn('resolve failed', state.keys[r.id], e.message)));
+  },
+
+  async clocks(state) {
+    const open = scenarioRequests(state.today).filter((r) => r.open);
+    await eachOnce(state, 'due', open, async (r) => {
+      const c = computeClock({ law: r.law, received: r.received, events: r.events, today: state.today });
+      if (c.state === 'paused') return;
+      await jira.put(route`/rest/api/3/issue/${state.keys[r.id]}`, { fields: { duedate: c.dueDate } }).catch((e) => console.warn('due date not set', e.message));
+    });
+  },
+
+  async finish(state) {
+    await setConfig({
+      projectKey: state.projectKey,
+      serviceDeskId: state.serviceDeskId,
+      requestTypeId: state.requestTypeId,
+      orgName: ORG.name,
+      law: 'uk-foia',
+      timeZone: 'Europe/London',
+      demo: { projectKey: state.projectKey, keys: Object.values(state.keys), loadedOn: state.today },
+    });
+    state.hero = { consultants: state.keys.O01, potholes: state.keys.O03, cyber: state.keys.R01, parking: state.keys.O04 };
+    state.done = true;
+  },
+};
+
+export async function seedStatus() {
+  const s = await getSeed();
+  return {
+    steps: STEPS,
+    state: s ? { next: s.next, done: !!s.done, error: s.error ?? null, projectKey: s.projectKey ?? null, hero: s.hero ?? null, note: s.requestTypeNote ?? null, created: Object.keys(s.keys ?? {}).length } : null,
+  };
+}
+
+/** Run the next pending step (or part of it). Call repeatedly until state.done or state.error. */
+export async function runNextStep({ restart = false } = {}) {
+  let s = (await getSeed()) ?? { next: 0 };
+  if (restart || s.done) s = { next: 0 };
+  const step = STEPS[s.next];
+  if (!step) return seedStatus();
+  deadline = Date.now() + budget;
+  try {
+    await steps[step.id](s);
+    s.next += 1;
+    s.cursor = {};
+    s.error = null;
+  } catch (e) {
+    if (e instanceof Yield) {
+      await setSeed(s);
+      return seedStatus();
+    }
+    console.error(`seed step ${step.id} failed`, e);
+    s.error = `${step.label}: ${e.message}`;
+  }
+  await setSeed(s);
+  return seedStatus();
+}
+
+/** For tests: shrink the time budget so resumption is exercised. */
+export const __setBudgetForTests = (ms) => {
+  budget = ms ?? BUDGET_MS;
+};
