@@ -292,15 +292,15 @@ function PortalRequestPage({ issueKey }) {
 function tourSteps() {
   const h = site.hero;
   return [
-    { title: 'The records desk', text: 'Six open requests repeat ones already answered, soonest deadline first. Draft one, or press "Draft all 6": every draft is made from its earlier answer, checked for personal details, and saved as an internal note on one yes.', page: { kind: 'desk' } },
-    { title: 'The repeat map', text: 'Every arc is a request that was already answered the day it arrived, drawn back to its first answer. Press a lane to see its chain, or "Replay the year" to watch it build.', page: { kind: 'desk' }, tab: 'map' },
-    { title: 'Asked before', text: `${h.consultants} was answered in March as another request. The AI check lists what this request asks for and ticks what that answer covers. Press "Draft answer", try "Rewrite in plain English", and send it. A privacy check catches the staff name and phone number before anything goes out.`, page: { kind: 'issue', key: h.consultants } },
-    { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year, send it, and the other eleven get the same answer.`, page: { kind: 'issue', key: h.cyber } },
-    { title: 'Deadlines', text: 'The on-time rate, rated with the ICO\'s bands. Two requests this week decide whether the council stays Adequate, and the twelve-request round-robin lands straight after Christmas, ready to answer once.', page: { kind: 'desk' }, tab: 'compliance' },
-    { title: 'Rule of three', text: 'Pothole compensation has been asked three times with nothing published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
-    { title: 'Before they ask', text: 'Type "parking fines 2025": the published answer shows before anyone has to wait. Then type "parking fines 2024 by street" and press Send. It lands on the records desk with its earlier answer ready.', page: { kind: 'portal' } },
-    { title: 'Ask Rovo', text: "Ask the Records Officer whether the team is on track, then \"Draft everything that's ready\": it drafts each request an earlier answer covers, checks each draft for personal details and saves them as internal notes when you say yes.", page: { kind: 'rovo' } },
-    { title: 'Your own log', text: 'Under the repeat map, press "Use a sample log", or choose a CSV export of your own FOI log: you get its repeat map in seconds, and the file never leaves the page.', page: { kind: 'desk' }, tab: 'map' },
+    { title: 'The records desk', text: '17 of 22 open requests were answered before. Press "Draft all 6": each draft reuses its earlier answer and is checked for personal details.', page: { kind: 'desk' } },
+    { title: 'The repeat map', text: 'Each arc is a request that was already answered the day it arrived. Press "Replay it", then a lane to see its chain.', page: { kind: 'desk' }, tab: 'map' },
+    { title: 'Asked before', text: `${h.consultants} was answered in March. Press "Draft answer", then send it: a privacy check catches the staff name and phone number.`, page: { kind: 'issue', key: h.consultants } },
+    { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year once and all twelve get the answer.`, page: { kind: 'issue', key: h.cyber } },
+    { title: 'Deadlines', text: "The on-time rate in the ICO's bands. Two requests this week decide whether the council stays Adequate.", page: { kind: 'desk' }, tab: 'compliance' },
+    { title: 'Publish next', text: 'Pothole compensation was asked three times and never published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
+    { title: 'A request arrives', text: 'Type "parking fines 2025" to see a published answer. Then ask "How many pothole compensation claims were paid in 2025?" and press Send: it reaches the desk already matched.', page: { kind: 'portal' } },
+    { title: 'Ask Rovo', text: 'Ask the Records Officer if the team is on track, then "Draft everything that\'s ready". It saves nothing until you say yes.', page: { kind: 'rovo' } },
+    { title: 'Your own log', text: 'Under the repeat map, press "Use a sample log" or choose your own CSV export. The file never leaves the page.', page: { kind: 'desk' }, tab: 'map' },
   ];
 }
 

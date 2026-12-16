@@ -23,17 +23,23 @@ the answer.
 
 ## What it does
 
+![Records desk](docs/img/desk.png)
+
+**The records desk opens on the point.** "17 of 22 open requests can be answered from an earlier answer", with the
+ready ones listed soonest deadline first, each beside the answer it can reuse. **Draft all 6** drafts them at once.
+A request that arrives this minute shows up here marked *New today*, with its earlier answer ready.
+
 ![Repeat map](docs/img/repeat-map.png)
 
-**The repeat map.** The records desk opens with the year at a glance: 31 of the demo council's 82 requests had already
-been answered the day they arrived. Each lane is a subject asked more than once, and each arc runs from a request back to
-the earlier answer it could have reused, using only answers given before it arrived. "Replay the year" draws it month by
-month. The hours figure uses the published average cost of a request, and the team can change it in settings.
+**The repeat map.** The year at a glance: 31 of the demo council's 82 requests had already been answered the day they
+arrived. Each lane is a subject asked more than once, and each arc runs from a request back to the earlier answer it
+could have reused, using only answers given before it arrived. **Replay it** draws it month by month. The hours figure
+uses the published average cost of a request, and the team can change it in settings.
 
 | | |
 |---|---|
 | ![Asked before](docs/img/asked-before.png) | **Asked before, on every request.** Earlier answers that look like this request, best first, with what was released, the exemptions used, the words that matched and the years each answer covers. Labelled *Asked and answered*, *Partly answered* ("covers 2021–2024; 2025 is new"), *Same question, other years* or *Related*. Matching only suggests; the officer decides. |
-| ![AI check](docs/img/ai-check.png) | **AI check, with Claude on Atlassian.** Through Forge LLMs, the app lists what the new request asks for and ticks what the earlier answer covers ("5 of 5 covered"), so the officer sees at once whether the old answer is enough. **Rewrite in plain English** tidies a draft letter and is accepted only if every date, number and reference survives. The model runs on Atlassian's platform, and the app works the same without it. |
+| ![AI check](docs/img/ai-check.png) | **Answer first, AI check beside it.** A request opens on its verdict: asked and answered before, by which request, and one button to draft from it. Through Forge LLMs, Claude lists what the new request asks for and ticks what the earlier answer covers ("5 of 5 covered"), so the officer sees at once whether the old answer is enough. **Rewrite in plain English** tidies a draft letter and is accepted only if every date, number and reference survives. The model runs on Atlassian's platform, and the app works the same without it. |
 | ![Privacy check](docs/img/privacy.png) | **Privacy check before anything goes out.** Before a letter is sent or an answer published, names, phone numbers, emails, addresses and other personal details about anyone other than the requester are found (by pattern, and by the AI check for names), shown crossed out, and replaced with a note on one press. |
 | ![Draft all](docs/img/draft-all.png) | **Draft all.** Every open request an earlier answer covers, drafted at once from that answer, each with what the privacy check found, and saved as internal notes after one yes. Requesters see nothing until the officer sends each one. |
 | ![Deadlines](docs/img/deadlines.png) | **Deadlines, rated with the ICO's bands.** The share of requests answered within 20 working days over the last 12 months, rated Good, Adequate or Unsatisfactory with the bands in the ICO's FOI self-assessment toolkit. It names the requests this week that decide the band, what the rate becomes if they go late, and a 20-working-day strip with bank holidays marked, so a round-robin landing after Christmas is seen in time. |
@@ -41,8 +47,8 @@ month. The hours figure uses the published average cost of a request, and the te
 | ![Draft from the earlier answer](docs/img/draft.png) | **Answer from what's already out there.** One press drafts the response in the law's own terms: a pointer to the disclosure log (UK FOIA s.21, EIR reg 6(1)(b), FOISA s.25, the US reading room), a re-send of what was released, or the same refusal. Years the earlier answer doesn't cover are marked, and the letter can't be sent until they're filled. A round-robin of twelve is answered once and sent to all twelve. |
 | ![Portal](docs/img/portal.png) | **Before they ask.** On the customer portal's request form, people search what's already published and read it before they send a request; **This answers my question** saves the request and the desk counts it. A year that isn't published yet is named, so nobody takes last year's figures for this year's. Requesters see where their own request is and when it's due. Portal code only ever returns published answers. |
 | ![Rovo](docs/img/rovo.png) | **Records Officer, a Rovo agent.** "Are we on track with our deadlines?" gives the rate, its band and the requests that decide it. "Draft everything that's ready" drafts the ready pile, privacy-checks each letter and saves them as internal notes once you say yes. On a request it finds earlier answers, explains the deadline rule by rule and drafts the reply. It never sends or publishes, and it never sees who asked. The same eleven tools are an MCP server. |
-| ![Replay](docs/img/replay.png) | **Replay: what it would have found.** Every request in the project replayed on the day it arrived, using only answers given before that day. The real-data test on a council's published request log is [pre-registered](docs/proof/PREREGISTRATION.md). |
-| ![Try it on your own log](docs/img/import.png) | **Try it on your own log.** Any council can drop in a CSV export of its own FOI log and see the same replay, right in the page. Columns are guessed and can be changed; nothing is uploaded or saved. |
+| ![Your own log on the repeat map](docs/img/own-log.png) | **Your own log, mapped.** Below the map, any council can drop in a CSV export of its own FOI log and see its own repeat map in seconds, built the same way: each request checked only against answers given before it arrived. Columns are guessed and can be changed; the file is read in the browser and nothing is uploaded or saved. A fictional three-year sample log is one press away. The real-data test on a council's published log is [pre-registered](docs/proof/PREREGISTRATION.md). |
+| ![A request arrives live](docs/img/live-request.png) | **A request arrives live.** In settings, **Send a test request** files a new request as a member of the public would, and in the sandbox the portal's **Send** files whatever you typed. It lands on the desk marked *New today*, already matched, AI-checked and ready to draft. |
 
 And underneath:
 
@@ -117,13 +123,13 @@ flowchart LR
 |---|---|---|
 | Issue panel | `jira:issuePanel` | `ui/src/views/Panel.jsx`, `src/service.js`, `src/answer.js` |
 | Context panel and its lozenge ("Asked before", "Round-robin of 12", "Overdue") on every request, draft in a modal | `jira:issueContext` | `ui/src/views/Context.jsx`, `src/context.js` |
-| Records desk, Draft all and replay | `jira:projectPage` | `ui/src/views/Desk.jsx`, `Proof.jsx`, `src/desk.js`, `src/batch.js`, `src/proof.js` |
+| Records desk and Draft all | `jira:projectPage` | `ui/src/views/Desk.jsx`, `src/desk.js`, `src/batch.js` |
 | Repeat map | `jira:projectPage` | `ui/src/views/RepeatMap.jsx`, `src/map.js`, `src/engine/map.js` |
 | Deadlines, rated with the ICO's bands | `jira:projectPage` | `ui/src/views/Compliance.jsx`, `src/compliance.js`, `src/engine/compliance.js` |
 | AI check and plain-English rewrite | `llm` | `ui/src/components/AiCheck.jsx`, `src/ai.js`, `src/engine/ai.js` |
 | Privacy check before sending and publishing | | `ui/src/components/Privacy.jsx`, `src/privacy.js`, `src/engine/privacy.js` |
-| Replay on your own log (CSV read in the browser, nothing uploaded) | `jira:projectPage` | `ui/src/components/ImportReplay.jsx`, `src/engine/csv.js` |
-| Settings and demo loader | `jira:adminPage` | `ui/src/views/Admin.jsx`, `src/seed/` |
+| Repeat map of your own log (CSV read in the browser, nothing uploaded) | `jira:projectPage` | `ui/src/components/ImportMap.jsx`, `src/engine/csv.js`, `src/engine/replay.js` |
+| Settings, demo loader and test requests | `jira:adminPage` | `ui/src/views/Admin.jsx`, `ui/src/components/DemoLoader.jsx`, `src/seed/` |
 | Portal search before sending | `jiraServiceManagement:portalRequestCreatePropertyPanel` | `ui/src/views/PortalCreate.jsx`, `src/portal.js` |
 | Portal "when to expect a reply" | `jiraServiceManagement:portalRequestDetail` | `ui/src/views/PortalDetail.jsx` |
 | Records Officer agent | `rovo:agent` | `rovo/prompt.txt`, `src/rovo.js` |
@@ -145,7 +151,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 135 tests, no site needed
+npm test                            # 137 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)
@@ -179,10 +185,10 @@ go to **Distribution**, start sharing and copy the installation link.
 
 With the demo loaded:
 
-1. **Records desk, Repeat map**: 31 of 82 requests already answered the day they arrived. Press **Replay the year**,
-   then a lane to see its chain.
-2. **Records desk, Open requests**: six requests ready to answer from an earlier answer. Press **Draft all 6**, read
+1. **Records desk**: 17 of 22 open requests can be answered from an earlier answer. Press **Draft all 6**, read
    the list (one draft has a staff member's name, phone and email), and save.
+2. **Records desk, Repeat map**: 31 of 82 requests already answered the day they arrived. Press **Replay it**, then a
+   lane to see its chain. Below it, **Use a sample log** maps a fictional council's three-year log the same way.
 3. **"All consultant contracts signed in 2025"** (linked from the loader): the right-hand panel says *Asked before*;
    below the description, the AI check shows "5 of 5 covered". Press **Draft answer from FOI-…**, try **Rewrite in
    plain English**, then **Send to requester**: the privacy check crosses out the staff member's details. Press
@@ -192,14 +198,15 @@ With the demo loaded:
    requests in this round-robin**, and send.
 5. **Desk, Deadlines**: 91.1% on time, Adequate. Two requests this week decide whether it drops to Unsatisfactory, and
    the round-robin of twelve lands after Christmas.
-6. **Desk, "Asked three times or more, nothing published"**: pothole compensation. Press **Publish to disclosure log**,
+6. **Desk, Publish next**: pothole compensation, asked three times and never published. Press **Publish to disclosure log**,
    check the preview and publish: a page appears in the Confluence space, without anyone's name.
 7. **Portal, Information request**: type "parking fines 2025". The published answer shows before a request is sent;
    press **This answers my question**. Then try "parking fines 2027": the portal says 2027 isn't published yet.
 8. **Rovo, Records Officer**: "Are we on track with our deadlines?", then "Draft everything that's ready from earlier
    answers", and on a request "When is this due, and why?"
-9. **Desk, "Replay: what it would have found"**: every request replayed with only the answers known the day it arrived.
-   At the end, **Try it on your own log** takes a CSV export of any FOI log.
+9. **Settings, Send a test request**: a new request is filed as a member of the public would file it. Open the desk:
+   it's there, marked *New today*, with its earlier answer ready. **Choose a CSV file** on the repeat map takes a CSV
+   export of any FOI log.
 
 The [browser sandbox](https://te-tee.github.io/asked-and-answered/) runs the same tour without a site.
 

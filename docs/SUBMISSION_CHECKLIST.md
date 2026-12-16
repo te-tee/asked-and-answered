@@ -5,8 +5,8 @@ it's yours to do. Steps 1 to 3 take a few minutes; leave the most time for the v
 
 ## 1. Merge the pull requests
 
-#1 to #15 are merged. Merge #16 to #22 into main in order, each with **Create a merge commit**. Each one contains the
-ones before it, so a squash merge would make the next one conflict. If you'd rather keep it short, merging #22 alone
+#1 to #15 are merged. Merge #16 to #28 into main in order, each with **Create a merge commit**. Each one contains the
+ones before it, so a squash merge would make the next one conflict. If you'd rather keep it short, merging #28 alone
 brings in everything and you can close the others.
 
 ## 2. Turn on the sandbox site
@@ -57,7 +57,9 @@ If it passes, the video and the write-up can say "Runs on Atlassian". If it does
 Jira settings > Apps > Asked & Answered > **Load the demo**, then walk "Test it as a judge" in the README. Check
 these first, because they're the parts that only a real site can show: the AI check box on "All consultant contracts
 signed in 2025" (real Claude, not the sandbox's stand-in), the *Asked before* label in a request's right-hand panel,
-the large draft dialog, the portal search on the request form, and the Records Officer in Rovo.
+the large draft dialog, the portal search on the request form, **Send a test request** in settings (the new request
+should be on the desk marked *New today*), and the Records Officer in Rovo. If the demo was loaded before this
+version, press **Load the demo again** first.
 Tell me anything that looks wrong, with a screenshot if you can, and I'll fix it.
 
 ## 7. Share the installation link

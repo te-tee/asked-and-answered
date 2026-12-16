@@ -4,8 +4,8 @@ Copy each section into the matching Devpost field. Fill in the two links marked 
 
 - **Project name:** Asked & Answered
 - **Tagline:** Every FOI request checked against everything you've already released, right in Jira Service Management.
-- **Cover image:** `docs/img/cover.png` (3:2). Gallery, in order: `repeat-map.png`, `ai-check.png`, `privacy.png`,
-  `draft-all.png`, `deadlines.png`, `rovo.png`, `portal.png`, `replay.png`.
+- **Cover image:** `docs/img/cover.png` (3:2). Gallery, in order: `desk.png`, `live-request.png`, `ai-check.png`,
+  `privacy.png`, `draft-all.png`, `repeat-map.png`, `own-log.png`, `deadlines.png`, `rovo.png`, `portal.png`.
 - **Category:** Apps for Specialized Industries
 - **Bonus prizes:** Best Rovo Agent (rovo:agent with three rovo:skill modules and eleven actions); Best app with
   Atlassian MCP (rovo:mcp server with the same eleven tools, combined with SKILL.md files)
@@ -27,9 +27,12 @@ there.
 
 Asked & Answered turns a Jira Service Management project into a records desk.
 
-- **The repeat map.** The desk opens on the year at a glance: in the demo council, 31 of 82 requests had already been
-  answered the day they arrived, about 166 hours of officer time. Each arc runs from a request back to the earlier
-  answer it could have reused, using only answers given before it arrived.
+- **The records desk opens on the point.** "17 of 22 open requests can be answered from an earlier answer", the ready
+  ones listed soonest deadline first, each beside the answer it can reuse. A request filed a minute ago shows up marked
+  *New today*, already matched.
+- **The repeat map.** The year at a glance: in the demo council, 31 of 82 requests had already been answered the day
+  they arrived, about 166 hours of officer time. Each arc runs from a request back to the earlier answer it could have
+  reused, using only answers given before it arrived.
 - **Asked before, on every request.** Each new request is matched against every earlier answer: what was released,
   the exemptions used, the words that matched and the years each answer covers. A label in the request's right-hand
   panel ("Asked before", "Round-robin of 12", "Overdue") says it before anyone opens anything. Matching only suggests;
@@ -59,8 +62,9 @@ Asked & Answered turns a Jira Service Management project into a records desk.
 - **Records Officer, a Rovo agent.** "Are we on track?" gives the rate, its band and the requests that decide it.
   "Draft everything that's ready" drafts the pile, privacy-checks each letter and saves them once you say yes. It never
   sends or publishes, and requester names never reach it.
-- **Replay, and on your own log.** Every request replayed on the day it arrived, with only the answers known that day.
-  Any council can run the same replay on a CSV export of its own log, right in the page: nothing is uploaded or saved.
+- **Your own log, mapped.** Any council can drop a CSV export of its own FOI log under the repeat map and see its own
+  repeats in seconds, each request checked only against answers given before it arrived. The file is read in the
+  browser; nothing is uploaded or saved.
 
 ## How we built it
 
@@ -79,7 +83,7 @@ published answers as Confluence pages. The model runs on Atlassian's platform th
 storage and no call outside Atlassian, so the app is built to qualify for Runs on Atlassian. Officer screens and agent actions read as the user, so people only see requests they can browse;
 the portal runs as the app and only returns published answers.
 
-We tested against an in-memory Jira, Service Management and Confluence (135 tests), and the same fake runs the real
+We tested against an in-memory Jira, Service Management and Confluence (137 tests), and the same fake runs the real
 backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
 
 ## How it meets the requirements
@@ -131,20 +135,22 @@ Forge, Forge LLMs, Claude, Jira Service Management, Jira, Confluence, Rovo, MCP,
 1. Install with the installation link on a site with Jira Service Management, Confluence and Rovo.
 2. Jira settings > Apps > Asked & Answered > **Load the demo**. It takes a minute or two and creates the fictional
    Wrenmouth City Council project (key FOI), 82 requests and a disclosure log space.
-3. Records desk (project sidebar) > **Repeat map**: 31 of 82 already answered. Press **Replay the year**.
-4. Records desk > **Open requests**: press **Draft all 6**, read the list, and save.
+3. Records desk (project sidebar): 17 of 22 open requests can be answered from an earlier answer. Press
+   **Draft all 6**, read the list, and save.
+4. Settings > **Send a test request**, then the desk again: the new request is there, marked *New today*, already
+   matched.
 5. "All consultant contracts signed in 2025": the right-hand panel says *Asked before*, and the AI check shows what the
    earlier answer covers. Press **Draft answer from FOI-…**, then **Send to requester**: the privacy check removes a
    staff member's details. Then **Send now**.
 6. "Cyber attacks on the council 2021-2025": fill the marked 2025 gap, tick the box to send to the other 11, send.
-7. Records desk > **Deadlines**: the on-time rate in the ICO's bands and what this week decides.
-8. Desk: pothole compensation under "Asked three times or more, nothing published": **Publish to disclosure log**.
-9. Portal > Information request: type "parking fines 2025" and press **This answers my question**; then try
-   "parking fines 2027".
-10. Rovo chat > Records Officer: "Are we on track with our deadlines?", then "Draft everything that's ready from
+7. Records desk > **Repeat map**: 31 of 82 already answered. Press **Replay it**, then **Use a sample log** under it
+   (or choose any CSV export of an FOI log).
+8. Records desk > **Deadlines**: the on-time rate in the ICO's bands and what this week decides.
+9. Desk > **Publish next**: pothole compensation, asked three times: **Publish to disclosure log**.
+10. Portal > Information request: type "parking fines 2025" and press **This answers my question**; then try
+    "parking fines 2027".
+11. Rovo chat > Records Officer: "Are we on track with our deadlines?", then "Draft everything that's ready from
     earlier answers".
-11. Desk > **Replay: what it would have found**; at the end, **Try it on your own log** with any CSV export of an FOI
-    log (or **Use the sample log**).
 
 No site? https://te-tee.github.io/asked-and-answered/ runs the same steps against an in-memory Jira, with a tour. The
 AI results there are simulated; on a site they come from Claude through Forge LLMs.
