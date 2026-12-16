@@ -12,7 +12,7 @@ import { formatDate, plural } from '../format.js';
 // from each repeat back to the earlier answer that already covered it the day it arrived.
 
 const W = 1000;
-const LABEL = 250;
+const LABEL = 270;
 const PAD_R = 18;
 const ROW = 54;
 const TOP = 30;
@@ -117,6 +117,19 @@ function arc(a, b) {
 }
 
 const short = (s, n = 34) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+/** A subject on at most two balanced lines, broken between words, so its name reads whole instead of cut off. */
+export function wrap(s, n = 36) {
+  if (s.length <= n) return [s];
+  const words = s.split(' ');
+  let best = null;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' ');
+    const b = words.slice(i).join(' ');
+    const worst = Math.max(a.length, b.length);
+    if (a.length <= n && (!best || worst < best.worst)) best = { a, b, worst };
+  }
+  return best ? [best.a, short(best.b, n)] : [short(s, n)];
+}
 
 function MapSvg({ m, play, onPick, picked, hover, setHover, external }) {
   const L = useMemo(() => layout(m), [m]);
@@ -151,12 +164,23 @@ function MapSvg({ m, play, onPick, picked, hover, setHover, external }) {
             onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onPick(on ? null : i))}
             aria-label={`${lane.title}: asked ${lane.asks} times`}>
             <rect className="map-lane-bg" x={0} y={y} width={W} height={ROW} rx={6} />
-            <text className="map-lane-title" x={8} y={y + 22}>{short(lane.title)}</text>
-            <text className="map-lane-meta" x={8} y={y + 40}>
-              {`Asked ${lane.asks}×`}{lane.requests > lane.asks ? ` (${lane.requests} requests)` : ''}
-              {lane.published ? ' · published' : lane.shouldPublish ? ' · not published' : ''}
-            </text>
-            {lane.shouldPublish && <circle className="map-flag" cx={LABEL - 14} cy={y + 36} r={4} />}
+            {(() => {
+              const lines = wrap(lane.title);
+              const two = lines.length > 1;
+              return (
+                <>
+                  <title>{lane.title}</title>
+                  <text className="map-lane-title" x={8} y={y + (two ? 17 : 22)}>
+                    {lines.map((l, j) => <tspan key={j} x={8} dy={j ? 14 : 0}>{l}</tspan>)}
+                  </text>
+                  <text className="map-lane-meta" x={8} y={y + (two ? 47 : 40)}>
+                    {`Asked ${lane.asks}×`}{lane.requests > lane.asks ? ` (${lane.requests} requests)` : ''}
+                    {lane.published ? ' · published' : ''}
+                    {!lane.published && lane.shouldPublish && <tspan className="map-lane-warn"> · not published</tspan>}
+                  </text>
+                </>
+              );
+            })()}
           </g>
         );
       })}
@@ -332,7 +356,7 @@ export function MapView({ m, autoplay = true, external = false }) {
         <div className="row-between map-bar">
           <div className="map-legend small" aria-label="Legend">
             {LEGEND.map((k) => <span key={k}><i className={`map-key ${DOT[k].cls}`} />{DOT[k].short}</span>)}
-            <span><i className="map-key-thread" />Line back to the answer it could reuse</span>
+            <span><i className="map-key-thread" />Line to the answer it could reuse</span>
           </div>
           <div className="row" style={{ gap: 8 }}>
             <button type="button" className="btn btn-sm map-play" onClick={() => { setPlay(0); start(); }} disabled={running}>

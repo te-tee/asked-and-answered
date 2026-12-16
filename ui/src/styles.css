@@ -310,7 +310,7 @@ details[open] > summary { margin-bottom: 8px; }
 .map-lane-title { fill: var(--text); font-size: 13px; font-weight: 600; }
 .map-lane-muted { fill: var(--subtle); }
 .map-lane-meta { fill: var(--subtlest); font-size: 11px; }
-.map-flag { fill: var(--warn-bold, #e2b203); }
+.map-lane-warn { fill: var(--warn); font-weight: 600; }
 .map-thread { fill: none; stroke-width: 1.75; stroke-linecap: round; opacity: 0.75; stroke-dasharray: 1; stroke-dashoffset: 0; animation: map-draw 700ms var(--ease) both; }
 .map-thread-same { stroke: var(--ok-bold); }
 .map-thread-partial { stroke: var(--accent-bold); }
