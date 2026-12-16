@@ -4,6 +4,8 @@ import IssueLink from './IssueLink.jsx';
 import { OUTCOME, OUTCOME_TONE, lz } from './kinds.js';
 import { plural } from '../format.js';
 import { Spark, byLine } from './AiCheck.jsx';
+import PrivacyFindings, { combine } from './Privacy.jsx';
+import { describe, redact } from '@engine/privacy.js';
 
 const GAP = '[add the new information here before sending]';
 
@@ -23,6 +25,35 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
   const letter = useRef(null);
   const [ai, setAi] = useState(null); // { available, model }
   const [polish, setPolish] = useState(null); // { busy } | { done, before, model } | { failed }
+  const [pv, setPv] = useState(null); // privacy check: { findings: { letter, summary }, ai } then { removed, before }
+  const [keep, setKeep] = useState(() => new Set());
+
+  // Before anything goes to the requester: personal details about anyone else in the letter or the summary.
+  const checkPrivacy = async () => {
+    setStep('checking');
+    setError(null);
+    try {
+      const r = await call('privacyCheck', { issueKey, texts: { letter: body, summary } });
+      const all = combine(r.findings);
+      const n = all.length;
+      setKeep(new Set());
+      setPv({ ...r, all, count: n });
+      setStep(n ? 'privacy' : 'confirm');
+    } catch (e) {
+      setPv({ failed: errorText(e) });
+      setStep('confirm');
+    }
+  };
+  const removeChosen = () => {
+    const pick = (id) => (pv.findings[id] ?? []).filter((f) => !keep.has(f.text));
+    const fromLetter = pick('letter');
+    const fromSummary = pick('summary');
+    const removed = pv.all.filter((f) => !keep.has(f.text)).length;
+    setPv({ ...pv, removed, kept: pv.count - removed, before: { body, summary } });
+    setBody(redact(body, fromLetter));
+    setSummary(redact(summary, fromSummary));
+    setStep('confirm');
+  };
 
   useEffect(() => {
     call('aiStatus').then(setAi, () => setAi(null));
@@ -152,8 +183,33 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
           <input type="checkbox" checked={toGroup} onChange={(e) => setToGroup(e.target.checked)} disabled={step !== 'edit'} /> Then send the same answer to the other {plural(roundRobin.size - 1, 'request')} in this round-robin
         </label>
       )}
-      {step === 'confirm' ? (
+      {step === 'privacy' && pv && (
+        <div className="card pv-card stack" role="alertdialog" aria-label="Privacy check">
+          <div className="stack-xs">
+            <span className="strong">Privacy check: {describe(pv.all)} about someone other than {requester?.name ?? 'the requester'}</span>
+            <span className="small muted">Personal details about other people shouldn't go out by accident. Ticked items are replaced with a note saying what was removed.</span>
+          </div>
+          <PrivacyFindings findings={pv.all} off={keep} setOff={setKeep} />
+          {pv.ai && <div className="small subtlest"><Spark size={11} /> Names and details without a fixed pattern were found by the AI check. {byLine(pv.model)}.</div>}
+          <div className="row">
+            <button type="button" className="btn btn-primary" onClick={removeChosen}>
+              {pv.count - keep.size ? `Remove ${pv.count - keep.size} and continue` : 'Keep them all and continue'}
+            </button>
+            <button type="button" className="btn btn-subtle" onClick={() => setStep('edit')}>Back to the letter</button>
+          </div>
+        </div>
+      )}
+      {step === 'privacy' ? null : step === 'confirm' ? (
         <div className="banner banner-info stack">
+          {pv?.removed > 0 && (
+            <span className="small row" style={{ gap: 6 }}>
+              <span className="lozenge lz-ok">Privacy</span> Removed {pv.removed} personal detail{pv.removed > 1 ? 's' : ''}{pv.kept ? `, kept ${pv.kept}` : ''}.
+              <button type="button" className="btn btn-link btn-sm" onClick={() => { setBody(pv.before.body); setSummary(pv.before.summary); setPv(null); setStep('edit'); }}>Undo</button>
+            </span>
+          )}
+          {pv && !pv.failed && pv.count === 0 && <span className="small row" style={{ gap: 6 }}><span className="lozenge lz-ok">Privacy</span> No personal details about anyone else found{pv.ai ? ', checked by pattern and by AI' : ''}.</span>}
+          {pv?.removed === 0 && pv.count > 0 && <span className="small row" style={{ gap: 6 }}><span className="lozenge lz-warn">Privacy</span> You chose to keep {pv.count} personal detail{pv.count > 1 ? 's' : ''}.</span>}
+          {pv?.failed && <span className="small muted">The privacy check didn't run: {pv.failed}</span>}
           <span>
             {requester?.name ?? 'The requester'} will see this letter on the portal and by email{toGroup && roundRobin?.isLead ? `, and so will the ${roundRobin.size - 1} other requesters` : ''}. It can't be unsent.
           </span>
@@ -164,8 +220,8 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
         </div>
       ) : (
         <div className="row">
-          <button type="button" className="btn btn-primary" onClick={() => setStep('confirm')} disabled={step !== 'edit' || hasGap || body.trim().length < 20}>
-            Send to requester
+          <button type="button" className="btn btn-primary" onClick={checkPrivacy} disabled={step !== 'edit' || hasGap || body.trim().length < 20}>
+            {step === 'checking' ? 'Checking for personal details…' : 'Send to requester'}
           </button>
           <button type="button" className="btn" onClick={() => send('note')} disabled={step !== 'edit'}>
             Save as internal note

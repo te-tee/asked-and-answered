@@ -1,7 +1,7 @@
 import { jiraApp, route } from './data/http.js';
 import { getConfig } from './store.js';
 import { assertIssueKey, loadIssue } from './service.js';
-import { CHECK_SYSTEM, POLISH_SYSTEM, checkPolish, checkPrompt, fingerprint, parseCheck, pickModel, polishPrompt } from './engine/ai.js';
+import { CHECK_SYSTEM, POLISH_SYSTEM, PRIVACY_SYSTEM, checkPolish, checkPrompt, fingerprint, parseCheck, parsePrivacy, pickModel, polishPrompt, privacyPrompt } from './engine/ai.js';
 
 // Claude through Forge LLMs: the model runs on Atlassian's platform, so request text never leaves it, and the app
 // still qualifies for Runs on Atlassian. Everything here degrades to "no AI": the app works the same without it.
@@ -126,4 +126,20 @@ export async function polishLetter(issueKey, letter) {
     console.warn('AI polish failed:', e?.message ?? e);
     return { ok: false, reason: 'The AI did not answer this time' };
   }
+}
+
+/** Personal details the AI finds in text (names and anything without a fixed shape). null when AI isn't available. */
+export async function aiPersonal(text, allow = []) {
+  const status = await aiStatus();
+  if (!status.available || String(text ?? '').trim().length < 20) return null;
+  try {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const r = await ask(PRIVACY_SYSTEM, privacyPrompt(text, allow), { max: 900 });
+      const items = r && parsePrivacy(r.text);
+      if (items) return { items, model: status.model };
+    }
+  } catch (e) {
+    console.warn('AI privacy check failed:', e?.message ?? e);
+  }
+  return null;
 }

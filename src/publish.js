@@ -3,6 +3,8 @@ import { getConfig, writeRequestProp } from './store.js';
 import { assertIssueKey, loadIssue } from './service.js';
 import { loadCorpus } from './corpus.js';
 import { disclosurePage } from './engine/disclosure.js';
+import { acceptFindings, describe, findPersonal, mergeFindings, redact } from './engine/privacy.js';
+import { aiPersonal } from './ai.js';
 
 // Publishing an answer to the disclosure log: one Confluence page per answer in the team's disclosure log space. Once a
 // request's answer is published, "Asked before" points later requests at the page, and the portal shows it to people
@@ -30,6 +32,23 @@ async function askedTimes(issue, config) {
   }
 }
 
+/**
+ * Personal details in what the page would show (the request's title and what was released). Nobody is allowed here:
+ * not even the requester, who is never named on the disclosure log. Preview asks the AI too; publishing removes what
+ * the preview showed (sent back by the officer's browser, and only where it's really in the text) plus the patterns.
+ */
+async function pagePrivacy(issue, config, { remove = null } = {}) {
+  const allow = [config.orgName].filter(Boolean);
+  const text = [issue.summary, issue.doc.release?.summary ?? ''].join('\n');
+  const items = remove ?? (await aiPersonal(text, allow))?.items ?? [];
+  return mergeFindings(findPersonal(text, { allow }), acceptFindings(text, items, { allow }));
+}
+
+const withoutPersonal = (issue, findings) =>
+  findings.length
+    ? { ...issue, summary: redact(issue.summary, findings), doc: { ...issue.doc, release: issue.doc.release && { ...issue.doc.release, summary: issue.doc.release.summary && redact(issue.doc.release.summary, findings) } } }
+    : issue;
+
 function pageFor(issue, config, asked) {
   return disclosurePage({
     key: issue.key,
@@ -53,8 +72,16 @@ export async function publishPreview(sourceKey) {
   const config = await getConfig();
   const issue = await loadIssue(assertIssueKey(sourceKey), config);
   checkPublishable(issue);
-  const page = pageFor(issue, config, await askedTimes(issue, config));
-  return { key: issue.key, spaceKey: config.spaceKey, title: page.title, preview: page.preview, published: issue.doc.published };
+  const findings = issue.doc.published ? [] : await pagePrivacy(issue, config);
+  const page = pageFor(withoutPersonal(issue, findings), config, await askedTimes(issue, config));
+  return {
+    key: issue.key,
+    spaceKey: config.spaceKey,
+    title: page.title,
+    preview: page.preview,
+    published: issue.doc.published,
+    privacy: { findings: findings.map(({ kind, label, text, why, by }) => ({ kind, label, text, why, by })), removed: describe(findings) },
+  };
 }
 
 /**
@@ -70,7 +97,8 @@ export async function publishAnswer(sourceKey, account, opts = {}) {
   const spaceKey = opts.spaceKey ?? config.spaceKey;
   if (!spaceKey) throw user('No disclosure log space is set. Add its key on the Asked & Answered settings page.');
   const spaceId = opts.spaceId ?? (await spaceIdOf(spaceKey));
-  const page = pageFor(issue, config, opts.asked ?? (await askedTimes(issue, config)));
+  const findings = await pagePrivacy(issue, config, { remove: Array.isArray(opts.remove) ? opts.remove : [] });
+  const page = pageFor(withoutPersonal(issue, findings), config, opts.asked ?? (await askedTimes(issue, config)));
   const body = { representation: 'storage', value: page.storage };
   let created;
   try {
@@ -81,7 +109,7 @@ export async function publishAnswer(sourceKey, account, opts = {}) {
   }
   await confluence.post(route`/wiki/rest/api/content/${created.id}/label`, page.labels.map((name) => ({ prefix: 'global', name }))).catch((e) => console.warn('labels not added', e.message));
   const url = created._links?.base && created._links?.webui ? `${created._links.base}${created._links.webui}` : created._links?.webui ?? null;
-  const published = { url, pageId: String(created.id), title: created.title ?? page.title, spaceKey, at: opts.at ?? new Date().toISOString().slice(0, 10), by: account ?? null };
+  const published = { url, pageId: String(created.id), title: created.title ?? page.title, spaceKey, at: opts.at ?? new Date().toISOString().slice(0, 10), by: account ?? null, ...(findings.length ? { removed: findings.length } : {}) };
   const doc = { ...issue.doc, published, pub: 1, log: [...(issue.doc.log ?? []), { what: 'published', at: new Date().toISOString(), by: account ?? null, pageId: published.pageId }] };
   await writeRequestProp(issue.key, doc);
   return { key: issue.key, published };
