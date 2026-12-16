@@ -1,0 +1,107 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildIndex, findMatches, periodOf, kindOf, whySentence, THRESHOLDS } from '../src/engine/matcher.js';
+import { scenarioRequests } from '../src/seed/scenario.js';
+
+const TODAY = '2026-12-16';
+const all = scenarioRequests(TODAY).map((r) => ({ ...r, key: r.id }));
+const index = buildIndex(all);
+const earlier = (q) => (d) => d.received < q.received;
+const top = (id, opts = {}) => {
+  const q = index.byKey.get(id);
+  return findMatches(index, q, { filter: earlier(q), ...opts });
+};
+
+test('the demo request finds the spring answer as the same question', () => {
+  const [m] = top('O01');
+  assert.equal(m.key, 'P05');
+  assert.equal(m.kind, 'same');
+  assert.equal(m.label, 'Asked and answered');
+  assert.equal(m.period, 'same');
+  assert.deepEqual(m.yearsAsked, ['2025']);
+  assert.ok(m.sharedConcepts.includes('consultant') && m.sharedConcepts.includes('contract'));
+  assert.ok(m.wordsInRequest.includes('consultant') && m.wordsInMatch.includes('consultancy'));
+  assert.ok(m.titleMarks.some((s) => s.hit && s.t === 'Consultancy'));
+  assert.equal(m.release.outcome, 'part-released');
+  assert.match(whySentence(m), /^P05 shares .*"consultancy".* Both ask about 2025\.$/);
+});
+
+test('true repeats match as the same question', () => {
+  const pairs = [
+    ['P02', 'P01'], ['P04', 'P03'], ['P07', 'P06'], ['P08', 'P06'], ['P11', 'P10'], ['P15', 'P14'], ['P17', 'P16'],
+    ['P23', 'P22'], ['P25', 'P24'], ['P29', 'P28'], ['P36', 'P35'], ['P39', 'P38'], ['P40', 'P38'], ['P42', 'P41'],
+    ['P43', 'P41'], ['P45', 'P44'], ['O03', 'P16'], ['O03', 'P17'], ['O04', 'P09'], ['O05', 'P21'], ['O07', 'P44'],
+  ];
+  for (const [q, d] of pairs) {
+    const m = top(q, { limit: 10 }).find((x) => x.key === d);
+    assert.ok(m, `${q} should match ${d}`);
+    assert.equal(m.kind, 'same', `${q} → ${d} is ${m.kind} (${m.score})`);
+  }
+});
+
+test('the same question for another period is told apart', () => {
+  const cases = [['P09', 'P06', 'period'], ['O02', 'P03', 'period'], ['O06', 'P20', 'period'], ['O09', 'P26', 'period'], ['P55', 'P54', 'period'], ['P30', 'P28', 'period']];
+  for (const [q, d, kind] of cases) {
+    const m = top(q, { limit: 10 }).find((x) => x.key === d);
+    assert.ok(m, `${q} should match ${d}`);
+    assert.equal(m.kind, kind, `${q} → ${d}`);
+  }
+  const m = top('O02', { limit: 10 }).find((x) => x.key === 'P03');
+  assert.match(whySentence(m), /It covered 2024\/25; this asks about 2025\/26\./);
+});
+
+test('a longer range than the earlier answer is a partial match, naming the new years', () => {
+  const m = top('R01', { limit: 10 }).find((x) => x.key === 'P10');
+  assert.equal(m.kind, 'partial');
+  assert.deepEqual(m.yearsCovered, ['2021', '2022', '2023', '2024']);
+  assert.deepEqual(m.yearsMissing, ['2025']);
+  assert.match(whySentence(m), /covers 2021–2024; 2025 is new\./);
+});
+
+test('different subjects do not match as the same question', () => {
+  const negatives = [
+    ['O08', 'P05'], // a leisure contract is not consultancy contracts
+    ['P49', 'P01'], // solicitors are not consultants
+    ['P37', 'P19'], // vacancies are not agency spend
+    ['P58', 'P14'], // sickness is not salaries
+    ['P59', 'P24'], // the mayor's car is not councillor allowances
+    ['P31', 'P15'], // gifts register is not salaries
+    ['P27', 'P26'], // readings near schools, a narrower question: related at most
+    ['O10', 'P33'],
+  ];
+  for (const [q, d] of negatives) {
+    const m = top(q, { limit: 20 }).find((x) => x.key === d);
+    if (m) assert.ok(m.kind === 'related' || m.kind === 'period', `${q} → ${d} should not be ${m.kind} (${m.score})`);
+  }
+  for (const q of ['P47', 'P57', 'P53', 'P60', 'P52']) assert.equal(top(q).filter((m) => m.kind !== 'related').length, 0, q);
+});
+
+test('nothing earlier matches the first request on a subject', () => {
+  for (const q of ['P01', 'P06', 'P10', 'P16', 'P21', 'P38', 'P41', 'P44']) assert.equal(top(q).filter((m) => m.kind === 'same').length, 0, q);
+});
+
+test('matches come best first: same before period before related, then by score', () => {
+  const ms = top('O04', { limit: 10 });
+  assert.equal(ms[0].key, 'P09');
+  const rank = { same: 0, partial: 1, period: 2, related: 3 };
+  for (let i = 1; i < ms.length; i++) assert.ok(rank[ms[i - 1].kind] <= rank[ms[i].kind]);
+});
+
+test('a query that is not in the index works too, and never matches itself', () => {
+  const ms = findMatches(index, { key: 'NEW', title: 'Parking tickets issued in 2025', text: 'How many parking tickets in 2025, by road?' }, { filter: (d) => !d.open });
+  assert.equal(ms[0].key, 'P09');
+  assert.ok(!top('P05').some((m) => m.key === 'P05'));
+});
+
+test('period relation and kinds', () => {
+  assert.equal(periodOf([], ['2024']).period, 'unstated');
+  assert.equal(periodOf(['2024'], ['2024']).period, 'same');
+  assert.equal(periodOf(['2024', '2025'], ['2024']).period, 'partial');
+  assert.equal(periodOf(['2025'], ['2024']).period, 'other');
+  assert.equal(periodOf(['2024/25'], ['2025']).period, 'other');
+  assert.equal(kindOf({ score: THRESHOLDS.same, period: 'unstated' }), 'same');
+  assert.equal(kindOf({ score: THRESHOLDS.same, period: 'partial' }), 'partial');
+  assert.equal(kindOf({ score: 0.45, period: 'other' }), 'period');
+  assert.equal(kindOf({ score: 0.3, period: 'other' }), 'related');
+  assert.equal(kindOf({ score: 0.1, period: 'same' }), null);
+});
