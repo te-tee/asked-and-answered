@@ -179,3 +179,13 @@ details > summary { cursor: pointer; color: var(--link); }
 details[open] > summary { margin-bottom: 8px; }
 .portal { padding: 4px 0 8px; }
 .portal-stats { max-width: 300px; }
+.kpi-static { cursor: default; }
+.kpi-static:hover { background: var(--raised); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); }
+.tab { appearance: none; border: none; background: none; font: inherit; color: var(--subtle); padding: 8px 12px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab[aria-selected='true'] { color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
+.tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.proof-timeline { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.proof-timeline svg { width: 100%; height: auto; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.dot-empty { background: var(--neutral-bg); box-shadow: inset 0 0 0 1px var(--border-bold); }

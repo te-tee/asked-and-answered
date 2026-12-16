@@ -60,6 +60,11 @@ Built for Atlassian Codegeist 2026 (Apps for Specialized Industries).
 - **MCP server** (`rovo:mcp`): the same seven tools for MCP clients such as Claude Code or Rovo Dev. Tools run as the
   user; when a client can't act as the user yet, a request is read as the app only after Jira confirms the caller can
   browse it, and desk-wide reads don't fall back at all.
+- **Replay: what it would have found** (Records desk tab, `src/engine/replay.js`): every request in the project
+  replayed on the day it arrived, using only answers given before that day: how many had an earlier answer, how many
+  could have been pointed to a published one, round-robins, and subjects that reached three asks, with a timeline.
+  On the demo it is labelled as an illustration. The real-data test is pre-registered in
+  [docs/proof](docs/proof/README.md) and its result is shown beside it once run.
 - **Demo loader** (Settings page): creates the Wrenmouth service project, an "Information request" request type and
   82 requests with their dates, requesters and answers, and a disclosure log space with six answers already
   published, step by step with progress. Loading again replaces only what

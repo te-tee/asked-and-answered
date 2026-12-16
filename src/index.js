@@ -9,6 +9,7 @@ import { runNextStep, seedStatus } from './seed/seed.js';
 import { draftFrom, sendAnswer, answerMember, exemptionsFor } from './answer.js';
 import { publishPreview, publishAnswer } from './publish.js';
 import { portalSuggest, portalTrack, portalStatus } from './portal.js';
+import { proof } from './proof.js';
 
 // Resolver functions called from the Custom UI via @forge/bridge invoke().
 const resolver = new Resolver();
@@ -65,6 +66,7 @@ resolver.define('publish', safe(async (req) => publishAnswer(assertIssueKey(req.
 resolver.define('portalSuggest', portal(PORTAL_CREATE, async (req) => portalSuggest({ query: req.payload?.query, typeId: req.context.extension.request?.typeId })));
 resolver.define('portalTrack', portal(PORTAL_CREATE, async (req) => portalTrack(req.payload ?? {})));
 resolver.define('portalStatus', portal(PORTAL_DETAIL, async (req) => portalStatus({ issueKey: assertIssueKey(req.context.extension.request?.key) })));
+resolver.define('proof', safe(async (req) => proof(req.context?.extension?.project?.key ?? req.payload?.projectKey)));
 resolver.define('laws', safe(async () => Object.values(LAWS).map(({ id, label, name, base, extensions }) => ({ id, label, name, base, extensions }))));
 resolver.define('getSettings', safe(adminOnly(async () => ({ settings: await getConfig(), defaults: DEFAULT_CONFIG }))));
 resolver.define('saveSettings', safe(adminOnly(async (req) => setConfig(cleanConfig(req.payload?.settings ?? {})))));
