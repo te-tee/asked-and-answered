@@ -49,12 +49,14 @@ On screen: the portal in the private window, Information request form. Type "pot
 published answers first**: nothing is published. Fill the form's own fields: summary "Pothole compensation paid in
 2025", description "How many pothole compensation claims did the council pay in 2025, and how much was paid out in
 total?". Send it. Switch to the desk tab and reload: the count goes up and the new request is in **Ready to answer**,
-marked **New today**. Open it: **Answered before**, AI check "3 of 3 covered", and the note "Asked 4 times
-and nothing published". Press **Publish … to the disclosure log**, check the preview and publish. Back in the private
+marked **New today**. Open it: in Jira's own Labels it already says `answered-before`, and Activity has the app's
+internal note naming the earlier answer and the due date. In the panel: **Answered before**, AI check "3 of 3 covered",
+and the note "Asked 4 times and nothing published". Press **Publish … to the disclosure log**, check the preview and publish. Back in the private
 window, type "pothole compensation 2025" again: the published answer now shows.
 
 > A resident asks about pothole compensation. Nothing's published, so the request goes in. Seconds later it's on the
-> desk, already matched to the answer given in May, and the app points out this is the fourth time it's been asked.
+> desk, already labelled and matched to the answer given in May, with the due date set, before anyone opened it. The
+> app points out this is the fourth time it's been asked.
 > One press publishes that answer to the disclosure log, without anyone's name. And the next resident who asks finds it
 > before they send anything.
 

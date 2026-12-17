@@ -131,10 +131,10 @@ function IssuePage({ issueKey }) {
           <ul className="sb-activity">
             {comments.map((c) => (
               <li key={c.id}>
-                <div className="sb-avatar">SR</div>
+                {c.asUser === false ? <span className="sb-avatar sb-avatar-app"><AppIcon size={18} /></span> : <div className="sb-avatar">SR</div>}
                 <div className="stack grow" style={{ gap: 4 }}>
                   <div className="row small" style={{ gap: 6 }}>
-                    <span className="strong">Sam Records</span>
+                    <span className="strong">{c.asUser === false ? 'Asked & Answered' : 'Sam Records'}</span>
                     <span className={`lozenge ${c.public === false ? 'lz-warn' : 'lz-info'}`}>{c.public === false ? 'Internal note' : 'Reply to customer'}</span>
                   </div>
                   <div className={`sb-comment${c.public === false ? ' sb-comment-internal' : ''}`}>{adfText(c.body)}</div>
@@ -156,12 +156,18 @@ function IssuePage({ issueKey }) {
             <dt>Reporter</dt><dd>{doc.requester?.name ?? 'Requester'}{doc.requester?.org ? <div className="small subtlest">{doc.requester.org}</div> : null}</dd>
             <dt>Assignee</dt><dd><span className="row" style={{ gap: 6 }}><span className="sb-avatar sb-avatar-sm">SR</span> Sam Records</span></dd>
             <dt>Due date</dt><dd>{f.duedate ? formatDate(f.duedate, { year: true }) : 'None'}</dd>
+            <dt>Labels</dt><dd>{f.labels?.length ? <Labels labels={f.labels} /> : 'None'}</dd>
             <dt>Received</dt><dd>{formatDate(doc.received ?? f.created, { year: true })}</dd>
           </dl>
         </div>
       </aside>
     </div>
   );
+}
+
+function Labels({ labels }) {
+  if (!labels?.length) return null;
+  return <span className="sb-labels">{labels.map((l) => <span key={l} className="sb-label">{l}</span>)}</span>;
 }
 
 function QueuePage() {
@@ -173,12 +179,13 @@ function QueuePage() {
       <h1 className="sb-h1">All open requests</h1>
       <div className="table-wrap">
         <table className="table">
-          <thead><tr><th>Key</th><th>Summary</th><th>Status</th><th>Due</th></tr></thead>
+          <thead><tr><th>Key</th><th>Summary</th><th>Labels</th><th>Status</th><th>Due</th></tr></thead>
           <tbody>
             {rows.map((i) => (
               <tr key={i.key}>
                 <td><button type="button" className="btn btn-link" onClick={() => nav.set({ kind: 'issue', key: i.key })}>{i.key}</button></td>
                 <td>{i.fields.summary}</td>
+                <td><Labels labels={i.fields.labels} /></td>
                 <td><span className="lozenge">{i.fields.status.name}</span></td>
                 <td className="nowrap">{i.fields.duedate ? formatDate(i.fields.duedate) : ''}</td>
               </tr>

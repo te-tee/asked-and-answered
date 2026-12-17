@@ -11,6 +11,7 @@ import { EVENT_TYPES } from './clock.js';
 //   group                round-robin group: the lead request and the others
 //   published            disclosure log page for this answer
 //   log, reply           what the officer decided and sent
+//   arrival              matched the moment it arrived: when, which earlier answer, which kind
 //   demo                 1 when the demo loader made the request
 export const REQUEST_PROP = 'aa.request';
 export const OUTCOMES = {
@@ -44,6 +45,7 @@ export function requestDoc(stored, { defaultLaw, created }) {
     ...(doc.note ? { note: doc.note } : {}),
     ...(doc.publishPlanned ? { publishPlanned: 1 } : {}),
     ...(doc.termsBy ? { termsBy: doc.termsBy } : {}),
+    ...(doc.arrival ? { arrival: doc.arrival } : {}), // matched when it arrived: when, against which earlier answer
     ...(doc.demo ? { demo: 1 } : {}), // made by the demo loader; only these are removed by a demo reset
   };
 }

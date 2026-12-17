@@ -7,6 +7,7 @@ import { resolveIssue } from '../workflow.js';
 import { computeClock } from '../engine/clock.js';
 import { ORG, PROJECT, SPACE, REQUEST_TYPE, SYNTH_NOTE, scenarioRequests } from './scenario.js';
 import { spaceIdOf, publishAnswer } from '../publish.js';
+import { matchOnArrival } from '../arrival.js';
 
 // "Load the demo": a sequence of small steps the admin page calls one by one, so each stays well inside the resolver
 // time limit and the admin sees progress. Progress lives in a Forge app property. Everything runs as the admin who
@@ -22,6 +23,7 @@ export const STEPS = [
   { id: 'close', label: 'Closing the answered requests' },
   { id: 'clocks', label: 'Setting due dates on the open requests' },
   { id: 'disclosure', label: 'Publishing earlier answers to the disclosure log' },
+  { id: 'arrive', label: 'Matching the open requests as they arrived' },
   { id: 'finish', label: 'Pointing Asked & Answered at the demo' },
 ];
 
@@ -41,6 +43,11 @@ async function getSeed() {
     if (e.status === 404) return null;
     throw e;
   }
+}
+/** True while the demo loader is part-way through: its requests are history arriving at once, not new requests. */
+export async function seedLoading() {
+  const s = await getSeed();
+  return !!s && !s.done && !s.error && s.next > 0;
 }
 const setSeed = (s) => jiraApp.put(route`/rest/forge/1/app/properties/${SEED_PROP}`, s);
 
@@ -265,6 +272,15 @@ const steps = {
       const out = await publishAnswer(state.keys[r.id], state.me?.accountId, { config: cfg, spaceKey: state.spaceKey, spaceId: state.spaceId, at: r.answeredAt });
       if (out.published?.pageId) state.pageIds.push(out.published.pageId);
     });
+  },
+
+  // On a live site the arrival trigger matches each request as it's filed. The loader files a year at once, so the
+  // trigger stands aside while it runs; this step does for the open requests what the trigger would have done.
+  async arrive(state) {
+    const open = scenarioRequests(state.today).filter((r) => r.open);
+    await eachOnce(state, 'arrive', open, (r) =>
+      matchOnArrival(state.keys[r.id], { retryMs: 0, projectKey: state.projectKey, at: r.received }).catch((e) => console.warn('arrival match failed', state.keys[r.id], e.message)),
+    );
   },
 
   async finish(state) {

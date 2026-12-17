@@ -170,3 +170,7 @@ html[data-color-mode='dark'] .sb-tour { color: #1f1f21; }
 .text-danger { color: var(--danger); }
 .sb-sent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border-radius: 8px; background: var(--ok-bg); animation: row-in 0.3s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .sb-sent { animation: none; } }
+/* Jira labels: plain, lower-case tags as Jira's own Labels field shows them */
+.sb-labels { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.sb-label { display: inline-block; padding: 0 6px; border-radius: 3px; border: 1px solid var(--border); background: var(--neutral-bg); color: var(--text); font-size: 12px; line-height: 18px; white-space: nowrap; }
+.sb-avatar-app { background: var(--surface); border: 1px solid var(--border); }

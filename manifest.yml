@@ -350,7 +350,16 @@ modules:
           type: string
           required: false
           description: The request the letter answers, for example FOI-61, so the requester's own name isn't flagged.
+  trigger:
+    # The moment a request is filed: set its legal due date, label it if it was answered before, and leave one
+    # internal note naming the earlier answer. Nothing goes to the requester.
+    - key: aa-arrival
+      function: arrival
+      events:
+        - avi:jira:created:issue
   function:
+    - key: arrival
+      handler: arrival.onRequestCreated
     - key: resolver
       handler: index.handler
     - key: context-status

@@ -51,6 +51,11 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
     return issue;
   }
 
+  // Like Jira's avi:jira:created:issue: a hook set on db.onCreated runs just after the create call returns.
+  const created = (key) => {
+    if (typeof db.onCreated === 'function') setTimeout(() => db.onCreated({ issue: { key } }), 0);
+  };
+
   const notFound = () => res(404, { errorMessages: ['Not found'] });
   const forbidden = () => res(403, { errorMessages: ['Forbidden'] });
 
@@ -133,6 +138,12 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         if (method === 'PUT') {
           if (asUser && !editable(i.key)) return forbidden();
           Object.assign(i.fields, body.fields ?? {});
+          for (const op of body.update?.labels ?? []) {
+            const labels = new Set(i.fields.labels ?? []);
+            if (op.add) labels.add(op.add);
+            if (op.remove) labels.delete(op.remove);
+            i.fields.labels = [...labels];
+          }
           return res(204);
         }
         if (method === 'DELETE') {
@@ -197,6 +208,7 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         const n = (db.counters[sd.projectKey] = (db.counters[sd.projectKey] ?? 0) + 1);
         const i = addIssue({ key: `${sd.projectKey}-${n}`, summary: body.requestFieldValues.summary, description: body.requestFieldValues.description });
         i.fields.requestTypeId = String(body.requestTypeId);
+        created(i.key);
         return res(201, { issueId: i.id, issueKey: i.key });
       }
       if (path === '/rest/api/3/issue' && method === 'POST') {
@@ -204,6 +216,7 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         const n = (db.counters[pk] = (db.counters[pk] ?? 0) + 1);
         const i = addIssue({ key: `${pk}-${n}`, summary: body.fields.summary });
         i.fields.description = body.fields.description ?? null;
+        created(i.key);
         return res(201, { id: i.id, key: i.key });
       }
       // workflow: Open -> In Progress -> Resolved, plus Canceled
