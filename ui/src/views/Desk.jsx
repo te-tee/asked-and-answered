@@ -38,15 +38,52 @@ function useCountUp(n, ms = 600) {
   return v;
 }
 
-function Kpi({ n, label, tone, onClick, active }) {
-  const shown = useCountUp(n);
+function Count({ n }) {
+  return <span aria-label={String(n)}>{useCountUp(n)}</span>;
+}
+
+/** The desk's opening line: how many open requests are already answered, and one press to draft them all. */
+function DeskHero({ stats, ready, rr, hours, batch, onDraftAll, onFilter }) {
+  const left = ready.filter((o) => !o.drafted).length;
+  // Requests covered, counting every member of a round-robin its lead answers.
+  const covered = ready.reduce((n, o) => n + (o.roundRobin ? o.roundRobin.size : 1), 0);
+  const saved = Math.round(covered * (hours ?? 5.35));
+  const due = stats.overdue + stats.dueThisWeek;
   return (
-    <button type="button" className={`kpi${tone ? ` kpi-${tone}` : ''}${active ? ' kpi-active' : ''}`} onClick={onClick} aria-pressed={active}>
-      <span className="kpi-n" aria-label={String(n)}>{shown}</span>
-      <span className="kpi-label">{label}</span>
-    </button>
+    <section className={`desk-hero${covered ? '' : ' desk-hero-none'}`} aria-label="Summary">
+      <div className="desk-hero-main">
+        {covered ? (
+          <>
+            <span className="desk-hero-n"><Count n={covered} /> <span className="desk-hero-of">of {stats.open}</span></span>
+            <span className="desk-hero-text">open requests can be answered from an earlier answer.</span>
+            {saved > 0 && <span className="small muted">That's about {saved} officer hours if each were answered from scratch.</span>}
+          </>
+        ) : (
+          <>
+            <span className="desk-hero-text">No open request repeats an earlier answer.</span>
+            <span className="small muted">When one does, it shows here with its draft ready.</span>
+          </>
+        )}
+      </div>
+      <div className="desk-hero-side">
+        {!!ready.length && (left ? (
+          <button type="button" className="btn btn-primary btn-lg" onClick={onDraftAll} disabled={!!batch}>
+            Draft all {left}
+          </button>
+        ) : (
+          <span className="pill pill-ok">Drafts saved for all {ready.length}</span>
+        ))}
+        <div className="desk-hero-facts">
+          {due > 0 && <button type="button" className="chip" onClick={() => onFilter('week')}><span className={`dot ${stats.overdue ? 'dot-danger' : 'dot-warn'}`} />{due} due in 7 days{stats.overdue ? `, ${stats.overdue} overdue` : ''}</button>}
+          {rr.length > 0 && <button type="button" className="chip" onClick={() => onFilter('rr')}><span className="dot dot-info" />{plural(rr.length, 'round-robin')} of {stats.inRoundRobin}</button>}
+        </div>
+      </div>
+    </section>
   );
 }
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthYear = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 
 const TABS = ['desk', 'map', 'compliance', 'proof'];
 const draftable = (o) => o.best && (o.best.kind === 'same' || o.best.kind === 'partial') && (!o.roundRobin || o.roundRobin.isLead);
@@ -61,21 +98,18 @@ function ReadyRow({ o, onDone, i = 0 }) {
         <div className="stack-xs ready-req">
           <span className="ready-title"><IssueLink issueKey={o.key} /> {o.title}</span>
           <span className="small muted">
-            {o.requester?.name}{o.requester?.org ? `, ${o.requester.org}` : ''}
-            {o.roundRobin ? <> · <span className="lozenge lz-info">Round-robin of {o.roundRobin.size}</span></> : null}
+            {o.roundRobin ? <span className="lozenge lz-info">Round-robin of {o.roundRobin.size}</span> : o.requester?.name}
           </span>
         </div>
         <div className="stack-xs ready-src">
-          <span className="row small" style={{ gap: 6 }}>
-            <span className={lz(KIND_TONE[b.kind])}>{b.label}</span>
-            {b.published?.url && <span className="lozenge lz-ok">Published</span>}
+          <span className={lz(KIND_TONE[b.kind])}>{b.label}</span>
+          <span className="small muted">
+            <IssueLink issueKey={b.key} />{' '}
+            {b.periodNote ?? (b.answeredAt ? `${(OUTCOME[b.outcome] ?? 'Answered').toLowerCase()}, ${monthYear(b.answeredAt)}` : '')}
           </span>
-          <span className="small"><IssueLink issueKey={b.key} /> {b.title}</span>
-          <span className="small subtlest">{b.periodNote ?? (b.answeredAt ? `${OUTCOME[b.outcome] ?? 'Answered'} ${formatDate(b.answeredAt, { year: true })}` : '')}</span>
         </div>
-        <div className="stack-xs ready-due">
+        <div className="ready-due" title={o.clock.dueDate && o.clock.state !== 'paused' ? `Due ${formatDate(o.clock.dueDate, { weekday: true, year: true })}` : undefined}>
           <span className={TONE_PILL[o.clock.badge.tone] ?? 'pill'}>{o.clock.badge.text}</span>
-          {o.clock.dueDate && o.clock.state !== 'paused' && <span className="small muted">Due {formatDate(o.clock.dueDate, { weekday: true })}</span>}
         </div>
         <div className="ready-act">
           {o.drafted && !open && <span className="lozenge lz-ok ready-drafted">Draft saved</span>}
@@ -219,42 +253,32 @@ export default function Desk({ context }) {
       </div>
       {tab === 'map' ? <RepeatMap projectKey={data.projectKey} /> : tab === 'compliance' ? <Compliance projectKey={data.projectKey} /> : tab === 'proof' ? <Proof projectKey={data.projectKey} /> : <>
 
-      <div className="kpis">
-        <Kpi n={stats.open} label="open requests" onClick={() => setFilter('all')} active={filter === 'all'} />
-        <Kpi n={stats.overdue + stats.dueThisWeek} label={`due in 7 days${stats.overdue ? `, ${stats.overdue} overdue` : ''}`} tone={stats.overdue ? 'danger' : 'warn'} onClick={toggle('week')} active={filter === 'week'} />
-        <Kpi n={stats.askedBefore} label="can be answered from an earlier answer" tone="ok" onClick={toggle('asked')} active={filter === 'asked'} />
-        <Kpi n={stats.inRoundRobin} label={`requests in ${plural(roundRobins.length, 'round-robin')}`} tone="info" onClick={toggle('rr')} active={filter === 'rr'} />
-      </div>
+      <DeskHero stats={stats} ready={ready} rr={roundRobins} hours={data.config.hoursPerRequest} batch={batch} onDraftAll={() => setBatch({ step: 'loading' })} onFilter={(f) => { setFilter(f); document.getElementById('all-title')?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); }} />
+
+      <section className="stack" aria-labelledby="ready-title">
+        <div className="row-between">
+          <h2 id="ready-title" className="desk-h2">Ready to answer</h2>
+          {!!ready.length && <span className="small muted">Soonest deadline first</span>}
+        </div>
+        {notice && <div className="banner banner-ok" role="status">{notice}</div>}
+        {ready.length ? (
+          <>
+            {batch && <DraftAll batch={batch} setBatch={setBatch} onSaved={(n) => { setBatch(null); setNotice(`Saved ${plural(n, 'draft')} as internal notes. The requesters see nothing until you send each one.`); load(); }} />}
+            <ul className="ready-list">{ready.map((o, i) => <ReadyRow key={o.key} o={o} i={i} onDone={answeredOne} />)}</ul>
+          </>
+        ) : (
+          <div className="empty">
+            <span className="strong">Nothing waiting that an earlier answer covers.</span>
+            <span className="small muted">New requests that repeat an answered one show up here.</span>
+          </div>
+        )}
+      </section>
 
       <div className="desk-grid">
         <div className="stack-lg desk-main">
-          <section className="stack" aria-labelledby="ready-title">
-            <div className="row-between">
-              <h2 id="ready-title" className="desk-h2">Ready to answer from an earlier answer</h2>
-              {!!ready.length && (
-                <span className="row">
-                  <span className="small muted">{plural(ready.length, 'request')}, soonest deadline first</span>
-                  {ready.some((o) => !o.drafted) && !batch && <button type="button" className="btn btn-sm btn-ai" onClick={() => setBatch({ step: 'loading' })}>Draft all {ready.filter((o) => !o.drafted).length}</button>}
-                </span>
-              )}
-            </div>
-            {notice && <div className="banner banner-ok" role="status">{notice}</div>}
-            {ready.length ? (
-              <>
-                {batch && <DraftAll batch={batch} setBatch={setBatch} onSaved={(n) => { setBatch(null); setNotice(`Saved ${plural(n, 'draft')} as internal notes. The requesters see nothing until you send each one.`); load(); }} />}
-                <ul className="ready-list">{ready.map((o, i) => <ReadyRow key={o.key} o={o} i={i} onDone={answeredOne} />)}</ul>
-              </>
-            ) : (
-              <div className="empty">
-                <span className="strong">Nothing waiting that an earlier answer covers.</span>
-                <span className="small muted">New requests that repeat an answered one show up here.</span>
-              </div>
-            )}
-          </section>
-
           <section className="stack" aria-labelledby="all-title">
             <div className="row-between">
-              <h2 id="all-title" className="desk-h2">All open requests by legal deadline</h2>
+              <h2 id="all-title" className="desk-h2">All open requests</h2>
               <div className="row" role="group" aria-label="Filter">
                 {FILTERS.map(([id, label]) => (
                   <button key={id} type="button" className={`btn btn-sm${filter === id ? ' btn-selected' : ' btn-subtle'}`} onClick={() => setFilter(id)} aria-pressed={filter === id}>{label}</button>
@@ -278,21 +302,18 @@ export default function Desk({ context }) {
                               <button type="button" className="btn btn-link small" onClick={() => setFilter('rr')}>Show all {o.roundRobin.size}</button>
                             </span>
                           ) : (
-                            <span className="small muted">{o.requester?.name}{o.requester?.org ? `, ${o.requester.org}` : ''} · received {formatDate(o.received)}{o.roundRobin ? ` · round-robin of ${o.roundRobin.size}` : ''}</span>
+                            <span className="small muted">{o.requester?.name} · received {formatDate(o.received, { year: false })}</span>
                           )}
                         </div>
                       </td>
-                      <td className="nowrap">
-                        <div className="stack-xs">
-                          <span className={TONE_PILL[o.clock.badge.tone] ?? 'pill'}>{o.clock.badge.text}</span>
-                          {o.clock.dueDate && o.clock.state !== 'paused' && <span className="small muted">{formatDate(o.clock.dueDate, { weekday: true })}</span>}
-                        </div>
+                      <td className="nowrap" title={o.clock.dueDate && o.clock.state !== 'paused' ? `Due ${formatDate(o.clock.dueDate, { weekday: true, year: true })}` : undefined}>
+                        <span className={TONE_PILL[o.clock.badge.tone] ?? 'pill'}>{o.clock.badge.text}</span>
                       </td>
                       <td>
                         {o.best ? (
                           <div className="stack-xs">
                             <span className={lz(KIND_TONE[o.best.kind])}>{o.best.label}</span>
-                            <span className="small"><IssueLink issueKey={o.best.key} /> {o.best.title}</span>
+                            <span className="small muted"><IssueLink issueKey={o.best.key} />{o.best.answeredAt ? `, ${monthYear(o.best.answeredAt)}` : ''}</span>
                           </div>
                         ) : (
                           <span className="small subtlest">New subject</span>
@@ -352,14 +373,14 @@ export default function Desk({ context }) {
               <div className="card stack rail-card">
                 <span><span className="strong">{plural(data.disclosure.published, 'answer')}</span> published{data.disclosure.spaceKey ? ` in the ${data.disclosure.spaceKey} space` : ''}.</span>
                 <ul className="rail-links">
-                  {data.disclosure.recent.map((p) => (
-                    <li key={p.key} className="small"><PageLink url={p.url}>{p.title}</PageLink> <span className="subtlest">· {formatDate(p.at, { year: true })}</span></li>
+                  {data.disclosure.recent.slice(0, 3).map((p) => (
+                    <li key={p.key} className="small"><PageLink url={p.url}>{p.title}</PageLink></li>
                   ))}
                 </ul>
                 <div className="small muted rail-foot">
                   {data.disclosure.portal.shown
                     ? `On the portal, published answers were shown to ${plural(data.disclosure.portal.shown, 'person', 'people')} while they wrote a request; ${plural(data.disclosure.portal.opened, 'answer')} opened${data.disclosure.portal.helped ? `, and ${plural(data.disclosure.portal.helped, 'person', 'people')} found what they needed without sending a request` : ''}.`
-                    : 'Requesters see these answers on the portal as they type. Nobody has seen one yet.'}
+                    : 'Shown on the portal as people type a request.'}
                 </div>
               </div>
             </section>
