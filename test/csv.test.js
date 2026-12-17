@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseCsv, isoDate, guessColumns, guessMonthFirst, outcomeOf, recordsFromRows } from '../src/engine/csv.js';
 import { replay, buckets } from '../src/engine/replay.js';
+import { repeatMap } from '../src/engine/map.js';
 
 test('CSV: quotes, commas and line breaks inside fields, tabs and semicolons as separators', () => {
   assert.deepEqual(parseCsv('a,b\n"x, y","say ""hi""\nthere"\n'), [['a', 'b'], ['x, y', 'say "hi"\nthere']]);
@@ -59,4 +60,17 @@ test('the sample log replays in the browser the same way, from titles alone', ()
   assert.ok(r.matched > 15, `matched ${r.matched}`);
   const b = buckets(r.pairs);
   assert.equal(b.rows.reduce((n, x) => n + x.same + x.partial + x.other, 0), r.requests);
+});
+
+test('the sample log under the repeat map is its own council and maps to its own subjects', () => {
+  const rows = parseCsv(readFileSync(new URL('../ui/public/sample-foi-log.csv', import.meta.url), 'utf8'));
+  const cols = guessColumns(rows[0]);
+  assert.deepEqual([cols.ref, cols.received, cols.answered, cols.outcome, cols.title], [0, 1, 2, 3, 4]);
+  const { records, skipped } = recordsFromRows(rows, cols);
+  assert.equal(records.length, rows.length - 1);
+  assert.equal(skipped.noDate + skipped.noTitle + skipped.duplicate, 0);
+  const m = repeatMap(records, replay(records, { examples: 0 }));
+  assert.ok(m.headline.matched > 40 && m.headline.share > 25 && m.headline.share < 50, `matched ${m.headline.matched}`);
+  assert.equal(m.lanes[0].title, 'Number of fixed penalty notices for littering');
+  assert.ok(m.threads.length > 30);
 });
