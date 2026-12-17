@@ -9,13 +9,13 @@ import RepeatMap from './RepeatMap.jsx';
 import Compliance from './Compliance.jsx';
 import AnswerDraft from '../components/AnswerDraft.jsx';
 import { OUTCOME } from '../components/kinds.js';
+import { clockPill } from '../components/Clock.jsx';
 
-const TONE_PILL = { ok: 'pill pill-ok', warn: 'pill pill-warn', danger: 'pill pill-danger', paused: 'pill pill-paused', done: 'pill pill-ok', late: 'pill pill-warn' };
 const FILTERS = [
-  ['all', 'All open'],
+  ['fresh', 'Needs a fresh answer'],
   ['week', 'Due in 7 days'],
-  ['asked', 'Asked before'],
   ['rr', 'Round-robin'],
+  ['all', 'All open'],
 ];
 
 const REDUCED = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -111,12 +111,12 @@ function ReadyRow({ o, onDone, i = 0 }) {
           </span>
         </div>
         <div className="ready-due" title={o.clock.dueDate && o.clock.state !== 'paused' ? `Due ${formatDate(o.clock.dueDate, { weekday: true, year: true })}` : undefined}>
-          <span className={TONE_PILL[o.clock.badge.tone] ?? 'pill'}>{o.clock.badge.text}</span>
+          <span className={clockPill(o.clock.badge.tone)}>{o.clock.badge.text}</span>
         </div>
         <div className="ready-act">
           {o.drafted && !open && <span className="lozenge lz-ok ready-drafted">Draft saved</span>}
           {!open && (
-            <button type="button" className="btn btn-primary btn-sm" onClick={() => setOpen(true)}>
+            <button type="button" className="btn btn-sm" onClick={() => setOpen(true)}>
               {o.roundRobin ? `Answer all ${o.roundRobin.size}` : 'Draft answer'}
             </button>
           )}
@@ -185,7 +185,7 @@ function DraftAll({ batch, setBatch, onSaved }) {
 export default function Desk({ context }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState('fresh');
   const [tab, setTab] = useState(() => {
     try {
       const t = window.sessionStorage?.getItem('aa-desk-tab');
@@ -222,16 +222,18 @@ export default function Desk({ context }) {
 
   const { stats, open, roundRobins, publishCandidates } = data;
   const weekEnd = new Date(Date.parse(`${data.today}T00:00:00Z`) + 7 * 864e5).toISOString().slice(0, 10);
+  const ready = open.filter(draftable);
+  // Everything an earlier answer already covers sits in "Ready to answer"; the list below starts with the rest.
+  const coveredKeys = new Set(open.filter((o) => ready.some((r) => r.key === o.key || (o.roundRobin && r.key === o.roundRobin.lead))).map((o) => o.key));
+  const freshCount = open.length - coveredKeys.size;
   const shown = open.filter((o) => {
     if (filter === 'week') return o.clock.state !== 'paused' && o.clock.dueDate && o.clock.dueDate <= weekEnd;
-    if (filter === 'asked') return o.best && (o.best.kind === 'same' || o.best.kind === 'partial');
+    if (filter === 'fresh') return !coveredKeys.has(o.key);
     if (filter === 'rr') return !!o.roundRobin;
     return true;
   });
   // A round-robin reads as one request: show its first request and fold the rest in, unless that's the filter.
   const rows = filter === 'rr' ? shown : shown.filter((o) => !o.roundRobin || o.roundRobin.isLead);
-  const toggle = (f) => () => setFilter(filter === f ? 'all' : f);
-  const ready = open.filter(draftable);
   const answeredOne = (o, mode) => {
     setNotice(mode === 'note' ? `Saved a draft on ${o.key} as an internal note.` : o.roundRobin ? `Answered ${o.key} and the other ${o.roundRobin.size - 1} requests in its round-robin from ${o.best.key}.` : `Answered ${o.key} from ${o.best.key}.`);
     load();
@@ -279,10 +281,10 @@ export default function Desk({ context }) {
         <div className="stack-lg desk-main">
           <section className="stack" aria-labelledby="all-title">
             <div className="row-between">
-              <h2 id="all-title" className="desk-h2">All open requests</h2>
+              <h2 id="all-title" className="desk-h2">Open requests</h2>
               <div className="row" role="group" aria-label="Filter">
                 {FILTERS.map(([id, label]) => (
-                  <button key={id} type="button" className={`btn btn-sm${filter === id ? ' btn-selected' : ' btn-subtle'}`} onClick={() => setFilter(id)} aria-pressed={filter === id}>{label}</button>
+                  <button key={id} type="button" className={`btn btn-sm${filter === id ? ' btn-selected' : ' btn-subtle'}`} onClick={() => setFilter(id)} aria-pressed={filter === id}>{id === 'fresh' ? `${label} (${freshCount})` : id === 'all' ? `All ${open.length}` : label}</button>
                 ))}
               </div>
             </div>
@@ -308,7 +310,7 @@ export default function Desk({ context }) {
                         </div>
                       </td>
                       <td className="nowrap" title={o.clock.dueDate && o.clock.state !== 'paused' ? `Due ${formatDate(o.clock.dueDate, { weekday: true, year: true })}` : undefined}>
-                        <span className={TONE_PILL[o.clock.badge.tone] ?? 'pill'}>{o.clock.badge.text}</span>
+                        <span className={clockPill(o.clock.badge.tone)}>{o.clock.badge.text}</span>
                       </td>
                       <td>
                         {o.best ? (
@@ -323,7 +325,7 @@ export default function Desk({ context }) {
                     </tr>
                   ))}
                   {!rows.length && (
-                    <tr><td colSpan={3} className="muted">No open requests match this filter.</td></tr>
+                    <tr><td colSpan={3} className="muted">{filter === 'fresh' ? 'Every open request has an earlier answer to start from.' : 'No open requests match this filter.'}</td></tr>
                   )}
                 </tbody>
               </table>

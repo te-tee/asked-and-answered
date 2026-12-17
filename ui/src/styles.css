@@ -101,7 +101,7 @@ textarea.input { resize: vertical; min-height: 72px; }
 .pill-warn { background: var(--warn-bg); color: var(--warn); }
 .pill-danger { background: var(--danger-bold); color: var(--ds-text-inverse, #fff); }
 .pill-paused { background: var(--info-bg); color: var(--info); }
-.pill-done, .pill-late { background: var(--neutral-bg); color: var(--subtle); }
+.pill-done, .pill-late, .pill-calm { background: var(--neutral-bg); color: var(--subtle); }
 
 /* cards */
 .card { border: 1px solid var(--border); border-radius: 8px; background: var(--raised); padding: 12px 14px; }
@@ -221,7 +221,7 @@ details[open] > summary { margin-bottom: 8px; }
 .empty { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px dashed var(--border-bold); border-radius: 8px; }
 .settings-title { font-size: 16px; line-height: 20px; font-weight: 600; }
 .settings-group { gap: 12px; padding: 16px 18px; }
-.verdict-clock .pill-ok, .verdict-clock .pill-warn, .verdict-clock .pill-paused, .verdict-clock .pill-done, .verdict-clock .pill-late { background: var(--surface); }
+.verdict-clock .pill-ok, .verdict-clock .pill-calm, .verdict-clock .pill-warn, .verdict-clock .pill-paused, .verdict-clock .pill-done, .verdict-clock .pill-late { background: var(--surface); }
 
 /* Records desk layout: the work on the left, publishing and round-robins in a rail when there's room */
 .desk { container-type: inline-size; }
