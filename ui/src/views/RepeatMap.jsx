@@ -1,0 +1,380 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { router } from '@forge/bridge';
+import { call, errorText } from '../api.js';
+import IssueLink from '../components/IssueLink.jsx';
+import PageLink from '../components/PageLink.jsx';
+import Publish from '../components/Publish.jsx';
+import { formatDate, plural } from '../format.js';
+
+// The repeat map: a year of requests on one timeline, one row per subject people keep asking about, with a thread
+// from each repeat back to the earlier answer that already covered it the day it arrived.
+
+const W = 1000;
+const LABEL = 250;
+const PAD_R = 18;
+const ROW = 54;
+const TOP = 30;
+const AXIS = 44;
+const GAP = 11; // least space between two dots in a row
+const PLAY_MS = 7000;
+const DAY = 864e5;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export const DOT = {
+  first: { label: 'First answer', short: 'First answer', cls: 'md-first' },
+  same: { label: 'Already answered when it arrived', short: 'Already answered', cls: 'md-same' },
+  partial: { label: 'Partly answered when it arrived', short: 'Partly answered', cls: 'md-partial' },
+  open: { label: 'Still open', short: 'Still open', cls: 'md-open' },
+  new: { label: 'Nothing earlier to reuse', short: 'New', cls: 'md-new' },
+};
+const LEGEND = ['first', 'same', 'partial', 'open', 'new'];
+
+const t = (d) => Date.parse(`${d}T00:00:00Z`);
+
+export function hoursText(h) {
+  const whole = Math.floor(h);
+  const min = Math.round((h - whole) * 60);
+  if (!whole) return `${min} min`;
+  return min ? `${whole} h ${min} min` : `${whole} h`;
+}
+
+function what(d) {
+  if (d.kind === 'same') return `Already answered by ${d.source} when it arrived`;
+  if (d.kind === 'partial') return `Partly answered by ${d.source} when it arrived`;
+  if (d.kind === 'first') return 'First answer; later requests reused it';
+  if (d.kind === 'open') return 'Still open';
+  return 'Nothing earlier could answer it';
+}
+
+/** A round-robin (one sender, many near-identical requests) is drawn as one dot with a count, at its lead request. */
+const hidden = (d) => d.roundRobin && d.roundRobin.lead !== d.key;
+const shown = (m) => m.dots.filter((d) => !hidden(d));
+
+/** Lay the dots out: x by date, y by row, nudged apart where requests land on the same days, kept inside the chart. */
+function layout(m) {
+  const t0 = t(m.ticks[0] ?? m.from);
+  const lastTick = m.ticks.at(-1) ?? m.to;
+  const t1 = Math.max(t(m.to), new Date(Date.UTC(Number(lastTick.slice(0, 4)), Number(lastTick.slice(5, 7)), 1)).getTime() - DAY);
+  const span = Math.max(DAY, t1 - t0);
+  const xMax = W - PAD_R + 6;
+  const xOf = (d) => LABEL + ((t(d) - t0) / span) * (W - LABEL - PAD_R);
+  const rows = m.lanes.length + (m.others.requests ? 1 : 0);
+  const rowOf = (lane) => (lane < 0 ? m.lanes.length : lane);
+  const yOf = (lane) => TOP + rowOf(lane) * ROW + ROW - 16;
+  const pos = new Map();
+  const byRow = new Map();
+  for (const d of shown(m)) {
+    const r = rowOf(d.lane);
+    if (!byRow.has(r)) byRow.set(r, []);
+    byRow.get(r).push(d);
+  }
+  for (const list of byRow.values()) {
+    list.sort((a, b) => (a.received < b.received ? -1 : a.received > b.received ? 1 : 0));
+    const xs = [];
+    let last = -Infinity;
+    for (const d of list) {
+      last = Math.max(xOf(d.received), last + GAP);
+      xs.push(last);
+    }
+    // a crowd near today would run off the right edge: walk back and pull it left
+    let next = Infinity;
+    for (let i = xs.length - 1; i >= 0; i--) {
+      xs[i] = Math.min(xs[i], xMax, next - GAP);
+      next = xs[i];
+    }
+    list.forEach((d, i) => pos.set(d.key, { x: xs[i], y: yOf(d.lane) }));
+  }
+  for (const d of m.dots) if (hidden(d) && pos.has(d.roundRobin.lead)) pos.set(d.key, pos.get(d.roundRobin.lead));
+  const height = TOP + rows * ROW + AXIS;
+  return { xOf, pos, height, t0, span, rows };
+}
+
+/** Threads to the members of a round-robin all land on its one dot: keep one. */
+function threadsOf(m) {
+  const byKey = new Map(m.dots.map((d) => [d.key, d]));
+  const lead = (k) => (hidden(byKey.get(k) ?? {}) ? byKey.get(k).roundRobin.lead : k);
+  const seen = new Set();
+  const out = [];
+  for (const th of m.threads) {
+    const from = lead(th.from);
+    const to = lead(th.to);
+    const id = `${from}-${to}`;
+    if (from === to || seen.has(id)) continue;
+    seen.add(id);
+    out.push({ ...th, from, to });
+  }
+  return out;
+}
+
+function arc(a, b) {
+  const h = Math.min(ROW - 22, 10 + Math.abs(b.x - a.x) * 0.18);
+  const mx = (a.x + b.x) / 2;
+  return `M${a.x.toFixed(1)} ${a.y} Q${mx.toFixed(1)} ${(a.y - h * 2).toFixed(1)} ${b.x.toFixed(1)} ${b.y}`;
+}
+
+const short = (s, n = 34) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+
+function MapSvg({ m, play, onPick, picked, hover, setHover }) {
+  const L = useMemo(() => layout(m), [m]);
+  const until = play == null ? Infinity : L.t0 + play * L.span;
+  const seen = (d) => t(d.received) <= until;
+  const byKey = useMemo(() => new Map(m.dots.map((d) => [d.key, d])), [m]);
+  const threads = useMemo(() => threadsOf(m), [m]);
+  const dots = useMemo(() => shown(m), [m]);
+  const playX = play == null ? null : LABEL + play * (W - LABEL - PAD_R);
+  return (
+    <svg className="map-svg" viewBox={`0 0 ${W} ${L.height}`} role="img" aria-label={`Repeat map: ${m.headline.requests} requests, ${m.threads.length} repeats drawn back to the answer that already covered them`}>
+      {m.ticks.map((d) => {
+        const x = L.xOf(d);
+        const mo = Number(d.slice(5, 7));
+        return (
+          <g key={d} aria-hidden="true">
+            <line className="map-grid" x1={x} x2={x} y1={TOP - 6} y2={L.height - AXIS + 4} />
+            <text className="map-tick" x={x + 3} y={L.height - AXIS + 20}>{MONTHS[mo - 1]}</text>
+            {(mo === 1 || d === m.ticks[0]) && <text className="map-tick map-tick-year" x={x + 3} y={L.height - AXIS + 36}>{d.slice(0, 4)}</text>}
+          </g>
+        );
+      })}
+      {m.lanes.map((lane, i) => {
+        const y = TOP + i * ROW;
+        const on = picked === i;
+        return (
+          <g key={lane.id} className={`map-lane${on ? ' map-lane-on' : ''}`} onClick={() => onPick(on ? null : i)} role="button" tabIndex={0} aria-pressed={on}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onPick(on ? null : i))}
+            aria-label={`${lane.title}: asked ${lane.asks} times`}>
+            <rect className="map-lane-bg" x={0} y={y} width={W} height={ROW} rx={6} />
+            <text className="map-lane-title" x={8} y={y + 22}>{short(lane.title)}</text>
+            <text className="map-lane-meta" x={8} y={y + 40}>
+              {`Asked ${lane.asks}×`}{lane.requests > lane.asks ? ` (${lane.requests} requests)` : ''}
+              {lane.published ? ' · published' : lane.shouldPublish ? ' · not published' : ''}
+            </text>
+            {lane.shouldPublish && <circle className="map-flag" cx={LABEL - 14} cy={y + 36} r={4} />}
+          </g>
+        );
+      })}
+      {m.others.requests > 0 && (
+        <g aria-hidden="true">
+          <text className="map-lane-title map-lane-muted" x={8} y={TOP + m.lanes.length * ROW + 22}>Everything else</text>
+          <text className="map-lane-meta" x={8} y={TOP + m.lanes.length * ROW + 40}>{plural(m.others.requests, 'request')}</text>
+        </g>
+      )}
+      <g className="map-threads" aria-hidden="true">
+        {threads.map((th) => {
+          const a = L.pos.get(th.from);
+          const b = L.pos.get(th.to);
+          if (!a || !b || !seen(byKey.get(th.to))) return null;
+          const lit = hover && (hover === th.to || hover === th.from);
+          return <path key={`${th.from}-${th.to}`} d={arc(a, b)} pathLength="1" className={`map-thread map-thread-${th.kind}${lit ? ' map-thread-lit' : ''}`} />;
+        })}
+      </g>
+      <g className="map-dots">
+        {dots.map((d) => {
+          if (!seen(d)) return null;
+          const p = L.pos.get(d.key);
+          const dot = (
+            <circle
+              key={d.key}
+              cx={p.x}
+              cy={p.y}
+              r={(d.kind === 'first' ? 6.5 : d.kind === 'new' ? 4 : 5.5) * (d.lane < 0 ? 0.72 : 1)}
+              className={`map-dot ${DOT[d.kind].cls}${d.lane < 0 ? ' map-dot-other' : ''}${hover === d.key ? ' map-dot-on' : ''}`}
+              tabIndex={d.lane >= 0 ? 0 : -1}
+              onMouseEnter={() => setHover(d.key)}
+              onMouseLeave={() => setHover(null)}
+              onFocus={() => setHover(d.key)}
+              onBlur={() => setHover(null)}
+              onClick={() => router.navigate(`/browse/${d.key}`).catch(() => {})}
+              aria-label={`${d.key}, ${formatDate(d.received, { year: true })}: ${what(d)}${d.roundRobin ? `, one of ${d.roundRobin.size} near-identical requests` : ''}`}
+            />
+          );
+          if (!d.roundRobin) return dot;
+          return (
+            <g key={d.key}>
+              <circle className="map-stack" cx={p.x + 3} cy={p.y - 3} r={d.kind === 'first' ? 6.5 : 5.5} aria-hidden="true" />
+              {dot}
+              <text className="map-count" x={p.x + 10} y={p.y - 7} aria-hidden="true">{`×${d.roundRobin.size}`}</text>
+            </g>
+          );
+        })}
+      </g>
+      {playX != null && play < 1 && (
+        <g className="map-playhead" aria-hidden="true">
+          <line x1={playX} x2={playX} y1={TOP - 10} y2={L.height - AXIS + 4} />
+          <text className="map-playdate" x={playX} y={TOP - 14} textAnchor={playX > W - 90 ? 'end' : 'middle'}>
+            {formatDate(new Date(L.t0 + play * L.span).toISOString().slice(0, 10), { year: true })}
+          </text>
+        </g>
+      )}
+      {hover && L.pos.get(hover) && <circle className="map-halo" cx={L.pos.get(hover).x} cy={L.pos.get(hover).y} r={11} aria-hidden="true" />}
+    </svg>
+  );
+}
+
+function Tip({ m, hover }) {
+  const L = useMemo(() => layout(m), [m]);
+  const d = m.dots.find((x) => x.key === hover);
+  if (!d) return null;
+  const p = L.pos.get(d.key);
+  const left = (p.x / W) * 100;
+  const top = (p.y / L.height) * 100;
+  const edge = left > 75 ? ' map-tip-end' : left < 35 ? ' map-tip-start' : '';
+  return (
+    <div className={`map-tip${edge}`} style={{ left: `${left}%`, top: `${top}%` }} role="status">
+      <div className="row small" style={{ gap: 6 }}>
+        <span className="strong">{d.key}</span>
+        <span className="subtlest">{formatDate(d.received, { year: true })}</span>
+        {d.roundRobin && <span className="lozenge lz-info">Round-robin of {d.roundRobin.size}</span>}
+      </div>
+      <div className="small">{d.title}</div>
+      <div className="row small" style={{ gap: 6 }}><i className={`map-key ${DOT[d.kind].cls}`} />{what(d)}</div>
+    </div>
+  );
+}
+
+function LaneDetail({ m, lane, onClose }) {
+  const dots = m.dots.filter((d) => lane.keys.includes(d.key));
+  return (
+    <section className="card map-detail stack" aria-label={lane.title}>
+      <div className="row-between">
+        <div className="stack-xs">
+          <h3>{lane.title}</h3>
+          <span className="small muted">
+            Asked {lane.asks} times since {formatDate(lane.firstReceived, { year: true })}
+            {lane.firstAnswer ? <>, first answered in <IssueLink issueKey={lane.firstAnswer} /></> : ', never answered'}
+            {lane.repeatsAnswered ? `. ${plural(lane.repeatsAnswered, 'later request')} could reuse that answer.` : '.'}
+          </span>
+        </div>
+        <button type="button" className="btn btn-subtle btn-sm" onClick={onClose}>Close</button>
+      </div>
+      <ol className="map-chain">
+        {dots.map((d) => (
+          <li key={d.key}>
+            <i className={`map-key ${DOT[d.kind].cls}`} aria-hidden="true" />
+            <span className="small"><IssueLink issueKey={d.key} /> <span className="subtlest">{formatDate(d.received, { year: true })}</span></span>
+            <span className="small muted">{what(d)}</span>
+          </li>
+        ))}
+      </ol>
+      {lane.published ? (
+        <span className="small">On the disclosure log: <PageLink url={lane.published.url}>{lane.published.title ?? 'published answer'}</PageLink></span>
+      ) : lane.shouldPublish ? (
+        <div className="banner banner-warn stack-xs">
+          <span className="small">Asked {lane.asks} times and not on the disclosure log. Publishing it lets the next requester be pointed there.</span>
+          <Publish sourceKey={lane.firstAnswer} compact />
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+export function MapView({ m, autoplay = true }) {
+  const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const [play, setPlay] = useState(autoplay && !reduced ? 0 : null);
+  const [hover, setHover] = useState(null);
+  const [picked, setPicked] = useState(null);
+  const raf = useRef(0);
+
+  const start = () => {
+    cancelAnimationFrame(raf.current);
+    const began = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - began) / PLAY_MS);
+      setPlay(p);
+      if (p < 1) raf.current = requestAnimationFrame(step);
+    };
+    raf.current = requestAnimationFrame(step);
+  };
+  useEffect(() => {
+    if (play === 0) start();
+    return () => cancelAnimationFrame(raf.current);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const L = useMemo(() => layout(m), [m]);
+  const until = play == null ? Infinity : L.t0 + play * L.span;
+  const shown = m.dots.filter((d) => t(d.received) <= until);
+  const matchedNow = shown.filter((d) => d.kind === 'same' || d.kind === 'partial').length;
+  const h = m.headline;
+  const running = play != null && play < 1;
+
+  return (
+    <div className="stack map">
+      <div className="map-hero">
+        <div className="map-hero-main">
+          <span className="map-hero-n num" aria-live="off">{running ? matchedNow : h.matched}<span className="map-hero-of"> of {running ? shown.length : h.requests}</span></span>
+          <span className="map-hero-text">requests had already been answered the day they arrived.</span>
+        </div>
+        <div className="map-hero-side">
+          <div className="stack-xs">
+            <span className="map-stat num">{running ? Math.round(matchedNow * h.hoursPerRequest) : h.hours} h</span>
+            <span className="small muted">of officer time went into questions already answered*</span>
+          </div>
+          <div className="stack-xs">
+            <span className="map-stat num map-stat-warn">{h.unpublished}</span>
+            <span className="small muted">{h.unpublished === 1 ? 'subject' : 'subjects'} asked {h.askedThrice > 0 ? '3+ times' : 'often'} and not published</span>
+          </div>
+        </div>
+      </div>
+
+      <figure className="map-figure">
+        <div className="row-between map-bar">
+          <div className="map-legend small" aria-label="Legend">
+            {LEGEND.map((k) => <span key={k}><i className={`map-key ${DOT[k].cls}`} />{DOT[k].short}</span>)}
+            <span><i className="map-key-thread" />Line back to the answer it could reuse</span>
+          </div>
+          <div className="row" style={{ gap: 8 }}>
+            <button type="button" className="btn btn-sm map-play" onClick={() => { setPlay(0); start(); }} disabled={running}>
+              {running ? 'Replaying…' : 'Replay the year'}
+            </button>
+          </div>
+        </div>
+        <div className="map-canvas">
+          <MapSvg m={m} play={play} onPick={setPicked} picked={picked} hover={hover} setHover={setHover} />
+          {hover && <Tip m={m} hover={hover} />}
+        </div>
+        <figcaption className="small subtlest">
+          Each row is a subject asked more than once; select one to see its requests. Each line runs from a request back to
+          the earlier answer it could have reused, using only answers given before it arrived.
+        </figcaption>
+      </figure>
+
+      {picked != null && m.lanes[picked] && <LaneDetail m={m} lane={m.lanes[picked]} onClose={() => setPicked(null)} />}
+
+      <details className="small">
+        <summary>Show as a table</summary>
+        <div className="table-wrap" style={{ marginTop: 8 }}>
+          <table className="table">
+            <thead><tr><th>Subject</th><th className="num">Times asked</th><th>First answer</th><th className="num">Could reuse it</th><th>Disclosure log</th></tr></thead>
+            <tbody>
+              {m.lanes.map((l) => (
+                <tr key={l.id}>
+                  <td>{l.title}</td>
+                  <td className="num">{l.asks}{l.requests > l.asks ? ` (${l.requests})` : ''}</td>
+                  <td>{l.firstAnswer ? <IssueLink issueKey={l.firstAnswer} /> : '–'}</td>
+                  <td className="num">{l.repeatsAnswered}</td>
+                  <td>{l.published ? 'Published' : l.shouldPublish ? 'Not published' : '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p className="cite">
+        * At {hoursText(h.hoursPerRequest)} a request
+        {h.hoursPerRequest === 5.35 ? ', the average for public authorities outside central government (Ipsos MORI for the Ministry of Justice, 2012)' : ''}.
+        You can change it in the app's settings.{m.demo ? ' Demo data: Wrenmouth City Council is fictional.' : ''}
+      </p>
+    </div>
+  );
+}
+
+export default function RepeatMap({ projectKey }) {
+  const [m, setM] = useState(null);
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    call('repeatMap', { projectKey }).then(setM, (e) => setError(errorText(e)));
+  }, [projectKey]);
+  if (error) return <div className="banner banner-error">{error}</div>;
+  if (!m) return <div className="skeleton" style={{ height: 420, borderRadius: 8 }} aria-busy="true" />;
+  if (!m.dots.length) return <div className="card card-sunken small">No requests yet. The map fills in as requests arrive.</div>;
+  return <MapView m={m} />;
+}

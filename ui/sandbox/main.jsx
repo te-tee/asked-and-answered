@@ -266,6 +266,7 @@ function tourSteps() {
   const h = site.hero;
   return [
     { title: 'The records desk', text: 'Six open requests repeat ones already answered. Each has its draft one click away, soonest deadline first.', page: { kind: 'desk' } },
+    { title: 'The repeat map', text: 'Every arc is a request that was already answered the day it arrived, drawn back to its first answer. Press a lane to see its chain, or "Replay the year" to watch it build.', page: { kind: 'desk' }, tab: 'map' },
     { title: 'Asked before', text: `${h.consultants} was answered in March as another request. The panel says so, and so does the badge in the right column, on every request. Press "Draft answer", check the letter and send it.`, page: { kind: 'issue', key: h.consultants } },
     { title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests. Fill in the new year, send it, and the other eleven get the same answer.`, page: { kind: 'issue', key: h.cyber } },
     { title: 'Rule of three', text: 'Pothole compensation has been asked three times with nothing published. Press "Publish to disclosure log".', page: { kind: 'desk' } },
@@ -280,7 +281,11 @@ function Tour({ onClose }) {
   const [i, setI] = useState(0);
   const go = (n) => {
     setI(n);
+    try {
+      window.sessionStorage.setItem('aa-desk-tab', steps[n].tab ?? 'desk');
+    } catch {}
     nav.set(steps[n].page);
+    window.dispatchEvent(new CustomEvent('aa-desk-tab', { detail: steps[n].tab ?? 'desk' }));
   };
   const s = steps[i];
   return (

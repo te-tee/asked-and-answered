@@ -17,7 +17,7 @@ export async function proof(projectKey, { months = null } = {}) {
   const from = months ? addDays(today, -Math.round(months * 30.44)) : null;
   const r = replay(records.slice(-MAX), { from, ruleOfThree: config.ruleOfThree });
   const demo = records.some((x) => x.doc?.demo);
-  const { pairs, ...rest } = r;
+  const { pairs, clusters, rrGroups, ...rest } = r; // clusters and rrGroups are for the repeat map, and hold requester details
   return {
     projectKey: key,
     today,

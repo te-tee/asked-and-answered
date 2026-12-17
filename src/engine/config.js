@@ -14,6 +14,9 @@ export const DEFAULT_CONFIG = {
   orgName: 'Records team',
   ruleOfThree: 3, // ask to publish once the same records were asked for this many times
   roundRobinDays: 21, // near-identical requests within this window are offered as one group
+  // officer time one request takes, for the repeat map's estimate. Default: 5 h 21 min, the average for public
+  // authorities outside central government in Ipsos MORI's study for the Ministry of Justice (2012).
+  hoursPerRequest: 5.35,
 };
 
 const TZ_RE = /^[A-Za-z_]+(\/[A-Za-z0-9_+-]+){0,2}$|^UTC$/;
@@ -62,6 +65,11 @@ export function cleanConfig(patch = {}) {
     const n = Number(patch.roundRobinDays);
     if (!Number.isInteger(n) || n < 1 || n > 90) bad('Round-robin window must be 1 to 90 days');
     out.roundRobinDays = n;
+  }
+  if ('hoursPerRequest' in patch) {
+    const n = Number(patch.hoursPerRequest);
+    if (!Number.isFinite(n) || n < 0.25 || n > 100) bad('Hours per request must be between 0.25 and 100');
+    out.hoursPerRequest = Math.round(n * 100) / 100;
   }
   return out;
 }

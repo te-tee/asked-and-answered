@@ -1,0 +1,71 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { replay } from '../src/engine/replay.js';
+import { repeatMap, monthTicks } from '../src/engine/map.js';
+import { cleanConfig } from '../src/engine/config.js';
+import { fakeAtlassian } from './fakeAtlassian.js';
+import { runNextStep } from '../src/seed/seed.js';
+import { __pinTodayForTests } from '../src/now.js';
+import { runAsUser } from '../src/data/http.js';
+import { repeatMapFor } from '../src/map.js';
+
+const rec = (key, title, received, answeredAt = null, extra = {}) => ({ key, title, text: '', received, open: !answeredAt, release: answeredAt ? { outcome: 'released', answeredAt } : null, ...extra });
+
+test('repeats get a thread back to the answer that already covered them, in their subject row', () => {
+  const records = [
+    rec('A-1', 'Parking fines issued in 2024', '2025-01-10', '2025-02-01'),
+    rec('A-2', 'Library opening hours', '2025-01-12', '2025-01-20'),
+    rec('A-3', 'Number of parking fines issued in 2024', '2025-03-01', '2025-03-20'),
+    rec('A-4', 'Parking fines issued in 2024', '2025-04-02'),
+    rec('A-5', 'Pothole compensation claims', '2025-04-03'),
+  ];
+  const m = repeatMap(records, replay(records), { hoursPerRequest: 5 });
+  assert.equal(m.lanes.length, 1);
+  assert.equal(m.lanes[0].firstAnswer, 'A-1');
+  assert.equal(m.lanes[0].asks, 3);
+  assert.equal(m.lanes[0].shouldPublish, true, 'asked three times and not on the disclosure log');
+  const by = Object.fromEntries(m.dots.map((d) => [d.key, d]));
+  assert.equal(by['A-1'].kind, 'first');
+  assert.equal(by['A-3'].kind, 'same');
+  assert.equal(by['A-3'].source, 'A-1');
+  assert.equal(by['A-4'].lane, 0);
+  assert.equal(by['A-2'].lane, -1, 'a subject asked once stays out of the rows');
+  assert.equal(by['A-5'].kind, 'open');
+  assert.ok(m.threads.every((t) => t.lane === 0 && by[t.from].lane === 0));
+  assert.equal(m.headline.matched, 2);
+  assert.equal(m.headline.hours, 10);
+  assert.deepEqual(m.ticks, ['2025-01-01', '2025-02-01', '2025-03-01', '2025-04-01']);
+});
+
+test('month ticks span the years and stop at the last month', () => {
+  assert.deepEqual(monthTicks('2025-11-20', '2026-02-03'), ['2025-11-01', '2025-12-01', '2026-01-01', '2026-02-01']);
+  assert.deepEqual(monthTicks(null, null), []);
+});
+
+test('hours per request is a setting with sane bounds', () => {
+  assert.equal(cleanConfig({ hoursPerRequest: '6.5' }).hoursPerRequest, 6.5);
+  assert.throws(() => cleanConfig({ hoursPerRequest: 0 }), /between/);
+});
+
+test('the demo project draws a repeat map with the round-robin in one row', async () => {
+  const fake = fakeAtlassian();
+  runAsUser();
+  __pinTodayForTests('2026-12-16');
+  try {
+    for (let i = 0; i < 400; i++) {
+      const st = await runNextStep();
+      if (st.state.done || st.state.error) break;
+    }
+    const m = await repeatMapFor();
+    assert.equal(m.demo, true);
+    assert.ok(m.lanes.length >= 4, `lanes: ${m.lanes.length}`);
+    assert.ok(m.threads.length >= 10, `threads: ${m.threads.length}`);
+    assert.equal(m.headline.requests, m.dots.length);
+    const rrLane = m.lanes.find((l) => l.requests >= 12);
+    assert.ok(rrLane, 'the round-robin of twelve sits in one row');
+    assert.ok(!/requester|@/.test(JSON.stringify(m)), "the map carries no requester details");
+  } finally {
+    fake.restore();
+    __pinTodayForTests(null);
+  }
+});
