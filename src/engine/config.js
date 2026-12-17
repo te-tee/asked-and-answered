@@ -17,6 +17,8 @@ export const DEFAULT_CONFIG = {
   // officer time one request takes, for the repeat map's estimate. Default: 5 h 21 min, the average for public
   // authorities outside central government in Ipsos MORI's study for the Ministry of Justice (2012).
   hoursPerRequest: 5.35,
+  // AI checks and letter polish with Claude through Forge LLMs (runs on Atlassian). Off: the app works without it.
+  aiEnabled: true,
 };
 
 const TZ_RE = /^[A-Za-z_]+(\/[A-Za-z0-9_+-]+){0,2}$|^UTC$/;
@@ -71,5 +73,6 @@ export function cleanConfig(patch = {}) {
     if (!Number.isFinite(n) || n < 0.25 || n > 100) bad('Hours per request must be between 0.25 and 100');
     out.hoursPerRequest = Math.round(n * 100) / 100;
   }
+  if ('aiEnabled' in patch) out.aiEnabled = patch.aiEnabled === true || patch.aiEnabled === 'true';
   return out;
 }

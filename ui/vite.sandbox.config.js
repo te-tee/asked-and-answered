@@ -17,6 +17,7 @@ export default defineConfig({
       '@forge/bridge': here('./sandbox/bridge.js'),
       '@forge/api': here('./sandbox/forge-api.js'),
       '@forge/resolver': here('./sandbox/forge-resolver.js'),
+      '@forge/llm': here('./sandbox/forge-llm.js'),
     },
   },
   server: { fs: { allow: [here('..')] } },

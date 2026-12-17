@@ -5,10 +5,11 @@ import { KIND_TONE, OUTCOME, OUTCOME_TONE, lz } from './kinds.js';
 import { formatDate, plural } from '../format.js';
 import Publish from './Publish.jsx';
 import PageLink from './PageLink.jsx';
+import AiCheck from './AiCheck.jsx';
 
 const strength = (s) => (s >= 0.75 ? 'Strong match' : s >= 0.5 ? 'Good match' : 'Some words in common');
 
-function Match({ m, first, onDraft, drafting }) {
+function Match({ m, first, onDraft, drafting, ai }) {
   const r = m.release;
   // Related matches stay on one line: worth a glance, not a read.
   if (m.kind === 'related') {
@@ -39,6 +40,7 @@ function Match({ m, first, onDraft, drafting }) {
         {m.requester?.org ? ` · ${m.requester.org}` : ''}
       </div>
       {m.periodNote && <div className="small strong">{m.periodNote}</div>}
+      {ai && r && (m.kind === 'same' || m.kind === 'partial') && <AiCheck sourceKey={m.key} kind={m.kind} />}
       {!!m.answeredWith?.length && (
         <div className="small muted">
           Sent to {m.answeredWith.length} more request{m.answeredWith.length > 1 ? 's' : ''} in the same round-robin:{' '}
@@ -119,7 +121,7 @@ export default function AskedBefore({ data, onDraft, drafting, onPublished }) {
       )}
 
       {main.length ? (
-        <ul className="matches">{main.map((m, i) => <Match key={m.key} m={m} first={i === 0} onDraft={onDraft} drafting={drafting} />)}</ul>
+        <ul className="matches">{main.map((m, i) => <Match key={m.key} m={m} first={i === 0} ai={i < 2} onDraft={onDraft} drafting={drafting} />)}</ul>
       ) : (
         <div className="empty small">
           <span className="strong">Nothing answered before covers this.</span>

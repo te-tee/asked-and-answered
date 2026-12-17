@@ -67,6 +67,10 @@ modules:
         - path: release.outcome
           type: string
           searchAlias: aaOutcome
+  llm:
+    - key: aa-llm
+      model:
+        - claude
   rovo:agent:
     - key: records-officer
       name: Records Officer

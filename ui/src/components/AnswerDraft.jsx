@@ -3,6 +3,7 @@ import { call, errorText } from '../api.js';
 import IssueLink from './IssueLink.jsx';
 import { OUTCOME, OUTCOME_TONE, lz } from './kinds.js';
 import { plural } from '../format.js';
+import { Spark, byLine } from './AiCheck.jsx';
 
 const GAP = '[add the new information here before sending]';
 
@@ -20,6 +21,25 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
   const [toGroup, setToGroup] = useState(!!roundRobin?.isLead);
   const [progress, setProgress] = useState({ done: 0, total: 0 });
   const letter = useRef(null);
+  const [ai, setAi] = useState(null); // { available, model }
+  const [polish, setPolish] = useState(null); // { busy } | { done, before, model } | { failed }
+
+  useEffect(() => {
+    call('aiStatus').then(setAi, () => setAi(null));
+  }, []);
+  const rewrite = async () => {
+    const before = body;
+    setPolish({ busy: true });
+    try {
+      const r = await call('aiPolish', { issueKey, letter: before });
+      if (r.ok) {
+        setBody(r.letter);
+        setPolish({ done: true, before, model: r.model });
+      } else setPolish({ failed: r.reason });
+    } catch (e) {
+      setPolish({ failed: errorText(e) });
+    }
+  };
 
   useEffect(() => {
     call('draftAnswer', { issueKey, sourceKey }).then(
@@ -97,10 +117,24 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
           <button type="button" className="btn btn-sm" onClick={goToGap}>Go to the gap</button>
         </div>
       )}
-      <label className="field">
-        <span className="small strong">Letter to {requester?.name ?? 'the requester'}</span>
-        <textarea ref={letter} className="input letter" rows={14} value={body} onChange={(e) => setBody(e.target.value)} disabled={step !== 'edit'} />
-      </label>
+      <div className="field">
+        <span className="row-between">
+          <label htmlFor="aa-letter" className="small strong">Letter to {requester?.name ?? 'the requester'}</label>
+          {ai?.available && step === 'edit' && !polish?.done && (
+            <button type="button" className="btn btn-sm btn-ai" onClick={rewrite} disabled={!!polish?.busy || body.trim().length < 20}>
+              <Spark size={13} /> {polish?.busy ? 'Rewriting…' : 'Rewrite in plain English'}
+            </button>
+          )}
+        </span>
+        <textarea id="aa-letter" ref={letter} className="input letter" rows={14} value={body} onChange={(e) => setBody(e.target.value)} disabled={step !== 'edit'} />
+      </div>
+      {polish?.done && (
+        <div className="banner banner-ai small row-between" role="status">
+          <span><Spark size={13} /> Rewritten in plain English. Every figure, date, link and reference was checked against your draft. <span className="subtlest">{byLine(polish.model)}.</span></span>
+          <button type="button" className="btn btn-sm" onClick={() => { setBody(polish.before); setPolish(null); }}>Undo</button>
+        </div>
+      )}
+      {polish?.failed && <div className="small muted" role="status">{polish.failed}</div>}
       <label className="field">
         <span className="small strong">For the record (and the disclosure log, if it's published)</span>
         <textarea className="input" rows={2} value={summary} onChange={(e) => setSummary(e.target.value)} disabled={step !== 'edit'} />
