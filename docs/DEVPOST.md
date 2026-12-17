@@ -28,8 +28,10 @@ there.
 Asked & Answered turns a Jira Service Management project into a records desk.
 
 - **The records desk opens on the point.** "17 of 22 open requests can be answered from an earlier answer", the ready
-  ones listed soonest deadline first, each beside the answer it can reuse. A request filed a minute ago shows up marked
-  *New today*, already matched.
+  ones listed soonest deadline first, each beside the answer it can reuse.
+- **Matched the moment it arrives.** When a request is filed, the app sets Jira's Due date to the legal deadline,
+  labels it `answered-before`, `partly-answered` or `round-robin`, and leaves one internal note naming the earlier
+  answer. The team sees it in Jira's own queue before anyone opens the app; the requester sees nothing.
 - **The repeat map.** The year at a glance: in the demo council, 31 of 82 requests had already been answered the day
   they arrived, about 166 hours of officer time. Each arc runs from a request back to the earlier answer it could have
   reused, using only answers given before it arrived.
@@ -70,8 +72,8 @@ Asked & Answered turns a Jira Service Management project into a records desk.
 
 Asked & Answered is a Forge app with Custom UI (React and Vite): a Jira issue panel, an issue context panel with a
 status label worked out by a dynamic-properties function, a project page (the Records desk),
-an admin page with a demo loader, two Jira Service Management portal modules, and an `llm` module for Claude through
-Forge LLMs. One resolver function serves the UI, and eleven action functions serve Rovo and MCP. The core is a set of pure modules with no Atlassian calls: the legal
+an admin page with a demo loader, two Jira Service Management portal modules, an issue-created trigger that matches
+each request as it arrives, and an `llm` module for Claude through Forge LLMs. One resolver function serves the UI, and eleven action functions serve Rovo and MCP. The core is a set of pure modules with no Atlassian calls: the legal
 clock and holiday calendars computed from rules, a deterministic TF-IDF matcher with an FOI-specific concept
 dictionary and year comparison, round-robin and repeat grouping, draft letters per law, the as-of replay that also
 draws the repeat map, the ICO-banded deadline forecast, and pattern-based privacy findings. The AI is a second opinion
