@@ -81,7 +81,7 @@ body { margin: 0; background: var(--sb-page); }
 .sb-icon-btn:hover { background: var(--neutral-bg); }
 
 /* work item view */
-.sb-issue { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+.sb-issue { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: 32px; align-items: start; }
 .sb-issue-main h1 { font-size: 24px; line-height: 32px; font-weight: 600; margin: 8px 0 12px; }
 .sb-quick { margin-bottom: 4px; }
 .sb-quick-btn { appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-weight: 500; border-radius: 4px; padding: 5px 10px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
@@ -157,8 +157,9 @@ html[data-color-mode='dark'] .sb-tour { color: #1f1f21; }
 
 /* Jira's context panel (right column) and Forge modals */
 .sb-context { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
-.sb-context-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.sb-context-head { display: flex; align-items: center; gap: 6px; width: 100%; padding: 10px 12px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
 .sb-context-head:hover { background: var(--ds-background-neutral-subtle-hovered, rgba(9,30,66,.06)); }
+.sb-context-head .lozenge { flex-shrink: 0; }
 .sb-context-body { border-top: 1px solid var(--border); padding: 12px 14px 14px; }
 .sb-chevron { color: var(--subtle); width: 12px; text-align: center; }
 .sb-modal-backdrop { position: fixed; inset: 0; z-index: 50; background: var(--ds-blanket, rgba(5, 21, 36, .48)); display: flex; align-items: flex-start; justify-content: center; padding: 60px 24px; overflow: auto; }

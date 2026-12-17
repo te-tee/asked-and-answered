@@ -102,7 +102,7 @@ export default function Context() {
         )}
       </dl>
       {open && best && !inline && (
-        <button type="button" className="btn btn-primary ctx-cta" onClick={() => draft(best.key)}>
+        <button type="button" className="btn ctx-cta" onClick={() => draft(best.key)}>
           Draft answer from {best.key}
         </button>
       )}

@@ -1,7 +1,7 @@
 import React from 'react';
 import Marks from './Marks.jsx';
 import IssueLink from './IssueLink.jsx';
-import { KIND_TONE, OUTCOME, OUTCOME_TONE, lz } from './kinds.js';
+import { KIND_TONE, OUTCOME, lz } from './kinds.js';
 import { formatDate, plural } from '../format.js';
 import Publish from './Publish.jsx';
 import PageLink from './PageLink.jsx';
@@ -35,16 +35,11 @@ function Match({ m, first, onDraft, drafting, lead }) {
         <IssueLink issueKey={m.key} /> <Marks segs={m.titleMarks} text={m.title} />
       </div>
       <div className="small muted">
-        {r?.answeredAt ? `Answered ${formatDate(r.answeredAt, { year: true })}` : `Received ${formatDate(m.received, { year: true })}`}
+        {r?.answeredAt ? `${OUTCOME[r.outcome] ?? 'Answered'}, ${formatDate(r.answeredAt, { year: true })}` : `Received ${formatDate(m.received, { year: true })}`}
         {m.requester?.org ? ` · ${m.requester.org}` : ''}
       </div>
       {m.periodNote && !lead && <div className="small strong">{m.periodNote}</div>}
-      {r && (
-        <div className="small match-answer">
-          <span className={lz(OUTCOME_TONE[r.outcome])}>{OUTCOME[r.outcome]}</span>
-          {r.summary && <span>{r.summary}</span>}
-        </div>
-      )}
+      {r?.summary && <div className="small match-answer">{r.summary}</div>}
       {m.published?.url && (
         <div className="small">
           On the disclosure log: <PageLink url={m.published.url}>{m.published.title ?? 'published answer'}</PageLink>

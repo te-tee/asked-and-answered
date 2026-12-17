@@ -57,7 +57,7 @@ export function verdictOf({ asked, doc, clock }) {
     return { tone: 'ok', title: 'Already answered and published', text: `${best.key} answered the same question and it's on the disclosure log. Point the requester to it.${rrText}`, kind: best.kind, cta: { key: best.key, label: 'Draft a reply pointing to it' } };
   }
   if (best?.release && best.kind === 'same') {
-    return { tone: 'ok', title: 'Asked and answered before', text: `${best.key} answered the same question on ${formatDate(best.release.answeredAt, { year: true })}: ${OUTCOME[best.release.outcome].toLowerCase()}.${rrText}`, kind: best.kind, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
+    return { tone: 'ok', title: 'Answered before', text: `${best.key} answered the same question on ${formatDate(best.release.answeredAt, { year: true })}: ${OUTCOME[best.release.outcome].toLowerCase()}.${rrText}`, kind: best.kind, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
   }
   if (best?.release && best.kind === 'partial') {
     return { tone: 'accent', title: 'Partly answered before', text: `${best.key} answered most of this. ${best.periodNote ?? ''}${rrText}`.trim(), kind: best.kind, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
