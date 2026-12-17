@@ -319,3 +319,71 @@ export async function runNextStep({ restart = false } = {}) {
 export const __setBudgetForTests = (ms) => {
   budget = ms ?? BUDGET_MS;
 };
+
+// "Send a test request": once the demo is loaded, file one new request the way a member of the public would, so the
+// records team can watch Asked & Answered recognise it the moment it lands. Each press sends the next of these.
+export const TEST_REQUESTS = [
+  {
+    title: 'Business rates accounts in credit',
+    text: 'Please send me the list of business rates accounts that are in credit, with the company name and the amount owed back.',
+    requester: P_TEST('Nadia Holt', 'Rate Refunds Direct', 'business'),
+  },
+  {
+    title: 'Parking fines issued in 2024 by street',
+    text: 'How many parking fines (PCNs) did the council issue in 2024, and how much income did they bring in?',
+    requester: P_TEST('Owen Price', null, 'member-of-public'),
+  },
+  {
+    title: 'Fly-tipping incidents reported in 2025',
+    text: 'How many fly-tipping incidents have been reported to the council in 2025, broken down by ward?',
+    requester: P_TEST('Grace Adeyemi', 'Wrenmouth Echo', 'journalist'),
+  },
+];
+function P_TEST(name, org, kind) {
+  return { name, org, kind };
+}
+
+/**
+ * File a new request in the demo project as a member of the public would: summary and description, received today.
+ * `pick` chooses which of TEST_REQUESTS (it wraps); a custom title and text can be given instead (the sandbox portal).
+ */
+export async function sendTestRequest({ pick, title, text } = {}) {
+  const s = await getSeed();
+  if (!s?.done || !s.projectKey) throw new Error('Load the demo first: test requests go into the demo project.');
+  const config = await getConfig();
+  const n = Number.isInteger(pick) ? pick : s.tests ?? 0;
+  const base = TEST_REQUESTS[((n % TEST_REQUESTS.length) + TEST_REQUESTS.length) % TEST_REQUESTS.length];
+  const summary = String(title ?? base.title).replace(/\s+/g, ' ').trim().slice(0, 200);
+  const description = String(text ?? base.text).trim().slice(0, 4000);
+  if (summary.length < 4) throw new Error('Say what you would like to know first.');
+  let key;
+  try {
+    key = (await jira.post(route`/rest/servicedeskapi/request`, { serviceDeskId: s.serviceDeskId, requestTypeId: s.requestTypeId, requestFieldValues: { summary, description } })).issueKey;
+  } catch (e) {
+    if (e.status !== 400) throw e;
+    s.issueTypeId ??= (await jira.get(route`/rest/servicedeskapi/servicedesk/${s.serviceDeskId}/requesttype/${s.requestTypeId}`)).issueTypeId;
+    key = (await jira.post(route`/rest/api/3/issue`, { fields: { project: { key: s.projectKey }, issuetype: { id: s.issueTypeId }, summary, description: textToAdf(description) } })).key;
+  }
+  const today = todayFor(config.timeZone || 'Europe/London');
+  await writeRequestProp(key, {
+    v: 1,
+    law: config.law,
+    received: today,
+    events: [],
+    requester: title ? { name: 'Portal visitor', org: null, kind: 'member-of-public' } : base.requester,
+    release: null,
+    answeredFrom: null,
+    group: null,
+    published: null,
+    pub: 0,
+    demo: 1,
+    note: SYNTH_NOTE,
+  });
+  const c = computeClock({ law: config.law, received: today, events: [], today });
+  if (c.dueDate) await jira.put(route`/rest/api/3/issue/${key}`, { fields: { duedate: c.dueDate } }).catch(() => {});
+  if (!title) {
+    s.tests = n + 1;
+    await setSeed(s);
+  }
+  return { key, title: summary };
+}

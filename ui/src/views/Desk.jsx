@@ -100,6 +100,7 @@ function ReadyRow({ o, onDone, i = 0 }) {
           <span className="ready-title"><IssueLink issueKey={o.key} /> {o.title}</span>
           <span className="small muted">
             {o.roundRobin ? <span className="lozenge lz-info">Round-robin of {o.roundRobin.size}</span> : o.requester?.name}
+            {o.isNew && <span className="lozenge lz-new">New today</span>}
           </span>
         </div>
         <div className="stack-xs ready-src">

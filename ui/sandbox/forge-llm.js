@@ -47,6 +47,33 @@ const CANNED = [
     },
   },
   {
+    when: (n) => /business rates/i.test(n.title) && /credit/i.test(n.title),
+    out: {
+      asks: ['Business rates accounts in credit', 'Company name for each', 'Amount owed back'],
+      covered: [0, 1, 2],
+      verdict: 'same',
+      reason: 'The quarterly credit balances list has company names and amounts. Point to the latest one on the disclosure log.',
+    },
+  },
+  {
+    when: (n, e) => /parking fines issued in 2024/i.test(n.title) && /2024/.test(e.title),
+    out: {
+      asks: ['Parking fines (PCNs) issued in 2024', 'Income they brought in'],
+      covered: [0, 1],
+      verdict: 'same',
+      reason: 'The earlier answer has the number of 2024 penalty charge notices and the income from them.',
+    },
+  },
+  {
+    when: (n, e) => /fly-tipping/i.test(n.title) && /2025/.test(n.title) && /so far/i.test(e.title),
+    out: {
+      asks: ['Fly-tipping incidents reported in 2025', 'Broken down by ward'],
+      covered: [0, 1],
+      verdict: 'same',
+      reason: 'Both are in the earlier answer, but its figures stop at September 2025. Add October to December before sending.',
+    },
+  },
+  {
     when: (n) => /chatgpt|copilot|generative/i.test(n.title),
     out: {
       asks: ['Whether the council uses ChatGPT or Copilot', 'Policy on their use', 'Number of licences', 'What the licences cost'],
@@ -76,11 +103,15 @@ const CANNED = [
 ];
 
 const STOP = new Set('the a an of and or to in on for by from with any all each how many much what which did does do is are was were be been this that these those please provide tell me send copy copies list number council councils your you i would like know information request'.split(' '));
-const words = (s) => (s.toLowerCase().match(/[a-z0-9/]+/g) ?? []).filter((w) => w.length > 2 && !STOP.has(w));
+// A few words people use for the same thing, so the guess isn't thrown by "PCNs" against "parking fines".
+const SAME = { pcn: ['parking', 'fine', 'penalty'], penalty: ['fine'], fine: ['penalty'], ticket: ['fine', 'penalty'], flytipping: ['fly', 'tipping'], rubbish: ['waste'], bin: ['waste'], staff: ['employee'], employee: ['staff'], spend: ['cost'], cost: ['spend'] };
+const stem = (w) => (w.length > 4 && w.endsWith('ies') ? `${w.slice(0, -3)}y` : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+const words = (s) => (s.toLowerCase().replace(/fly-tipping/g, 'flytipping').match(/[a-z0-9/]+/g) ?? []).filter((w) => w.length > 2 && !STOP.has(w)).map(stem);
+const widen = (list) => list.flatMap((w) => [w, ...(SAME[w] ?? [])]);
 
 function guess(n, e) {
   const parts = n.text
-    .split(/(?<=[?.])\s+|,\s*(?:and\s+)?(?=(?:how|what|whether|which|did|its|the)\b)/i)
+    .split(/(?<=[?.])\s+|,\s*(?:and\s+)?(?=(?:how|what|whether|which|did|its|the|broken|split)\b)/i)
     .map((s) => s.replace(/^(please (provide|send|tell me)|can you tell me|i would like to know|could you)\s*/i, '').replace(/[?.]$/, '').trim())
     .filter((s) => s.length > 6)
     .slice(0, 4);
@@ -89,7 +120,7 @@ function guess(n, e) {
     const t = w.slice(0, 11).join(' ');
     return t.charAt(0).toUpperCase() + t.slice(1);
   });
-  const known = new Set(words(`${e.title} ${e.text} ${e.answer}`));
+  const known = new Set(widen(words(`${e.title} ${e.text} ${e.answer}`)));
   const covered = asks.map((a, i) => [i, words(a)]).filter(([, w]) => w.length && w.filter((x) => known.has(x)).length / w.length >= 0.5).map(([i]) => i);
   const verdict = covered.length === asks.length ? 'same' : covered.length ? 'partial' : 'different';
   const reason =
