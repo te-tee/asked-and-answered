@@ -9,23 +9,6 @@ import { daysBetween } from './dates.js';
 
 export const ROUND_ROBIN_MIN = 0.62;
 
-class UnionFind {
-  constructor(keys) {
-    this.p = new Map(keys.map((k) => [k, k]));
-  }
-  find(k) {
-    let r = k;
-    while (this.p.get(r) !== r) r = this.p.get(r);
-    this.p.set(k, r);
-    return r;
-  }
-  union(a, b) {
-    const ra = this.find(a);
-    const rb = this.find(b);
-    if (ra !== rb) this.p.set(rb, ra);
-  }
-}
-
 const byReceived = (a, b) => (a.received < b.received ? -1 : a.received > b.received ? 1 : String(a.key).localeCompare(String(b.key), undefined, { numeric: true }));
 
 /**
@@ -34,18 +17,28 @@ const byReceived = (a, b) => (a.received < b.received ? -1 : a.received > b.rece
  */
 export function roundRobinGroups(index, { open = (it) => it.open, days = 21, min = ROUND_ROBIN_MIN } = {}) {
   const items = index.items.filter(open).sort(byReceived);
-  const uf = new UnionFind(items.map((i) => i.key));
+  // A group is led by its first request and holds the ones that match the lead within `days` of it, so a subject asked
+  // every month stays a monthly repeat instead of chaining into one group that spans a year.
+  const leads = [];
+  const leadOf = new Map();
   const best = new Map();
-  for (let i = 0; i < items.length; i++) {
-    for (let j = i + 1; j < items.length; j++) {
-      if (Math.abs(daysBetween(items[i].received, items[j].received)) > days) continue;
-      const c = compare(index, items[i], items[j]);
-      if (c.score >= min && c.period !== 'other') {
-        uf.union(items[i].key, items[j].key);
-        for (const k of [items[i].key, items[j].key]) best.set(k, Math.max(best.get(k) ?? 0, c.score));
-      }
+  for (const it of items) {
+    let lead = null;
+    let top = 0;
+    for (let l = leads.length - 1; l >= 0 && daysBetween(leads[l].received, it.received) <= days; l--) {
+      const c = compare(index, leads[l], it);
+      if (c.score >= min && c.score > top && c.period !== 'other') (lead = leads[l]), (top = c.score);
     }
+    if (!lead) {
+      leads.push(it);
+      leadOf.set(it.key, it.key);
+      continue;
+    }
+    leadOf.set(it.key, lead.key);
+    best.set(it.key, top);
+    best.set(lead.key, Math.max(best.get(lead.key) ?? 0, top));
   }
+  const uf = { find: (k) => leadOf.get(k) };
   const groups = new Map();
   for (const it of items) {
     const r = uf.find(it.key);
@@ -77,13 +70,22 @@ export function roundRobinGroups(index, { open = (it) => it.open, days = 21, min
  */
 export function repeatClusters(index, { min = THRESHOLDS.same, rr = [] } = {}) {
   const items = [...index.items].sort(byReceived);
-  const uf = new UnionFind(items.map((i) => i.key));
-  for (let i = 0; i < items.length; i++) {
-    for (let j = i + 1; j < items.length; j++) {
-      const c = compare(index, items[i], items[j]);
-      if (c.score >= min && (c.period === 'same' || c.period === 'unstated')) uf.union(items[i].key, items[j].key);
+  // Each subject is led by its first ask, and a request joins the subject whose lead it matches best. Linking any two
+  // requests that match would chain "Housing data" to "Housing repairs" to "Pothole repairs" until one subject
+  // swallows a real council's log (it did: 6,610 of Barnet's 10,744 requests, docs/proof/RESULTS.md).
+  const leads = [];
+  const leadOf = new Map();
+  for (const it of items) {
+    let best = null;
+    let bestScore = 0;
+    for (const lead of leads) {
+      const c = compare(index, lead, it);
+      if (c.score >= min && c.score > bestScore && (c.period === 'same' || c.period === 'unstated')) (best = lead), (bestScore = c.score);
     }
+    if (best) leadOf.set(it.key, best.key);
+    else leads.push(it), leadOf.set(it.key, it.key);
   }
+  const uf = { find: (k) => leadOf.get(k) };
   const rrOf = new Map();
   for (const g of rr) for (const m of g.members) rrOf.set(m.key, g.lead);
   const clusters = new Map();

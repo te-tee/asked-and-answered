@@ -19,7 +19,8 @@ Copy each section into the matching Devpost field. Fill in the two links marked 
 Freedom of Information requests are rising fast. The US government received a record 1,707,197 FOIA requests in fiscal
 year 2025, up 13.7% (DOJ Office of Information Policy). UK bodies monitored by the government received 94,526 FOI
 requests in 2025, up 14% (GOV.UK). Records teams answer many of the same questions again and again: journalists send
-one request to every council at once, and popular subjects come back every year. Whether anyone notices depends on
+one request to every council at once, and popular subjects come back every year. When we replayed one London council's
+published log, about a third of its requests had been answered before. Whether anyone notices depends on
 someone remembering. Many of these teams already run their requests in Jira Service Management, so the memory belongs
 there.
 
@@ -87,7 +88,7 @@ the portal runs as the app and only returns published answers. Request text is t
 of the quoted block the AI reads, and the requester's name never reaches Rovo. The repository's `docs/SECURITY.md` lists
 where every piece of data lives and why each permission is needed.
 
-We tested against an in-memory Jira, Service Management and Confluence (145 tests), and the same fake runs the real
+We tested against an in-memory Jira, Service Management and Confluence (147 tests), and the same fake runs the real
 backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
 
 ## How it meets the requirements
@@ -117,9 +118,16 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
 - An answer for twelve requesters from one press, with nobody's name leaking into the shared text.
 - Every match and every deadline explains itself.
 - A repeat map that makes the problem visible in one picture, built from the same replay that never peeks ahead.
-- A pre-registered test on a real council's published request log, written down before the data was run.
+- A pre-registered test on a real council's log. In the London Borough of Barnet's 10,744 published requests, an
+  estimated 36% (95% interval 30% to 43%) asked for information the council had already sent, about 740 a year.
+  Identical titles find 10%. The method was written down before the data was run, and the 100 hand-judged pairs are
+  published so anyone can re-judge them.
 
 ## What we learned
+
+Real data finds what tidy demo data hides. Barnet's log showed our repeat counter chaining look-alikes ("Housing
+data" to "Repairs data" to "Pothole repairs") until one subject held 6,610 requests. We reported that measure as
+failed, fixed the grouping so every request must match its subject's first ask, and kept the failing case as a test.
 
 Explainable matching beats clever matching for public bodies: an officer has to defend the decision, so seeing the
 matched words and years matters more than a score.
