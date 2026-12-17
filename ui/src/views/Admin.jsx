@@ -38,7 +38,7 @@ export default function Admin() {
     <form className="admin" onSubmit={save}>
       <div className="stack">
         <h1>Asked &amp; Answered</h1>
-        <p className="muted">Settings for your records team. Deadlines are worked out from these and each law's rules.</p>
+        <p className="muted">Settings for your records team.</p>
       </div>
       {msg && <div className={`banner banner-${msg.kind === 'ok' ? 'ok' : 'error'}`}>{msg.text}</div>}
       <section className="card stack settings-group">
@@ -69,7 +69,7 @@ export default function Admin() {
           <label className="field"><span>Round-robin window in days</span><input className="input" type="number" min="1" max="90" value={settings.roundRobinDays} onChange={set('roundRobinDays')} /></label>
           <label className="field"><span>Officer hours one request takes</span><input className="input" type="number" min="0.25" max="100" step="0.05" value={settings.hoursPerRequest ?? 5.35} onChange={set('hoursPerRequest')} /></label>
         </div>
-        <p className="small muted">The repeat map multiplies this by the requests already answered. 5.35 hours is the public-sector average from Ipsos MORI's 2012 study for the Ministry of Justice.</p>
+        <p className="small muted">5.35 is the public-sector average (Ipsos MORI for the Ministry of Justice, 2012).</p>
       </section>
       <section className="card stack settings-group">
         <h2 className="settings-title"><Spark size={15} /> AI checks</h2>
@@ -77,7 +77,7 @@ export default function Admin() {
           <input type="checkbox" checked={settings.aiEnabled !== false} onChange={(e) => setSettings({ ...settings, aiEnabled: e.target.checked })} /> Check matches and offer plain-English rewrites with Claude
         </label>
         <p className="small muted">
-          Claude runs on Atlassian through Forge LLMs, so request text stays on Atlassian's platform. It lists what each request asks for and ticks what an earlier answer covers, and rewrites a draft letter only if every figure, date and reference survives. It never sends anything.
+          Claude runs on Atlassian through Forge LLMs, so request text stays on Atlassian's platform. It ticks what an earlier answer covers and keeps every figure when it rewrites. It never sends anything.
         </p>
         {ai && (
           <div className={`small ${ai.available ? 'ok-text' : 'muted'}`} role="status">

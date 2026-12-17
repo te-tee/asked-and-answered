@@ -41,8 +41,8 @@ export default function DemoLoader() {
     <section className="card stack settings-group">
       <h2 className="settings-title">Demo: Wrenmouth City Council</h2>
       <p className="small muted">
-        Creates a service project with a fictional council's records team: 60 answered requests and 22 open ones, including a round-robin of 12 and a
-        subject asked for the third time. Loading again replaces the earlier demo and touches nothing else.
+        A fictional council's records team: 60 answered requests and 22 open. Loading again replaces the earlier demo and
+        touches nothing else.
       </p>
       {error && <div className="banner banner-error">{error}</div>}
       {s?.error && <div className="banner banner-error">Stopped at: {s.error}. Press Continue to retry that step.</div>}

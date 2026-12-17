@@ -161,6 +161,11 @@ test('the portal suggests published answers while someone types, and nothing abo
     assert.equal(s.suggestions[0].strong, true);
     assert.deepEqual(Object.keys(s.suggestions[0]).sort(), ['answered', 'missing', 'pageId', 'strong', 'summary', 'title', 'url', 'years']);
     assert.equal((await portalSuggest({ query: 'zz', typeId: cfg.requestTypeId })).suggestions.length, 0);
+    // before anything is typed: the titles of the published answers asked for most, and nothing else
+    const empty = await portalSuggest({ query: '', typeId: cfg.requestTypeId });
+    assert.equal(empty.suggestions.length, 0);
+    assert.ok(empty.popular.length >= 1 && empty.popular.length <= 3);
+    assert.ok(empty.popular.every((t) => typeof t === 'string' && t.length <= 48));
     await portalTrack({ event: 'shown', pageIds: s.suggestions.map((x) => x.pageId) });
     await portalTrack({ event: 'opened', pageIds: [s.suggestions[0].pageId] });
     await portalTrack({ event: 'opened', pageIds: ['../evil'] });

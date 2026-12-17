@@ -119,7 +119,7 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
 
   if (error && !state) return <div className="banner banner-error">{error}</div>;
   if (!state) return <div className="card stack"><div className="skeleton" style={{ width: '40%' }} /><div className="skeleton" style={{ height: 120 }} /></div>;
-  const { draft, source, match } = state;
+  const { draft, source } = state;
   const r = draft.release;
 
   if (step === 'group')
@@ -140,7 +140,6 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
         </span>
         <button type="button" className="btn btn-subtle btn-sm" onClick={onCancel}>Close</button>
       </div>
-      {match?.why && <div className="small muted">{match.why}</div>}
       {error && <div className="banner banner-error small">{error}</div>}
       {hasGap && (
         <div className="banner banner-warn small row-between">

@@ -170,7 +170,6 @@ function Strip({ c }) {
       <figcaption className="small muted">
         {later > 0 && `${plural(later, 'more request')} due after ${formatDate(c.strip.to, { year: false })}. `}
         {paused > 0 && `${plural(paused, 'request')} paused, waiting on the requester. `}
-        Deadlines skip weekends and bank holidays in any part of the UK, as the Act counts working days.
       </figcaption>
     </figure>
   );
