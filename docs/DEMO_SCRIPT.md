@@ -133,5 +133,5 @@ If docs/proof/RESULTS.md exists, add its measured result to scene 6 as written t
   in Jira settings > Apps > Asked & Answered instead; it files the same kind of request.
 - A step on the site is slow: cut it in editing, or record that scene in the sandbox.
 - Rovo answers differently: that's expected; keep any answer that lists due requests and earlier answers. If it fails,
-  show the same questions on the sandbox's Rovo page and say it's the agent's actions running.
+  show the sandbox's Rovo page instead (it opens on "Are we on track?"; press "Draft everything that's ready") and say it's the agent's actions running.
 - Start over: Settings, **Load the demo again** replaces only what the loader made.
