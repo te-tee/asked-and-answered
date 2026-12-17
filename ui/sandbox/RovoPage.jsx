@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { site } from './site.js';
 import { formatDate } from '../src/format.js';
 import { nav } from './nav.js';
-import { findAskedBeforeTool, deskSummaryTool, requestClockTool, draftResponseTool, searchAnswersTool } from '../../src/rovo.js';
+import { findAskedBeforeTool, deskSummaryTool, requestClockTool, draftResponseTool, searchAnswersTool, deadlineForecastTool, readyDraftsTool, saveReadyDraftsTool, privacyCheckTool } from '../../src/rovo.js';
 
 // Rovo itself isn't in the sandbox. This page runs the Records Officer's real actions on the demo site and lays out
 // what they return, so judges can see exactly what the agent works from. In Jira, Rovo writes the reply.
@@ -86,6 +86,84 @@ function Draft({ r }) {
   );
 }
 
+function Forecast({ r }) {
+  const y = r.lastTwelveMonths;
+  const w = r.thisWeek;
+  return (
+    <div className="stack">
+      <p><strong>{y.rate} of requests were answered on time in the last 12 months: {y.band}</strong> ({y.onTime} of {y.answered}).</p>
+      {!!w.atRisk.length && (
+        <p>
+          {w.atRisk.map((o, i) => <React.Fragment key={o.key}>{i ? ' and ' : ''}<Key k={o.key} /></React.Fragment>)} {w.atRisk.length === 1 ? 'has' : 'have'} {w.atRisk.length === 1 ? `${w.atRisk[0].workingDaysLeft} working days` : 'a few working days'} left and nothing earlier to reuse.
+          {' '}If they go late the rate falls to {w.ifAtRiskGoLate.rate}: {w.ifAtRiskGoLate.band}.
+        </p>
+      )}
+      {!!w.overdue.length && <p>{w.overdue.map((o) => <Key key={o.key} k={o.key} />)} is already overdue and counts as late either way.</p>}
+      {r.roundRobin && <p>The {r.roundRobin.requests}-request round-robin led by <Key k={r.roundRobin.lead} /> is due {formatDate(r.roundRobin.firstDue, { year: false })} to {formatDate(r.roundRobin.lastDue, { year: false })}. One answer from <Key k={r.roundRobin.earlierAnswer} /> covers it.</p>}
+      <p className="cite">Bands: {r.bands.rule} ({r.bands.source}). {r.note}</p>
+    </div>
+  );
+}
+
+function ReadyDrafts({ r, ask }) {
+  const [asked, setAsked] = useState(false);
+  const keys = r.drafts.filter((d) => !d.hasDraftNote).map((d) => d.issueKey);
+  const flagged = r.drafts.filter((d) => r.checks[d.issueKey]?.found).map((d) => ({ key: d.issueKey, summary: r.checks[d.issueKey].summary }));
+  return (
+    <div className="stack">
+      <p><strong>{r.ready} open requests can be answered from an earlier answer.</strong> I drafted {r.shown} and checked each for personal details:</p>
+      <ul className="sb-rovo-list">
+        {r.drafts.map((d) => {
+          const c = r.checks[d.issueKey];
+          return (
+            <li key={d.issueKey}>
+              <Key k={d.issueKey} /> {d.title}: {d.deadline}. From <Key k={d.from.key} />{d.roundRobin ? `, ${d.roundRobin}` : ''}.
+              {' '}{c?.found ? <span className="sb-flag">{c.summary}</span> : <span className="muted">No personal details.</span>}
+              {d.needsEdit && <span className="muted"> New years to fill in.</span>}
+              {d.hasDraftNote && <span className="muted"> Already has a draft note.</span>}
+            </li>
+          );
+        })}
+      </ul>
+      {keys.length > 0 && (
+        <>
+          <p>Save {keys.length === 1 ? 'this draft' : `these ${keys.length} drafts`} as internal notes on {keys.join(', ')}? The requesters see nothing.</p>
+          {!asked && (
+            <div className="row">
+              <button type="button" className="btn btn-primary btn-sm" onClick={() => { setAsked(true); ask({ q: 'Yes, save them', tool: 'save-ready-drafts', run: async () => ({ ...(await saveReadyDraftsTool({ issueKeys: keys.join(', ') }, ctx)), flagged }), View: Saved }); }}>Yes, save them</button>
+            </div>
+          )}
+        </>
+      )}
+      <p className="cite">{r.note}</p>
+    </div>
+  );
+}
+
+function Saved({ r }) {
+  return (
+    <div className="stack">
+      <p><strong>Saved {r.saved.length} {r.saved.length === 1 ? 'draft' : 'drafts'} as internal notes</strong>: {r.saved.map((x, i) => <React.Fragment key={x.issueKey}>{i ? ', ' : ''}<Key k={x.issueKey} /></React.Fragment>)}.</p>
+      {!!r.skipped.length && <p className="small muted">Skipped {r.skipped.map((x) => `${x.issueKey} (${x.why.replace(/\.$/, '').toLowerCase()})`).join('; ')}.</p>}
+      <p>Nothing went to any requester. Each draft is waiting in its request for the officer to read and send.</p>
+      {r.flagged?.map((f) => <p key={f.key} className="small"><Key k={f.key} />'s draft still has {f.summary.replace(' about someone other than the requester', '')}: the privacy check will flag them when the officer sends it.</p>)}
+    </div>
+  );
+}
+
+function Privacy({ r }) {
+  return (
+    <div className="stack">
+      <p><strong>{r.summary}.</strong></p>
+      {!!r.findings.length && (
+        <ul className="sb-rovo-list">{r.findings.map((f) => <li key={f.text}><span className="strong">{f.kind}:</span> <s>{f.text}</s> <span className="muted small">({f.foundBy})</span></li>)}</ul>
+      )}
+      {r.withTheseRemoved && <><p>With them removed:</p><pre className="sb-letter">{r.withTheseRemoved}</pre></>}
+      <p className="cite">{r.note}</p>
+    </div>
+  );
+}
+
 function Search({ r }) {
   return (
     <ul className="sb-rovo-list">
@@ -98,6 +176,28 @@ export default function RovoPage() {
   const k = site.hero.consultants;
   const ASKS = [
     { q: "What's due this week, and what's been asked before?", tool: 'desk-summary', run: () => deskSummaryTool({}, ctx), View: DeskSummary },
+    { q: 'Are we on track with our deadlines?', tool: 'deadline-forecast', run: () => deadlineForecastTool({}, ctx), View: Forecast },
+    {
+      q: "Draft everything that's ready from earlier answers",
+      tool: 'ready-drafts, then privacy-check on each',
+      run: async () => {
+        const r = await readyDraftsTool({}, ctx);
+        if (r.error) return r;
+        const checks = {};
+        for (const d of r.drafts) checks[d.issueKey] = await privacyCheckTool({ text: d.letter, issueKey: d.issueKey }, ctx);
+        return { ...r, checks };
+      },
+      View: ReadyDrafts,
+    },
+    {
+      q: `Check the ${k} draft for personal details`,
+      tool: 'draft-response, then privacy-check',
+      run: async () => {
+        const d = await draftResponseTool({ issueKey: k }, ctx);
+        return d.letter ? privacyCheckTool({ text: d.letter, issueKey: k }, ctx) : d;
+      },
+      View: Privacy,
+    },
     { q: `Has ${k} been asked before?`, tool: 'find-asked-before', run: () => findAskedBeforeTool({ issueKey: k }, ctx), View: AskedBefore },
     { q: `When is ${k} due, and why?`, tool: 'request-clock', run: () => requestClockTool({ issueKey: k }, ctx), View: Clock },
     { q: `Draft a reply to ${k} from the earlier answer`, tool: 'draft-response', run: () => draftResponseTool({ issueKey: k }, ctx), View: Draft },
@@ -132,7 +232,7 @@ export default function RovoPage() {
             <span className="sb-rovo-avatar sb-rovo-avatar-sm" aria-hidden="true">RO</span>
             <div className="sb-bubble grow">
               <div className="small subtlest">Used the action “{t.tool}”</div>
-              {t.r.error ? <p className="banner banner-error">{t.r.error}</p> : <t.View r={t.r} />}
+              {t.r.error ? <p className="banner banner-error">{t.r.error}</p> : <t.View r={t.r} ask={ask} />}
               <details className="small"><summary>What the action returned</summary><pre className="sb-json">{JSON.stringify(t.r, null, 2)}</pre></details>
             </div>
           </div>
