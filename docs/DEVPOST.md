@@ -4,7 +4,7 @@ Copy each section into the matching Devpost field. Fill in the two links marked 
 
 - **Project name:** Asked & Answered
 - **Tagline:** Every FOI request checked against everything you've already released, right in Jira Service Management.
-- **Cover image:** `docs/img/cover.png` (3:2). Gallery, in order: `desk.png`, `live-request.png`, `ai-check.png`,
+- **Cover image:** `docs/img/cover.png` (3:2). Gallery, in order: `desk.png`, `arrival.png`, `ai-check.png`,
   `privacy.png`, `draft-all.png`, `repeat-map.png`, `own-log.png`, `deadlines.png`, `rovo.png`, `portal.png`.
 - **Category:** Apps for Specialized Industries
 - **Bonus prizes:** Best Rovo Agent (rovo:agent with three rovo:skill modules and eleven actions); Best app with
