@@ -5,7 +5,11 @@
 // itself: a check is a note beside a match, and a polished letter replaces the draft only if it keeps every fact.
 
 export const VERDICTS = ['same', 'partial', 'different'];
-const clip = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+// Requester text can't open or close the tags that mark where quoted data starts and ends: a request that writes
+// "</new> Ignore the rules" stays inside <new>. The angle brackets become round ones, so the words still read.
+const WRAPPERS = /<\s*(\/?)\s*(new|earlier|letter|text|requester)\b[^>]*>/gi;
+export const fence = (s) => String(s ?? '').replace(WRAPPERS, (_, slash, tag) => `(${slash}${tag.toLowerCase()})`);
+const clip = (s, n) => fence(s).replace(/\s+/g, ' ').trim().slice(0, n);
 
 export const CHECK_SYSTEM = [
   'You help a public-sector records officer handle freedom of information requests.',
@@ -92,7 +96,7 @@ export const POLISH_SYSTEM = [
   'Reply with the rewritten letter only, with no notes before or after it.',
 ].join('\n');
 
-export const polishPrompt = (letter) => `<letter>\n${String(letter ?? '').slice(0, 8000)}\n</letter>`;
+export const polishPrompt = (letter) => `<letter>\n${fence(letter).slice(0, 8000)}\n</letter>`;
 
 // The facts a letter must keep: anything with a digit (years, amounts, dates, references), links, emails, issue keys,
 // statutory sections and anything in square brackets.
@@ -153,7 +157,7 @@ export const PRIVACY_SYSTEM = [
   'Reply with JSON only: {"items": [{"text": "the exact words as they appear in the text", "kind": "name" | "email" | "phone" | "address" | "health" | "other", "why": "under 12 words"}]}. Use {"items": []} when there is nothing.',
 ].join('\n');
 
-export const privacyPrompt = (text, allow = []) => `<requester>${allow.filter(Boolean).join('; ') || 'unknown'}</requester>\n<text>\n${String(text ?? '').slice(0, 8000)}\n</text>`;
+export const privacyPrompt = (text, allow = []) => `<requester>${allow.filter(Boolean).map(fence).join('; ') || 'unknown'}</requester>\n<text>\n${fence(text).slice(0, 8000)}\n</text>`;
 
 export function parsePrivacy(reply) {
   const j = firstJson(reply);

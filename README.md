@@ -110,7 +110,8 @@ flowchart LR
   own properties, and only after a read as the user proved access. The arrival trigger has no user, so it runs as the app,
   only on the records project, and writes only the due date, one label and one internal note. Portal code runs as the app and returns only
   published answers. When an MCP client can't act as the user yet, a single request is read as the app only after Jira's
-  permission check says the caller can browse it; desk-wide reads never fall back.
+  permission check says the caller can browse it; desk-wide reads never fall back. [docs/SECURITY.md](docs/SECURITY.md) lists
+  where every piece of data lives, who each entry point runs as and why each permission is needed.
 - **Matching is deterministic and explainable** (`src/engine/matcher.js`, `text.js`): requests become bags of concepts
   ("parking fines" = "PCNs" = "penalty charge notices", synonyms, light stemming, FOI boilerplate dropped), compared by
   TF-IDF cosine with the title weighted double and years compared separately. Every match shows the words it matched
@@ -152,7 +153,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 137 tests, no site needed
+npm test                            # 145 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)

@@ -83,9 +83,11 @@ fact is thrown away.
 All data stays in the site: settings in a Forge app property, each request's record in an indexed Jira issue property,
 published answers as Confluence pages. The model runs on Atlassian's platform through Forge LLMs. There is no external
 storage and no call outside Atlassian, so the app is built to qualify for Runs on Atlassian. Officer screens and agent actions read as the user, so people only see requests they can browse;
-the portal runs as the app and only returns published answers.
+the portal runs as the app and only returns published answers. Request text is treated as untrusted: it can't break out
+of the quoted block the AI reads, and the requester's name never reaches Rovo. The repository's `docs/SECURITY.md` lists
+where every piece of data lives and why each permission is needed.
 
-We tested against an in-memory Jira, Service Management and Confluence (137 tests), and the same fake runs the real
+We tested against an in-memory Jira, Service Management and Confluence (145 tests), and the same fake runs the real
 backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
 
 ## How it meets the requirements
