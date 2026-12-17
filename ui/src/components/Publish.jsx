@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { call, errorText } from '../api.js';
 import PageLink from './PageLink.jsx';
+import PrivacyFindings from './Privacy.jsx';
 
 /**
  * "Publish to disclosure log": shows exactly what the page will say, then publishes on a second press.
@@ -11,6 +12,7 @@ export default function Publish({ sourceKey, label = 'Publish to disclosure log'
   const [preview, setPreview] = useState(null);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
+  const [keep, setKeep] = useState(() => new Set());
 
   const start = async () => {
     setStep('loading');
@@ -33,7 +35,8 @@ export default function Publish({ sourceKey, label = 'Publish to disclosure log'
     setStep('publishing');
     setError(null);
     try {
-      const out = await call('publish', { sourceKey });
+      const remove = (preview.privacy?.findings ?? []).filter((f) => f.by === 'ai' && !keep.has(f.text)).map(({ text, kind, why }) => ({ text, kind, why }));
+      const out = await call('publish', { sourceKey, remove });
       setResult(out.published);
       setStep('done');
       onPublished?.(out);
@@ -66,7 +69,13 @@ export default function Publish({ sourceKey, label = 'Publish to disclosure log'
             New page in the <span className="strong">{preview.spaceKey}</span> space: <span className="strong">{preview.title}</span>
           </div>
           <ul className="docs">{preview.preview.map((l) => <li key={l}>{l}</li>)}</ul>
-          <div className="small muted">Who asked is never published.</div>
+          {preview.privacy?.findings?.length > 0 && (
+            <div className="stack-xs pv-publish">
+              <span className="small strong">Privacy check: {preview.privacy.removed} taken out of the page</span>
+              <PrivacyFindings findings={preview.privacy.findings} off={keep} setOff={setKeep} lockPatterns />
+            </div>
+          )}
+          <div className="small muted">Who asked is never published{preview.privacy?.findings?.length ? ', and nor are the personal details above' : ''}.</div>
           <div className="row">
             <button type="button" className="btn btn-primary" onClick={publish} disabled={step === 'publishing'}>
               {step === 'publishing' ? 'Publishing…' : 'Publish'}

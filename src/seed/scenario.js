@@ -36,7 +36,7 @@ export const PAST = [
   // consultancy contracts signed in 2025: the request the demo opens with
   ['P05', 'uk-foia', 288, 268, P('Daniel Osei', 'Public Contracts Monitor', 'researcher'), 'Consultancy contracts signed in 2025',
     'Please send copies of, or details for, all consultancy contracts the council signed in 2025: supplier, purpose, start and end dates, and contract value.',
-    R('part-released', '14 consultancy contracts signed in 2025, with supplier, purpose, dates and value. Day rates in two contracts withheld as commercially sensitive.', ['Consultancy contracts 2025 register.xlsx', 'Redaction schedule.pdf'], ['FOIA s.43(2) Commercial interests'])],
+    R('part-released', '14 consultancy contracts signed in 2025, with supplier, purpose, dates and value. Day rates in two contracts withheld as commercially sensitive. Queries about the register went to the contract manager, Priya Shah, on 07700 900461 or priya.shah@wrenmouth.gov.uk.', ['Consultancy contracts 2025 register.xlsx', 'Redaction schedule.pdf'], ['FOIA s.43(2) Commercial interests'])],
   // parking fines: asked three times for 2024, then published; 2025 published straight away
   ['P06', 'uk-foia', 560, 541, P('Mark Feeney', null, 'member-of-public'), 'Parking fines issued in 2024',
     'How many penalty charge notices (parking fines) did the council issue in 2024, and how much income did they raise? Please break this down by street.',

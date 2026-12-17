@@ -118,6 +118,19 @@ function polish(letter) {
   return PLAIN.reduce((s, [re, to]) => s.replace(re, to), letter);
 }
 
+// Names the AI would pick out: first name plus surname, for common first names, not the requester.
+const FIRST = new Set('priya james john mary sarah david michael emma olivia sophie daniel thomas laura anna peter paul mark jane rachel chris tom lucy kate amy ben sam alex jess hannah leah rosa kofi lena nate fatima marcus yusuf'.split(' '));
+function personal(text, requester) {
+  const who = requester.toLowerCase();
+  const items = [];
+  for (const m of text.matchAll(/\b([A-Z][a-z]+) ([A-Z][a-z'’-]+)\b/g)) {
+    if (!FIRST.has(m[1].toLowerCase()) || who.includes(m[2].toLowerCase())) continue;
+    if (items.some((i) => i.text === m[0])) continue;
+    items.push({ text: m[0], kind: 'name', why: 'A member of staff named in the answer' });
+  }
+  return { items };
+}
+
 export async function list() {
   return { models: [{ model: MODEL, status: 'active', class: 'sonnet' }] };
 }
@@ -126,7 +139,10 @@ export async function chat(prompt) {
   const system = prompt.messages.find((m) => m.role === 'system')?.content?.[0]?.text ?? '';
   const user = prompt.messages.find((m) => m.role === 'user')?.content?.[0]?.text ?? '';
   let text;
-  if (system.includes('<letter>')) {
+  if (system.includes('<requester>')) {
+    await wait(700);
+    text = JSON.stringify(personal(section(user, 'text'), (user.match(/<requester>(.*?)<\/requester>/) ?? [])[1] ?? ''));
+  } else if (system.includes('<letter>')) {
     await wait(1400);
     text = polish(section(user, 'letter'));
   } else {

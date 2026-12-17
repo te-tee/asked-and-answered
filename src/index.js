@@ -12,6 +12,7 @@ import { portalSuggest, portalTrack, portalStatus } from './portal.js';
 import { proof } from './proof.js';
 import { repeatMapFor } from './map.js';
 import { aiStatus, checkMatch, polishLetter } from './ai.js';
+import { privacyCheck } from './privacy.js';
 
 // Resolver functions called from the Custom UI via @forge/bridge invoke().
 const resolver = new Resolver();
@@ -64,7 +65,7 @@ resolver.define('sendAnswer', safe(async (req) => sendAnswer(issueKeyOf(req), re
 resolver.define('answerMember', safe(async (req) => answerMember(issueKeyOf(req), assertIssueKey(req.payload?.memberKey), req.context.accountId)));
 resolver.define('exemptions', safe(async (req) => exemptionsFor(req.payload?.law)));
 resolver.define('publishPreview', safe(async (req) => publishPreview(assertIssueKey(req.payload?.sourceKey))));
-resolver.define('publish', safe(async (req) => publishAnswer(assertIssueKey(req.payload?.sourceKey), req.context.accountId)));
+resolver.define('publish', safe(async (req) => publishAnswer(assertIssueKey(req.payload?.sourceKey), req.context.accountId, { remove: req.payload?.remove })));
 resolver.define('portalSuggest', portal(PORTAL_CREATE, async (req) => portalSuggest({ query: req.payload?.query, typeId: req.context.extension.request?.typeId })));
 resolver.define('portalTrack', portal(PORTAL_CREATE, async (req) => portalTrack(req.payload ?? {})));
 resolver.define('portalStatus', portal(PORTAL_DETAIL, async (req) => portalStatus({ issueKey: assertIssueKey(req.context.extension.request?.key) })));
@@ -73,6 +74,7 @@ resolver.define('proof', safe(async (req) => proof(req.context?.extension?.proje
 resolver.define('aiStatus', safe(async (req) => aiStatus({ fresh: !!req.payload?.fresh })));
 resolver.define('aiCheck', safe(async (req) => checkMatch(issueKeyOf(req), assertIssueKey(req.payload?.sourceKey))));
 resolver.define('aiPolish', safe(async (req) => polishLetter(issueKeyOf(req), req.payload?.letter)));
+resolver.define('privacyCheck', safe(async (req) => privacyCheck(issueKeyOf(req), req.payload?.texts)));
 resolver.define('laws', safe(async () => Object.values(LAWS).map(({ id, label, name, base, extensions }) => ({ id, label, name, base, extensions }))));
 resolver.define('getSettings', safe(adminOnly(async () => ({ settings: await getConfig(), defaults: DEFAULT_CONFIG }))));
 resolver.define('saveSettings', safe(adminOnly(async (req) => setConfig(cleanConfig(req.payload?.settings ?? {})))));
