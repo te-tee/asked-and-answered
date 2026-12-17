@@ -525,3 +525,20 @@ details[open] > summary { margin-bottom: 8px; }
 @container (max-width: 760px) { .desk-hero { grid-template-columns: 1fr; } .desk-hero-side { align-items: flex-start; } .desk-hero-facts { justify-content: flex-start; } }
 @media (max-width: 760px) { .desk-hero { grid-template-columns: 1fr; } .desk-hero-side { align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .desk-hero { animation: none; } }
+
+/* M25: the answer first. The AI check sits in the summary as a row of ticks; the match card below is the evidence. */
+.verdict .ai-compact { margin-top: 10px; background: var(--raised); width: 100%; box-sizing: border-box; max-width: 680px; }
+.ai-compact { padding: 10px 12px; gap: 8px; }
+.ai-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.ai-chips li { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 3px; border-radius: 999px; background: var(--ok-bg); line-height: 20px; animation: ai-in 0.3s var(--ease) both; }
+.ai-chips li.ai-no { background: var(--neutral-bg); }
+.ai-chips li:nth-child(2) { animation-delay: 0.06s; }
+.ai-chips li:nth-child(3) { animation-delay: 0.12s; }
+.ai-chips li:nth-child(4) { animation-delay: 0.18s; }
+.ai-chips li:nth-child(5) { animation-delay: 0.24s; }
+.ai-chips li:nth-child(n+6) { animation-delay: 0.3s; }
+.match-answer { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+@media (prefers-reduced-motion: reduce) { .ai-chips li { animation: none; } }
+.verdict-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.verdict-pill { flex: none; background: var(--surface); }
+.verdict .stack.grow { min-width: 0; }

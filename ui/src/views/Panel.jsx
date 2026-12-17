@@ -8,6 +8,7 @@ import RecordAnswer from '../components/RecordAnswer.jsx';
 import Publish from '../components/Publish.jsx';
 import IssueLink from '../components/IssueLink.jsx';
 import PageLink from '../components/PageLink.jsx';
+import AiCheck from '../components/AiCheck.jsx';
 import { OUTCOME, OUTCOME_TONE, lz } from '../components/kinds.js';
 import { formatDate } from '../format.js';
 
@@ -53,13 +54,13 @@ export function verdictOf({ asked, doc, clock }) {
   const rr = asked.roundRobin;
   const rrText = rr ? ` It's one of ${rr.size} near-identical requests: one answer can go to all of them.` : '';
   if (best?.release && best.kind === 'same' && best.published?.url) {
-    return { tone: 'ok', title: 'Already answered and published', text: `${best.key} answered the same question and it's on the disclosure log. Point the requester to it.${rrText}`, cta: { key: best.key, label: 'Draft a reply pointing to it' } };
+    return { tone: 'ok', title: 'Already answered and published', text: `${best.key} answered the same question and it's on the disclosure log. Point the requester to it.${rrText}`, kind: best.kind, cta: { key: best.key, label: 'Draft a reply pointing to it' } };
   }
   if (best?.release && best.kind === 'same') {
-    return { tone: 'ok', title: 'Asked and answered before', text: `${best.key} answered the same question on ${formatDate(best.release.answeredAt, { year: true })}: ${OUTCOME[best.release.outcome].toLowerCase()}.${rrText}`, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
+    return { tone: 'ok', title: 'Asked and answered before', text: `${best.key} answered the same question on ${formatDate(best.release.answeredAt, { year: true })}: ${OUTCOME[best.release.outcome].toLowerCase()}.${rrText}`, kind: best.kind, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
   }
   if (best?.release && best.kind === 'partial') {
-    return { tone: 'accent', title: 'Partly answered before', text: `${best.key} answered most of this. ${best.periodNote ?? ''}${rrText}`.trim(), cta: { key: best.key, label: `Draft answer from ${best.key}` } };
+    return { tone: 'accent', title: 'Partly answered before', text: `${best.key} answered most of this. ${best.periodNote ?? ''}${rrText}`.trim(), kind: best.kind, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
   }
   if (rr) return { tone: 'info', title: `One of ${rr.size} near-identical requests`, text: 'Nothing answered before covers it, but one answer can go to all of them.' };
   if (best) return { tone: 'neutral', title: 'A new question', text: `Nothing answered before covers it. The nearest is ${best.key}, ${best.label.toLowerCase()}.` };
@@ -69,12 +70,12 @@ export function verdictOf({ asked, doc, clock }) {
 const VERDICT_ICON = {
   ok: <path d="m7 12.5 3.2 3.2L17 8.8" />,
   done: <path d="m7 12.5 3.2 3.2L17 8.8" />,
-  accent: <path d="M5 12h3m3 0h2m3 0h3" />,
+  accent: <><circle cx="12" cy="12" r="6.5" /><path d="M12 5.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" /></>,
   info: <path d="M8 9h8M8 12h8M8 15h5" />,
   neutral: <path d="M12 8v5M12 16v.01" />,
 };
 
-export function Verdict({ v, clock, onDraft, drafting }) {
+export function Verdict({ v, clock, onDraft, drafting, ai = false }) {
   if (!v) return <div className="verdict"><div className="skeleton" style={{ width: 36, height: 36, borderRadius: 18 }} /><div className="stack grow"><div className="skeleton" style={{ width: '45%', height: 18 }} /><div className="skeleton" style={{ width: '80%' }} /></div></div>;
   return (
     <section className={`verdict verdict-${v.tone}`} aria-label="Summary">
@@ -82,19 +83,18 @@ export function Verdict({ v, clock, onDraft, drafting }) {
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">{VERDICT_ICON[v.tone]}</svg>
       </span>
       <div className="stack grow" style={{ gap: 2 }}>
-        <h2 className="verdict-title">{v.title}</h2>
+        <div className="verdict-head">
+          <h2 className="verdict-title">{v.title}</h2>
+          {clock && <span className={`pill pill-${clock.badge.tone} verdict-pill`}>{clock.badge.text}</span>}
+        </div>
         <p className="verdict-text">{v.text}</p>
+        {ai && v.cta && v.kind && <AiCheck sourceKey={v.cta.key} kind={v.kind} compact />}
         {v.cta && onDraft && (
           <div style={{ marginTop: 8 }}>
             <button type="button" className="btn btn-primary" onClick={() => onDraft(v.cta.key)} disabled={drafting}>{v.cta.label}</button>
           </div>
         )}
       </div>
-      {clock && (
-        <div className="verdict-clock">
-          <span className={`pill pill-${clock.badge.tone}`}>{clock.badge.text}</span>
-        </div>
-      )}
     </section>
   );
 }
@@ -147,7 +147,7 @@ export default function Panel() {
     <div className="panel">
       {error && <div className="banner banner-error">{error}</div>}
       {notice && <div className="banner banner-ok" role="status">{notice}</div>}
-      <Verdict v={askedError && !answered ? { tone: 'neutral', title: 'Earlier answers are unavailable', text: askedError } : v} clock={data.clock} onDraft={open && !draftFrom ? setDraftFrom : null} drafting={!!draftFrom} />
+      <Verdict v={askedError && !answered ? { tone: 'neutral', title: 'Earlier answers are unavailable', text: askedError } : v} clock={data.clock} onDraft={open && !draftFrom ? setDraftFrom : null} drafting={!!draftFrom} ai={open} />
       {draftFrom && (
         <AnswerDraft
           key={draftFrom}
@@ -163,7 +163,7 @@ export default function Panel() {
         <div className="stack-lg panel-main">
           {answered && <Answered doc={doc} onPublished={() => refresh('Published to the disclosure log.')} />}
           {asked ? (
-            <AskedBefore data={asked} onDraft={open ? setDraftFrom : null} drafting={!!draftFrom} onPublished={() => refresh('Published to the disclosure log.')} />
+            <AskedBefore data={asked} lead={v?.cta?.key} onDraft={open ? setDraftFrom : null} drafting={!!draftFrom} onPublished={() => refresh('Published to the disclosure log.')} />
           ) : (
             !askedError && <div className="stack"><div className="skeleton" style={{ width: '30%' }} /><div className="skeleton" style={{ height: 96 }} /></div>
           )}
