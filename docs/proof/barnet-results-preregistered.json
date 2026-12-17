@@ -1,0 +1,802 @@
+{
+ "file": "foi.csv",
+ "records": 10744,
+ "from": "2022-04-01",
+ "seconds": 57.495,
+ "requests": 9049,
+ "history": 10744,
+ "matched": 6298,
+ "matchedShare": 69.6,
+ "byKind": {
+  "same": 6294,
+  "partial": 4,
+  "period": 25,
+  "related": 2503,
+  "none": 223
+ },
+ "pointToPublished": 0,
+ "roundRobins": {
+  "groups": 585,
+  "requests": 1751,
+  "largest": 57
+ },
+ "repeats": {
+  "subjects": 103,
+  "afterThird": 6768,
+  "top": [
+   {
+    "title": "Age Testing of Asylum Seekers",
+    "count": 6610,
+    "thirdAsk": "2021-02-19",
+    "askedAfterThird": 6652
+   },
+   {
+    "title": "REQUESTS RELATING TO RELIEF DUTY (ETHNIC GROUPS) - for the year 2023",
+    "count": 7,
+    "thirdAsk": "2025-05-07",
+    "askedAfterThird": 10
+   },
+   {
+    "title": "Public tennis courts",
+    "count": 10,
+    "thirdAsk": "2024-06-24",
+    "askedAfterThird": 9
+   },
+   {
+    "title": "DoLs Assessments carried out by Barnet",
+    "count": 11,
+    "thirdAsk": "2024-12-10",
+    "askedAfterThird": 8
+   },
+   {
+    "title": "ASB Case Reviews",
+    "count": 9,
+    "thirdAsk": "2022-03-21",
+    "askedAfterThird": 6
+   },
+   {
+    "title": "Alternative asset holdings for the following date(s): 1st Quarter 2021.",
+    "count": 8,
+    "thirdAsk": "2024-08-19",
+    "askedAfterThird": 5
+   },
+   {
+    "title": "Apprenticeships: levy contribution + spend",
+    "count": 8,
+    "thirdAsk": "2022-09-21",
+    "askedAfterThird": 5
+   },
+   {
+    "title": "Use of Local Green Space Designation",
+    "count": 7,
+    "thirdAsk": "2022-02-01",
+    "askedAfterThird": 4
+   },
+   {
+    "title": "refuse collectors physically assaulted",
+    "count": 7,
+    "thirdAsk": "2023-06-09",
+    "askedAfterThird": 4
+   },
+   {
+    "title": "51st State Festival Sat 20 August 2022 & Titan Festival Sun 21st August 2022",
+    "count": 6,
+    "thirdAsk": "2022-11-16",
+    "askedAfterThird": 4
+   }
+  ]
+ },
+ "examples": [
+  {
+   "key": "B-18578484",
+   "title": "HMO Licensing Information",
+   "received": "2026-09-02",
+   "best": {
+    "key": "B-18485280",
+    "title": "HMO Licensing Information",
+    "kind": "same",
+    "score": 1,
+    "answeredOn": "2026-08-28",
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "B-18534230",
+   "title": "FOI - Household Support Fund",
+   "received": "2026-09-01",
+   "best": {
+    "key": "B-17275773",
+    "title": "FOI - Household support fund",
+    "kind": "same",
+    "score": 1,
+    "answeredOn": "2026-05-12",
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "B-18534229",
+   "title": "FOI - Residential care placements",
+   "received": "2026-09-01",
+   "best": {
+    "key": "B-17506652",
+    "title": "FOI - Residential care placements",
+    "kind": "same",
+    "score": 1,
+    "answeredOn": "2026-06-08",
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "B-18492456",
+   "title": "Housing Information",
+   "received": "2026-08-28",
+   "best": {
+    "key": "B-17673584",
+    "title": "Housing Information",
+    "kind": "same",
+    "score": 1,
+    "answeredOn": "2026-07-02",
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "B-18487869",
+   "title": "CCTV camera",
+   "received": "2026-08-28",
+   "best": {
+    "key": "B-17302208",
+    "title": "Numbers of CCTV Cameras",
+    "kind": "same",
+    "score": 1,
+    "answeredOn": "2026-05-14",
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "B-18478479",
+   "title": "No Kown Next of Kin",
+   "received": "2026-08-28",
+   "best": {
+    "key": "B-18349261",
+    "title": "No Kown Next of Kin",
+    "kind": "same",
+    "score": 1,
+    "answeredOn": "2026-08-17",
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "B-18483316",
+   "title": "Football pitches 2026",
+   "received": "2026-08-27",
+   "best": {
+    "key": "B-10217709",
+    "title": "Council owned football pitches FOI request",
+    "kind": "same",
+    "score": 1,
+    "answeredOn": "2023-08-01",
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "B-18478600",
+   "title": "Home Adaptation",
+   "received": "2026-08-27",
+   "best": {
+    "key": "B-13000332",
+    "title": "Home Adaptations",
+    "kind": "same",
+    "score": 1,
+    "answeredOn": "2024-10-02",
+    "publishedThen": false
+   }
+  }
+ ],
+ "baseline": {
+  "requests": 9049,
+  "matched": 940,
+  "matchedShare": 10.4
+ },
+ "sample": [
+  {
+   "key": "B-13588789",
+   "source": "B-7824268",
+   "kind": "same",
+   "score": 0.76
+  },
+  {
+   "key": "B-11378792",
+   "source": "B-9775713",
+   "kind": "same",
+   "score": 0.65
+  },
+  {
+   "key": "B-12138208",
+   "source": "B-11838568",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-11937144",
+   "source": "B-11869992",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-9330788",
+   "source": "B-8849469",
+   "kind": "same",
+   "score": 0.63
+  },
+  {
+   "key": "B-14120300",
+   "source": "B-8392568",
+   "kind": "same",
+   "score": 0.54
+  },
+  {
+   "key": "B-9013456",
+   "source": "B-7817236",
+   "kind": "same",
+   "score": 0.85
+  },
+  {
+   "key": "B-10858952",
+   "source": "B-8817976",
+   "kind": "same",
+   "score": 0.6
+  },
+  {
+   "key": "B-18158200",
+   "source": "B-17673584",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-10231440",
+   "source": "B-8024176",
+   "kind": "same",
+   "score": 0.7
+  },
+  {
+   "key": "B-10187180",
+   "source": "B-9521924",
+   "kind": "same",
+   "score": 0.68
+  },
+  {
+   "key": "B-8736252",
+   "source": "B-8507416",
+   "kind": "same",
+   "score": 0.56
+  },
+  {
+   "key": "B-13879852",
+   "source": "B-8781280",
+   "kind": "same",
+   "score": 0.63
+  },
+  {
+   "key": "B-13667956",
+   "source": "B-11974040",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-14939709",
+   "source": "B-10159188",
+   "kind": "same",
+   "score": 0.74
+  },
+  {
+   "key": "B-16611436",
+   "source": "B-15156548",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-9174904",
+   "source": "B-7328756",
+   "kind": "same",
+   "score": 0.7
+  },
+  {
+   "key": "B-13088608",
+   "source": "B-11315872",
+   "kind": "same",
+   "score": 0.59
+  },
+  {
+   "key": "B-12985104",
+   "source": "B-10170752",
+   "kind": "same",
+   "score": 0.81
+  },
+  {
+   "key": "B-15059004",
+   "source": "B-8250233",
+   "kind": "same",
+   "score": 0.86
+  },
+  {
+   "key": "B-10975168",
+   "source": "B-9238396",
+   "kind": "same",
+   "score": 0.62
+  },
+  {
+   "key": "B-8544113",
+   "source": "B-7559237",
+   "kind": "same",
+   "score": 0.78
+  },
+  {
+   "key": "B-16219310",
+   "source": "B-15445592",
+   "kind": "same",
+   "score": 0.68
+  },
+  {
+   "key": "B-9622609",
+   "source": "B-7540844",
+   "kind": "same",
+   "score": 0.81
+  },
+  {
+   "key": "B-11628910",
+   "source": "B-11491320",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-13832613",
+   "source": "B-12204164",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-9306319",
+   "source": "B-8595540",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-15093556",
+   "source": "B-14653592",
+   "kind": "same",
+   "score": 0.69
+  },
+  {
+   "key": "B-12073388",
+   "source": "B-10995965",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-15535536",
+   "source": "B-9774712",
+   "kind": "same",
+   "score": 0.76
+  },
+  {
+   "key": "B-13839844",
+   "source": "B-12096716",
+   "kind": "same",
+   "score": 0.73
+  },
+  {
+   "key": "B-11674664",
+   "source": "B-10690744",
+   "kind": "same",
+   "score": 0.68
+  },
+  {
+   "key": "B-13349900",
+   "source": "B-8621768",
+   "kind": "same",
+   "score": 0.58
+  },
+  {
+   "key": "B-13953481",
+   "source": "B-11725820",
+   "kind": "same",
+   "score": 0.63
+  },
+  {
+   "key": "B-13253760",
+   "source": "B-11061757",
+   "kind": "same",
+   "score": 0.65
+  },
+  {
+   "key": "B-9093080",
+   "source": "B-8191596",
+   "kind": "same",
+   "score": 0.64
+  },
+  {
+   "key": "B-16309736",
+   "source": "B-15092556",
+   "kind": "same",
+   "score": 0.7
+  },
+  {
+   "key": "B-8324108",
+   "source": "B-7233580",
+   "kind": "same",
+   "score": 0.67
+  },
+  {
+   "key": "B-13777452",
+   "source": "B-10412219",
+   "kind": "same",
+   "score": 0.93
+  },
+  {
+   "key": "B-16368037",
+   "source": "B-11974040",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-14204664",
+   "source": "B-10576393",
+   "kind": "same",
+   "score": 0.82
+  },
+  {
+   "key": "B-17569387",
+   "source": "B-9993216",
+   "kind": "same",
+   "score": 0.57
+  },
+  {
+   "key": "B-15280084",
+   "source": "B-11974040",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-17552197",
+   "source": "B-17488998",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-17539776",
+   "source": "B-15731876",
+   "kind": "same",
+   "score": 0.64
+  },
+  {
+   "key": "B-16248162",
+   "source": "B-14105836",
+   "kind": "same",
+   "score": 0.76
+  },
+  {
+   "key": "B-18409260",
+   "source": "B-15825036",
+   "kind": "same",
+   "score": 0.54
+  },
+  {
+   "key": "B-12905560",
+   "source": "B-7747196",
+   "kind": "same",
+   "score": 0.73
+  },
+  {
+   "key": "B-13115768",
+   "source": "B-12096316",
+   "kind": "same",
+   "score": 0.85
+  },
+  {
+   "key": "B-10391285",
+   "source": "B-10256204",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-11863792",
+   "source": "B-8289942",
+   "kind": "same",
+   "score": 0.61
+  },
+  {
+   "key": "B-13515980",
+   "source": "B-11974040",
+   "kind": "same",
+   "score": 0.53
+  },
+  {
+   "key": "B-8295528",
+   "source": "B-7163836",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-12723245",
+   "source": "B-8359221",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-13683387",
+   "source": "B-8353388",
+   "kind": "same",
+   "score": 0.68
+  },
+  {
+   "key": "B-14773832",
+   "source": "B-10856452",
+   "kind": "same",
+   "score": 0.8
+  },
+  {
+   "key": "B-11704460",
+   "source": "B-10070968",
+   "kind": "same",
+   "score": 0.53
+  },
+  {
+   "key": "B-9535724",
+   "source": "B-9280960",
+   "kind": "same",
+   "score": 0.79
+  },
+  {
+   "key": "B-11033192",
+   "source": "B-8499487",
+   "kind": "same",
+   "score": 0.68
+  },
+  {
+   "key": "B-9207168",
+   "source": "B-8317414",
+   "kind": "same",
+   "score": 0.54
+  },
+  {
+   "key": "B-8327638",
+   "source": "B-7620280",
+   "kind": "same",
+   "score": 0.75
+  },
+  {
+   "key": "B-15521932",
+   "source": "B-13392320",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-16742816",
+   "source": "B-13957144",
+   "kind": "same",
+   "score": 0.5
+  },
+  {
+   "key": "B-17868796",
+   "source": "B-11974040",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-17680030",
+   "source": "B-11974040",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-13794777",
+   "source": "B-13377428",
+   "kind": "same",
+   "score": 0.58
+  },
+  {
+   "key": "B-11728020",
+   "source": "B-10644116",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-8816276",
+   "source": "B-7886976",
+   "kind": "same",
+   "score": 0.65
+  },
+  {
+   "key": "B-9733952",
+   "source": "B-8327314",
+   "kind": "same",
+   "score": 0.78
+  },
+  {
+   "key": "B-14875348",
+   "source": "B-11149576",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-14762480",
+   "source": "B-8348417",
+   "kind": "same",
+   "score": 0.53
+  },
+  {
+   "key": "B-14250784",
+   "source": "B-11766080",
+   "kind": "same",
+   "score": 0.96
+  },
+  {
+   "key": "B-16174087",
+   "source": "B-14817376",
+   "kind": "same",
+   "score": 0.55
+  },
+  {
+   "key": "B-15255049",
+   "source": "B-7490928",
+   "kind": "same",
+   "score": 0.63
+  },
+  {
+   "key": "B-13630304",
+   "source": "B-11470740",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-12029899",
+   "source": "B-10975168",
+   "kind": "same",
+   "score": 0.72
+  },
+  {
+   "key": "B-13643796",
+   "source": "B-10632190",
+   "kind": "same",
+   "score": 0.56
+  },
+  {
+   "key": "B-13622110",
+   "source": "B-12997532",
+   "kind": "same",
+   "score": 0.81
+  },
+  {
+   "key": "B-15340932",
+   "source": "B-7731304",
+   "kind": "same",
+   "score": 0.73
+  },
+  {
+   "key": "B-14890996",
+   "source": "B-10958336",
+   "kind": "same",
+   "score": 0.65
+  },
+  {
+   "key": "B-10230641",
+   "source": "B-8849469",
+   "kind": "same",
+   "score": 0.61
+  },
+  {
+   "key": "B-15131675",
+   "source": "B-13843209",
+   "kind": "same",
+   "score": 0.72
+  },
+  {
+   "key": "B-12702216",
+   "source": "B-11928012",
+   "kind": "same",
+   "score": 0.56
+  },
+  {
+   "key": "B-14559272",
+   "source": "B-7888609",
+   "kind": "same",
+   "score": 0.7
+  },
+  {
+   "key": "B-16905300",
+   "source": "B-14411272",
+   "kind": "same",
+   "score": 0.7
+  },
+  {
+   "key": "B-12778933",
+   "source": "B-10831756",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-14330417",
+   "source": "B-11051124",
+   "kind": "same",
+   "score": 0.97
+  },
+  {
+   "key": "B-10019576",
+   "source": "B-8299898",
+   "kind": "same",
+   "score": 0.86
+  },
+  {
+   "key": "B-14250788",
+   "source": "B-10087532",
+   "kind": "same",
+   "score": 0.77
+  },
+  {
+   "key": "B-18414306",
+   "source": "B-17698456",
+   "kind": "same",
+   "score": 0.61
+  },
+  {
+   "key": "B-18313270",
+   "source": "B-14966988",
+   "kind": "same",
+   "score": 0.62
+  },
+  {
+   "key": "B-18128982",
+   "source": "B-7617548",
+   "kind": "same",
+   "score": 0.7
+  },
+  {
+   "key": "B-18478479",
+   "source": "B-18349261",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-11917648",
+   "source": "B-11304308",
+   "kind": "same",
+   "score": 0.75
+  },
+  {
+   "key": "B-18121064",
+   "source": "B-8045768",
+   "kind": "same",
+   "score": 0.8
+  },
+  {
+   "key": "B-11638072",
+   "source": "B-11543692",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-15224416",
+   "source": "B-14950968",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "B-9867500",
+   "source": "B-8364305",
+   "kind": "same",
+   "score": 0.63
+  },
+  {
+   "key": "B-8761440",
+   "source": "B-8233999",
+   "kind": "same",
+   "score": 0.73
+  },
+  {
+   "key": "B-18349261",
+   "source": "B-18157074",
+   "kind": "same",
+   "score": 1
+  }
+ ]
+}

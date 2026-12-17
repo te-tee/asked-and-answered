@@ -18,8 +18,8 @@ public and put the link in the submission.
   7. The Confluence space "Wrenmouth FOI Disclosure Log".
 - Browser zoom 110–125% so text reads on a phone. Hide bookmarks and other tabs.
 - Rehearse once with the [sandbox](https://te-tee.github.io/asked-and-answered/) if the site is slow.
-- If the real-data test has been run, use its result in scene 6. Don't say a percentage that hasn't been measured on
-  real data.
+- The real-data result (about a third, Barnet, `docs/proof/RESULTS.md`) is in scenes 1 and 6. Say "about a third",
+  not a sharper number.
 - Many judges watch without sound. Turn on YouTube captions and correct the product names (Forge, Rovo, Jira).
 - Scene 2 adds a request, scene 3 sends one and scene 4 answers the round-robin, so by scene 5 **Draft all** shows a
   different number. That's expected. To retake a scene, press **Load the demo again**.
@@ -38,11 +38,12 @@ On screen: the cover image (`docs/img/cover.png`) for two seconds, then the Reco
 **17 of 22**.
 
 > If you answer freedom of information requests for a council, a university or a police force, the law gives you
-> twenty working days, and the pile grows every year: 94,526 requests to UK bodies in 2025, up 14%. Many of them were
-> answered before. Asked & Answered is a records desk for Jira Service Management that remembers. Seventeen of this
-> council's 22 open requests can be answered from an answer it already gave.
+> twenty working days, and the pile grows every year: 94,526 requests to UK bodies in 2025, up 14%. In one London
+> council's real log, about a third had been answered before. Asked & Answered is a records desk for Jira Service
+> Management that remembers. Seventeen of this council's 22 open requests can be answered from an answer it already
+> gave.
 
-Sources to show as small text: GOV.UK FOI statistics annual 2025.
+Sources to show as small text: GOV.UK FOI statistics annual 2025; London Borough of Barnet FOI log, replayed.
 
 ### 2. A request arrives (0:20–0:55)
 
@@ -92,10 +93,12 @@ On screen: Records desk, **Open requests**. Press **Draft all**, point at the li
 
 On screen: the **Repeat map** tab. Press **Replay it** as you start speaking. Point at **31 of 82**.
 
-> Over the year, 31 of 82 requests had already been answered the day they arrived: about 166 hours of officer time.
-> Any council can drop in its own FOI log and see the same map, without uploading anything.
+> Over the year, 31 of 82 requests had already been answered the day they arrived. And it isn't just our demo. We
+> replayed a real London council's published log, more than ten thousand requests: about a third had been answered
+> before. Any council can drop in its own log and see its map, without uploading anything.
 
-If docs/proof/RESULTS.md exists, say its measured result here instead of the last sentence, as written there.
+On screen while you say the Barnet line, show the headline of `docs/proof/RESULTS.md` as small text: "Barnet, 10,744
+requests: 36% (95% interval 30% to 43%), pre-registered".
 
 ### 7. Rovo and MCP (2:30–2:55)
 

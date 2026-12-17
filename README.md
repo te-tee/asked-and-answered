@@ -21,6 +21,11 @@ A records team usually learns that a request is a repeat only when someone remem
 request to every council at once (a round-robin), and subjects get asked again and again without anyone publishing
 the answer.
 
+**We measured it on a real council.** In the London Borough of Barnet's published log of 10,744 requests, an estimated
+**36%** (95% interval 30% to 43%) asked for information the council had already sent to someone else, about 740
+requests a year. Matching identical titles finds 10%. The test was [pre-registered](docs/proof/PREREGISTRATION.md)
+before the data was run, and the [results](docs/proof/RESULTS.md) include the two things it showed were wrong, now fixed.
+
 ## What it does
 
 ![Records desk](docs/img/desk.png)
@@ -47,7 +52,7 @@ uses the published average cost of a request, and the team can change it in sett
 | ![Draft from the earlier answer](docs/img/draft.png) | **Answer from what's already out there.** One press drafts the response in the law's own terms: a pointer to the disclosure log (UK FOIA s.21, EIR reg 6(1)(b), FOISA s.25, the US reading room), a re-send of what was released, or the same refusal. Years the earlier answer doesn't cover are marked, and the letter can't be sent until they're filled. A round-robin of twelve is answered once and sent to all twelve. |
 | ![Portal](docs/img/portal.png) | **Before they ask.** On the customer portal's request form, people search what's already published and read it before they send a request; **This answers my question** saves the request and the desk counts it. A year that isn't published yet is named, so nobody takes last year's figures for this year's. Requesters see where their own request is and when it's due. Portal code only ever returns published answers. |
 | ![Rovo](docs/img/rovo.png) | **Records Officer, a Rovo agent.** "Are we on track with our deadlines?" gives the rate, its band and the requests that decide it. "Draft everything that's ready" drafts the ready pile, privacy-checks each letter and saves them as internal notes once you say yes. On a request it finds earlier answers, explains the deadline rule by rule and drafts the reply. It never sends or publishes, and it never sees who asked. The same eleven tools are an MCP server. |
-| ![Your own log on the repeat map](docs/img/own-log.png) | **Your own log, mapped.** Below the map, any council can drop in a CSV export of its own FOI log and see its own repeat map in seconds, built the same way: each request checked only against answers given before it arrived. Columns are guessed and can be changed; the file is read in the browser and nothing is uploaded or saved. A fictional three-year sample log is one press away. The real-data test on a council's published log is [pre-registered](docs/proof/PREREGISTRATION.md). |
+| ![Your own log on the repeat map](docs/img/own-log.png) | **Your own log, mapped.** Below the map, any council can drop in a CSV export of its own FOI log and see its own repeat map in seconds, built the same way: each request checked only against answers given before it arrived. Columns are guessed and can be changed; the file is read in the browser and nothing is uploaded or saved. A fictional three-year sample log is one press away. The same replay on Barnet's real log is in [the results](docs/proof/RESULTS.md). |
 | ![Labels in Jira's own queue](docs/img/arrival.png) | **Matched the moment it arrives.** When a request is filed, a Forge trigger sets Jira's Due date to the legal deadline, adds the label `answered-before`, `partly-answered` or `round-robin`, and leaves one internal note naming the earlier answer, so the team sees it in Jira's own queue before anyone opens the app. The requester sees nothing. To try it, **Send a test request** in settings, or **Send** on the sandbox portal: it lands on the desk marked *New today*, already matched and ready to draft. |
 
 And underneath:
@@ -153,7 +158,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 145 tests, no site needed
+npm test                            # 147 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)
@@ -224,7 +229,7 @@ npm --prefix ui run build:sandbox   # static build in ui/sandbox-dist (what GitH
   map, compliance, privacy, AI prompts and checks).
 - `src/`: Forge functions (resolver handlers, Rovo actions, portal, publish, demo loader).
 - `test/fakeAtlassian.js`: the in-memory Jira, Service Management and Confluence that the tests and the sandbox use.
-- `docs/proof/`: the pre-registered real-data test and the script that runs it.
+- `docs/proof/`: the pre-registered real-data test, its results on Barnet's log, the 100 hand-judged pairs and the script that runs it.
 - `docs/DEMO_SCRIPT.md`, `docs/DEVPOST.md`, `docs/SUBMISSION_CHECKLIST.md`: the video script and the submission.
 
 CI runs the tests and both builds on every pull request. Wrenmouth City Council and everyone in it are fictional.

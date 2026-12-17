@@ -63,3 +63,21 @@ test('asked count only counts what had arrived by then', () => {
   assert.equal(askedCount(clusters, 'R07', { rr, byKey }).count, 1);
   assert.equal(askedCount(clusters, 'P47', { rr, byKey }).count, 1);
 });
+
+// Found on Barnet's real log: linking any two requests that matched chained 6,610 of 10,744 into one subject.
+const filler = ['Parking fines', 'Library closures', 'Council tax', 'School admissions', 'Fly tipping', 'Noise complaints', 'Business rates', 'Cyber attacks'];
+const recs = (titles, at) => [...titles, ...filler].map((title, i) => ({ key: `C-${i}`, title, text: '', received: at(i), open: true }));
+
+test('a subject does not chain through look-alikes into an unrelated one', () => {
+  const ix = buildIndex(recs(['Housing data', 'Housing repairs data', 'Repairs data', 'Pothole repairs'], (i) => `2024-0${1 + (i % 9)}-01`));
+  const subjects = repeatClusters(ix).map((c) => c.keys);
+  assert.deepEqual(subjects.find((k) => k.includes('C-0')), ['C-0', 'C-1']);
+  assert.deepEqual(subjects.find((k) => k.includes('C-3')), ['C-2', 'C-3']);
+});
+
+test('a request asked every fortnight is not one round-robin spanning months', () => {
+  const ix = buildIndex(recs(Array(6).fill('No known next of kin'), (i) => new Date(Date.UTC(2024, 0, 1 + 15 * i)).toISOString().slice(0, 10)));
+  const groups = roundRobinGroups(ix);
+  assert.ok(groups.every((g) => g.size <= 2), groups.map((g) => g.size).join());
+  for (const g of groups) assert.ok(g.lastReceived <= new Date(Date.parse(g.firstReceived) + 21 * 864e5).toISOString().slice(0, 10));
+});

@@ -339,6 +339,7 @@ export function MapView({ m, autoplay = true, external = false }) {
         <div className="map-hero-main">
           <span className="map-hero-n num" aria-live="off">{running ? matchedNow : h.matched}<span className="map-hero-of"> of {running ? shown.length : h.requests}</span></span>
           <span className="map-hero-text">requests had already been answered the day they arrived.</span>
+          {m.demo && REAL_DATA && <span className="map-hero-real small">{REAL_DATA.line}</span>}
         </div>
         <div className="map-hero-side">
           <div className="stack-xs">
@@ -416,12 +417,6 @@ export default function RepeatMap({ projectKey }) {
     <div className="stack-lg">
       {m.dots.length ? <MapView m={m} /> : <div className="card card-sunken small">No requests yet. The map fills in as requests arrive.</div>}
       <ImportMap sample={m.demo} hoursPerRequest={m.headline?.hoursPerRequest} />
-      {REAL_DATA && (
-        <p className="cite">
-          On real data ({REAL_DATA.source}, {REAL_DATA.period}): {REAL_DATA.estimate} of requests had already been answered
-          once, by hand-check ({REAL_DATA.interval}). {REAL_DATA.note}
-        </p>
-      )}
     </div>
   );
 }
