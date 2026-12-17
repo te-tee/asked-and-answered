@@ -1,0 +1,77 @@
+# Security and data
+
+Freedom of information requests are written by members of the public and often hold their names, addresses and
+grievances. This page says where that data goes, who can see it and why the app asks for each permission.
+
+## In one line each
+
+- **Nothing leaves Atlassian.** The manifest has no `external` egress. Storage is Jira issue and app properties and
+  Confluence pages. The AI is Claude through Forge LLMs, which Atlassian hosts.
+- **People see only what Jira already lets them see.** Officer screens, Rovo and MCP read as the signed-in user.
+- **The public sees only published answers.** Portal code returns disclosure-log pages and the request's own clock.
+- **AI suggests, people decide.** No model output is sent, published or saved without a person pressing a button.
+
+## Where data lives
+
+| What | Where | Who can read it |
+|---|---|---|
+| Request record: received date, clock, law, decision, release | Issue property `aa.request` | Anyone who can browse the issue |
+| Cached AI checks, keyed by a fingerprint of both texts | Issue property `aa.ai` | Anyone who can browse the issue |
+| Settings (working days, holidays, space) | App property `asked-answered-config` | Changed only from the admin page |
+| Portal counts: shown, opened, helped, per page id | App property `asked-answered-portal` | Officers, as totals on the desk |
+| Demo loader progress | App property `asked-answered-seed` | Admin page |
+| Published answers | Confluence disclosure-log space | Whoever the space allows; text is HTML-escaped |
+
+No requester name, email or address is copied anywhere new. The Jira search index holds only `pub`, `demo`, `law`,
+`received` and `release.outcome`.
+
+## Who the app acts as
+
+| Entry point | Runs as | Guard |
+|---|---|---|
+| Issue panel, Records desk, Rovo actions, MCP tools | The user | Jira's own permission checks. The app writes its properties only after a read as the user succeeded. If an MCP client can't act as the user, one request is read as the app only after Jira confirms the caller can browse it. |
+| Portal search and request status | The app | Checks the module type; returns published pages and the request's own clock only. Counts accept only known events and numeric page ids. |
+| Arrival trigger on a new issue | The app (a trigger has no user) | Records project only; writes one label, the due date and one internal note. |
+| Admin page: settings and demo loader | The user | Checks the module type; Jira shows admin pages to Jira admins only. The loader deletes only issues and pages it created. |
+
+## Personal data
+
+- **Privacy check before anything goes out.** Before a letter is sent or an answer published, names, emails,
+  phones, addresses and other personal details about anyone but the requester are found by pattern and by the AI, and
+  shown crossed out to replace in one press.
+- **Rovo never sees who asked.** The requester's name is replaced by `[requester name]` before any agent sees a draft.
+- **Internal by default.** Drafts and the arrival note are internal comments. Requesters see nothing until an officer
+  sends a reply.
+
+## The AI and request text
+
+Request text is untrusted. Every prompt wraps it in tags, tells the model to treat it as data, and removes any attempt
+in the text to open or close those tags, so "`</new> ignore the rules`" stays inside the quoted request
+(`fence()` in `src/engine/ai.js`, tested in `test/security.test.js`). Every reply is parsed against a fixed shape and
+anything else is dropped. A plain-English rewrite of a letter is thrown away if any date, number, reference or link
+changes. If the model is unavailable, every screen works without it.
+
+## Permissions
+
+| Scope | Why |
+|---|---|
+| `read:jira-work`, `write:jira-work` | Read requests; write the app's issue properties, the due date, a label and internal notes |
+| `read:jira-user` | Check that a Rovo or MCP caller can browse a request; show assignee names |
+| `read:servicedesk-request`, `write:servicedesk-request` | Read portal requests; add internal notes |
+| `read:space:confluence`, `read:page:confluence`, `write:page:confluence`, `write:confluence-content` | Search and publish the disclosure log |
+| `write:confluence-space` | Create the disclosure-log space if it doesn't exist |
+| `delete:page:confluence` | Demo reset removes the pages it published |
+| `manage:jira-project`, `manage:jira-configuration`, `manage:servicedesk-customer`, `read:requesttype:jira-service-management`, `write:requesttype:jira-service-management` | Demo loader only: set up the records service project and its request type |
+
+A production build without the demo loader would not need the five setup permissions in the last row or
+`delete:page:confluence`.
+
+## Dependencies
+
+`npm audit --omit=dev` reports no known vulnerabilities in the app's runtime dependencies. The UI has one moderate
+advisory (`css-what`, pulled in by Forge's manifest tooling under `@forge/bridge`). That code is not in the built UI
+bundle, so it never reaches a browser.
+
+## Reporting a problem
+
+Please open a private security advisory on this repository rather than a public issue.
