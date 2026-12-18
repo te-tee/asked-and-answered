@@ -638,3 +638,7 @@ details[open] > summary { margin-bottom: 8px; }
 .history-day { color: var(--subtle); white-space: nowrap; }
 .history-who { color: var(--subtle); }
 .history-years li { grid-template-columns: 76px 1fr; }
+
+/* An earlier answer's summary shows two lines; "Why it matched" opens the rest. */
+.match-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.match:has(details[open]) .match-summary { -webkit-line-clamp: unset; line-clamp: none; }

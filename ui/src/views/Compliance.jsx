@@ -103,7 +103,6 @@ function ThisWeek({ c }) {
             </li>
           ))}
         </ul>
-        {bandDrops && <p className="small muted">If {risk.length === 1 ? 'it goes' : 'they go'} late, the rate falls to {pct(c.forecast.riskLate.rate)}: {BAND_LABEL[c.forecast.riskLate.band]}. {late.length ? `${late[0].key} is already late and counts either way.` : ''}</p>}
       </div>
       {g && (
         <div className="card cmp-act cmp-act-group">
