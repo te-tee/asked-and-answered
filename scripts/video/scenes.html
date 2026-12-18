@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asked &amp; Answered: video scenes</title>
+<!--
+  Title cards for the demo video, drawn frame by frame. Open with ?scene=intro, ?scene=outro or ?scene=thumb.
+  window.render(t) draws the scene at t seconds; window.DURATION is its length. scripts/video/render.mjs turns them
+  into MP4 clips and the thumbnail. Every figure here comes from docs/proof/RESULTS.md.
+-->
+<style>
+  :root { --navy:#172b4d; --ink:#292a2e; --sub:#505258; --muted:#6b6e76; --blue:#0c66e4; --green:#1f845a; --lime:#eefbda; --line:#dfe1e6; --warn:#a54800; --warn-bg:#fff7d6; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--ink); background: linear-gradient(135deg, #f7f9fc 0%, #eef3fb 55%, #eff8f1 100%); }
+  .stage { position: absolute; inset: 0; }
+  .layer { position: absolute; inset: 0; will-change: opacity, transform; }
+  .say { position: absolute; left: 160px; top: 170px; font-size: 64px; font-weight: 600; letter-spacing: -0.02em; color: var(--navy); line-height: 1.15; }
+  .say small { display: block; font-size: 38px; font-weight: 400; color: var(--sub); margin-top: 18px; letter-spacing: -0.01em; }
+  .req { position: absolute; width: 1180px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 48px rgba(9,30,66,.12), 0 2px 6px rgba(9,30,66,.06); padding: 34px 40px; }
+  .req .meta { display: flex; justify-content: space-between; align-items: center; font-size: 26px; color: var(--muted); }
+  .req .key { color: var(--blue); font-weight: 600; }
+  .req-sm { padding: 26px 36px; }
+  .req-sm h3 { font-size: 36px; }
+  .req h3 { font-size: 40px; font-weight: 600; color: var(--navy); margin-top: 14px; line-height: 1.25; letter-spacing: -0.01em; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; padding: 8px 18px; border-radius: 999px; background: #f1f2f4; color: var(--sub); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .lz { display: inline-block; font-size: 22px; font-weight: 700; letter-spacing: .04em; padding: 4px 12px; border-radius: 4px; background: #dcfff1; color: #216e4e; }
+  .big { position: absolute; left: 160px; top: 250px; }
+  .big .n { font-size: 260px; font-weight: 700; letter-spacing: -0.05em; color: var(--green); line-height: 1; }
+  .big .t { font-size: 58px; font-weight: 600; color: var(--navy); margin-top: 26px; line-height: 1.2; letter-spacing: -0.02em; max-width: 1400px; }
+  .big .about { font-size: 44px; font-weight: 600; color: var(--green); margin-bottom: -6px; }
+  .dots { position: absolute; right: 170px; top: 300px; display: grid; grid-template-columns: repeat(10, 44px); gap: 18px; }
+  .dots i { width: 44px; height: 44px; border-radius: 50%; background: #dfe3ea; }
+  .dots i.on { background: var(--green); }
+  .src { position: absolute; left: 160px; bottom: 110px; font-size: 26px; color: var(--muted); }
+  .brand { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .brand img { width: 150px; height: 150px; }
+  .brand h1 { font-size: 132px; font-weight: 700; letter-spacing: -0.04em; color: var(--navy); margin-top: 28px; line-height: 1; }
+  .brand p { font-size: 46px; color: var(--sub); margin-top: 30px; letter-spacing: -0.01em; }
+  .brand .for { font-size: 30px; color: var(--muted); margin-top: 22px; }
+  .items { display: flex; gap: 28px; margin-top: 64px; }
+  .item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 26px 32px; width: 440px; text-align: left; box-shadow: 0 10px 30px rgba(9,30,66,.08); }
+  .item b { display: block; font-size: 32px; color: var(--navy); }
+  .item span { display: block; font-size: 25px; color: var(--sub); margin-top: 8px; line-height: 1.35; }
+  .item i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 12px; vertical-align: 3px; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 90px; text-align: center; font-size: 28px; color: var(--muted); }
+  .foot b { color: var(--blue); font-weight: 600; }
+  /* thumbnail: 1280x720 */
+  body.thumb { width: 1280px; height: 720px; }
+  .th { position: absolute; inset: 0; padding: 64px 72px; }
+  .th h1 { font-size: 104px; font-weight: 800; letter-spacing: -0.045em; color: var(--navy); line-height: .98; }
+  .th h1 em { font-style: normal; color: var(--green); }
+  .th .sub { font-size: 40px; color: var(--sub); margin-top: 26px; font-weight: 500; letter-spacing: -0.01em; }
+  .th .card { position: absolute; right: 64px; bottom: 64px; width: 610px; background: #fff; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 22px 60px rgba(9,30,66,.18); padding: 28px 32px; }
+  .th .card .row { display: flex; align-items: center; justify-content: space-between; font-size: 22px; color: var(--muted); }
+  .th .card h3 { font-size: 32px; color: var(--navy); margin: 12px 0 16px; line-height: 1.2; }
+  .th .card .src2 { border-left: 4px solid var(--green); padding-left: 14px; font-size: 22px; color: var(--sub); }
+  .th .card .src2 b { color: var(--blue); }
+  .th .logo { position: absolute; left: 72px; bottom: 64px; display: flex; align-items: center; gap: 16px; font-size: 32px; font-weight: 700; color: var(--navy); }
+  .th .logo img { width: 64px; height: 64px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script>
+const scene = new URLSearchParams(location.search).get('scene') ?? 'intro';
+const stage = document.getElementById('stage');
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const out = (x) => 1 - Math.pow(1 - clamp(x), 3);
+// opacity of something shown from a to b, fading over f seconds at each end
+const vis = (t, a, b, f = .45) => Math.min(out((t - a) / f), 1 - ease((t - (b - f)) / f));
+const el = (html) => { const d = document.createElement('div'); d.className = 'layer'; d.innerHTML = html; stage.appendChild(d); return d; };
+const icon = 'asked-answered.svg';
+
+const REQ = (key, date, title, due) => `<div class="meta"><span><span class="key">${key}</span> · Received ${date}</span><span class="pill">${due}</span></div><h3>${title}</h3>`;
+
+const SCENES = {
+  intro: {
+    duration: 12,
+    build() {
+      const s1 = el('<div class="say" id="s1">A resident asks the council a question.</div>');
+      const cards = [
+        ['FOI-112', '12 Mar 2025', 'How much did the council pay in pothole compensation in 2024?'],
+        ['FOI-487', '3 Jul 2025', 'Pothole compensation claims paid in 2024: number and total'],
+        ['FOI-903', '18 Nov 2025', 'Please tell me the total paid out for pothole damage claims last year'],
+      ].map(([k, d, t], i) => {
+        const c = el(`<div class="req req-sm" style="left:160px; top:${370 + i * 215}px">${REQ(k, d, t, '20 working days')}</div>`);
+        return c.firstElementChild;
+      });
+      const s2 = el('<div class="say">Months later, someone asks again.<small>And each time, it’s answered from scratch.</small></div>');
+      const big = el('<div class="big"><div class="about">About</div><div class="n" id="n">1 in 3</div><div class="t">requests to one London council<br>had been answered before.</div></div><div class="src">London Borough of Barnet’s published FOI log, replayed: 36% of 9,049 requests (95% interval 29% to 42%).</div>');
+      // 60 requests, 21 of them (35%) answered before: a fixed, scattered pick
+      const ON = new Set([2, 5, 9, 11, 14, 18, 22, 23, 27, 31, 34, 38, 40, 43, 46, 49, 51, 54, 57, 58, 33]);
+      const grid = el(`<div class="dots">${Array.from({ length: 60 }, (_, i) => `<i data-on="${ON.has(i) ? 1 : 0}"></i>`).join('')}</div>`);
+      const dots = [...grid.querySelectorAll('i')];
+      const order = [...ON].sort((a, b) => a - b);
+      const brand = el(`<div class="brand"><img src="${icon}" alt=""><h1>Asked &amp; Answered</h1><p>Finds the answer you already gave, the moment a request arrives.</p><div class="for">For Jira Service Management</div></div>`);
+      return (t) => {
+        s1.style.opacity = vis(t, .2, 3.4);
+        s2.style.opacity = vis(t, 3.4, 6.6);
+        cards.forEach((c, i) => {
+          const a = [0.7, 3.8, 4.7][i];
+          const o = vis(t, a, 6.6, .5);
+          c.parentElement.style.opacity = o;
+          c.style.transform = `translateY(${(1 - out((t - a) / .6)) * 60}px)`;
+          // the first card dims as the repeats land on top of it
+          c.style.filter = i === 0 && t > 3.8 ? `saturate(${1 - .6 * out((t - 3.8) / .8)})` : '';
+        });
+        big.style.opacity = vis(t, 6.8, 9.6);
+        grid.style.opacity = vis(t, 6.9, 9.6);
+        dots.forEach((d, i) => d.classList.toggle('on', d.dataset.on === '1' && t > 7.3 + order.indexOf(i) * 0.06));
+        big.firstElementChild.style.transform = `translateY(${(1 - out((t - 6.8) / .7)) * 40}px)`;
+        brand.style.opacity = vis(t, 9.7, 12.4);
+        brand.firstElementChild.style.transform = `scale(${.9 + .1 * out((t - 9.7) / .7)})`;
+      };
+    },
+  },
+  outro: {
+    duration: 7,
+    build() {
+      const top = el(`<div class="brand" style="justify-content:flex-start; padding-top:170px"><img src="${icon}" alt="" style="width:110px;height:110px"><h1 style="font-size:104px">Asked &amp; Answered</h1>
+        <div class="items">
+          <div class="item"><b><i style="background:#1f845a"></i>Records desk</b><span>Every open request with the answer you already gave, and one press to draft it.</span></div>
+          <div class="item"><b><i style="background:#0c66e4"></i>Repeat map</b><span>Your own FOI log, mapped in seconds. Nothing is uploaded.</span></div>
+          <div class="item"><b><i style="background:#8f7ee7"></i>Rovo agent and MCP</b><span>Drafts the ready pile and checks for personal data. Saves nothing without a yes.</span></div>
+        </div></div>`);
+      const foot = el('<div class="foot">Built on Forge · Claude on Atlassian’s own platform · Try it without a site: <b>te-tee.github.io/asked-and-answered</b></div>');
+      const items = [...top.querySelectorAll('.item')];
+      return (t) => {
+        top.style.opacity = vis(t, 0, 7.4, .5);
+        items.forEach((it, i) => {
+          const a = .6 + i * .35;
+          it.style.opacity = out((t - a) / .5);
+          it.style.transform = `translateY(${(1 - out((t - a) / .6)) * 30}px)`;
+        });
+        foot.style.opacity = Math.min(out((t - 1.8) / .6), vis(t, 0, 7.4, .5));
+      };
+    },
+  },
+  thumb: {
+    duration: 0,
+    build() {
+      document.body.classList.add('thumb');
+      el(`<div class="th"><h1>Asked before?<br><em>Answered already.</em></h1><div class="sub">In one council, 1 in 3 requests had been answered before.</div>
+        <div class="card"><div class="row"><span><b style="color:#0c66e4">FOI-63</b> · arrived today</span><span class="lz">ANSWERED BEFORE</span></div>
+        <h3>Pothole compensation payouts in 2025</h3><div class="src2"><b>FOI-17</b> released in full, Sep 2026 · draft ready</div></div>
+        <div class="logo"><img src="${icon}" alt="">Asked &amp; Answered</div></div>`);
+      return () => {};
+    },
+  },
+};
+
+const S = SCENES[scene];
+window.DURATION = S.duration;
+window.render = S.build();
+window.render(Number(new URLSearchParams(location.search).get('t') ?? S.duration / 2));
+</script>
+</body>
+</html>
