@@ -31,7 +31,7 @@ const skippedText = (s) => {
   if (s.noDate) why.push('no date we could read');
   if (s.noTitle) why.push('no title');
   if (s.duplicate) why.push('a repeated reference');
-  if (s.overLimit) why.push('past the first 5,000');
+  if (s.overLimit) why.push('older than the newest 15,000');
   return ` ${plural(n, 'row')} left out (${why.join(', ')}).`;
 };
 

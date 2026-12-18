@@ -1,3 +1,5 @@
 export { formatDate } from '@engine/dates.js';
 
-export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/** 10744 -> "10,744" */
+export const num = (n) => Number(n).toLocaleString('en-GB');
+export const plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`;

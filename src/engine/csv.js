@@ -123,7 +123,7 @@ export function outcomeOf(status, completed) {
  * @param rows  parsed CSV with the header first
  * @param cols  { ref?, title, text?, received, answered?, outcome?, url? } column indexes
  */
-export function recordsFromRows(rows, cols, { max = 5000 } = {}) {
+export function recordsFromRows(rows, cols, { max = 15000 } = {}) {
   const [, ...body] = rows;
   const monthFirst = guessMonthFirst(body.slice(0, 500).flatMap((r) => [r[cols.received], r[cols.answered]]));
   const skipped = { noDate: 0, noTitle: 0, duplicate: 0, overLimit: 0 };
@@ -138,7 +138,6 @@ export function recordsFromRows(rows, cols, { max = 5000 } = {}) {
     const id = ref || `row ${n + 2}`;
     if (ref && seen.has(ref)) return void skipped.duplicate++;
     seen.add(ref);
-    if (out.length >= max) return void skipped.overLimit++;
     const answeredAt = cols.answered != null ? isoDate(r[cols.answered], { monthFirst }) : null;
     const outcome = outcomeOf(cols.outcome != null ? r[cols.outcome] : '', answeredAt);
     const url = cols.url != null ? String(r[cols.url] ?? '').trim() : '';
@@ -154,5 +153,11 @@ export function recordsFromRows(rows, cols, { max = 5000 } = {}) {
   });
   // records with an outcome but no date can't be placed in time: they never count as known earlier
   for (const r of out) if (r.release && !r.release.answeredAt) r.release = null;
+  // a long log keeps its newest requests: they're the ones a team is still being asked
+  if (out.length > max) {
+    const newest = [...out].sort((a, b) => (a.received < b.received ? -1 : a.received > b.received ? 1 : 0)).slice(-max);
+    skipped.overLimit = out.length - max;
+    return { records: newest, skipped, monthFirst };
+  }
   return { records: out, skipped, monthFirst };
 }

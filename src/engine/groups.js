@@ -75,15 +75,27 @@ export function repeatClusters(index, { min = THRESHOLDS.same, rr = [] } = {}) {
   // swallows a real council's log (it did: 6,610 of Barnet's 10,744 requests, docs/proof/RESULTS.md).
   const leads = [];
   const leadOf = new Map();
+  const leadsWith = new Map(); // concept -> positions in `leads`, so only leads sharing a concept are scored
   for (const it of items) {
     let best = null;
     let bestScore = 0;
-    for (const lead of leads) {
+    const near = new Set();
+    for (const c of it.tf.keys()) for (const l of leadsWith.get(c) ?? []) near.add(l);
+    for (const l of [...near].sort((a, b) => a - b)) {
+      const lead = leads[l];
       const c = compare(index, lead, it);
       if (c.score >= min && c.score > bestScore && (c.period === 'same' || c.period === 'unstated')) (best = lead), (bestScore = c.score);
     }
-    if (best) leadOf.set(it.key, best.key);
-    else leads.push(it), leadOf.set(it.key, it.key);
+    if (best) {
+      leadOf.set(it.key, best.key);
+      continue;
+    }
+    for (const c of it.tf.keys()) {
+      if (!leadsWith.has(c)) leadsWith.set(c, []);
+      leadsWith.get(c).push(leads.length);
+    }
+    leads.push(it);
+    leadOf.set(it.key, it.key);
   }
   const uf = { find: (k) => leadOf.get(k) };
   const rrOf = new Map();

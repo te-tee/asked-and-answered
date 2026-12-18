@@ -49,7 +49,24 @@ export function buildIndex(requests) {
   const N = items.length;
   const idf = (c) => Math.log((N + 1) / ((df.get(c) ?? 0) + 1)) + 1;
   for (const it of items) it.vec = vectorOf(it, idf);
-  return { items, idf, N, byKey: new Map(items.map((i) => [i.key, i])) };
+  // concept -> positions of the requests that use it, so a search only scores requests sharing at least one concept
+  // (any other request scores 0, since shared word pairs need shared concepts too)
+  const postings = new Map();
+  items.forEach((it, i) => {
+    for (const c of it.tf.keys()) {
+      if (!postings.has(c)) postings.set(c, []);
+      postings.get(c).push(i);
+    }
+  });
+  return { items, idf, N, postings, byKey: new Map(items.map((i) => [i.key, i])) };
+}
+
+/** Requests in the index that share a concept with `q`, in index order. Falls back to all of them. */
+export function candidates(index, q) {
+  if (!index.postings) return index.items;
+  const at = new Set();
+  for (const c of q.tf.keys()) for (const i of index.postings.get(c) ?? []) at.add(i);
+  return [...at].sort((a, b) => a - b).map((i) => index.items[i]);
 }
 
 function vectorOf(it, idf) {
@@ -116,7 +133,7 @@ const KIND_RANK = { same: 0, partial: 1, period: 2, related: 3 };
 export function findMatches(index, query, { filter = () => true, limit = 5 } = {}) {
   const q = query.tf ? query : prepare(query);
   const out = [];
-  for (const d of index.items) {
+  for (const d of candidates(index, q)) {
     if (d.key && d.key === q.key) continue;
     if (!filter(d)) continue;
     const cmp = compare(index, q, d);

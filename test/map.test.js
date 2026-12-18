@@ -69,3 +69,34 @@ test('the demo project draws a repeat map with the round-robin in one row', asyn
     __pinTodayForTests(null);
   }
 });
+
+test('subjects never merge: a request linked to two subjects does not join them into one row', () => {
+  // Two subjects, each a cluster of four, and one request that sits in the first but whose best earlier answer is in
+  // the second. Joining every link merged such subjects until one row held most of a real council's log.
+  const day = (i) => `2025-0${i}-01`;
+  const records = [];
+  const pairs = [];
+  const add = (key, title, i, best = null) => {
+    records.push(rec(key, title, day(i), `2025-0${i}-15`));
+    pairs.push({ key, title, received: day(i), best });
+  };
+  const same = (key) => ({ key, kind: 'same', score: 0.9 });
+  add('A-1', 'Pothole repairs', 1);
+  add('C-1', 'Flood claims', 1);
+  add('A-2', 'Pothole repairs', 2, same('A-1'));
+  add('C-2', 'Flood claims', 2, same('C-1'));
+  add('A-3', 'Pothole repairs', 3, same('A-2'));
+  add('C-3', 'Flood claims', 3, same('C-2'));
+  add('A-4', 'Pothole flood repairs', 4, same('C-3'));
+  add('C-4', 'Flood claims', 4, same('C-3'));
+  const rep = { pairs, clusters: [{ keys: ['A-1', 'A-2', 'A-3', 'A-4'] }, { keys: ['C-1', 'C-2', 'C-3', 'C-4'] }], rrGroups: [] };
+  const m = repeatMap(records, rep);
+  assert.deepEqual(m.lanes.map((l) => l.requests), [4, 4]);
+});
+
+test("an imported log's map says when it doesn't know what was published", () => {
+  const records = [rec('A-1', 'Parking fines issued in 2024', '2025-01-10', '2025-02-01'), rec('A-2', 'Parking fines issued in 2024', '2025-03-01')];
+  assert.equal(repeatMap(records, replay(records)).publishedKnown, false);
+  records[0].published = { url: 'https://example.org/log/1', at: '2025-02-02' };
+  assert.equal(repeatMap(records, replay(records)).publishedKnown, true);
+});
