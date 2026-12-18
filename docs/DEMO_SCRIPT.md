@@ -98,7 +98,7 @@ On screen: the **Repeat map** tab. Press **Replay it** as you start speaking. Po
 > before. Any council can drop in its own log and see its map, without uploading anything.
 
 On screen while you say the Barnet line, show the headline of `docs/proof/RESULTS.md` as small text: "Barnet, 10,744
-requests: 36% (95% interval 30% to 43%), pre-registered".
+requests: 36% (95% interval 29% to 42%), pre-registered".
 
 ### 7. Rovo and MCP (2:30–2:55)
 

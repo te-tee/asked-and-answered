@@ -119,8 +119,8 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
 - Every match and every deadline explains itself.
 - A repeat map that makes the problem visible in one picture, built from the same replay that never peeks ahead.
 - A pre-registered test on a real council's log. In the London Borough of Barnet's 10,744 published requests, an
-  estimated 36% (95% interval 30% to 43%) asked for information the council had already sent, about 740 a year.
-  Identical titles find 10%. The method was written down before the data was run, and the 100 hand-judged pairs are
+  estimated 36% (95% interval 29% to 42%) asked for information the council had already sent, about 730 a year.
+  Identical titles find 10%. The method was written down before the data was run, and the 100 judged pairs are
   published so anyone can re-judge them.
 
 ## What we learned

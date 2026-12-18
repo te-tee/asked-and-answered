@@ -8,8 +8,8 @@ Open Government Licence v3.0. Method and measures: [PREREGISTRATION.md](PREREGIS
 | Requests replayed (received from 2022-04-01) | 9049 |
 | Coverage: an earlier answer suggested as *Asked and answered* or *Partly answered* | 6298 (69.6%) |
 | Baseline coverage, exact title match | 940 (10.4%) |
-| Precision on 100 hand-judged suggestions | 52/100 = 52.0% (95% CI 42.3% to 61.5%) |
-| **Estimated share of requests already answered once** | **36.2%** (29.5% to 42.8%) |
+| Precision on 100 suggestions judged blind to the match score | 51/100 = 51.0% (95% CI 41.3% to 60.6%) |
+| **Estimated share of requests already answered once** | **35.5%** (28.8% to 42.2%) |
 | Subjects asked three or more times | 904 |
 | Requests that arrived after their subject's third ask | 3133 |
 | Round-robins (near-identical within 21 days) | 683 groups, 1658 requests |

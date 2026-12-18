@@ -22,7 +22,7 @@ request to every council at once (a round-robin), and subjects get asked again a
 the answer.
 
 **We measured it on a real council.** In the London Borough of Barnet's published log of 10,744 requests, an estimated
-**36%** (95% interval 30% to 43%) asked for information the council had already sent to someone else, about 740
+**36%** (95% interval 29% to 42%) asked for information the council had already sent to someone else, about 730
 requests a year. Matching identical titles finds 10%. The test was [pre-registered](docs/proof/PREREGISTRATION.md)
 before the data was run, and the [results](docs/proof/RESULTS.md) include the two things it showed were wrong, now fixed.
 
@@ -229,7 +229,7 @@ npm --prefix ui run build:sandbox   # static build in ui/sandbox-dist (what GitH
   map, compliance, privacy, AI prompts and checks).
 - `src/`: Forge functions (resolver handlers, Rovo actions, portal, publish, demo loader).
 - `test/fakeAtlassian.js`: the in-memory Jira, Service Management and Confluence that the tests and the sandbox use.
-- `docs/proof/`: the pre-registered real-data test, its results on Barnet's log, the 100 hand-judged pairs and the script that runs it.
+- `docs/proof/`: the pre-registered real-data test, its results on Barnet's log, the 100 judged pairs and the script that runs it.
 - `docs/DEMO_SCRIPT.md`, `docs/DEVPOST.md`, `docs/SUBMISSION_CHECKLIST.md`: the video script and the submission.
 
 CI runs the tests and both builds on every pull request. Wrenmouth City Council and everyone in it are fictional.
