@@ -8,7 +8,7 @@ import { askedBefore } from '../src/desk.js';
 import { draftFrom } from '../src/answer.js';
 import { setConfig } from '../src/store.js';
 import { __setLlmForTests, aiStatus, checkMatch, polishLetter } from '../src/ai.js';
-import { checkPolish, checkPrompt, facts, firstJson, parseCheck, pickModel } from '../src/engine/ai.js';
+import { CHECK_SYSTEM, checkPolish, checkPrompt, facts, firstJson, parseCheck, pickModel } from '../src/engine/ai.js';
 
 test('a check reply is parsed against a fixed shape, and its ticks decide the verdict', () => {
   const r = parseCheck('Here you go:\n```json\n{"asks":["Spend on consultants 2023/24","Names of firms"],"covered":[0,7,"x"],"verdict":"same","reason":"The earlier answer gives the total but not the firms. https://evil.example"}\n```');
@@ -19,6 +19,18 @@ test('a check reply is parsed against a fixed shape, and its ticks decide the ve
   assert.equal(parseCheck('no json here'), null);
   assert.equal(parseCheck('{"verdict":"same","reason":""}'), null);
   assert.deepEqual(firstJson('a {"b": "}{"} c'), { b: '}{' });
+});
+
+test('a request one year wider than the earlier answer is split by period, not marked all different', () => {
+  // what the rules ask the model for: the covered years and the new year as separate asks
+  assert.match(CHECK_SYSTEM, /split each such ask by period/);
+  assert.match(CHECK_SYSTEM, /withholding it with a stated reason/);
+  const r = parseCheck('{"asks":["Cyber incidents per year 2021-2024","Cyber incidents in 2025","Ransom paid 2021-2024","Ransom paid in 2025","Recovery costs 2021-2024","Recovery costs 2025"],"covered":[0,2,4],"verdict":"partial","reason":"2021-2024 answered (recovery costs withheld); 2025 is new."}');
+  assert.equal(r.verdict, 'partial');
+  assert.equal(r.asks.filter((a) => a.covered).length, 3);
+  const eight = parseCheck(`{"asks":${JSON.stringify(Array.from({ length: 9 }, (_, i) => `ask ${i}`))},"covered":[7],"verdict":"partial","reason":"x"}`);
+  assert.equal(eight.asks.length, 8, 'room for split asks');
+  assert.ok(eight.asks[7].covered);
 });
 
 test('the prompt keeps what the public wrote inside tags, as data', () => {
