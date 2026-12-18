@@ -102,6 +102,19 @@ test('loading again replaces the previous demo and nothing else', async () => {
   assert.equal(fake.db.projects.size, 1, 'reuses the project');
 });
 
+test('loading again replaces the disclosure log; trashed pages never clash with the new titles', async () => {
+  await seedAll();
+  await runNextStep({ restart: true });
+  await seedAll();
+  await runNextStep({ restart: true });
+  const st = await seedAll();
+  assert.equal(st.state.done, true);
+  const pages = [...fake.db.pages.values()];
+  assert.equal(pages.length, 6, 'only the current demo is live');
+  assert.equal(fake.db.trash.size, 12, 'both earlier logs went to the trash');
+  assert.ok(pages.every((p) => /^FOI-\d+: /.test(p.title) && !/\(\d{4}-\d{2}-\d{2}\)$/.test(p.title)), 'no dated fallback titles');
+});
+
 test('where deleting is not allowed, old demo requests are taken out of matching', async () => {
   await seedAll();
   fake.db.denyDelete = true;

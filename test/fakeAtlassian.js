@@ -18,6 +18,7 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
     appProps: new Map(),
     projects: new Map(), // key -> { id, key, name, projectTypeKey }
     pages: new Map(), // id -> { id, title, spaceId, body, labels: [], version }
+    trash: new Map(), // deleted pages: id -> page (title stays reserved)
     spaces: new Map(), // key -> { id, key, name }
     calls: [],
     serviceDesks: [],
@@ -289,7 +290,8 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         return res(200, s);
       }
       if (path === '/wiki/api/v2/pages' && method === 'POST') {
-        const dup = [...db.pages.values()].find((p) => p.spaceId === body.spaceId && p.title === body.title);
+        // like real Confluence, a trashed page still holds its title in the space
+        const dup = [...db.pages.values(), ...db.trash.values()].find((p) => p.spaceId === body.spaceId && p.title === body.title);
         if (dup) return res(400, { errors: [{ title: 'A page with this title already exists' }] });
         const p = { id: String(db.nextId++), title: body.title, spaceId: body.spaceId, parentId: body.parentId ?? null, body: body.body?.value ?? '', labels: [], version: { number: 1 }, _links: { webui: `/spaces/X/pages/${db.nextId}` } };
         db.pages.set(p.id, p);
@@ -300,6 +302,7 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         if (!p) return notFound();
         if (method === 'GET') return res(200, { ...p, body: { storage: { value: p.body } } });
         if (method === 'DELETE') {
+          db.trash.set(m[1], p);
           db.pages.delete(m[1]);
           return res(204);
         }

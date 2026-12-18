@@ -125,6 +125,18 @@ async function retireIssue(key) {
   }
 }
 
+/**
+ * Delete a previous demo's disclosure-log page (it goes to the space trash). Confluence keeps a trashed page's title
+ * reserved in the space, which broke Flashback's reload; here titles start with the request key ("FOI-8: ..."), and a
+ * reload files new keys, so they never clash. Keep the key in the title. v2 DELETE (delete:page:confluence): the v1
+ * /wiki/rest/api/content/{id} DELETE answers 410 Gone to apps.
+ */
+async function removeOldPage(id) {
+  await confluence.del(route`/wiki/api/v2/pages/${id}`).catch((e) => {
+    if (e.status !== 404) throw e; // 404: already gone
+  });
+}
+
 // The request text only: the requester lives in the record (the portal reporter is the admin who loaded the demo).
 const describe = (r) => r.text;
 
@@ -271,9 +283,9 @@ const steps = {
   // Six answers that were asked for three times or more are already on the disclosure log, so the demo starts with a
   // log to point at. Without Confluence (or permission to make a space) the demo still works; the admin sees a note.
   async disclosure(state) {
-    await once(state, 'old-pages', async () => {
-      for (const id of state.prev?.pageIds ?? []) await confluence.del(route`/wiki/api/v2/pages/${id}`).catch(() => {});
-    });
+    // One page per call slice, so a long list can't overrun the time budget. Best effort: a page we can't remove
+    // doesn't stop the demo (publishAnswer falls back to a dated title).
+    await eachOnce(state, 'old-pages', state.prev?.pageIds ?? [], (id) => removeOldPage(id).catch((e) => console.warn('old demo page not removed', id, e.message)));
     await once(state, 'space', async () => {
       const create = { name: SPACE.name, description: SYNTH_NOTE };
       const candidates = [...new Set([state.prev?.spaceKey, SPACE.key, `${SPACE.key}${Math.floor(Math.random() * 900 + 100)}`].filter(Boolean))];
