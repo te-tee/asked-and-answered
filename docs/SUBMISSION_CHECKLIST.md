@@ -61,6 +61,8 @@ the large draft dialog, the portal search on the request form, **Send a test req
 should be on the desk marked *New today*, and within a few seconds Jira's own queue should show it labelled
 `answered-before` with an internal note from the app), and the Records Officer in Rovo. If the demo was loaded before this
 version, press **Load the demo again** first.
+To check it works beyond the demo, in settings pick a service project of your own under **Your records project**, then
+**Read past replies**.
 Tell me anything that looks wrong, with a screenshot if you can, and I'll fix it.
 
 ## 7. Share the installation link

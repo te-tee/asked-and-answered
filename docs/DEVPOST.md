@@ -68,6 +68,9 @@ Asked & Answered turns a Jira Service Management project into a records desk.
 - **Your own log, mapped.** Any council can drop a CSV export of its own FOI log under the repeat map and see its own
   repeats in seconds, each request checked only against answers given before it arrived. The file is read in the
   browser; nothing is uploaded or saved.
+- **Works on your own requests, not only the demo.** Settings asks three things (where requests arrive, the request
+  type, the Confluence space) and checks each. **Read past replies** reads the last public reply on every closed
+  request, so years of answers sent before the app was installed are matched from day one.
 
 ## How we built it
 
@@ -88,7 +91,7 @@ the portal runs as the app and only returns published answers. Request text is t
 of the quoted block the AI reads, and the requester's name never reaches Rovo. The repository's `docs/SECURITY.md` lists
 where every piece of data lives and why each permission is needed.
 
-We tested against an in-memory Jira, Service Management and Confluence (147 tests), and the same fake runs the real
+We tested against an in-memory Jira, Service Management and Confluence (158 tests), and the same fake runs the real
 backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
 
 ## How it meets the requirements
@@ -122,6 +125,8 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
   estimated 36% (95% interval 29% to 42%) asked for information the council had already sent, about 730 a year.
   Identical titles find 10%. The method was written down before the data was run, and the 100 judged pairs are
   published so anyone can re-judge them.
+- A second council. Camden's 6,266 published responses, run the same pre-registered way, gave about 20% (16% to 26%).
+  Lower than Barnet, and reported as measured.
 
 ## What we learned
 
@@ -134,7 +139,7 @@ matched words and years matters more than a score.
 
 ## What's next
 
-- Run the replay on more published request logs and publish the results.
+- Run the replay on more councils' published logs, and have records officers judge the matches.
 - More laws (Ireland, Australia, Canada, US states).
 - Publishing the disclosure log to a public website from Confluence.
 

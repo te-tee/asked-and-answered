@@ -4,6 +4,7 @@
   real log, then the name.
 - `outro.mp4` (7 s): the three parts of the app and the sandbox link.
 - `../img/thumbnail.png` (1280×720): the YouTube thumbnail.
+- `transcript.txt`: the narration from `docs/DEMO_SCRIPT.md`, for YouTube's Auto-sync captions.
 
 All three are drawn from `scripts/video/scenes.html`, frame by frame. To change a word and render again:
 
