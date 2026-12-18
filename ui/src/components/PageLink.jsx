@@ -9,7 +9,7 @@ export default function PageLink({ url, children, onOpen }) {
     router.open(url).catch(() => {});
   };
   return (
-    <a href={url} onClick={open} target="_blank" rel="noreferrer">
+    <a href={url} onClick={open} target="_blank" rel="noreferrer" className="page-link">
       {children}
     </a>
   );

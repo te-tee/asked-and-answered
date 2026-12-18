@@ -118,7 +118,7 @@ function IssuePage({ issueKey }) {
         <h2 className="sb-h2">Description</h2>
         <p className="sb-desc">{adfText(f.description)}</p>
         {open && (
-          <section className="sb-app-panel" aria-label="Asked & Answered">
+          <section className="sb-app-panel" aria-label="Asked &amp; Answered panel">
             <header className="sb-app-panel-head">
               <AppIcon /> <span className="strong grow">Asked &amp; Answered</span>
               <button type="button" className="sb-icon-btn" aria-label="Hide the panel" onClick={() => setOpen(false)}>✕</button>

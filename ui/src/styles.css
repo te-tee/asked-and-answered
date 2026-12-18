@@ -82,7 +82,8 @@ ul, ol { margin: 0; padding-left: 20px; }
 .input, select.input, textarea.input { font: inherit; color: var(--text); background: var(--ds-background-input, #fff); border: 2px solid var(--ds-border-input, #091e4224); border-radius: 3px; padding: 4px 6px; min-height: 32px; }
 textarea.input { resize: vertical; min-height: 72px; }
 .input:focus { border-color: var(--focus); outline: none; }
-.check { display: flex; gap: 6px; align-items: flex-start; }
+.check { display: flex; gap: 8px; align-items: flex-start; min-height: 24px; }
+.check input[type=checkbox] { flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--brand, #0c66e4); }
 
 /* lozenges and badges */
 .lozenge { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border-radius: 3px; font-size: 11px; line-height: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; background: var(--neutral-bg); color: var(--subtle); }
@@ -121,6 +122,7 @@ textarea.input { resize: vertical; min-height: 72px; }
 .timeline li { display: grid; grid-template-columns: 88px 1fr; gap: 8px; }
 .timeline .t-date { color: var(--subtlest); font-size: 12px; }
 .cite { color: var(--subtlest); font-size: 12px; line-height: 16px; }
+.banner .cite { color: var(--subtle); }
 details > summary { cursor: pointer; color: var(--subtle); font-size: 13px; list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary::before { content: '▸'; display: inline-block; width: 14px; transition: transform 120ms var(--ease); }
@@ -146,8 +148,8 @@ details[open] > summary::before { transform: rotate(90deg); }
 .docs { gap: 2px; padding-left: 14px; list-style: disc; }
 .match { display: flex; flex-direction: column; gap: 6px; }
 .match-title { font-weight: 600; }
-.issue-link { color: var(--link); text-decoration: none; font-weight: 500; white-space: nowrap; }
-.issue-link:hover { text-decoration: underline; }
+.issue-link { color: var(--link); font-weight: 500; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+.issue-link:hover { text-decoration-color: currentColor; }
 .stack-xs { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
 
 /* Records desk */
@@ -336,7 +338,7 @@ details[open] > summary { margin-bottom: 8px; }
 .map-tip { position: absolute; transform: translate(-50%, calc(-100% - 14px)); background: var(--ds-surface-overlay, var(--raised)); box-shadow: var(--ds-shadow-overlay, 0 4px 12px rgba(9,30,66,.25)); border-radius: 6px; padding: 8px 10px; width: 260px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; z-index: 3; }
 .map-tip-end { transform: translate(calc(-100% + 16px), calc(-100% - 14px)); }
 .map-tip-start { transform: translate(-16px, calc(-100% - 14px)); }
-.map-detail h3 { margin: 0; font-size: 16px; line-height: 20px; }
+.map-detail-title { margin: 0; font-size: 16px; line-height: 20px; }
 .map-chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .map-chain li { display: grid; grid-template-columns: 12px 190px 1fr; gap: 8px; align-items: center; }
 @keyframes map-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -588,3 +590,6 @@ details[open] > summary { margin-bottom: 8px; }
 .cmp-consist { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; }
 .cmp-consist-item .cmp-item-main { display: flex; flex-direction: column; gap: 2px; }
 .cmp-consist-why { color: var(--ds-text-subtle, #505258); }
+
+/* external links in lists: a 24px target (WCAG 2.2 target size) without changing the line */
+.page-link { display: inline-flex; align-items: center; min-height: 24px; }

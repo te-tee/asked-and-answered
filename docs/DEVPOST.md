@@ -130,6 +130,9 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
 - A feature tested against itself. Before an officer refuses a request, the app checks the refusal against earlier
   answers. On Camden's log, none of 40 cost refusals it flagged repeated a released answer: they asked for finer
   detail or other years. So the warning is red only for the same question about the same years, and amber otherwise.
+- Usable without a mouse or perfect sight. Every screen and the states behind each click (14 in all, light and dark)
+  pass axe-core's WCAG 2.2 AA checks with no violations; every keyboard stop shows a focus ring, the repeat map's
+  lanes open with Enter, and nothing moves when reduced motion is on. The scripts are in `scripts/a11y`.
 
 ## What we learned
 
