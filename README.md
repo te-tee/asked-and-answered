@@ -25,6 +25,8 @@ the answer.
 **36%** (95% interval 29% to 42%) asked for information the council had already sent to someone else, about 730
 requests a year. Matching identical titles finds 10%. The test was [pre-registered](docs/proof/PREREGISTRATION.md)
 before the data was run, and the [results](docs/proof/RESULTS.md) include the two things it showed were wrong, now fixed.
+A second council, Camden, [replicated it](docs/proof/RESULTS-CAMDEN.md) at a lower rate: about **20%** (16% to 26%)
+of 4,347 requests.
 
 ## What it does
 
@@ -158,7 +160,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 147 tests, no site needed
+npm test                            # 158 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)
@@ -215,6 +217,13 @@ With the demo loaded:
    it's there, marked *New today*, with its earlier answer ready. **Choose a CSV file** on the repeat map takes a CSV
    export of any FOI log.
 
+### On your own requests
+
+Settings > **Your records project** asks three things: the service project requests arrive in, the request type people
+ask with, and the Confluence space answers are published to. **Save and check** shows what's ready. **Read past
+replies** then reads the last public reply on each closed request, so the desk can match against years of answers sent
+before the app was installed.
+
 The [browser sandbox](https://te-tee.github.io/asked-and-answered/) runs the same tour without a site.
 
 ## Develop
@@ -229,7 +238,8 @@ npm --prefix ui run build:sandbox   # static build in ui/sandbox-dist (what GitH
   map, compliance, privacy, AI prompts and checks).
 - `src/`: Forge functions (resolver handlers, Rovo actions, portal, publish, demo loader).
 - `test/fakeAtlassian.js`: the in-memory Jira, Service Management and Confluence that the tests and the sandbox use.
-- `docs/proof/`: the pre-registered real-data test, its results on Barnet's log, the 100 judged pairs and the script that runs it.
+- `docs/proof/`: the pre-registered real-data tests on Barnet's and Camden's logs, the judged pairs and the scripts that run them.
+- `docs/video/`: the demo video's intro and outro clips and the script that renders them.
 - `docs/DEMO_SCRIPT.md`, `docs/DEVPOST.md`, `docs/SUBMISSION_CHECKLIST.md`: the video script and the submission.
 
 CI runs the tests and both builds on every pull request. Wrenmouth City Council and everyone in it are fictional.

@@ -1,6 +1,6 @@
 # Demo video script
 
-About 3 minutes 10 seconds. Devpost allows up to 5 minutes; a shorter video keeps judges watching to the end. Upload it to YouTube as
+About 3 minutes 20 seconds. Devpost allows up to 5 minutes; a shorter video keeps judges watching to the end. Upload it to YouTube as
 public and put the link in the submission.
 
 ## Before you record
@@ -8,7 +8,7 @@ public and put the link in the submission.
 - Use the demo site with the app installed (README, Deploy). In **Jira settings > Apps > Asked & Answered**, press
   **Load the demo again** on the day you record, so the dates are fresh and nothing has been sent yet.
 - Open these tabs in order, signed in as the site admin:
-  1. The cover image, `docs/img/cover.png` (for the first two seconds).
+  1. Nothing: the video opens on `docs/video/intro.mp4` and closes on `docs/video/outro.mp4`, added in editing.
   2. Records desk of the Wrenmouth Information Requests project, on the **Open requests** tab.
   3. "All consultant contracts signed in 2025" (the loader links it).
   4. "Cyber attacks on the council 2021-2025" (the loader links it).
@@ -20,7 +20,9 @@ public and put the link in the submission.
 - Rehearse once with the [sandbox](https://te-tee.github.io/asked-and-answered/) if the site is slow.
 - The real-data result (about a third, Barnet, `docs/proof/RESULTS.md`) is in scenes 1 and 6. Say "about a third",
   not a sharper number.
-- Many judges watch without sound. Turn on YouTube captions and correct the product names (Forge, Rovo, Jira).
+- Many judges watch without sound. In YouTube Studio > Subtitles, upload `docs/video/transcript.txt` with
+  **Auto-sync**: YouTube times the words to your voice. Say the lines as written so they line up.
+- Use `docs/img/thumbnail.png` as the video's thumbnail.
 - Scene 2 adds a request, scene 3 sends one and scene 4 answers the round-robin, so by scene 5 **Draft all** shows a
   different number. That's expected. To retake a scene, press **Load the demo again**.
 - Check the AI check box shows on the site before recording. If Forge LLMs aren't on for the site, record scene 3 in
@@ -28,14 +30,18 @@ public and put the link in the submission.
 
 ## Scenes
 
-Eight scenes, about 3 minutes 10 seconds. The video says who it's for and what hurts in the first 20 seconds, then
+Eight scenes plus the intro and outro clips, about 3 minutes 20 seconds. The video says who it's for and what hurts in the first 20 seconds, then
 shows one request arriving and being recognised, then one press after another that saves the officer work. Speak over
 what's on screen and let each result land for a beat. If a scene runs long, cut scene 6 first.
 
-### 1. Who it's for, and the problem (0:00–0:20)
+### 0. Intro clip (0:00–0:12)
 
-On screen: the cover image (`docs/img/cover.png`) for two seconds, then the Records desk, **Open requests**. Point at
-**17 of 22**.
+On screen: `docs/video/intro.mp4`, no voice. It shows a request asked again and again, then "About 1 in 3" from
+Barnet's real log, then the name.
+
+### 1. Who it's for, and the problem (0:12–0:30)
+
+On screen: the Records desk, **Open requests**. Point at **17 of 22**.
 
 > If you answer freedom of information requests for a council, a university or a police force, the law gives you
 > twenty working days, and the pile grows every year: 94,526 requests to UK bodies in 2025, up 14%. In one London
@@ -94,11 +100,12 @@ On screen: Records desk, **Open requests**. Press **Draft all**, point at the li
 On screen: the **Repeat map** tab. Press **Replay it** as you start speaking. Point at **31 of 82**.
 
 > Over the year, 31 of 82 requests had already been answered the day they arrived. And it isn't just our demo. We
-> replayed a real London council's published log, more than ten thousand requests: about a third had been answered
-> before. Any council can drop in its own log and see its map, without uploading anything.
+> replayed two London councils' real published logs. In Barnet about a third had been answered before, in Camden
+> about a fifth. Any council can drop in its own log and see its map, without uploading anything.
 
-On screen while you say the Barnet line, show the headline of `docs/proof/RESULTS.md` as small text: "Barnet, 10,744
-requests: 36% (95% interval 29% to 42%), pre-registered".
+On screen while you say that line, show as small text: "Barnet, 9,049 requests: 36% (29% to 42%). Camden, 4,347
+requests: 20% (16% to 26%). Both pre-registered."
+
 
 ### 7. Rovo and MCP (2:30–2:55)
 
@@ -111,7 +118,7 @@ everything that's ready from earlier answers", and answer yes when it asks to sa
 
 ### 8. Close (2:55–3:10)
 
-On screen: the Records desk, then the cover image with the repository and sandbox links.
+On screen: the Records desk as you speak, then `docs/video/outro.mp4` (7 seconds, no voice).
 
 > Asked & Answered runs on Atlassian: Forge, Jira Service Management, Confluence, Rovo and Claude on Atlassian's own
 > platform. Every answer you give stops the next identical request. Try it in the sandbox, no site needed.
