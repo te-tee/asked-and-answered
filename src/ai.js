@@ -80,7 +80,8 @@ export async function checkMatch(issueKey, sourceKey) {
   const issue = await loadIssue(assertIssueKey(issueKey), config);
   const source = await loadIssue(assertIssueKey(sourceKey), config);
   if (!source.doc.release) return { available: false, reason: `${source.key} has no recorded answer to check against` };
-  const fp = fingerprint(issue.summary, issue.text, source.summary, source.text, source.doc.release);
+  // the instructions are part of the key, so changing them re-checks instead of showing an answer to the old rules
+  const fp = fingerprint(CHECK_SYSTEM, issue.summary, issue.text, source.summary, source.text, source.doc.release);
   const store = await readAi(issue.key);
   const hit = store.checks?.[source.key];
   if (hit?.fp === fp && hit.result) return { available: true, ...hit.result, model: hit.model, cached: true };
