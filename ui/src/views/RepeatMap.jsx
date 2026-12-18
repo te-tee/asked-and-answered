@@ -5,7 +5,7 @@ import IssueLink from '../components/IssueLink.jsx';
 import PageLink from '../components/PageLink.jsx';
 import Publish from '../components/Publish.jsx';
 import ImportMap from '../components/ImportMap.jsx';
-import { REAL_DATA } from '../proofResults.js';
+import { ASKED_AGAIN, REAL_DATA } from '../proofResults.js';
 import { formatDate, num, plural } from '../format.js';
 
 // The repeat map: a year of requests on one timeline, one row per subject people keep asking about, with a thread
@@ -328,6 +328,7 @@ function LaneDetail({ m, lane, onClose, external }) {
       ) : lane.shouldPublish ? (
         <div className="banner banner-warn stack-xs">
           <span className="small">Asked {lane.asks} times and not on the disclosure log. Publishing it lets the next requester be pointed there.</span>
+          <span className="small subtlest">{ASKED_AGAIN}</span>
           <Publish sourceKey={lane.firstAnswer} compact />
         </div>
       ) : null}

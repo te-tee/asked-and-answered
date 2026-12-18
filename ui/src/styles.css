@@ -232,6 +232,7 @@ details[open] > summary { margin-bottom: 8px; }
   .desk-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
 }
 .rail-card { gap: 6px; }
+.rail-why { margin: -4px 0 0; }
 .rail-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
 .rail-foot { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 2px; }
 .ready-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }

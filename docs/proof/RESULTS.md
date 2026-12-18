@@ -69,6 +69,21 @@ These cluster counts have not been hand-checked, so read them as indicative.
 - **Encoding.** The file is Latin-1 and the script reads UTF-8; 22 bytes in 10,748 lines (mostly £ signs) read as
   replacement characters. This can't change a match on titles.
 
+## After the pre-registration
+
+These were checked afterwards on the same log, with the same code. They weren't pre-registered, so read them as
+exploratory. Re-run them with `node scripts/proof/explore-csv.mjs "FOI requests received 2021-26.csv"`.
+
+| Check | Result |
+|---|---|
+| Subjects asked 3+ times by a date that were asked again within a year | 71%, 64%, 62% and 59% at four cutoffs from September 2023 to September 2025 |
+| Predicting the date of a subject's next ask from its rhythm | right to within 30 days only 10% to 16% of the time, so the app doesn't try |
+| How long the 51 requests judged to have a useful earlier answer were open | a median of 18 working days (every request: 16) |
+
+The first row is why the app asks for subjects to be published after their third ask. The second is a feature we
+tested and dropped. The third means people waited about three and a half weeks for information the council had
+already sent to someone else.
+
 ## Re-run it
 
 ```
