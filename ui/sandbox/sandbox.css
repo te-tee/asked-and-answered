@@ -54,7 +54,7 @@ body { margin: 0; background: var(--sb-page); }
 .sb-top-btn { appearance: none; border: 0; background: transparent; color: var(--subtle); font: inherit; font-weight: 500; padding: 6px 10px; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .sb-top-btn:hover { background: var(--neutral-bg); color: var(--text); }
 .sb-top-on { background: var(--selected-bg); color: var(--link); }
-.sb-avatar { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #6a9a23; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+.sb-avatar { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #4d7a16; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
 .sb-avatar-sm { width: 24px; height: 24px; font-size: 10px; }
 
 /* layout */

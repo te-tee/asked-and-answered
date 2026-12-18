@@ -1,0 +1,37 @@
+import chromium from '@sparticuz/chromium';
+import puppeteer from 'puppeteer-core';
+import fs from 'fs';
+const axe = fs.readFileSync(new URL('./node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
+const theme = process.argv[2] ?? 'light';
+const b = await puppeteer.launch({ args: chromium.args, executablePath: await chromium.executablePath(), headless: true, defaultViewport: { width: 1280, height: 900 } });
+const p = await b.newPage();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const click = (t) => p.evaluate((t) => { const x = [...document.querySelectorAll('button,a,[role=tab]')].find((e) => e.textContent.trim().startsWith(t)); x?.click(); return !!x; }, t);
+let total = 0;
+const run = async (name) => {
+  await p.addScriptTag({ content: axe });
+  const r = await p.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, help: v.help, t: v.nodes.slice(0, 3).map((n) => n.target.join(' ') + ' | ' + (n.failureSummary || '').split('\n')[1]) })));
+  total += r.length;
+  console.log(`== ${name} (${theme}): ${r.length} rules`);
+  for (const v of r) console.log(`  ${v.impact} ${v.id} x${v.n}: ${v.help}\n    ${v.t.join('\n    ')}`);
+};
+const go = async (h) => { await p.goto('' + (process.env.A11Y_URL ?? 'http://localhost:8765/') + '?notour=1&theme=' + theme + h, { waitUntil: 'networkidle0' }); await p.reload({ waitUntil: 'networkidle0' }); await sleep(2500); };
+await go(''); await run('desk');
+await click('Repeat map'); await sleep(9000); await run('map');
+await go(''); await click('Deadlines'); await sleep(2500); await run('deadlines');
+await go('#FOI-61'); await run('issue');
+await go('#portal'); await run('portal');
+await go('#rovo'); await run('rovo');
+await go(''); await click('Asked & Answered'); await sleep(2500); await run('admin');
+// states behind a click
+await go('#FOI-61'); await click('Draft answer from'); await sleep(1500); await run('draft');
+await go('#FOI-63'); await p.evaluate(() => [...document.querySelectorAll('summary')].find((x) => x.textContent.startsWith('Refusing'))?.click()); await sleep(800);
+await p.select('.panel-side select', 'refused'); await p.evaluate(() => [...document.querySelectorAll('.panel-side label.check')].find((x) => x.textContent.includes('s.12'))?.querySelector('input').click()); await sleep(800); await run('refusal-check');
+await go('#portal'); await p.type('.portal input', 'parking fines 2025'); await sleep(2500); await run('portal-search');
+await go(''); await click('Repeat map'); await sleep(9000); await p.evaluate(() => document.querySelector('.map-lane')?.dispatchEvent(new MouseEvent('click', { bubbles: true }))); await sleep(1000); await run('map-detail');
+await go(''); await click('Draft all'); await sleep(5000); await run('draft-all');
+await go('#rovo'); await sleep(1500); await click('Draft everything'); await sleep(6000); await run('rovo-drafts');
+await go('#queue'); await run('queue');
+await b.close();
+console.log(total ? `${total} rule(s) failed` : 'No violations');
+process.exit(total ? 1 : 0);

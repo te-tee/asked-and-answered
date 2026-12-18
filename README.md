@@ -243,6 +243,8 @@ npm --prefix ui run build:sandbox   # static build in ui/sandbox-dist (what GitH
 - `src/`: Forge functions (resolver handlers, Rovo actions, portal, publish, demo loader).
 - `test/fakeAtlassian.js`: the in-memory Jira, Service Management and Confluence that the tests and the sandbox use.
 - `docs/proof/`: the pre-registered real-data tests on Barnet's and Camden's logs, the judged pairs and the scripts that run them.
+- `scripts/a11y/`: axe-core WCAG 2.2 AA checks on 14 screens in both themes (0 violations), plus keyboard and
+  reduced-motion checks.
 - `docs/video/`: the demo video's intro and outro clips and the script that renders them.
 - `docs/DEMO_SCRIPT.md`, `docs/DEVPOST.md`, `docs/SUBMISSION_CHECKLIST.md`: the video script and the submission.
 

@@ -161,7 +161,7 @@ function MapSvg({ m, play, onPick, picked, hover, setHover, external }) {
   const dots = useMemo(() => (L.strip ? shown(m).filter((d) => d.lane >= 0) : shown(m)), [m, L]);
   const playX = play == null ? null : LABEL + play * (W - LABEL - PAD_R);
   return (
-    <svg className="map-svg" viewBox={`0 0 ${W} ${L.height}`} role="img" aria-label={`Repeat map: ${m.headline.requests} requests, ${m.threads.length} repeats drawn back to the answer that already covered them`}>
+    <svg className="map-svg" viewBox={`0 0 ${W} ${L.height}`} role="group" aria-label={`Repeat map: ${m.headline.requests} requests, ${m.threads.length} repeats drawn back to the answer that already covered them`}>
       {m.ticks.map((d) => {
         const x = L.xOf(d);
         const mo = Number(d.slice(5, 7));
@@ -180,24 +180,25 @@ function MapSvg({ m, play, onPick, picked, hover, setHover, external }) {
       {m.lanes.map((lane, i) => {
         const y = TOP + i * ROW;
         const on = picked === i;
+        // the accessible name repeats the visible words, so voice control users can say what they see
+        const meta = `Asked ${lane.asks}×${lane.requests > lane.asks ? ` (${lane.requests} requests)` : ''}${lane.published ? ' · published' : ''}`;
+        const warn = !lane.published && lane.shouldPublish && (!external || m.publishedKnown);
         return (
           <g key={lane.id} className={`map-lane${on ? ' map-lane-on' : ''}`} onClick={() => onPick(on ? null : i)} role="button" tabIndex={0} aria-pressed={on}
             onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onPick(on ? null : i))}
-            aria-label={`${lane.title}: asked ${lane.asks} times`}>
+            aria-label={`${lane.title} ${meta}${warn ? ' · not published' : ''}`}>
             <rect className="map-lane-bg" x={0} y={y} width={W} height={ROW} rx={6} />
             {(() => {
               const lines = wrap(lane.title);
               const two = lines.length > 1;
               return (
                 <>
-                  <title>{lane.title}</title>
                   <text className="map-lane-title" x={8} y={y + (two ? 17 : 22)}>
-                    {lines.map((l, j) => <tspan key={j} x={8} dy={j ? 14 : 0}>{l}</tspan>)}
+                    {lines.map((l, j) => <tspan key={j} x={8} dy={j ? 14 : 0}>{l + ' '}</tspan>)}
                   </text>
                   <text className="map-lane-meta" x={8} y={y + (two ? 47 : 40)}>
-                    {`Asked ${lane.asks}×`}{lane.requests > lane.asks ? ` (${lane.requests} requests)` : ''}
-                    {lane.published ? ' · published' : ''}
-                    {!lane.published && lane.shouldPublish && (!external || m.publishedKnown) && <tspan className="map-lane-warn"> · not published</tspan>}
+                    {meta}
+                    {warn && <tspan className="map-lane-warn"> · not published</tspan>}
                   </text>
                 </>
               );
@@ -242,6 +243,7 @@ function MapSvg({ m, play, onPick, picked, hover, setHover, external }) {
               r={(d.kind === 'first' ? 6.5 : d.kind === 'new' ? 4 : 5.5) * (d.lane < 0 ? 0.72 : 1)}
               className={`map-dot ${DOT[d.kind].cls}${d.lane < 0 ? ' map-dot-other' : ''}${hover === d.key ? ' map-dot-on' : ''}`}
               tabIndex={d.lane >= 0 ? 0 : -1}
+              role={external ? 'img' : 'link'}
               onMouseEnter={() => setHover(d.key)}
               onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(d.key)}
@@ -303,7 +305,7 @@ function LaneDetail({ m, lane, onClose, external }) {
     <section className="card map-detail stack" aria-label={lane.title}>
       <div className="row-between">
         <div className="stack-xs">
-          <h3>{lane.title}</h3>
+          <h2 className="map-detail-title">{lane.title}</h2>
           <span className="small muted">
             Asked {lane.asks} times since {formatDate(lane.firstReceived, { year: true })}
             {lane.firstAnswer ? <>, first answered in <Ref id={lane.firstAnswer} external={external} /></> : ', never answered'}
