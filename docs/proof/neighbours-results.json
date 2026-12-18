@@ -1,0 +1,42 @@
+{
+  "barnetAskedCamdenAnswered": {
+    "from": "2024-01-03",
+    "requests": 6087,
+    "byKind": {
+      "same": 3101,
+      "partial": 1,
+      "period": 17,
+      "related": 2619,
+      "none": 349
+    },
+    "matched": 3102,
+    "matchedShare": 51
+  },
+  "camdenAskedBarnetAnswered": {
+    "from": "2022-03-16",
+    "requests": 6066,
+    "byKind": {
+      "same": 3200,
+      "partial": 1,
+      "period": 14,
+      "related": 2678,
+      "none": 173
+    },
+    "matched": 3201,
+    "matchedShare": 52.8
+  },
+  "judged": {
+    "sample": 40,
+    "sameInformation": 18,
+    "precision": "45.0%",
+    "interval": [
+      "30.7%",
+      "60.2%"
+    ],
+    "estimatedShare": "22.9%",
+    "estimatedInterval": [
+      "15.7%",
+      "30.7%"
+    ]
+  }
+}

@@ -59,6 +59,11 @@ function AskedBefore({ r }) {
         ))}
       </ul>
       {r.roundRobin && <p>Part of a round-robin of {r.roundRobin.size}, led by <Key k={r.roundRobin.lead} />.</p>}
+      {!!r.otherCouncils?.length && (
+        <p>
+          Other councils: {r.otherCouncils.map((c, i) => <React.Fragment key={c.council}>{i ? '; ' : ''}<span className="strong">{c.council}</span> {c.inTheirWords ? c.inTheirWords.charAt(0).toLowerCase() + c.inTheirWords.slice(1) : c.outcome} ({formatDate(c.answered, { year: true })})</React.Fragment>)}.
+        </p>
+      )}
     </div>
   );
 }

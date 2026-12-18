@@ -8,6 +8,8 @@ import { computeClock } from '../engine/clock.js';
 import { ORG, PROJECT, SPACE, REQUEST_TYPE, SYNTH_NOTE, scenarioRequests } from './scenario.js';
 import { spaceIdOf, publishAnswer } from '../publish.js';
 import { matchOnArrival } from '../arrival.js';
+import { saveNeighbour, removeDemoNeighbours } from '../neighbours.js';
+import { demoNeighbours } from './neighbours.js';
 
 // "Load the demo": a sequence of small steps the admin page calls one by one, so each stays well inside the resolver
 // time limit and the admin sees progress. Progress lives in a Forge app property. Everything runs as the admin who
@@ -39,6 +41,7 @@ export const STEPS = [
   { id: 'clocks', label: 'Setting due dates on the open requests' },
   { id: 'disclosure', label: 'Publishing earlier answers to the disclosure log' },
   { id: 'arrive', label: 'Matching the open requests as they arrived' },
+  { id: 'neighbours', label: 'Adding two neighbouring councils\' published answers' },
   { id: 'finish', label: 'Pointing Asked & Answered at the demo' },
 ];
 
@@ -318,6 +321,11 @@ const steps = {
     await eachOnce(state, 'arrive', open, (r) =>
       matchOnArrival(state.keys[r.id], { retryMs: 0, projectKey: state.projectKey, at: r.received }).catch((e) => console.warn('arrival match failed', state.keys[r.id], e.message)),
     );
+  },
+
+  async neighbours(state) {
+    await removeDemoNeighbours();
+    for (const c of demoNeighbours(state.today)) await saveNeighbour({ ...c, demo: true });
   },
 
   async finish(state) {

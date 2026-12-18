@@ -18,6 +18,7 @@ export default defineConfig({
       '@forge/api': here('./sandbox/forge-api.js'),
       '@forge/resolver': here('./sandbox/forge-resolver.js'),
       '@forge/llm': here('./sandbox/forge-llm.js'),
+      '@forge/kvs': here('./sandbox/forge-kvs.js'),
     },
   },
   server: { fs: { allow: [here('..')] } },

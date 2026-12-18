@@ -8,6 +8,8 @@ import { computeClock } from './engine/clock.js';
 import { addDays } from './engine/dates.js';
 import { today as todayFor } from './now.js';
 import { portalStats } from './portal.js';
+import { withNeighbours } from './neighbours.js';
+import { elsewhere } from './engine/neighbours.js';
 
 // The two read models the officer works from: "Asked before" on one request, and the records desk for the project.
 
@@ -65,8 +67,11 @@ export async function askedBefore(issueKey) {
   const rr = corpus.rr.find((g) => g.members.some((m) => m.key === issue.key)) ?? null;
   const { count, cluster } = askedCount(corpus.clusters, issue.key, { rr: corpus.rr, byKey: corpus.index.byKey });
   const candidate = cluster && publishCandidates([cluster], config.ruleOfThree).length ? cluster : null;
+  const nb = await withNeighbours(corpus);
   return {
     matches,
+    elsewhere: nb ? elsewhere(nb.index, nb.index.byKey.get(issue.key)) : [],
+    neighbours: nb?.councils ?? [],
     roundRobin: rr && { ...rr, isLead: rr.lead === issue.key },
     asked: { count, total: cluster?.count ?? 1, keys: cluster?.keys ?? [issue.key], published: cluster?.published ?? null, source: cluster?.source ?? null },
     publish: candidate && { threshold: config.ruleOfThree, count: candidate.count, source: candidate.source, title: candidate.title, keys: candidate.keys },
@@ -83,6 +88,7 @@ export async function desk(projectKey) {
   const weekEnd = addDays(today, 7);
   const rrOf = new Map();
   for (const g of corpus.rr) for (const m of g.members) rrOf.set(m.key, g);
+  const nb = await withNeighbours(corpus);
 
   const open = corpus.records
     .filter((r) => r.open)
@@ -95,6 +101,7 @@ export async function desk(projectKey) {
         clock: { state: clock.state, dueDate: clock.dueDate, daysLeft: clock.daysLeft, badge: clock.badge, lawShort: clock.lawShort },
         best: best ? { key: best.key, kind: best.kind, label: best.label, score: best.score, title: best.title, published: best.published, answeredAt: best.release?.answeredAt ?? null, outcome: best.release?.outcome ?? null, periodNote: periodNote(best) } : null,
         roundRobin: g ? { lead: g.lead, size: g.size, isLead: g.lead === r.key } : null,
+        elsewhere: nb ? elsewhere(nb.index, nb.index.byKey.get(r.key)).map(({ council, outcome, answeredAt }) => ({ council, outcome, answeredAt })) : [],
         drafted: (r.doc?.log ?? []).some((l) => l.what === 'draft-note'),
         isNew: r.received === today,
       });
@@ -114,6 +121,8 @@ export async function desk(projectKey) {
     // a round-robin counts once here, as on the desk's table
     askedBefore: open.filter((o) => o.best && (o.best.kind === 'same' || o.best.kind === 'partial') && (!o.roundRobin || o.roundRobin.isLead)).length,
     inRoundRobin: open.filter((o) => o.roundRobin).length,
+    // nothing of our own covers these, but another council has answered the same question
+    answeredElsewhere: open.filter((o) => o.elsewhere.length && !(o.best && (o.best.kind === 'same' || o.best.kind === 'partial'))).length,
     answered: corpus.records.filter(answered).length,
     answeredToday: corpus.records.filter((r) => r.release?.answeredAt === today).length,
   };

@@ -43,6 +43,10 @@ Asked & Answered turns a Jira Service Management project into a records desk.
 - **AI check, with Claude on Atlassian.** Through Forge LLMs, the app lists what the new request asks for and ticks
   what the earlier answer covers. A plain-English rewrite of the letter is accepted only if every date, number and
   reference survives. The model runs on Atlassian's platform, and the app works the same without it.
+- **How other councils answered.** Add a neighbour's published disclosure log in settings, and each request shows how
+  they answered the same question: Ashmere released it, Fenmoor refused under s.31. Round-robins reach every council,
+  so someone has often answered first. On real logs, about one Barnet request in five had already been answered by
+  Camden (titles only, 40 pairs judged, 95% interval 16% to 31%). Shown as guidance, never drafted from.
 - **Answer from what's already out there.** One press drafts the response in the law's own terms: a pointer to the
   published answer (UK FOIA s.21, EIR reg 6(1)(b), Scotland's FOISA s.25, the US reading room), a re-send of what was
   released, or the same refusal. Years the earlier answer doesn't cover are marked and must be filled before sending.
@@ -91,7 +95,7 @@ the portal runs as the app and only returns published answers. Request text is t
 of the quoted block the AI reads, and the requester's name never reaches Rovo. The repository's `docs/SECURITY.md` lists
 where every piece of data lives and why each permission is needed.
 
-We tested against an in-memory Jira, Service Management and Confluence (168 tests), and the same fake runs the real
+We tested against an in-memory Jira, Service Management and Confluence (172 tests), and the same fake runs the real
 backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
 
 ## How it meets the requirements

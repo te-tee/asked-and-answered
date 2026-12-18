@@ -110,6 +110,8 @@ export const findAskedBeforeTool = tool('find-asked-before', async (payload, con
     return {
       issueKey: key,
       matches: a.matches.map(matchOut),
+      // how other councils answered the same question: guidance on what others released, never this council's answer
+      otherCouncils: a.elsewhere.map((e) => ({ council: e.council, title: e.title, answered: e.answeredAt, outcome: e.outcome, inTheirWords: e.said })),
       askedTimes: a.asked.count,
       roundRobin: a.roundRobin ? { lead: a.roundRobin.lead, size: a.roundRobin.size, thisIsTheLead: a.roundRobin.isLead } : null,
       publishSuggested: a.publish ? { reason: `Asked ${a.publish.count} times (rule of ${a.publish.threshold})`, answerToPublish: a.publish.source } : null,

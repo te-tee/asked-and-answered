@@ -2,6 +2,7 @@
 // publishing, Rovo tools, portal) can be tested end to end without a site. Only the routes the app uses exist; any
 // other call fails loudly so a new call can't slip through untested.
 import { __setForgeForTests } from '../src/data/http.js';
+import { __setKvsForTests, memoryKvs } from '../src/data/kvs.js';
 
 const res = (status, body) => ({
   status,
@@ -13,6 +14,9 @@ const res = (status, body) => ({
 const pathOf = (r) => (typeof r === 'string' ? r : r?.value ?? String(r));
 
 export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita Officer', browse = () => true, editable = () => true } = {}) {
+  // the app's own storage starts empty with each fake site
+  const kvStore = memoryKvs();
+  __setKvsForTests(kvStore);
   const db = {
     issues: new Map(), // key -> { id, key, fields, properties: {}, comments: [] }
     appProps: new Map(),
@@ -333,5 +337,5 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
   const userApi = { requestJira: gate(jira(true)), requestConfluence: gate(confluence(true)) };
   const appApi = { requestJira: jira(false), requestConfluence: confluence(false) };
   __setForgeForTests({ asUser: () => userApi, asApp: () => appApi });
-  return { db, addIssue, me, restore: () => __setForgeForTests(null) };
+  return { db, addIssue, me, kv: kvStore, restore: () => (__setForgeForTests(null), __setKvsForTests(null)) };
 }

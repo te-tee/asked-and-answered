@@ -152,7 +152,8 @@ modules:
       actionVerb: GET
       description: >
         Finds earlier answered requests like this one, with the match, the reason, what was released and the
-        disclosure log link; also round-robins and whether to publish. Changes nothing.
+        disclosure log link; also how other councils answered the same question, round-robins and whether to publish.
+        Changes nothing.
       inputs:
         issueKey:
           title: Request key
@@ -444,6 +445,7 @@ permissions:
     - read:page:confluence
     - write:page:confluence
     - delete:page:confluence
+    - storage:app
     - write:confluence-content
 app:
   runtime:
