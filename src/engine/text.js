@@ -126,8 +126,19 @@ const foldSame = (s) =>
  * "2024/25", "2024-25" or "2024/2025"). Ranges such as "2020-2024" or "2019 to 2021" expand to each year.
  * Financial and calendar years are kept apart on purpose: "2024/25" does not cover "2025".
  */
+// Case references in a title: planning applications (2024/0030/P, 2024/0030P) and penalty charge notices
+// (CU72212755). Each names one case, so two titles that name different cases are not the same request however alike
+// the words are. Request references such as CAM12873 are left out: they point back to an earlier request, which is
+// exactly the one worth finding. Not matched: plain years and year ranges.
+const REF = /\b(?:(?:19|20)\d\d\/\d{3,5}\/?[a-z]{1,4}|[a-z]{2}\d{8})\b/gi;
+
+/** Case references in `text`, normalised ("2024/0030/P" and "2024/0030P" are one reference). */
+export function refsIn(text) {
+  return [...new Set([...String(text ?? '').matchAll(REF)].map((m) => m[0].toLowerCase().replace(/[/-]/g, '')))].sort();
+}
+
 export function yearsIn(text) {
-  let s = fold(text);
+  let s = fold(String(text ?? '').replace(REF, ' '));
   const years = new Set();
   s = s.replace(/\b(19\d\d|20\d\d)\s*(\/|-|–|to)\s*(20\d\d|\d\d)\b/g, (all, a0, sep, b0) => {
     const a = Number(a0);

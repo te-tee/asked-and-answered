@@ -105,3 +105,14 @@ test('period relation and kinds', () => {
   assert.equal(kindOf({ score: 0.3, period: 'other' }), 'related');
   assert.equal(kindOf({ score: 0.1, period: 'same' }), null);
 });
+
+test('titles naming different planning applications are only related, and the same one still matches', () => {
+  const index = buildIndex([
+    { key: 'A', title: 'objections to planning application 2024/0030/P' },
+    { key: 'B', title: 'objections to planning application 2025/1375/P' },
+  ]);
+  const hits = findMatches(index, { key: 'Q', title: 'objections to planning application 2024/0030P' }, { limit: 5 });
+  const kind = Object.fromEntries(hits.map((h) => [h.key ?? h.item?.key ?? h.d?.key, h.kind]));
+  assert.equal(kind.A, 'same');
+  assert.equal(kind.B, 'related');
+});

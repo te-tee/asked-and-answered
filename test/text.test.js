@@ -57,3 +57,11 @@ test('highlight marks the matched words in the original text', () => {
 test('bigrams pair neighbouring concepts', () => {
   assert.ok(bigrams(concepts('consultant contracts signed')).has('consultant contract'));
 });
+
+test('case references are read as references, not as years', async () => {
+  const { refsIn, yearsIn } = await import('../src/engine/text.js');
+  assert.deepEqual(refsIn('the planning application 2025/1375/P'), ['20251375p']);
+  assert.deepEqual(yearsIn('the planning application 2025/1375/P'), []);
+  assert.deepEqual(refsIn('follow on to CAM12873, PCN CU72212755'), ['cu72212755']);
+  assert.deepEqual(refsIn('spending 2020-2024 and 2024/25'), []);
+});

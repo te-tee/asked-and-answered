@@ -9,6 +9,9 @@ Data: London Borough of Barnet, FOI requests received 2021-26 (10,744 requests, 
 Contains public sector information licensed under the Open Government Licence v3.0. Method, measures and thresholds
 were fixed beforehand in [PREREGISTRATION.md](PREREGISTRATION.md), commit `5350966`.
 
+A second council, Camden, replicated the finding at a lower rate: about 20% (16% to 26%). See
+[RESULTS-CAMDEN.md](RESULTS-CAMDEN.md).
+
 ## Pre-registered result
 
 Run with the code exactly as it was in commit `5350966`. Requests received from 1 April 2022, each matched only
