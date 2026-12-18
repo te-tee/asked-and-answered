@@ -29,7 +29,8 @@ Replaying 6,266 responses took under 3 seconds.
 - **Precision is the weak point, and Camden shows it more.** Camden's titles are often generic ("council tax",
   "pension fund", "Special Educational Needs & Disability (SEND) and related matters"), so two requests with the same
   title can ask quite different questions. The app shows matches as suggestions an officer confirms, never as
-  answers, and this result is why.
+  answers, and this result is why. A stricter rule added afterwards, two shared title words or near-identical
+  titles, raised Camden's precision to 46% across both judged samples: [PRECISION.md](PRECISION.md).
 - **Repeat subjects need care.** In the pre-registered run, planning application codes didn't count as words, so
   "the planning application 2025/1375/P" grouped different applications. Treat the 416 repeat subjects as an upper
   bound.

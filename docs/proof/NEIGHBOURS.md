@@ -38,6 +38,8 @@ So with one neighbour, roughly one Barnet request in five had already been answe
 - On titles the matcher is too generous across councils: fewer than half of its "same" pairs held up. Inside one
   council's log it did better (see RESULTS.md), because the same team writes titles the same way. The product shows
   other councils' answers as guidance in their own section, never as an answer to draft from.
+- Measured before the stricter matching rule in [PRECISION.md](PRECISION.md), which now also applies to other
+  councils' answers; the app shows fewer of the weak cross-council pairs than this test counted.
 - One judge, who built the matcher, and no second rater. Treat the estimate as a first look.
 - One neighbour. London has 33 boroughs; with more logs the share should rise, but that wasn't measured.
 - The yes pairs were mostly round-robin subjects: potholes, NNDR property lists, home education, SEND transport,

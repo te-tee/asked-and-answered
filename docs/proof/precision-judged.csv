@@ -1,0 +1,101 @@
+n,council,new_request,received,earlier_answer,earlier_answered,useful
+1,barnet,Request polling district/ward-level election results,2023-10-31,Ward-level local election turnout data,2022-05-24,yes
+2,barnet,Business Case for More IT Staff,2022-05-18,Business Case Request,2022-02-22,no
+3,barnet,Facilities management contractors used,2024-03-01,Information on Facilities Management Contracts and/or Frameworks,2022-05-26,yes
+4,barnet,PCN and permit revenue,2022-07-11,Query regarding PCN revenue,2022-05-03,yes
+5,barnet,children & youth offending services software supplier,2026-03-03,Youth Offending Service,2021-09-30,no
+6,barnet,Fleet,2025-03-11,Fleet,2024-07-10,yes
+7,barnet,Library management system,2025-01-30,case management system,2024-06-24,no
+8,barnet,Planned CPZ in East Finchley,2024-01-16,Recycling in East Finchley,2022-06-06,no
+9,barnet,Animal Licences,2024-02-26,Animal Activity Licences,2022-09-21,yes
+10,barnet,PRS Complaints,2025-04-09,* complaints made by PRS (private rental sector),2023-07-20,yes
+11,barnet,Private Sector Housing,2023-05-03,private rented sector housing.,2021-09-30,no
+12,barnet,Recycling data,2026-04-24,Recycling,2024-12-18,yes
+13,barnet,Information regarding housing,2024-11-21,Housing 2,2024-04-25,no
+14,barnet,"Attendance contracts, parenting orders and penalty notices",2025-11-10,Fines/Penalty notices,2025-08-20,no
+15,barnet,"Proposed Double Yellow Lines, Stockton Gardens NW7 (Ref: SCR679-08)",2026-03-13,Double yellow lines,2025-04-24,no
+16,barnet,Barnet council's corporate asset management system,2025-01-24,Management of Corporate Property and Asset Information,2022-09-22,yes
+17,barnet,EIR: noise restrictions imposed on bars and pubs,2024-06-26,Pub Noise Complaints,2022-09-15,no
+18,barnet,Planning Guarantee Compliance (Reg 9A) - Major Applications,2026-02-23,The Planning Guarantee,2024-04-30,yes
+19,barnet,Parking tickets issued on High Road North Finchley.,2022-10-02,The number of penalty charge notices issued in your borough,2022-09-07,no
+20,barnet,S278 and S38 agreements,2026-05-27,S278 and S38 agreements,2024-03-18,yes
+21,barnet,Information Technology,2024-11-12,Technology,2021-09-16,no
+22,barnet,Highway inspection records,2024-02-12,Highway inspection records,2023-06-09,yes
+23,barnet,SEND costs,2025-03-08,Council spend,2024-10-29,no
+24,barnet,Adults Supported Living (LD/ASD),2024-10-07,"Supported Living - MH, LD and ASD - August 2023",2023-09-01,yes
+25,barnet,FOI - Foster carers,2025-10-27,Foster Carers and Children in Care,2022-06-20,yes
+26,barnet,Social housing in Barnet,2025-02-11,social housing,2021-05-04,no
+27,barnet,Asbestos-containing materials on Public Buildings,2025-12-09,Asbestos in Council buildings,2022-01-05,yes
+28,barnet,"Recycling collected, rejected and processed data",2025-12-12,Recycling and waste processing,2022-01-07,yes
+29,barnet,Fixed Penalty Notices,2023-01-10,Fixed penalty notices,2022-10-10,yes
+30,barnet,Cleaning FOI,2022-11-04,Cleaning information,2022-11-01,no
+31,barnet,Council Tax rebate,2022-05-11,Council Tax,2022-04-25,no
+32,barnet,Commissioning Contact Details,2025-10-22,Alternative Provision Providers and Commissioning Contacts,2025-07-02,yes
+33,barnet,FOI - Fostering/Placements,2023-07-21,FOI - Foster Placements,2023-01-12,yes
+34,barnet,Fleet Information,2025-08-12,Fleet,2024-07-10,yes
+35,barnet,Temporary stopping arrangement for Gypsies and Travellers,2026-08-13,Gypsies/travellers stopping/camping in Barnet,2021-07-13,yes
+36,barnet,FOI - Short Breaks,2026-01-12,FOI- Short Breaks,2025-02-24,yes
+37,barnet,Care leavers in supported accommodation,2024-01-24,FOI - Supported accommodation for looked after children and care leavers,2023-12-19,yes
+38,barnet,"No Right Turn, Finchley Road to Rodborough Road, NW11",2022-06-08,Rodborough Road into Finchley Road (NW11) - Code 32T - Number of PCN's,2021-09-28,yes
+39,barnet,FOI Property,2023-08-04,Council property,2022-08-05,no
+40,barnet,Animal Activity Licences,2022-09-09,Animal Activities Licensing,2021-10-06,yes
+41,barnet,Planning committee decisions and political composition,2026-05-19,Planning Committee decisions,2023-12-14,yes
+42,barnet,Fly tipping,2023-07-07,Fly tipping data,2022-07-11,yes
+43,barnet,FOI - Children's social care case management system,2026-04-07,IT- Case Management Systems- Adults and Childrens Social Care,2022-04-29,yes
+44,barnet,Council Employees Communication Correspondence,2023-07-19,Communications Staff / Spending,2023-02-01,no
+45,barnet,Temporary Accommodation,2024-08-08,Temporary Accommodation,2022-11-22,yes
+46,barnet,PCN revenue,2024-09-13,PCN Revenue,2023-07-03,yes
+47,barnet,contract awarded to RGE Services Ltd for the Fire Maintenance Programme 24_25,2025-05-29,Contract awards,2025-01-29,no
+48,barnet,Courtland school In year transfer application statistics,2022-09-07,Statistics about transfers from primary to secondary schools,2021-04-27,no
+49,barnet,Barnet Council Permit Parking query,2023-08-23,Number of parking permits over last 5 years.,2021-07-02,no
+50,barnet,"Housing - mould, damp, condensation",2023-11-23,Damp and mould in the private rented sector,2023-03-03,yes
+51,camden,credits for business rates,2024-10-16,credits for business rates,2024-04-29,yes
+52,camden,diplomatic vehicles,2026-04-07,vehicles of diplomatic missions.,2024-04-26,yes
+53,camden,children and young people with EHCPs educated outside a named school placement,2026-05-08,"children with Education, Health and Care plan (EHCp) that are Educated Other Than At School (EOTAS)",2023-08-15,yes
+54,camden,residential care provision for Looked After Children,2026-07-16,looked after children,2024-07-08,no
+55,camden,planning applications,2026-05-22,planning applications,2026-05-05,no
+56,camden,Looked After Children and Unaccompanied Asylum-Seeking Children accommodated in placements,2026-02-02,Unaccompanied Asylum seeking children,2023-01-30,no
+57,camden,various questions about cycle lane road works on Haverstock Hill,2026-03-09,how many parking spaces were removed from Haverstock Hill for installation of the cycle lane,2024-03-25,yes
+58,camden,breakdown and redistribution of LCIL (Local Community Infrastructure Levy),2025-10-17,Community Infrastructure Levy,2025-07-31,yes
+59,camden,"care home placements sought, commissioned, arranged or funded for older people (aged 65+)",2026-10-26,placements and spending for older persons care home services,2025-02-05,yes
+60,camden,compensation paid to teachers,2026-04-07,compensation paid to teachers,2025-11-06,yes
+61,camden,projects under the Government’s ‘Levelling Up Fund’,2024-04-08,Funds received for Levelling Up,2024-03-22,yes
+62,camden,"Graffiti incidents, Damp and mould complaints, Littering enforcement, Missed bin collections, Community Protection Notices (CPNs)",2025-07-21,the number of missed bin collections and complaints,2024-12-03,yes
+63,camden,empty property,2026-08-11,Empty Council properties,2024-02-01,yes
+64,camden,monthly compensation claims received and accepted for vehicle damage caused by potholes,2026-11-05,Claims for potholes,2023-03-30,yes
+65,camden,NNDR properties,2026-06-11,"""property uses"" of NNDR properties",2025-02-25,yes
+66,camden,complaints received about improperly left/parked/left electric hire bikes,2026-01-20,complaints around poorly parked/left electric bikes in your authority area,2026-01-19,yes
+67,camden,misconduct by trade union reps,2024-07-22,money paid by the council to trade unions and name(s) of the trade union(s),2023-02-21,no
+68,camden,homeless households placed in accommodation outside your borough,2024-05-17,postcodes of households placed outside the London Borough of Camden,2023-10-24,yes
+69,camden,various questions regarding Camden's public toilets,2024-07-16,data of public toilets in Camden from 2019-2022,2023-01-26,yes
+70,camden,a detailed breakdown of the costs for the pedestrianization of the north of Camden High Street and proposals elsewhere,2026-07-23,total cost estimate of the 18 month trial period of the pedestrianization of Camden high street,2025-09-10,yes
+71,camden,full time equivalent staff and median salary,2024-05-16,"parking employees and wages, all council full-time employees over 10 years, and sexual misconduct cases",2023-12-12,no
+72,camden,Grounds and Play Maintenance,2024-03-28,Ground Maintenance contract,2023-04-14,yes
+73,camden,properties exempt from Council Tax,2025-11-21,council tax,2025-09-04,no
+74,camden,copies of all final Public Spaces Protection Orders (PSPOs),2026-11-04,"Public Space Protection Orders (PSPOs), Anti-Social Behaviour Injunctions (ASBIs) and Dispersal Orders",2026-01-05,yes
+75,camden,funding gaps,2026-03-27,the funding gap,2025-06-05,no
+76,camden,Adult social care reablement,2024-05-07,Adult social services,2023-05-11,no
+77,camden,housing disrepair,2025-03-06,housing disrepair claims,2024-06-06,yes
+78,camden,recruitment,2026-06-26,recruitment,2026-03-26,no
+79,camden,s106 agreements,2025-03-13,s106 agreements for Canal Reach,2024-09-13,no
+80,camden,commissioned dementia support services,2026-01-07,total cost of dementia support related services currently funded by LB Camden,2023-07-21,yes
+81,camden,"S106 agreements for public open spaces, bonds and average times, for various financial years.",2025-08-05,s106 agreements,2025-04-04,no
+82,camden,"substance misuse testing, including drug and alcohol screening of parents with parenting concerns",2025-05-06,"children, drug and alcohol testing 2024",2025-01-15,no
+83,camden,agricultural buildings and Community Infrastructure Levy (CIL),2026-09-02,Community Infrastructure Levy (CIL),2025-05-28,no
+84,camden,"Education, Health and Care Plans (EHCPs) in Independent and Non-Maintained Special Schools (INMSS)",2026-01-06,number of pupils with EHCPs attending independent and non-maintained special schools,2024-10-25,yes
+85,camden,major planning applications,2026-02-23,planning applications,2025-11-25,no
+86,camden,paternity leave policy for employees,2026-11-10,paternity-leave,2025-12-16,yes
+87,camden,statutory home-to-school and post-16 transport provision for the last three complete academic years,2025-10-02,home to school transport,2024-06-21,yes
+88,camden,information on any council-run residential heat networks,2024-05-21,Heat Network Regulations Notification,2023-06-02,no
+89,camden,Special Educational Needs & Disability (SEND) and related matters,2024-09-09,special educational needs,2024-06-20,no
+90,camden,0-19 Healthy Child Programme,2024-09-05,"0-19 Healthy Child Programme, Supporting Families, Family Hubs contract and tender details",2024-08-09,yes
+91,camden,parking suspensions,2025-03-10,Details of parking suspension,2023-07-20,yes
+92,camden,Housing Revenue Account,2025-12-10,Housing Revenue account,2025-06-02,no
+93,camden,How much money has been spent on cycle lanes in Camden over the past 6 years,2026-10-06,data on the use of cycle lanes in Camden from 2021,2025-10-30,no
+94,camden,the number of temporary or agency staff appointed to the SEND service,2025-09-09,agency staff,2025-03-24,no
+95,camden,Redman House / Bourne Estate,2026-01-13,works on the Bourne Estate,2024-09-10,yes
+96,camden,the total number of primary and secondary school applications received and offers made over the last five years,2024-06-21,pupil exclusion in primary and secondary schools during the period 2019-2023,2024-03-28,no
+97,camden,nformation about looked after children placed by your authority in settings that are not registered by OFSTED,2026-10-16,the number of children aged under 18 placed in accommodation not registered with Ofsted as a children’s home,2026-05-05,yes
+98,camden,pension fund investments,2024-03-11,"management of pension fund climate risk, information & advice from external investment consultants",2023-04-06,no
+99,camden,noise complaints received by the council,2025-12-03,data regarding noise complaints received by the council,2025-03-25,yes
+100,camden,IT contract details,2025-05-02,IT contracts,2025-03-27,yes

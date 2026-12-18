@@ -127,10 +127,12 @@ const foldSame = (s) =>
  * Financial and calendar years are kept apart on purpose: "2024/25" does not cover "2025".
  */
 // Case references in a title: planning applications (2024/0030/P, 2024/0030P) and penalty charge notices
-// (CU72212755). Each names one case, so two titles that name different cases are not the same request however alike
+// (CU72212755), and lettered case numbers such as licensing or enforcement files (HMOAA/23/67946, ENF/0673/21). Each names one case, so two titles that name different cases are not the same request however alike
 // the words are. Request references such as CAM12873 are left out: they point back to an earlier request, which is
 // exactly the one worth finding. Not matched: plain years and year ranges.
-const REF = /\b(?:(?:19|20)\d\d\/\d{3,5}\/?[a-z]{1,4}|[a-z]{2}\d{8})\b/gi;
+const REF = /\b(?:(?:19|20)\d\d\/\d{3,5}\/?[a-z]{1,4}|[a-z]{2}\d{8}|[a-z]{2,6}\/\d{2,5}\/\d{2,6})\b/gi;
+// Years that name a law, not a period: "Housing Act 2004", "Licensing Regulations 2018".
+const LAW_YEAR = /\b(act|regulations?)\s+(?:of\s+)?(19|20)\d\d\b/gi;
 
 /** Case references in `text`, normalised ("2024/0030/P" and "2024/0030P" are one reference). */
 export function refsIn(text) {
@@ -138,7 +140,7 @@ export function refsIn(text) {
 }
 
 export function yearsIn(text) {
-  let s = fold(String(text ?? '').replace(REF, ' '));
+  let s = fold(String(text ?? '').replace(REF, ' ').replace(LAW_YEAR, '$1'));
   const years = new Set();
   s = s.replace(/\b(19\d\d|20\d\d)\s*(\/|-|–|to)\s*(20\d\d|\d\d)\b/g, (all, a0, sep, b0) => {
     const a = Number(a0);
