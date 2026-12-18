@@ -2,21 +2,30 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createCity } from './cityScene.js';
 import { plural } from '../format.js';
 
-const LABELS = 4;
+const STEMS = [22, 46, 70];
+const short = (s, n = 34) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
-/** The 3D canvas, its hover tip and labels on the tallest towers. Loaded on its own, with three.js. */
-export default function CityStage({ subjects, selected, onPick, onFailed, replayKey }) {
+/**
+ * The 3D canvas with its labels and controls. Loaded on its own, with three.js.
+ * @param towers     [{ x, z, n, lit, title }] from the city layout
+ * @param districts  [{ name, x, z, w, d, towers, small }]
+ * @param featured   tower indexes that get a label, most important first
+ */
+export default function CityStage({ towers, districts, featured, selected, onPick, onFailed }) {
   const host = useRef(null);
   const tip = useRef(null);
-  const labels = useRef([]);
+  const tLabels = useRef(new Map());
+  const dLabels = useRef([]);
   const city = useRef(null);
+  const sel = useRef(selected);
   const [ready, setReady] = useState(false);
+  sel.current = selected;
 
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     let c;
     try {
-      c = createCity(host.current, subjects.map((s) => ({ n: s.n, lit: s.lit })), {
+      c = createCity(host.current, { towers, districts }, {
         reduced,
         onPick: (i) => onPick(i),
         onHover: (i, x, y) => {
@@ -26,29 +35,53 @@ export default function CityStage({ subjects, selected, onPick, onFailed, replay
             el.hidden = true;
             return;
           }
-          const s = subjects[i];
+          const t = towers[i];
           const r = host.current.getBoundingClientRect();
           el.hidden = false;
-          el.querySelector('.city-tip-title').textContent = s.title;
-          el.querySelector('.city-tip-meta').textContent = `${plural(s.n, 'request')}, ${s.lit} matched an earlier answer`;
-          el.style.transform = `translate(${Math.min(x - r.left + 14, r.width - 260)}px, ${Math.max(0, y - r.top - 54)}px)`;
+          el.querySelector('.city-tip-title').textContent = t.title;
+          el.querySelector('.city-tip-meta').textContent = `${plural(t.n, 'request')}, ${t.lit} matched an earlier answer`;
+          el.style.transform = `translate(${Math.min(x - r.left + 14, r.width - 260)}px, ${Math.max(0, y - r.top - 58)}px)`;
         },
-        onFrame: (screenOf) => {
-          // a label that would cover one already placed stays hidden this frame
+        onFrame: (project) => {
+          // tower labels first, most important first; each takes the shortest stem that doesn't cover one already
+          // placed, and stays hidden if none fits
           const placed = [];
-          for (let i = 0; i < LABELS && i < subjects.length; i++) {
-            const el = labels.current[i];
+          const fits = (b) => !placed.some((p) => b[0] < p[2] + 6 && b[2] > p[0] - 6 && b[1] < p[3] + 4 && b[3] > p[1] - 4);
+          const order = sel.current != null ? [sel.current, ...featured.filter((i) => i !== sel.current)] : featured;
+          for (const [i, el] of tLabels.current) if (!order.includes(i)) el.style.visibility = 'hidden';
+          for (const i of order) {
+            const el = tLabels.current.get(i);
             if (!el) continue;
-            const p = screenOf(i);
+            const p = project.tower(i);
             const w = el.offsetWidth;
             const h = el.offsetHeight;
-            const box = [p.x - w / 2, p.y - h, p.x + w / 2, p.y];
-            const clash = placed.some((b) => box[0] < b[2] + 4 && box[2] > b[0] - 4 && box[1] < b[3] + 2 && box[3] > b[1] - 2);
-            const show = p.visible && !clash && box[1] > 0;
-            el.style.visibility = show ? 'visible' : 'hidden';
-            el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`;
-            if (show) placed.push(box);
+            let shown = false;
+            if (p.visible) {
+              for (const stem of STEMS) {
+                const b = [p.x - w / 2, p.y - stem - h, p.x + w / 2, p.y];
+                if (b[1] < 2 || !fits(b)) continue;
+                placed.push([b[0], b[1], b[2], b[1] + h]);
+                placed.push([p.x - 1, p.y - stem, p.x + 1, p.y]);
+                el.style.setProperty('--stem', `${stem}px`);
+                el.style.transform = `translate(${p.x - w / 2}px, ${p.y - stem - h}px)`;
+                shown = true;
+                break;
+              }
+            }
+            el.style.visibility = shown ? 'visible' : 'hidden';
           }
+          districts.forEach((d, k) => {
+            const el = dLabels.current[k];
+            if (!el) return;
+            const p = project.district(k);
+            const w = el.offsetWidth;
+            const h = el.offsetHeight;
+            const b = [p.x - w / 2, p.y + 4, p.x + w / 2, p.y + 4 + h];
+            const show = p.visible && fits(b) && b[3] < host.current.clientHeight - 2;
+            if (show) placed.push(b);
+            el.style.visibility = show ? 'visible' : 'hidden';
+            el.style.transform = `translate(${b[0]}px, ${b[1]}px)`;
+          });
         },
       });
     } catch {
@@ -61,28 +94,36 @@ export default function CityStage({ subjects, selected, onPick, onFailed, replay
       c.dispose();
       city.current = null;
     };
-  }, [subjects]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [towers, districts]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     city.current?.select(selected);
-    if (selected != null) city.current?.focus(selected);
+    if (selected != null) city.current?.flyTo(selected);
   }, [selected]);
 
-  useEffect(() => {
-    if (replayKey) city.current?.replay();
-  }, [replayKey]);
-
+  const labelled = selected != null && !featured.includes(selected) ? [...featured, selected] : featured;
   return (
     <div className="city-stage" ref={host}>
-      {ready && subjects.slice(0, LABELS).map((s, i) => (
-        <span key={s.id} className="city-label" ref={(el) => { labels.current[i] = el; }} aria-hidden="true">
-          <span className="city-label-n num">{s.n}</span> {s.title.length > 34 ? `${s.title.slice(0, 32)}…` : s.title}
+      {ready && labelled.map((i) => (
+        <span key={i} className={`city-label${i === selected ? ' city-label-picked' : ''}`} ref={(el) => { if (el) tLabels.current.set(i, el); else tLabels.current.delete(i); }} aria-hidden="true">
+          <span className="city-label-n num">{towers[i].n}</span> {short(towers[i].title)}
         </span>
+      ))}
+      {ready && districts.map((d, k) => (
+        <span key={d.name} className="city-district" ref={(el) => { dLabels.current[k] = el; }} aria-hidden="true">{d.name}</span>
       ))}
       <div className="city-tip" ref={tip} hidden aria-hidden="true">
         <div className="city-tip-title" />
         <div className="city-tip-meta" />
       </div>
+      {ready && (
+        <div className="city-tools">
+          <button type="button" className="btn btn-sm city-tool" onClick={() => city.current?.zoom(0.75)} aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" className="btn btn-sm city-tool" onClick={() => city.current?.zoom(1.33)} aria-label="Zoom out" title="Zoom out">−</button>
+          <button type="button" className="btn btn-sm" onClick={() => { onPick(null); city.current?.home(); }}>Reset view</button>
+          <button type="button" className="btn btn-sm" onClick={() => { onPick(null); city.current?.replay(); }}>Build it again</button>
+        </div>
+      )}
     </div>
   );
 }
