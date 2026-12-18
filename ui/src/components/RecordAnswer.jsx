@@ -42,7 +42,7 @@ export default function RecordAnswer({ law, onDone }) {
       <label className="field">
         <span className="small strong">Outcome</span>
         <select className="input" value={outcome} onChange={(e) => setOutcome(e.target.value)}>
-          {Object.entries(OUTCOME).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          {Object.entries(OUTCOME).filter(([k]) => k !== 'answered').map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
       </label>
       <label className="field">

@@ -6,6 +6,7 @@ export const OUTCOME = {
   refused: 'Refused',
   'not-held': 'Not held',
   'already-published': 'Pointed to published answer',
+  answered: 'Answered',
 };
-export const OUTCOME_TONE = { released: 'ok', 'part-released': 'ok', refused: 'danger', 'not-held': 'neutral', 'already-published': 'info' };
+export const OUTCOME_TONE = { released: 'ok', 'part-released': 'ok', refused: 'danger', 'not-held': 'neutral', 'already-published': 'info', answered: 'ok' };
 export const lz = (tone) => (tone === 'neutral' ? 'lozenge' : `lozenge lz-${tone}`);

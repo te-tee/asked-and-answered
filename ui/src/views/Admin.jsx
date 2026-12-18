@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { call, errorText } from '../api.js';
 import DemoLoader from '../components/DemoLoader.jsx';
+import Setup from '../components/Setup.jsx';
 import { Spark } from '../components/AiCheck.jsx';
 
 export default function Admin() {
@@ -41,6 +42,7 @@ export default function Admin() {
         <p className="muted">Settings for your records team.</p>
       </div>
       {msg && <div className={`banner banner-${msg.kind === 'ok' ? 'ok' : 'error'}`}>{msg.text}</div>}
+      <Setup />
       <section className="card stack settings-group">
         <h2 className="settings-title">Your team</h2>
         <div className="form-grid">
