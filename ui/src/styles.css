@@ -564,3 +564,7 @@ details[open] > summary { margin-bottom: 8px; }
 .seed-error { font-weight: 400; font-size: 13px; overflow-wrap: anywhere; }
 .spinner { width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--brand); display: inline-block; animation: spin 800ms linear infinite; }
 @media (prefers-reduced-motion: reduce) { .spinner { animation: none; border-color: var(--brand); } }
+.map-threads-many .map-thread { opacity: 0.3; stroke-width: 1.1; }
+.map-threads-many .map-thread-lit { opacity: 1; stroke-width: 2.25; }
+.map-strip-all { fill: var(--border-bold); opacity: 0.55; }
+.map-strip-matched { fill: var(--ok-bold); }

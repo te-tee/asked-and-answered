@@ -4,29 +4,8 @@
 
 const ANSWERED_BEFORE = new Set(['same', 'partial']);
 const LINKS = new Set(['same', 'partial', 'period']);
-
-class UnionFind {
-  constructor(keys) {
-    this.p = new Map(keys.map((k) => [k, k]));
-  }
-  find(k) {
-    let r = k;
-    while (this.p.get(r) !== r) r = this.p.get(r);
-    let c = k;
-    while (this.p.get(c) !== r) {
-      const n = this.p.get(c);
-      this.p.set(c, r);
-      c = n;
-    }
-    return r;
-  }
-  union(a, b) {
-    if (!this.p.has(a) || !this.p.has(b)) return;
-    const ra = this.find(a);
-    const rb = this.find(b);
-    if (ra !== rb) this.p.set(ra, rb);
-  }
-}
+// a request outside any cluster joins the subject of the answer it would reuse only on a clear match
+const JOIN_MIN = 0.6;
 
 const usable = (r) => !!r?.release && r.release.outcome !== 'refused' && r.release.outcome !== 'not-held';
 const monthId = (d) => d.slice(0, 7);
@@ -61,11 +40,23 @@ export function monthTicks(from, to) {
 export function repeatMap(records, rep, { lanes = 8, hoursPerRequest = 5.35, ruleOfThree = 3 } = {}) {
   const byKey = new Map(records.map((r) => [r.key, r]));
   const pairs = rep.pairs ?? [];
-  const keys = pairs.map((p) => p.key);
-  const uf = new UnionFind(keys);
-  for (const p of pairs) if (p.best && LINKS.has(p.best.kind)) uf.union(p.key, p.best.key);
-  for (const c of rep.clusters ?? []) for (const k of c.keys.slice(1)) uf.union(c.keys[0], k);
-  for (const g of rep.rrGroups ?? []) for (const m of g.members) uf.union(g.lead, m.key);
+  // Families of requests about the same subject. Each request joins one family and families never merge: linking
+  // every match to every other chained most of a real council's log into one subject (1,687 of Barnet's first 5,000).
+  // In arrival order, a request takes the subject of its cluster's lead; a cluster's lead, or a request in no cluster,
+  // takes the subject of the earlier answer it would have reused. A round-robin stays whole: it is one question.
+  const clusterOf = new Map();
+  for (const c of rep.clusters ?? []) for (const k of c.keys) if (!clusterOf.has(k)) clusterOf.set(k, c.keys[0]);
+  const rrMembers = new Map();
+  for (const g of rep.rrGroups ?? []) for (const m of g.members) rrMembers.set(m.key, g.members);
+  const famOf = new Map();
+  for (const p of pairs) {
+    if (famOf.has(p.key)) continue;
+    const c = clusterOf.get(p.key);
+    const f = c && c !== p.key ? famOf.get(c) ?? c : p.best && LINKS.has(p.best.kind) && p.best.score >= JOIN_MIN ? famOf.get(p.best.key) ?? p.best.key : p.key;
+    famOf.set(p.key, f);
+    for (const m of rrMembers.get(p.key) ?? []) if (!famOf.has(m.key)) famOf.set(m.key, f);
+  }
+  const uf = { find: (k) => famOf.get(k) ?? k };
 
   const rrOf = new Map();
   for (const g of rep.rrGroups ?? []) for (const m of g.members) rrOf.set(m.key, { lead: g.lead, size: g.size });
@@ -144,6 +135,8 @@ export function repeatMap(records, rep, { lanes = 8, hoursPerRequest = 5.35, rul
     from,
     to,
     ticks: monthTicks(from, to),
+    // whether the log says what was published (an imported log without a link column doesn't)
+    publishedKnown: records.some((r) => !!r.published?.url),
     headline: {
       requests,
       matched,

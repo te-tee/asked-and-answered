@@ -6,7 +6,7 @@ import PageLink from '../components/PageLink.jsx';
 import Publish from '../components/Publish.jsx';
 import ImportMap from '../components/ImportMap.jsx';
 import { REAL_DATA } from '../proofResults.js';
-import { formatDate, plural } from '../format.js';
+import { formatDate, num, plural } from '../format.js';
 
 // The repeat map: a year of requests on one timeline, one row per subject people keep asking about, with a thread
 // from each repeat back to the earlier answer that already covered it the day it arrived.
@@ -70,10 +70,12 @@ function layout(m) {
     if (!byRow.has(r)) byRow.set(r, []);
     byRow.get(r).push(d);
   }
-  for (const list of byRow.values()) {
+  const dense = new Set();
+  for (const [r, list] of byRow) {
     list.sort((a, b) => (a.received < b.received ? -1 : a.received > b.received ? 1 : 0));
     // a long log puts hundreds of requests in one row: let them sit closer rather than run off the chart
     const gap = Math.min(GAP, (xMax - LABEL - 4) / Math.max(1, list.length));
+    if (list.length > 25) dense.add(r); // too many to label round-robins without overlap
     const xs = [];
     let last = -Infinity;
     for (const d of list) {
@@ -90,7 +92,26 @@ function layout(m) {
   }
   for (const d of m.dots) if (hidden(d) && pos.has(d.roundRobin.lead)) pos.set(d.key, pos.get(d.roundRobin.lead));
   const height = TOP + rows * ROW + AXIS;
-  return { xOf, pos, height, t0, span, rows };
+  // past a few hundred, "everything else" is drawn as a bar per few days instead of a dot per request
+  const strip = m.others.requests > STRIP_OVER ? stripOf(m, xOf, yOf(-1)) : null;
+  return { xOf, pos, height, t0, span, rows, dense, rowOf, strip };
+}
+
+const STRIP_OVER = 300;
+const BIN = 4;
+function stripOf(m, xOf, y) {
+  const bins = new Map();
+  for (const d of m.dots) {
+    if (d.lane >= 0) continue;
+    const x = LABEL + Math.floor((xOf(d.received) - LABEL) / BIN) * BIN;
+    const b = bins.get(x) ?? { x, matched: 0, other: 0 };
+    if (d.kind === 'same' || d.kind === 'partial') b.matched++;
+    else b.other++;
+    bins.set(x, b);
+  }
+  const top = Math.max(1, ...[...bins.values()].map((b) => b.matched + b.other));
+  const h = ROW - 22;
+  return { y, bins: [...bins.values()].map((b) => ({ x: b.x, matched: (b.matched / top) * h, all: ((b.matched + b.other) / top) * h })) };
 }
 
 /** Threads to the members of a round-robin all land on its one dot: keep one. */
@@ -137,7 +158,7 @@ function MapSvg({ m, play, onPick, picked, hover, setHover, external }) {
   const seen = (d) => t(d.received) <= until;
   const byKey = useMemo(() => new Map(m.dots.map((d) => [d.key, d])), [m]);
   const threads = useMemo(() => threadsOf(m), [m]);
-  const dots = useMemo(() => shown(m), [m]);
+  const dots = useMemo(() => (L.strip ? shown(m).filter((d) => d.lane >= 0) : shown(m)), [m, L]);
   const playX = play == null ? null : LABEL + play * (W - LABEL - PAD_R);
   return (
     <svg className="map-svg" viewBox={`0 0 ${W} ${L.height}`} role="img" aria-label={`Repeat map: ${m.headline.requests} requests, ${m.threads.length} repeats drawn back to the answer that already covered them`}>
@@ -176,7 +197,7 @@ function MapSvg({ m, play, onPick, picked, hover, setHover, external }) {
                   <text className="map-lane-meta" x={8} y={y + (two ? 47 : 40)}>
                     {`Asked ${lane.asks}×`}{lane.requests > lane.asks ? ` (${lane.requests} requests)` : ''}
                     {lane.published ? ' · published' : ''}
-                    {!lane.published && lane.shouldPublish && <tspan className="map-lane-warn"> · not published</tspan>}
+                    {!lane.published && lane.shouldPublish && (!external || m.publishedKnown) && <tspan className="map-lane-warn"> · not published</tspan>}
                   </text>
                 </>
               );
@@ -190,7 +211,17 @@ function MapSvg({ m, play, onPick, picked, hover, setHover, external }) {
           <text className="map-lane-meta" x={8} y={TOP + m.lanes.length * ROW + 40}>{plural(m.others.requests, 'request')}</text>
         </g>
       )}
-      <g className="map-threads" aria-hidden="true">
+      {L.strip && (
+        <g className="map-strip" aria-hidden="true">
+          {L.strip.bins.filter((b) => playX == null || b.x <= playX).map((b) => (
+            <g key={b.x}>
+              <rect className="map-strip-all" x={b.x} y={L.strip.y + 6 - b.all} width={BIN - 1} height={Math.max(1, b.all)} />
+              {b.matched > 0 && <rect className="map-strip-matched" x={b.x} y={L.strip.y + 6 - b.matched} width={BIN - 1} height={b.matched} />}
+            </g>
+          ))}
+        </g>
+      )}
+      <g className={`map-threads${threads.length > 150 ? ' map-threads-many' : ''}`} aria-hidden="true">
         {threads.map((th) => {
           const a = L.pos.get(th.from);
           const b = L.pos.get(th.to);
@@ -219,7 +250,7 @@ function MapSvg({ m, play, onPick, picked, hover, setHover, external }) {
               aria-label={`${d.key}, ${formatDate(d.received, { year: true })}: ${what(d)}${d.roundRobin ? `, one of ${d.roundRobin.size} near-identical requests` : ''}`}
             />
           );
-          if (!d.roundRobin) return dot;
+          if (!d.roundRobin || L.dense.has(L.rowOf(d.lane))) return dot;
           return (
             <g key={d.key}>
               <circle className="map-stack" cx={p.x + 3} cy={p.y - 3} r={d.kind === 'first' ? 6.5 : 5.5} aria-hidden="true" />
@@ -293,7 +324,7 @@ function LaneDetail({ m, lane, onClose, external }) {
       {lane.published ? (
         <span className="small">On the disclosure log: <PageLink url={lane.published.url}>{lane.published.title ?? 'published answer'}</PageLink></span>
       ) : lane.shouldPublish && external ? (
-        <span className="small">Asked {lane.asks} times and not on the disclosure log.</span>
+        <span className="small">{m.publishedKnown ? `Asked ${lane.asks} times and not on the disclosure log.` : `Asked ${lane.asks} times. Publishing it once would answer the next ask.`}</span>
       ) : lane.shouldPublish ? (
         <div className="banner banner-warn stack-xs">
           <span className="small">Asked {lane.asks} times and not on the disclosure log. Publishing it lets the next requester be pointed there.</span>
@@ -337,18 +368,28 @@ export function MapView({ m, autoplay = true, external = false }) {
     <div className="stack map">
       <div className="map-hero">
         <div className="map-hero-main">
-          <span className="map-hero-n num" aria-live="off">{running ? matchedNow : h.matched}<span className="map-hero-of"> of {running ? shown.length : h.requests}</span></span>
-          <span className="map-hero-text">requests had already been answered the day they arrived.</span>
+          <span className="map-hero-n num" aria-live="off">{num(running ? matchedNow : h.matched)}<span className="map-hero-of"> of {num(running ? shown.length : h.requests)}</span></span>
+          <span className="map-hero-text">{external ? 'requests matched an earlier answer the day they arrived.' : 'requests had already been answered the day they arrived.'}</span>
           {m.demo && REAL_DATA && <span className="map-hero-real small">{REAL_DATA.line}</span>}
+          {external && <span className="map-hero-real small">Matches are suggestions. On Barnet's real log, about half were right from the titles alone.</span>}
         </div>
         <div className="map-hero-side">
           <div className="stack-xs">
-            <span className="map-stat num">{running ? Math.round(matchedNow * h.hoursPerRequest) : h.hours} h</span>
-            <span className="small muted">of officer time went into questions already answered*</span>
+            <span className="map-stat num">{num(running ? Math.round(matchedNow * h.hoursPerRequest) : h.hours)} h</span>
+            <span className="small muted">{external ? 'of officer time on requests that matched*' : 'of officer time went into questions already answered*'}</span>
           </div>
           <div className="stack-xs">
-            <span className="map-stat num map-stat-warn">{h.unpublished}</span>
-            <span className="small muted">{h.unpublished === 1 ? 'subject' : 'subjects'} asked {h.askedThrice > 0 ? '3+ times' : 'often'} and not published</span>
+            {external && !m.publishedKnown ? (
+              <>
+                <span className="map-stat num map-stat-warn">{num(h.askedThrice)}</span>
+                <span className="small muted">{h.askedThrice === 1 ? 'subject' : 'subjects'} asked 3+ times</span>
+              </>
+            ) : (
+              <>
+                <span className="map-stat num map-stat-warn">{h.unpublished}</span>
+                <span className="small muted">{h.unpublished === 1 ? 'subject' : 'subjects'} asked {h.askedThrice > 0 ? '3+ times' : 'often'} and not published</span>
+              </>
+            )}
           </div>
         </div>
       </div>

@@ -74,3 +74,14 @@ test('the sample log under the repeat map is its own council and maps to its own
   assert.equal(m.lanes[0].title, 'Number of fixed penalty notices for littering');
   assert.ok(m.threads.length > 30);
 });
+
+test('a log longer than the limit keeps its newest requests', async () => {
+  const { recordsFromRows } = await import('../src/engine/csv.js');
+  const rows = [['Ref', 'Title', 'Date received']];
+  for (let i = 0; i < 30; i++) rows.push([`R${i}`, `Request ${i}`, `2025-01-${String(i + 1).padStart(2, '0')}`]);
+  const { records, skipped } = recordsFromRows(rows, { ref: 0, title: 1, received: 2 }, { max: 10 });
+  assert.equal(records.length, 10);
+  assert.equal(skipped.overLimit, 20);
+  assert.equal(records[0].received, '2025-01-21');
+  assert.equal(records.at(-1).received, '2025-01-30');
+});
