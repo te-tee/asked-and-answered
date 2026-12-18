@@ -68,12 +68,18 @@ And underneath:
   checks it against earlier answers to the same question. Red ("hard to defend") only for the same question about the
   same years; amber, a check, otherwise. Tested on Camden's real log, where none of 40 flagged cost refusals turned out
   to repeat a released answer, which is why most warnings are amber: [the write-up](docs/proof/CONSISTENCY-CAMDEN.md).
+- **How other councils answered** (`src/engine/neighbours.js`): add a neighbouring council's published disclosure log
+  in settings and each request shows how they answered the same question: Ashmere released it, Fenmoor refused under
+  s.31. The desk marks requests with nothing of your own to reuse but an answer next door. Guidance only, never a
+  draft. On real logs, about one Barnet request in five had already been answered by Camden:
+  [the write-up](docs/proof/NEIGHBOURS.md).
 - **Records desk** (project page): open requests by legal deadline, what's due this week, which were asked before,
   round-robins to answer once, and subjects asked three times with nothing published, with a Publish button.
 - **Disclosure log**: publishing creates a page in a Confluence space after the officer has seen exactly what it will
   say. Who asked is never published.
 - **Demo loader** (Settings page): creates the fictional Wrenmouth City Council's service project, request type,
-  82 requests with their dates and answers, and a disclosure log space with six published answers.
+  82 requests with their dates and answers, a disclosure log space with six published answers, and two fictional
+  neighbouring councils' published answers.
 
 ## Architecture
 
@@ -164,7 +170,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 168 tests, no site needed
+npm test                            # 172 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)
@@ -207,7 +213,8 @@ With the demo loaded:
    plain English**, then **Send to requester**: the privacy check crosses out the staff member's details. Press
    **Remove 3 and continue**, then **Send now**.
 4. **"Cyber attacks on the council 2021-2025"**: one of twelve near-identical requests. The earlier answer covers
-   2020–2024, so the draft marks 2025 as missing. Fill it in, tick **Then send the same answer to the other 11
+   2020–2024, so the draft marks 2025 as missing. Under it, Ashmere released this round-robin in part and Fenmoor
+   refused it under s.31. Fill it in, tick **Then send the same answer to the other 11
    requests in this round-robin**, and send.
 5. **Desk, Deadlines**: 91.1% on time, Adequate. Two requests this week decide whether it drops to Unsatisfactory, and
    the round-robin of twelve lands after Christmas.

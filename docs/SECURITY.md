@@ -5,8 +5,8 @@ grievances. This page says where that data goes, who can see it and why the app 
 
 ## In one line each
 
-- **Nothing leaves Atlassian.** The manifest has no `external` egress. Storage is Jira issue and app properties and
-  Confluence pages. The AI is Claude through Forge LLMs, which Atlassian hosts.
+- **Nothing leaves Atlassian.** The manifest has no `external` egress. Storage is Jira issue and app properties,
+  Confluence pages and the app's own Forge storage. The AI is Claude through Forge LLMs, which Atlassian hosts.
 - **People see only what Jira already lets them see.** Officer screens, Rovo and MCP read as the signed-in user.
 - **The public sees only published answers.** Portal code returns disclosure-log pages and the request's own clock.
 - **AI suggests, people decide.** No model output is sent, published or saved without a person pressing a button.
@@ -20,6 +20,7 @@ grievances. This page says where that data goes, who can see it and why the app 
 | Settings (working days, holidays, space) | App property `asked-answered-config` | Changed only from the admin page |
 | Portal counts: shown, opened, helped, per page id | App property `asked-answered-portal` | Officers, as totals on the desk |
 | Demo loader progress | App property `asked-answered-seed` | Admin page |
+| Other councils' published answers: title, answer date, outcome, their words for it, link | Forge app storage (`storage:app`), keys `neighbours` and `neighbours-<council>-<n>` | Shown to officers on each request; added and removed only from the admin page. Read from a CSV in the browser; each row is checked again on the server (short fields, ISO dates, known outcomes, http(s) links only) |
 | Published answers | Confluence disclosure-log space | Whoever the space allows; text is HTML-escaped |
 
 No requester name, email or address is copied anywhere new. The Jira search index holds only `pub`, `demo`, `law`,
@@ -61,6 +62,7 @@ changes. If the model is unavailable, every screen works without it.
 | `read:space:confluence`, `read:page:confluence`, `write:page:confluence`, `write:confluence-content` | Search and publish the disclosure log |
 | `write:confluence-space` | Create the disclosure-log space if it doesn't exist |
 | `delete:page:confluence` | Demo reset removes the pages it published |
+| `storage:app` | Other councils' published answers, too large for a Jira property |
 | `manage:jira-project`, `manage:jira-configuration`, `manage:servicedesk-customer`, `read:requesttype:jira-service-management`, `write:requesttype:jira-service-management` | Demo loader only: set up the records service project and its request type |
 
 A production build without the demo loader would not need the five setup permissions in the last row or

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { call, errorText } from '../api.js';
 import DemoLoader from '../components/DemoLoader.jsx';
 import Setup from '../components/Setup.jsx';
+import Neighbours from '../components/Neighbours.jsx';
 import { Spark } from '../components/AiCheck.jsx';
 
 export default function Admin() {
@@ -73,6 +74,7 @@ export default function Admin() {
         </div>
         <p className="small muted">5.35 is the public-sector average (Ipsos MORI for the Ministry of Justice, 2012).</p>
       </section>
+      <Neighbours />
       <section className="card stack settings-group">
         <h2 className="settings-title"><Spark size={15} /> AI checks</h2>
         <label className="check">

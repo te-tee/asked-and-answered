@@ -88,6 +88,8 @@ const monthYear = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0
 const TABS = ['desk', 'map', 'compliance'];
 // the replay now lives on the repeat map; an old link to it opens the map
 const tabOf = (t) => (t === 'proof' ? 'map' : TABS.includes(t) ? t : null);
+/** "Ashmere" for "Ashmere Borough Council": the desk's column is narrow. */
+const shortCouncil = (n) => n.replace(/\s+(metropolitan |royal )?(borough|district|city|county)?\s*council$/i, '').trim() || n;
 const draftable = (o) => o.best && (o.best.kind === 'same' || o.best.kind === 'partial') && (!o.roundRobin || o.roundRobin.isLead);
 
 /** One request an earlier answer covers: the request, the earlier answer, the deadline, and the draft inline. */
@@ -314,7 +316,15 @@ export default function Desk({ context }) {
                         <span className={clockPill(o.clock.badge.tone)}>{o.clock.badge.text}</span>
                       </td>
                       <td>
-                        {o.best ? (
+                        {!coveredKeys.has(o.key) && o.elsewhere?.length ? (
+                          <div className="stack-xs">
+                            <span className="lozenge lz-info">Answered elsewhere</span>
+                            <span className="small muted">
+                              {shortCouncil(o.elsewhere[0].council)}: {(OUTCOME[o.elsewhere[0].outcome] ?? 'answered').toLowerCase()}, {monthYear(o.elsewhere[0].answeredAt)}
+                              {o.elsewhere.length > 1 ? ` · ${plural(o.elsewhere.length - 1, 'more council')}` : ''}
+                            </span>
+                          </div>
+                        ) : o.best ? (
                           <div className="stack-xs">
                             <span className={lz(KIND_TONE[o.best.kind])}>{o.best.label}</span>
                             <span className="small muted"><IssueLink issueKey={o.best.key} />{o.best.answeredAt ? `, ${monthYear(o.best.answeredAt)}` : ''}</span>

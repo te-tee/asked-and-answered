@@ -16,6 +16,7 @@ import { readyPreview, saveReadyDrafts } from './batch.js';
 import { aiStatus, checkMatch, polishLetter } from './ai.js';
 import { privacyCheck } from './privacy.js';
 import { setupOptions, requestTypesOf, saveSetup, setupCheck, readPastReplies } from './setup.js';
+import { listNeighbours, saveNeighbour, removeNeighbour } from './neighbours.js';
 
 // @forge/resolver is CommonJS; with "type": "module" the Forge bundler hands back module.exports, so unwrap .default.
 const Resolver = ResolverModule.default ?? ResolverModule;
@@ -97,5 +98,8 @@ resolver.define('requestTypes', safe(adminOnly(async (req) => requestTypesOf(req
 resolver.define('saveSetup', safe(adminOnly(async (req) => saveSetup(req.payload ?? {}))));
 resolver.define('setupCheck', safe(adminOnly(async () => setupCheck())));
 resolver.define('readPastReplies', safe(adminOnly(async () => readPastReplies())));
+resolver.define('neighbours', safe(adminOnly(async () => ({ councils: await listNeighbours() }))));
+resolver.define('saveNeighbour', safe(adminOnly(async (req) => saveNeighbour({ name: req.payload?.name, answers: req.payload?.answers }))));
+resolver.define('removeNeighbour', safe(adminOnly(async (req) => removeNeighbour(String(req.payload?.id ?? '')))));
 
 export const handler = resolver.getDefinitions();

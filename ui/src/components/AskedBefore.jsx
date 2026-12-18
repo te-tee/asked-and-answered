@@ -1,7 +1,7 @@
 import React from 'react';
 import Marks from './Marks.jsx';
 import IssueLink from './IssueLink.jsx';
-import { KIND_TONE, OUTCOME, lz } from './kinds.js';
+import { KIND_TONE, OUTCOME, OUTCOME_TONE, lz } from './kinds.js';
 import { formatDate, plural } from '../format.js';
 import Publish from './Publish.jsx';
 import PageLink from './PageLink.jsx';
@@ -79,6 +79,33 @@ function Match({ m, first, onDraft, drafting, lead }) {
   );
 }
 
+/** How other councils answered the same question: guidance on what others released or refused, never a draft. */
+function Elsewhere({ items }) {
+  return (
+    <section className="stack-xs" aria-labelledby="else-title">
+      <h3 id="else-title" className="section-title">How other councils answered</h3>
+      <ul className="elsewhere">
+        {items.map((e) => (
+          <li key={e.council} className="elsewhere-row">
+            <span className={`elsewhere-dot dot-${OUTCOME_TONE[e.outcome] ?? 'neutral'}`} aria-hidden="true" />
+            <span className="elsewhere-main">
+              <span>
+                <span className="strong">{e.council}</span>
+                <span className="muted"> · {OUTCOME[e.outcome]}, {formatDate(e.answeredAt, { year: true })}</span>
+              </span>
+              {e.said && e.said !== OUTCOME[e.outcome] && <span className="small muted">{e.said}</span>}
+              <span className="small muted">
+                <Marks segs={e.titleMarks} text={e.title} />
+                {e.url && <> · <PageLink url={e.url}>Their answer</PageLink></>}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /** "Asked before" on one request: earlier answers, the round-robin it's part of, and how often it's been asked. */
 export default function AskedBefore({ data, lead, onDraft, drafting, onPublished }) {
   if (!data) return null;
@@ -125,6 +152,7 @@ export default function AskedBefore({ data, lead, onDraft, drafting, onPublished
           <ul className="matches">{related.map((m) => <Match key={m.key} m={m} onDraft={onDraft} drafting={drafting} />)}</ul>
         </details>
       )}
+      {!!data.elsewhere?.length && <Elsewhere items={data.elsewhere} />}
       <p className="cite">Matches are suggestions from shared words and years. Check the earlier answer before relying on it.</p>
     </section>
   );
