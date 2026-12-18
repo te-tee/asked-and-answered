@@ -11,6 +11,7 @@ import AnswerDraft from '../components/AnswerDraft.jsx';
 import { OUTCOME } from '../components/kinds.js';
 import { clockPill } from '../components/Clock.jsx';
 import { ASKED_AGAIN } from '../proofResults.js';
+import LikelySoon from '../components/LikelySoon.jsx';
 
 const FILTERS = [
   ['fresh', 'Needs a fresh answer'],
@@ -350,7 +351,7 @@ export default function Desk({ context }) {
           </section>
         </div>
 
-        <aside className="stack-lg desk-rail" aria-label="Publish and round-robins">
+        <aside className="stack-lg desk-rail" aria-label="Publish, likely soon and round-robins">
           <section className="stack">
             <h2 className="desk-h2">Publish next</h2>
             {publishCandidates.length ? (
@@ -372,6 +373,8 @@ export default function Desk({ context }) {
               <p className="small muted">Nothing has been asked {data.config.ruleOfThree} times without being published.</p>
             )}
           </section>
+
+          <LikelySoon items={data.likelySoon} today={data.today} onPublished={load} />
 
           {!!rrWithoutAnswer.length && (
             <section className="stack">

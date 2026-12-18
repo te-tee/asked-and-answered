@@ -236,6 +236,14 @@ details[open] > summary { margin-bottom: 8px; }
 }
 .rail-card { gap: 6px; }
 .rail-why { margin: -4px 0 0; }
+.year-strip { display: block; overflow: visible; }
+.year-strip .ys-band { fill: var(--accent-bg); }
+.year-strip .ys-base { stroke: var(--border-bold); stroke-width: 1; opacity: .5; }
+.year-strip .ys-tick { stroke: var(--border-bold); stroke-width: 1; opacity: .6; }
+.year-strip .ys-year { fill: var(--subtlest); font-size: 11px; }
+.year-strip .ys-today { stroke: var(--subtle); stroke-width: 1; stroke-dasharray: 2 2; }
+.year-strip .ys-ask { fill: var(--brand); stroke: var(--raised); stroke-width: 2; }
+.year-strip .ys-next { fill: none; stroke: var(--accent-bold); stroke-width: 2; stroke-dasharray: 3 2; }
 .rail-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
 .rail-foot { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 2px; }
 .ready-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }

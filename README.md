@@ -53,6 +53,7 @@ uses the published average cost of a request, and the team can change it in sett
 | ![A request's history](docs/img/history.png) | **A record of how each request was handled.** Under the deadline, **History** lists every step and who took it: when it arrived and what it matched, each clock stop, drafts, how many personal details the privacy check removed, the reply and its exemptions, and publishing. It's built from what the app already keeps, so a review or the regulator can see how a request was handled. |
 | ![Draft all](docs/img/draft-all.png) | **Draft all.** Every open request an earlier answer covers, drafted at once from that answer, each with what the privacy check found, and saved as internal notes after one yes. Requesters see nothing until the officer sends each one. |
 | ![Deadlines](docs/img/deadlines.png) | **Deadlines, rated with the ICO's bands.** The share of requests answered within 20 working days over the last 12 months, rated Good, Adequate or Unsatisfactory with the bands in the ICO's FOI self-assessment toolkit. It names the requests this week that decide the band, what the rate becomes if they go late, and a 20-working-day strip with bank holidays marked, so a round-robin landing after Christmas is seen in time. Below it, any answer from the last year that refused what an earlier answer had released. |
+| ![Likely soon](docs/img/likely-soon.png) | **Likely soon.** Some subjects come back at the same time every year. The desk names up to three asked around this date in each of the last two years and not yet this year, with three years of asks stacked so they line up in one column, when the next is expected, and last year's answer with a button to publish it first. Backtested on both councils' real logs: subjects picked this way came back on time about 2.5 times as often as others ([the write-up](docs/proof/SEASONS.md)). |
 | ![Context panel](docs/img/context.png) | **Known before anyone opens it.** A label in the request's right-hand panel says *Asked before*, *Round-robin of 12*, *Answered* or *Overdue*, worked out on the site without a click. Inside: the legal deadline, the earlier answer and one button that drafts the reply in a large dialog. |
 | ![Draft from the earlier answer](docs/img/draft.png) | **Answer from what's already out there.** One press drafts the response in the law's own terms: a pointer to the disclosure log (UK FOIA s.21, EIR reg 6(1)(b), FOISA s.25, the US reading room), a re-send of what was released, or the same refusal. Years the earlier answer doesn't cover are marked, and the letter can't be sent until they're filled. A round-robin of twelve is answered once and sent to all twelve. |
 | ![Portal](docs/img/portal.png) | **Before they ask.** On the customer portal's request form, people search what's already published and read it before they send a request; **This answers my question** saves the request and the desk counts it. A year that isn't published yet is named, so nobody takes last year's figures for this year's. Requesters see where their own request is and when it's due. Portal code only ever returns published answers. |
@@ -77,7 +78,8 @@ And underneath:
   draft. On real logs, about one Barnet request in five had already been answered by Camden:
   [the write-up](docs/proof/NEIGHBOURS.md).
 - **Records desk** (project page): open requests by legal deadline, what's due this week, which were asked before,
-  round-robins to answer once, and subjects asked three times with nothing published, with a Publish button.
+  round-robins to answer once, subjects asked three times with nothing published, with a Publish button, and
+  subjects likely to come back soon because they come back at this time every year.
 - **Disclosure log**: publishing creates a page in a Confluence space after the officer has seen exactly what it will
   say. Who asked is never published.
 - **Demo loader** (Settings page): creates the fictional Wrenmouth City Council's service project, request type,
@@ -173,7 +175,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 181 tests, no site needed
+npm test                            # 186 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)
