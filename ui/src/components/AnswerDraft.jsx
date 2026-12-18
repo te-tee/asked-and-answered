@@ -99,7 +99,7 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
     setStep('sending');
     setError(null);
     try {
-      const out = await call('sendAnswer', { issueKey, sourceKey, body, release: { ...state.draft.release, summary }, mode, resolve, group: mode === 'reply' && toGroup });
+      const out = await call('sendAnswer', { issueKey, sourceKey, body, release: { ...state.draft.release, summary }, mode, resolve, group: mode === 'reply' && toGroup, privacy: pv && !pv.failed ? { found: pv.count ?? 0, removed: pv.removed ?? 0 } : null });
       if (mode === 'reply' && out.group?.members?.length) {
         setStep('group');
         const total = out.group.members.length;

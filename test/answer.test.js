@@ -68,7 +68,7 @@ test('an already-published answer drafts a pointer to the disclosure log', async
 test('sending the answer replies on the portal, records it and closes the request', async () => {
   const a = await askedBefore(hero.consultants);
   const { draft } = await draftFrom(hero.consultants, a.matches[0].key);
-  const out = await sendAnswer(hero.consultants, { sourceKey: a.matches[0].key, body: draft.body, release: draft.release, mode: 'reply' }, 'acc-officer');
+  const out = await sendAnswer(hero.consultants, { sourceKey: a.matches[0].key, body: draft.body, release: draft.release, mode: 'reply', privacy: { found: 3, removed: 7 } }, 'acc-officer');
   assert.equal(out.posted, 'portal');
   assert.equal(out.resolved, true);
   assert.equal(out.clock.state, 'answered');
@@ -80,6 +80,7 @@ test('sending the answer replies on the portal, records it and closes the reques
   assert.equal(doc.answeredFrom.kind, 'same');
   assert.equal(doc.release.answeredAt, '2026-12-16');
   assert.equal(doc.log.at(-1).what, 'answered');
+  assert.deepEqual(doc.log.at(-1).privacy, { found: 3, removed: 3 }, 'counts only, and never more removed than found');
   assert.equal(doc.note, prop(a.matches[0].key).note, 'demo marks survive a write');
   await assert.rejects(sendAnswer(hero.consultants, { body: draft.body, release: draft.release }), /already answered/);
 });

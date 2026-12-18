@@ -89,9 +89,24 @@ export async function setTerms(issueKey, { law, received }, account) {
     if (doc.received > todayFor(config.timeZone)) throw Object.assign(new Error('Received date is in the future'), { user: true });
   }
   doc.termsBy = account ?? null;
+  doc.termsAt = todayFor(config.timeZone);
   await writeRequestProp(issue.key, doc);
   const next = { ...issue, doc };
   const clock = clockOf(next, config);
   await syncDueDate(issue, clock);
   return { issue: next, clock, config: publicConfig(config) };
+}
+
+const ACCOUNT_RE = /^[A-Za-z0-9:_-]{1,128}$/;
+/** Display names for the people a request's history names, as the viewer's own Jira shows them. At most 8. */
+export async function peopleNames(ids) {
+  const want = [...new Set((Array.isArray(ids) ? ids : []).map(String).filter((id) => ACCOUNT_RE.test(id)))].slice(0, 8);
+  const out = {};
+  await Promise.all(
+    want.map(async (id) => {
+      const u = await jira.get(route`/rest/api/3/user?accountId=${id}`).catch(() => null);
+      if (u?.displayName) out[id] = u.displayName;
+    }),
+  );
+  return out;
 }
