@@ -15,6 +15,7 @@ import { complianceFor } from './compliance.js';
 import { readyPreview, saveReadyDrafts } from './batch.js';
 import { aiStatus, checkMatch, polishLetter } from './ai.js';
 import { privacyCheck } from './privacy.js';
+import { setupOptions, requestTypesOf, saveSetup, setupCheck, readPastReplies } from './setup.js';
 
 // @forge/resolver is CommonJS; with "type": "module" the Forge bundler hands back module.exports, so unwrap .default.
 const Resolver = ResolverModule.default ?? ResolverModule;
@@ -91,5 +92,10 @@ resolver.define('privacyCheck', safe(async (req) => privacyCheck(issueKeyOf(req)
 resolver.define('laws', safe(async () => Object.values(LAWS).map(({ id, label, name, base, extensions }) => ({ id, label, name, base, extensions }))));
 resolver.define('getSettings', safe(adminOnly(async () => ({ settings: await getConfig(), defaults: DEFAULT_CONFIG }))));
 resolver.define('saveSettings', safe(adminOnly(async (req) => setConfig(cleanConfig(req.payload?.settings ?? {})))));
+resolver.define('setupOptions', safe(adminOnly(async () => setupOptions())));
+resolver.define('requestTypes', safe(adminOnly(async (req) => requestTypesOf(req.payload?.serviceDeskId))));
+resolver.define('saveSetup', safe(adminOnly(async (req) => saveSetup(req.payload ?? {}))));
+resolver.define('setupCheck', safe(adminOnly(async () => setupCheck())));
+resolver.define('readPastReplies', safe(adminOnly(async () => readPastReplies())));
 
 export const handler = resolver.getDefinitions();

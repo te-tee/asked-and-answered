@@ -569,3 +569,17 @@ details[open] > summary { margin-bottom: 8px; }
 .map-threads-many .map-thread-lit { opacity: 1; stroke-width: 2.25; }
 .map-strip-all { fill: var(--border-bold); opacity: 0.55; }
 .map-strip-matched { fill: var(--ok-bold); }
+
+/* setup on a team's own site */
+.setup-picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.setup-checks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.setup-check { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.setup-check:last-child { border-bottom: 0; padding-bottom: 0; }
+.setup-mark { flex: none; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+.setup-ok .setup-mark { background: var(--ok-bold); color: var(--ds-text-inverse, #fff); }
+.setup-todo .setup-mark { background: var(--warn-bold); color: var(--ds-text-warning-inverse, #172b4d); }
+.setup-off .setup-mark { border: 1.5px solid var(--border-bold); color: transparent; font-size: 0; }
+.setup-text { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; flex: 1; min-width: 0; }
+.setup-off .setup-text > span:first-child { color: var(--subtle); }
+.setup-action { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+@media (max-width: 720px) { .setup-picks { grid-template-columns: 1fr; } }

@@ -53,7 +53,7 @@ export function draftFromEarlier({ law, request, source, match = {}, org = 'Reco
     if (r.exemptions?.length) lines.push('', `The exemption${r.exemptions.length > 1 ? 's' : ''} we relied on: ${r.exemptions.join('; ')}.`);
   } else {
     kind = 'reuse';
-    lines.push(`We answered the same request on ${longDate(r.answeredAt)} (our reference ${source.key}). ${partial ? `The information we released then, which covers ${formatYears(match.yearsCovered)}, is below.` : 'The information we released then is below.'}`);
+    lines.push(`We answered the same request on ${longDate(r.answeredAt)} (our reference ${source.key}). ${r.from === 'past-reply' ? 'Our reply then is below.' : partial ? `The information we released then, which covers ${formatYears(match.yearsCovered)}, is below.` : 'The information we released then is below.'}`);
     if (r.summary) lines.push('', r.summary);
     if (r.documents?.length) lines.push('', 'Attached:', ...r.documents.map((d) => `• ${d.title}${d.url ? ` (${d.url})` : ''}`));
     if (r.exemptions?.length) lines.push('', `As before, some information is withheld under ${r.exemptions.join('; ')}.`);
