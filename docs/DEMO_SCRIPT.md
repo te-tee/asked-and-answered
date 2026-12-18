@@ -89,15 +89,16 @@ gap is marked. Type a line for 2025. Tick **Then send the same answer to the oth
 > so the officer can see how others decided. The earlier answer stops at 2024, so the draft marks 2025 and won't send
 > until it's filled. Fill it once, and all twelve get their answer.
 
-### 5. Draft all (2:05–2:15)
+### 5. Draft all, and what's coming (2:05–2:22)
 
 On screen: Records desk, **Open requests**. Press **Draft all**, point at the list, press **Save**. The rows show
-**Draft saved**.
+**Draft saved**. Then scroll the right-hand column to **Likely soon** and point at the fly-tipping chart.
 
 > The rest of the pile: one press drafts them all, privacy-checks each one and saves them as internal notes. Nothing
-> reaches a requester until the officer sends it.
+> reaches a requester until the officer sends it. And it looks ahead: fly-tipping figures are asked every winter,
+> so the desk offers last year's answer to publish before this year's requests arrive.
 
-### 6. The repeat map (2:15–2:35)
+### 6. The repeat map (2:22–2:40)
 
 On screen: the **Repeat map** tab. Press **Replay it** as you start speaking. Point at **31 of 82**.
 
@@ -109,7 +110,7 @@ On screen while you say that line, show as small text: "Barnet, 9,049 requests: 
 requests: 20% (16% to 26%). Both pre-registered."
 
 
-### 7. Rovo and MCP (2:35–3:00)
+### 7. Rovo and MCP (2:40–3:05)
 
 On screen: Rovo chat, Records Officer. Ask "Are we on track with our deadlines?" Let it answer. Then ask "Draft
 everything that's ready from earlier answers", and answer yes when it asks to save them.
@@ -118,7 +119,7 @@ everything that's ready from earlier answers", and answer yes when it asks to sa
 > decide this week, drafts the ready pile and saves nothing until you say yes. It never sees who asked. The same twelve
 > tools are an MCP server.
 
-### 8. Close (3:00–3:15)
+### 8. Close (3:05–3:20)
 
 On screen: the Records desk as you speak, then `docs/video/outro.mp4` (7 seconds, no voice).
 

@@ -39,7 +39,7 @@ function Match({ m, first, onDraft, drafting, lead }) {
         {m.requester?.org ? ` · ${m.requester.org}` : ''}
       </div>
       {m.periodNote && !lead && <div className="small strong">{m.periodNote}</div>}
-      {r?.summary && <div className="small match-answer">{r.summary}</div>}
+      {r?.summary && <div className={`small match-answer${more ? " match-summary" : ""}`} title={more ? r.summary : undefined}>{r.summary}</div>}
       {m.published?.url && (
         <div className="small">
           On the disclosure log: <PageLink url={m.published.url}>{m.published.title ?? 'published answer'}</PageLink>
