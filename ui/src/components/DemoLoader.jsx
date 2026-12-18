@@ -121,6 +121,7 @@ export default function DemoLoader() {
               </span>
             )}
             {s.note && <span className="small">{s.note}</span>}
+            <span className="small">To see each part work on this site, run <strong>Check this site</strong> below.</span>
           </div>
         </div>
       )}

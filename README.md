@@ -172,7 +172,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 174 tests, no site needed
+npm test                            # 178 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)
@@ -194,17 +194,25 @@ Then, on the site:
 1. **Jira settings > Apps > Asked & Answered > Load the demo.** It creates the Wrenmouth Information Requests project
    (key FOI), the "Information request" request type, 82 requests and the Wrenmouth FOI Disclosure Log space, with
    progress as it goes. When it's done it links three requests to start with.
-2. Open the project and choose **Records desk** in its sidebar.
-3. Open any request: the **Asked & Answered** panel is on the right.
-4. Open the project's portal and choose **Information request** to see the search before sending.
-5. Open Rovo chat, choose **Records Officer** under agents and ask "What's due this week, and what's been asked before?"
+2. Under it, press **Run the check** in **Check this site**. It files one new request, waits for Jira's own trigger
+   to match it, and ticks ten parts of the app on your site in about a minute: matching, drafting, due dates,
+   round-robins, the privacy check, the disclosure log, the portal and AI. A cross says what to fix.
+3. Open the project and choose **Records desk** in its sidebar.
+4. Open any request: the **Asked & Answered** panel is on the right.
+5. Open the project's portal and choose **Information request** to see the search before sending.
+6. Open Rovo chat, choose **Records Officer** under agents and ask "What's due this week, and what's been asked before?"
 
 To let others install it, open the app in the [developer console](https://developer.atlassian.com/console/myapps/),
 go to **Distribution**, start sharing and copy the installation link.
 
 ## Test it as a judge
 
-With the demo loaded:
+With the demo loaded, **Check this site** (in settings, under the demo) shows in about a minute that each part works
+on your site, including the live arrival trigger:
+
+![Check this site in the browser sandbox: ten checks passed](docs/img/sitecheck.png)
+
+Then:
 
 1. **Records desk**: 17 of 22 open requests can be answered from an earlier answer. Press **Draft all 6**, read
    the list (one draft has a staff member's name, phone and email), and save.

@@ -565,6 +565,17 @@ details[open] > summary { margin-bottom: 8px; }
 .seed-meta { font-weight: 400; color: var(--subtle); font-variant-numeric: tabular-nums; }
 .seed-label .seed-meta { display: inline; }
 .seed-steps li.active .seed-label { flex-direction: row; flex-wrap: wrap; gap: 0 4px; }
+.site-check-head { justify-content: space-between; align-items: center; }
+.site-check li { color: var(--subtlest); }
+.site-check li.sc-pass, .site-check li.sc-skip, .site-check li.sc-active { color: var(--text); }
+.site-check li.sc-pass .seed-mark { color: var(--ok); font-weight: 700; }
+.site-check li.sc-fail { color: var(--danger); }
+.site-check li.sc-fail .seed-mark { font-weight: 700; }
+.site-check li.sc-skip .seed-mark { color: var(--subtle); }
+.site-check li.sc-active { font-weight: 600; }
+.site-check .seed-label { display: flex; flex-direction: column; gap: 1px; }
+.sc-detail { font-weight: 400; font-size: 12px; color: var(--subtle); overflow-wrap: anywhere; }
+.site-check li.sc-fail .sc-detail { color: var(--danger); }
 .seed-error { font-weight: 400; font-size: 13px; overflow-wrap: anywhere; }
 .spinner { width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--brand); display: inline-block; animation: spin 800ms linear infinite; }
 @media (prefers-reduced-motion: reduce) { .spinner { animation: none; border-color: var(--brand); } }

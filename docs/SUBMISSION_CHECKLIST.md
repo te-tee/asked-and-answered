@@ -55,7 +55,10 @@ If it passes, the video and the write-up can say "Runs on Atlassian". If it does
 
 ## 6. Try it on the site
 
-Jira settings > Apps > Asked & Answered > **Load the demo**, then walk "Test it as a judge" in the README. Check
+Jira settings > Apps > Asked & Answered > **Load the demo**, then press **Run the check** under **Check this site**.
+Send me a screenshot of the result: if all ten pass, I'll swap the sandbox picture in the README for yours, so the
+README shows a pass on a real site. If any fail, the line under it says why. Then walk "Test it as a judge" in the
+README. Check
 these first, because they're the parts that only a real site can show: the AI check box on "All consultant contracts
 signed in 2025" (real Claude, not the sandbox's stand-in), the *Asked before* label in a request's right-hand panel,
 the large draft dialog, the portal search on the request form, **Send a test request** in settings (the new request
