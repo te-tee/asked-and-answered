@@ -17,3 +17,8 @@ node scripts/proof/replay-csv.mjs path/to/FOI-requests-received-2021-26.csv     
 # judge docs/proof/barnet-sample.csv into docs/proof/barnet-judged.csv (yes/no in the last column), then
 node scripts/proof/replay-csv.mjs path/to/FOI-requests-received-2021-26.csv --judged   # writes RESULTS.md
 ```
+
+Later write-ups, each with its own script under `scripts/proof/`: [PRECISION.md](PRECISION.md) (how often a strong match
+is right), [NEIGHBOURS.md](NEIGHBOURS.md) (answered by a neighbouring council), [CONSISTENCY-CAMDEN.md](CONSISTENCY-CAMDEN.md)
+(refusing what was released before) and [SEASONS.md](SEASONS.md) (subjects that come back at the same time every year:
+`node scripts/proof/seasons.mjs barnet.csv camden.csv`).

@@ -103,9 +103,9 @@ export const PAST = [
     'Please send me the allowances and expenses paid to every councillor in the last financial year.',
     R('already-published', 'Pointed to the published councillors’ allowances for 2024/25.', ['Members allowances paid 2024-25 (website)'], ['FOIA s.21 Information accessible by other means'])],
   // environmental information
-  ['P26', 'uk-eir', 450, 431, P('Dr Fatima Sheikh', 'Clean Air Wrenmouth', 'campaign'), 'Air quality monitoring results 2024',
-    'Please provide nitrogen dioxide (NO2) and PM2.5 monitoring results for every monitoring site in Wrenmouth for 2024.',
-    R('released', 'Annual mean NO2 and PM2.5 for all 23 sites in 2024 released; 3 sites above the NO2 objective.', ['Air quality annual status report 2024.pdf'])],
+  ['P26', 'uk-eir', 690, 674, P('Josh Hale', 'Keep Wrenmouth Tidy', 'campaign'), 'Fly-tipping incidents 2023',
+    'How many fly-tipping incidents were reported to the council in 2023, and how many led to a fine or prosecution?',
+    R('released', '2,412 fly-tipping incidents in 2023; 96 fixed penalty notices and 4 prosecutions.', ['Fly-tipping 2023.xlsx'])],
   ['P27', 'uk-eir', 290, 272, P('Luke Benton', 'St Anne’s Primary PTA', 'member-of-public'), 'Air pollution readings near schools 2024',
     'What were the air quality readings (nitrogen dioxide) at monitoring sites near schools in 2024?',
     R('released', 'Pointed to the 2024 air quality annual status report; school-adjacent sites listed.', ['Air quality annual status report 2024.pdf'])],

@@ -94,6 +94,7 @@ test("desk-summary answers \"what's due this week, and what's been asked before?
   assert.ok(out.askedBefore.some((a) => a.key === hero.consultants), 'the hero request is in the asked-before list');
   assert.ok(out.askedBefore.every((a) => a.answeredBefore && a.deadline));
   assert.ok(out.publishNext.some((p) => /Pothole/.test(p.title)));
+  assert.ok(Array.isArray(out.likelySoon), 'subjects that come back each year are listed');
   assert.match(out.note, /not legal advice/);
   noRequester(out);
   const wide = await deskSummaryTool({ days: 60 }, ctx);

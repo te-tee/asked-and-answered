@@ -184,7 +184,8 @@ modules:
       actionVerb: GET
       description: >
         Records desk for a project: overdue and soon-due requests with deadlines, open requests an earlier answer
-        covers, round-robins and answers to publish next. For "what's due this week?". Changes nothing.
+        covers, round-robins, answers to publish next, and subjects likely to be asked soon because they come back at
+        this time each year. For "what's due this week?". Changes nothing.
       inputs:
         days:
           title: Days ahead

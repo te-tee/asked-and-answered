@@ -169,6 +169,8 @@ export const deskSummaryTool = tool('desk-summary', async (payload, context) => 
         .map((o) => ({ key: o.key, title: o.title, deadline: o.clock.badge.text, answeredBefore: o.best.key, earlierTitle: o.best.title, match: o.best.label, published: publishedOut(o.best.published) })),
       roundRobins: d.roundRobins.map((g) => ({ lead: g.lead, size: g.size, title: d.open.find((o) => o.key === g.lead)?.title ?? null })),
       publishNext: d.publishCandidates.slice(0, 5).map((c) => ({ answer: c.source, title: c.sourceTitle, askedTimes: c.count })),
+      // asked around this date in each of the last two years and not yet this year
+      likelySoon: (d.likelySoon ?? []).map((s) => ({ subject: s.title, expected: s.expected, askedOn: s.asked, lastAnswer: s.source?.key ?? null, lastAnswerPublished: !!s.source?.published })),
       disclosureLog: { published: d.disclosure.published, portalSuggestionsShown: d.disclosure.portal.shown, portalSuggestionsOpened: d.disclosure.portal.opened },
       note: NOT_ADVICE,
     };

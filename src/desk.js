@@ -10,6 +10,7 @@ import { today as todayFor } from './now.js';
 import { portalStats } from './portal.js';
 import { withNeighbours } from './neighbours.js';
 import { elsewhere } from './engine/neighbours.js';
+import { likelySoon } from './engine/seasons.js';
 
 // The two read models the officer works from: "Asked before" on one request, and the records desk for the project.
 
@@ -144,6 +145,8 @@ export async function desk(projectKey) {
     roundRobins: corpus.rr.map((g) => ({ ...g, open: g.members.length })),
     publishCandidates: candidates,
     repeats: corpus.clusters.filter((c) => c.count >= 2).slice(0, 12),
+    // subjects asked around this date in each of the last two years and not yet this year
+    likelySoon: likelySoon(corpus.index, { today, limit: 3 }),
   };
 }
 

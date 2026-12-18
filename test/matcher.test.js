@@ -40,7 +40,7 @@ test('true repeats match as the same question', () => {
 });
 
 test('the same question for another period is told apart', () => {
-  const cases = [['P09', 'P06', 'period'], ['O02', 'P03', 'period'], ['O06', 'P20', 'period'], ['O09', 'P26', 'period'], ['P55', 'P54', 'period'], ['P30', 'P28', 'period']];
+  const cases = [['P09', 'P06', 'period'], ['O02', 'P03', 'period'], ['O06', 'P20', 'period'], ['P28', 'P26', 'period'], ['P55', 'P54', 'period'], ['P30', 'P28', 'period']];
   for (const [q, d, kind] of cases) {
     const m = top(q, { limit: 10 }).find((x) => x.key === d);
     assert.ok(m, `${q} should match ${d}`);
