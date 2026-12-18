@@ -40,7 +40,7 @@ export function receivedFrom(text) {
 /** The letter after its date, reference and greeting: what the judge reads. */
 export function letterStart(text, n = 400) {
   return String(text ?? '')
-    .replace(/^.*?Dear [^,]{1,40},\s*/s, '')
+    .replace(/^.*?\bDear (?:Requester|Sir or Madam|Sir|Madam|[A-Z][\w'-]+(?: [A-Z][\w'-]+)?)[,.]?\s*/s, '')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, n);

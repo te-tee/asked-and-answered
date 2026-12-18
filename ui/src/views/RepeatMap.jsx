@@ -5,7 +5,7 @@ import IssueLink from '../components/IssueLink.jsx';
 import PageLink from '../components/PageLink.jsx';
 import Publish from '../components/Publish.jsx';
 import ImportMap from '../components/ImportMap.jsx';
-import { ASKED_AGAIN, REAL_DATA } from '../proofResults.js';
+import { ASKED_AGAIN, MATCHES_RIGHT, REAL_DATA } from '../proofResults.js';
 import { formatDate, num, plural } from '../format.js';
 
 // The repeat map: a year of requests on one timeline, one row per subject people keep asking about, with a thread
@@ -372,7 +372,7 @@ export function MapView({ m, autoplay = true, external = false }) {
           <span className="map-hero-n num" aria-live="off">{num(running ? matchedNow : h.matched)}<span className="map-hero-of"> of {num(running ? shown.length : h.requests)}</span></span>
           <span className="map-hero-text">{external ? 'requests matched an earlier answer the day they arrived.' : 'requests had already been answered the day they arrived.'}</span>
           {m.demo && REAL_DATA && <span className="map-hero-real small">{REAL_DATA.line}</span>}
-          {external && <span className="map-hero-real small">Matches are suggestions. On Barnet's real log, about half were right from the titles alone.</span>}
+          {external && <span className="map-hero-real small">{MATCHES_RIGHT}</span>}
         </div>
         <div className="map-hero-side">
           <div className="stack-xs">
