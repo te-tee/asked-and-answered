@@ -66,7 +66,9 @@ export function popular(index, n = 3) {
 
 async function readStats() {
   try {
-    return (await jiraApp.get(route`/rest/forge/1/app/properties/${STATS_PROP}`))?.value ?? {};
+    // Forge app properties come back with `value` as a JSON string, not an object.
+    const v = (await jiraApp.get(route`/rest/forge/1/app/properties/${STATS_PROP}`))?.value;
+    return (typeof v === 'string' ? JSON.parse(v) : v) ?? {};
   } catch (e) {
     if (e.status === 404) return {};
     throw e;

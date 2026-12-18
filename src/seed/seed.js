@@ -13,6 +13,21 @@ import { matchOnArrival } from '../arrival.js';
 // time limit and the admin sees progress. Progress lives in a Forge app property. Everything runs as the admin who
 // pressed the button, so the demo can only be loaded into a site they administer. Every request it makes is marked
 // demo: 1 in its record, and only those are removed by the next load.
+//
+// Gotchas found on real sites (Dec 2026), keep in mind before changing this file:
+// - Forge app properties (/rest/forge/1/app/properties) return `value` as a JSON *string*. Reading `.value.next`
+//   without JSON.parse gave undefined, runNextStep found no step and the UI called it forever ("Starting…", no logs).
+//   test/fakeAtlassian.js returns strings too, so the seed tests catch this.
+// - Service-project template keys change with site age. New sites reject simplified-general-service-desk and
+//   simplified-it-service-management; see SERVICE_TEMPLATES. List a site's keys (logged in, in the browser) at
+//   /rest/simplified/latest/project-templates?product=jira-servicedesk.
+// - Creating a request type is an "experimental" JSM API: without the header X-ExperimentalApi: opt-in it fails (412)
+//   and the demo falls back to the closest existing type.
+// - A request is only recorded in state.keys when its batch is saved. If the function dies mid-batch (forge tunnel
+//   reloading on a file save, or a crash), the next call files those requests again, and the duplicates have no
+//   aa.request record, so a later reset won't remove them. Don't edit code while a load runs through the tunnel.
+// - A brand-new site can answer app-property calls with 403 "Tenant is restricted: migration" for a while. That's
+//   Atlassian's, not ours: reinstalling the app or waiting cleared it.
 
 export const STEPS = [
   { id: 'reset', label: 'Clearing the previous demo' },
@@ -28,6 +43,13 @@ export const STEPS = [
 ];
 
 const SEED_PROP = 'asked-answered-seed';
+// Service project templates, tried in order (first one the site knows wins).
+const SERVICE_TEMPLATES = [
+  'company-managed-general-service-project',
+  'simplified-general-service-desk',
+  'simplified-it-service-management-basic',
+  'simplified-it-service-management',
+];
 const BUDGET_MS = 15000;
 let deadline = Infinity;
 let budget = BUDGET_MS;
@@ -38,7 +60,9 @@ const checkTime = () => {
 
 async function getSeed() {
   try {
-    return (await jiraApp.get(route`/rest/forge/1/app/properties/${SEED_PROP}`))?.value ?? null;
+    // Forge app properties come back with `value` as a JSON string, not an object.
+    const v = (await jiraApp.get(route`/rest/forge/1/app/properties/${SEED_PROP}`))?.value;
+    return (typeof v === 'string' ? JSON.parse(v) : v) ?? null;
   } catch (e) {
     if (e.status === 404) return null;
     throw e;
@@ -125,25 +149,26 @@ const steps = {
         return;
       }
       const key = await pickProjectKey(PROJECT.key);
-      await jira.post(route`/rest/api/3/project`, {
-        key,
-        name: PROJECT.name,
-        projectTypeKey: 'service_desk',
-        projectTemplateKey: 'com.atlassian.servicedesk:simplified-general-service-desk',
-        leadAccountId: state.me.accountId,
-        assigneeType: 'UNASSIGNED',
-      }).catch(async (e) => {
-        // older sites only offer the IT template
-        if (e.status !== 400) throw e;
-        await jira.post(route`/rest/api/3/project`, {
-          key,
-          name: PROJECT.name,
-          projectTypeKey: 'service_desk',
-          projectTemplateKey: 'com.atlassian.servicedesk:simplified-it-service-management',
-          leadAccountId: state.me.accountId,
-          assigneeType: 'UNASSIGNED',
-        });
-      });
+      // Template keys differ by site age: new (2026) sites only offer the company-managed/basic keys.
+      let lastError;
+      for (const template of SERVICE_TEMPLATES) {
+        try {
+          await jira.post(route`/rest/api/3/project`, {
+            key,
+            name: PROJECT.name,
+            projectTypeKey: 'service_desk',
+            projectTemplateKey: `com.atlassian.servicedesk:${template}`,
+            leadAccountId: state.me.accountId,
+            assigneeType: 'UNASSIGNED',
+          });
+          lastError = null;
+          break;
+        } catch (e) {
+          if (e.status !== 400 || !/template/i.test(e.message)) throw e;
+          lastError = e;
+        }
+      }
+      if (lastError) throw lastError;
       state.projectKey = key;
     });
     await once(state, 'servicedesk', async () => {
@@ -170,7 +195,7 @@ const steps = {
           name: REQUEST_TYPE.name,
           description: REQUEST_TYPE.description,
           helpText: 'Tell us what recorded information you want. Before you send it, check whether it is already published.',
-        });
+        }, { 'X-ExperimentalApi': 'opt-in' }); // JSM marks request-type creation experimental
         state.requestTypeId = String(created.id);
         state.requestTypeCreated = true;
       } catch (e) {

@@ -548,3 +548,19 @@ details[open] > summary { margin-bottom: 8px; }
 .test-request { padding: 10px 12px; border-radius: 8px; background: var(--sunken); }
 .test-request-row { animation: row-in 0.35s var(--ease) both; }
 @media (prefers-reduced-motion: reduce) { .test-request-row { animation: none; } }
+
+/* Demo loader: one line per step (done / running / stopped / waiting), like a checklist */
+.seed-steps { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.seed-steps li { display: flex; gap: 10px; align-items: flex-start; color: var(--subtlest); }
+.seed-steps li.done { color: var(--text); }
+.seed-steps li.active { color: var(--text); font-weight: 600; }
+.seed-steps li.error { color: var(--danger); font-weight: 600; }
+.seed-mark { width: 16px; flex: none; text-align: center; line-height: 20px; }
+.seed-steps li.done .seed-mark { color: var(--ok); }
+.seed-label { display: flex; flex-direction: column; gap: 2px; line-height: 20px; }
+.seed-meta { font-weight: 400; color: var(--subtle); font-variant-numeric: tabular-nums; }
+.seed-label .seed-meta { display: inline; }
+.seed-steps li.active .seed-label { flex-direction: row; flex-wrap: wrap; gap: 0 4px; }
+.seed-error { font-weight: 400; font-size: 13px; overflow-wrap: anywhere; }
+.spinner { width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--brand); display: inline-block; animation: spin 800ms linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; border-color: var(--brand); } }
