@@ -30,8 +30,8 @@ Replaying 6,266 responses took under 3 seconds.
   "pension fund", "Special Educational Needs & Disability (SEND) and related matters"), so two requests with the same
   title can ask quite different questions. The app shows matches as suggestions an officer confirms, never as
   answers, and this result is why.
-- **Repeat subjects need care.** Reference numbers such as planning application codes don't count as words, so
-  "the planning application 2025/1375/P" groups different applications. Treat the 416 repeat subjects as an upper
+- **Repeat subjects need care.** In the pre-registered run, planning application codes didn't count as words, so
+  "the planning application 2025/1375/P" grouped different applications. Treat the 416 repeat subjects as an upper
   bound.
 
 ## How it was judged
@@ -41,6 +41,14 @@ pair counted as useful only if the earlier answer asked for the same information
 overlapping place or period; sharing a topic, place or word was not enough. The judge was an AI model, not a records
 officer, so the precision row is an estimate of usefulness, not a council's own verdict. The judgements are in
 [camden-judged.csv](camden-judged.csv) for anyone to check.
+
+## After the pre-registration
+
+One change came out of reading the pairs. The matcher now reads planning application codes (2024/0030/P) and penalty
+charge notice numbers as case references rather than dropping them, and it no longer mistakes "2025/1375/P" for the
+year 2025. Two titles that name different cases are now at most *related*. Re-run on both logs, this left coverage
+unchanged (2,403 in Camden, 6,298 in Barnet), so the headline numbers above stand; it only stops an officer being told
+that a different application is the same question.
 
 ## Re-run it
 

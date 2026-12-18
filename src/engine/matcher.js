@@ -1,4 +1,4 @@
-import { concepts, bigrams, yearsIn, MONEY_CONCEPTS, highlight, formatYears } from './text.js';
+import { concepts, bigrams, yearsIn, refsIn, MONEY_CONCEPTS, highlight, formatYears } from './text.js';
 
 // "Asked before" matching. Each request becomes a weighted bag of concepts (title counts double); two requests are
 // compared by cosine similarity of their TF-IDF vectors, plus a small bonus when they share word pairs. Years are
@@ -38,7 +38,7 @@ export function prepare(r) {
   };
   add(tc, TITLE_WEIGHT);
   add(bc, 1);
-  return { ...r, title, text, tf, surface, bi: new Set([...bigrams(tc), ...bigrams(bc)]), years: yearsIn(`${title} ${text}`) };
+  return { ...r, title, text, tf, surface, bi: new Set([...bigrams(tc), ...bigrams(bc)]), years: yearsIn(`${title} ${text}`), refs: refsIn(title) };
 }
 
 /** Index a corpus of prepared (or raw) requests. */
@@ -113,11 +113,19 @@ export function compare(index, q, d) {
   }
   const score = Math.min(1, cos + 0.08 * bi);
   shared.sort((a, b) => b.weight - a.weight);
-  return { score, shared, ...periodOf(q.years, d.years) };
+  return { score, shared, ...periodOf(q.years, d.years), cases: casesOf(q.refs, d.refs) };
+}
+
+/** Whether two titles name the same case: 'same', 'other' (both name cases, none in common), or 'none'. */
+export function casesOf(qRefs = [], dRefs = []) {
+  if (!qRefs.length || !dRefs.length) return 'none';
+  return qRefs.some((r) => dRefs.includes(r)) ? 'same' : 'other';
 }
 
 /** Classify a comparison into what the officer sees. */
-export function kindOf({ score, period }) {
+export function kindOf({ score, period, cases }) {
+  // a different planning application or case is at most related, however alike the titles read
+  if (cases === 'other') return score >= THRESHOLDS.related ? 'related' : null;
   if (period === 'other') return score >= THRESHOLDS.period ? 'period' : score >= THRESHOLDS.related ? 'related' : null;
   if (score >= THRESHOLDS.same) return period === 'partial' ? 'partial' : 'same';
   return score >= THRESHOLDS.related ? 'related' : null;
