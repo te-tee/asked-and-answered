@@ -183,9 +183,9 @@ modules:
       function: rovo-desk-summary
       actionVerb: GET
       description: >
-        Records desk for a project: overdue and soon-due requests with deadlines, open requests an earlier answer
-        covers, round-robins, answers to publish next, and subjects likely to be asked soon because they come back at
-        this time each year. For "what's due this week?". Changes nothing.
+        Records desk for a project: overdue and soon-due requests, open requests an earlier answer covers,
+        round-robins, answers to publish next, and subjects that come back at this time each year. For "what's due
+        this week?". Changes nothing.
       inputs:
         days:
           title: Days ahead
@@ -360,9 +360,9 @@ modules:
       function: rovo-check-consistency
       actionVerb: GET
       description: >
-        Checks a planned answer (outcome and exemptions) against earlier answers to the same question, for example a
-        cost refusal of information released before. Without an outcome, lists answers sent in the last 12 months that
-        disagree with an earlier one. Changes nothing.
+        Checks a planned answer (outcome, exemptions) against earlier answers to the same question, e.g. a cost
+        refusal of information released before. Without an outcome, lists last year's answers that disagree with an
+        earlier one. Changes nothing.
       inputs:
         issueKey:
           title: Request key
