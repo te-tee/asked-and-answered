@@ -17,6 +17,7 @@ import { aiStatus, checkMatch, polishLetter } from './ai.js';
 import { privacyCheck } from './privacy.js';
 import { setupOptions, requestTypesOf, saveSetup, setupCheck, readPastReplies } from './setup.js';
 import { listNeighbours, saveNeighbour, removeNeighbour } from './neighbours.js';
+import { siteCheckStatus, siteCheckNext } from './sitecheck.js';
 
 // @forge/resolver is CommonJS; with "type": "module" the Forge bundler hands back module.exports, so unwrap .default.
 const Resolver = ResolverModule.default ?? ResolverModule;
@@ -74,6 +75,8 @@ resolver.define('saveReadyDrafts', safe(async (req) => {
 resolver.define('seedStatus', safe(adminOnly(async () => seedStatus())));
 resolver.define('seedNext', safe(adminOnly(async (req) => runNextStep({ restart: !!req.payload?.restart }))));
 resolver.define('seedTestRequest', safe(adminOnly(async () => sendTestRequest())));
+resolver.define('siteCheckStatus', safe(adminOnly(async () => siteCheckStatus())));
+resolver.define('siteCheckNext', safe(adminOnly(async (req) => siteCheckNext({ restart: !!req.payload?.restart }))));
 resolver.define('draftAnswer', safe(async (req) => draftFrom(issueKeyOf(req), assertIssueKey(req.payload?.sourceKey))));
 resolver.define('sendAnswer', safe(async (req) => sendAnswer(issueKeyOf(req), req.payload ?? {}, req.context.accountId)));
 resolver.define('answerMember', safe(async (req) => answerMember(issueKeyOf(req), assertIssueKey(req.payload?.memberKey), req.context.accountId)));

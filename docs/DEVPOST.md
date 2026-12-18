@@ -95,7 +95,7 @@ the portal runs as the app and only returns published answers. Request text is t
 of the quoted block the AI reads, and the requester's name never reaches Rovo. The repository's `docs/SECURITY.md` lists
 where every piece of data lives and why each permission is needed.
 
-We tested against an in-memory Jira, Service Management and Confluence (174 tests), and the same fake runs the real
+We tested against an in-memory Jira, Service Management and Confluence (178 tests), and the same fake runs the real
 backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
 
 ## How it meets the requirements
@@ -134,6 +134,8 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
 - Measured, then made stricter. The judged pairs showed most wrong matches shared a single title word, so a strong
   match now needs two. On fresh samples nobody tuned on, 60% of Barnet's and 58% of Camden's strong matches were
   right, up from 51% and 37%, at the cost of about 1 useful match in 10 shown as Related instead.
+- A check judges can run. **Check this site** files a real request and waits for Jira's own trigger to match it, then
+  ticks ten parts of the app on the installed site in about a minute, so a judge sees it working before reading on.
 - A feature tested against itself. Before an officer refuses a request, the app checks the refusal against earlier
   answers. On Camden's log, none of 40 cost refusals it flagged repeated a released answer: they asked for finer
   detail or other years. So the warning is red only for the same question about the same years, and amber otherwise.
@@ -164,7 +166,8 @@ Forge, Forge LLMs, Claude, Jira Service Management, Jira, Confluence, Rovo, MCP,
 
 1. Install with the installation link on a site with Jira Service Management, Confluence and Rovo.
 2. Jira settings > Apps > Asked & Answered > **Load the demo**. It takes a minute or two and creates the fictional
-   Wrenmouth City Council project (key FOI), 82 requests and a disclosure log space.
+   Wrenmouth City Council project (key FOI), 82 requests and a disclosure log space. Under it, **Run the check**:
+   ten ticks in about a minute show the live trigger, matching, drafting, deadlines and privacy check work on your site.
 3. Records desk (project sidebar): 17 of 22 open requests can be answered from an earlier answer. Press
    **Draft all 6**, read the list, and save.
 4. Settings > **Send a test request**, then the desk again: the new request is there, marked *New today*, already
