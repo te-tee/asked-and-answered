@@ -16,8 +16,8 @@ async function handle(res, what) {
   return text ? JSON.parse(text) : null;
 }
 
-const json = (body) => ({
-  headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+const json = (body, headers = {}) => ({
+  headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...headers },
   body: JSON.stringify(body),
 });
 
@@ -33,7 +33,7 @@ const who = () => (mode === 'app' ? forge.asApp() : forge.asUser());
 
 export const jira = {
   get: async (r) => handle(await who().requestJira(r, { headers: { Accept: 'application/json' } }), `GET ${path(r)}`),
-  post: async (r, body) => handle(await who().requestJira(r, { method: 'POST', ...json(body) }), `POST ${path(r)}`),
+  post: async (r, body, headers) => handle(await who().requestJira(r, { method: 'POST', ...json(body, headers) }), `POST ${path(r)}`),
   put: async (r, body) => handle(await who().requestJira(r, { method: 'PUT', ...json(body) }), `PUT ${path(r)}`),
   del: async (r) => handle(await who().requestJira(r, { method: 'DELETE' }), `DELETE ${path(r)}`),
 };

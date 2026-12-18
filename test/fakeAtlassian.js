@@ -76,7 +76,8 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
       };
       // app properties
       if ((m = path.match(/^\/rest\/forge\/1\/app\/properties\/([^/]+)$/))) {
-        if (method === 'GET') return db.appProps.has(m[1]) ? res(200, { key: m[1], value: db.appProps.get(m[1]) }) : notFound();
+        // Like real Forge: the stored value comes back as a JSON string, not an object.
+        if (method === 'GET') return db.appProps.has(m[1]) ? res(200, { key: m[1], value: JSON.stringify(db.appProps.get(m[1])) }) : notFound();
         if (method === 'PUT') {
           db.appProps.set(m[1], body);
           return res(200, {});
