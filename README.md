@@ -46,6 +46,7 @@ uses the published average cost of a request, and the team can change it in sett
 
 | | |
 |---|---|
+| ![Barnet's real log as a city](docs/img/city.png) | **The Repeat City.** The repeat map's **City** view turns every subject asked more than once into a tower: its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived. One press shows **Barnet's real log**: 9,049 requests, 1,321 towers. Click a tower for its requests. Lit parts are the app's suggestions; the hand-checked share, about 36%, is shown beside them. It runs in the sandbox, and a list of the tallest towers stands in for keyboard and screen-reader users. |
 | ![Asked before](docs/img/asked-before.png) | **Asked before, on every request.** Earlier answers that look like this request, best first, with what was released, the exemptions used, the words that matched and the years each answer covers. Labelled *Answered before*, *Partly answered* ("covers 2021–2024; 2025 is new"), *Same question, other years* or *Related*. Matching only suggests; the officer decides. |
 | ![AI check](docs/img/ai-check.png) | **Answer first, AI check beside it.** A request opens on its verdict: asked and answered before, by which request, and one button to draft from it. Through Forge LLMs, Claude lists what the new request asks for and ticks what the earlier answer covers ("5 of 5 covered"), so the officer sees at once whether the old answer is enough. **Rewrite in plain English** tidies a draft letter and is accepted only if every date, number and reference survives. The model runs on Atlassian's platform, and the app works the same without it. |
 | ![How other councils answered](docs/img/elsewhere.png) | **How other councils answered.** Add a neighbouring council's published log and each request shows what they did with the same question: Ashmere released it in part, Fenmoor refused it under s.31. Guidance for a consistent decision, never a draft. |
@@ -175,7 +176,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 189 tests, no site needed
+npm test                            # 190 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)

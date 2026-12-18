@@ -642,3 +642,32 @@ details[open] > summary { margin-bottom: 8px; }
 /* An earlier answer's summary shows two lines; "Why it matched" opens the rest. */
 .match-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .match:has(details[open]) .match-summary { -webkit-line-clamp: unset; line-clamp: none; }
+
+/* The Repeat City */
+.map-views, .city-sources { gap: 6px; }
+.city-frame { position: relative; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, var(--surface) 0%, var(--sunken) 100%); }
+.city-stage { position: relative; height: clamp(360px, 52vh, 560px); width: 100%; }
+.city-stage canvas { display: block; touch-action: none; }
+.city-label { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: 12px; font-weight: 600;
+  color: var(--text); background: var(--raised); border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px;
+  box-shadow: var(--ds-shadow-raised, 0 1px 1px #091e4240); will-change: transform; }
+.city-label-n { color: var(--ok); }
+.city-tip { position: absolute; left: 0; top: 0; pointer-events: none; max-width: 250px; background: var(--raised);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; box-shadow: var(--ds-shadow-overlay, 0 8px 12px #091e4226); }
+.city-tip-title { font-weight: 600; font-size: 13px; }
+.city-tip-meta { font-size: 12px; color: var(--subtle); }
+.city-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; margin-top: -4px; }
+.city-sep { width: 1px; height: 20px; background: var(--border); margin: 0 6px; }
+.city-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.city-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.city-swatch-lit { background: var(--ok-bold); }
+.city-swatch-rest { background: color-mix(in srgb, var(--border-bold) 65%, var(--surface)); }
+.city-replay { position: absolute; right: 12px; top: 12px; }
+.city-headline { margin: 0; }
+.city-detail-title { margin: 0; font-size: 16px; }
+.city-requests { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 340px; overflow: auto; }
+.city-requests li { display: grid; grid-template-columns: 10px 90px 1fr auto; gap: 8px; align-items: baseline; padding: 3px 0; border-bottom: 1px solid var(--border); }
+.city-requests li:last-child { border-bottom: 0; }
+.city-kind { white-space: nowrap; }
+@media (max-width: 700px) { .city-requests li { grid-template-columns: 10px 1fr; } .city-date, .city-kind { display: none; } }

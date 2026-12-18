@@ -5,6 +5,7 @@ import IssueLink from '../components/IssueLink.jsx';
 import PageLink from '../components/PageLink.jsx';
 import Publish from '../components/Publish.jsx';
 import ImportMap from '../components/ImportMap.jsx';
+import RepeatCity, { cityFromMap, cityFromLog } from '../components/RepeatCity.jsx';
 import { ASKED_AGAIN, MATCHES_RIGHT, REAL_DATA } from '../proofResults.js';
 import { formatDate, num, plural } from '../format.js';
 
@@ -338,11 +339,47 @@ function LaneDetail({ m, lane, onClose, external }) {
   );
 }
 
+/** The same subjects as a city, with Barnet's real log one press away. */
+function CityPanel({ m, external, source }) {
+  const [barnet, setBarnet] = useState(null);
+  const [error, setError] = useState(null);
+  const mine = useMemo(() => cityFromMap(m), [m]);
+  const real = useMemo(() => (barnet ? cityFromLog(barnet) : null), [barnet]);
+  useEffect(() => {
+    if (source !== 'barnet' || barnet) return;
+    import('../data/barnet-city.json').then((x) => setBarnet(x.default), () => setError('Barnet’s log could not be loaded.'));
+  }, [source, barnet]);
+  const city = source === 'barnet' ? real : mine;
+  return (
+    <div className="stack">
+      {source === 'barnet' && barnet && (
+        <p className="city-headline">
+          <span className="strong num">{num(barnet.matched)} of {num(barnet.requests)}</span> of Barnet’s requests matched an earlier answer the day they arrived.
+          {' '}Checked by hand, about <span className="strong">{barnet.checked.share}%</span> had truly been answered before ({barnet.checked.low}% to {barnet.checked.high}%).
+        </p>
+      )}
+      {error && <div className="banner banner-error">{error}</div>}
+      {city ? (
+        <RepeatCity
+          key={source}
+          city={city}
+          external={external || source === 'barnet'}
+          caption={source === 'barnet'
+            ? `${barnet.attribution} Requests from ${formatDate(barnet.from)} to ${formatDate(barnet.to)}, titles only; addresses and other details in titles are removed. Lit parts are the app’s suggestions; the hand-checked share is lower.`
+            : 'Each tower is a subject asked more than once. Its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived.'}
+        />
+      ) : !error && <div className="city-stage skeleton" aria-busy="true" />}
+    </div>
+  );
+}
+
 export function MapView({ m, autoplay = true, external = false }) {
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const [play, setPlay] = useState(autoplay && !reduced ? 0 : null);
   const [hover, setHover] = useState(null);
   const [picked, setPicked] = useState(null);
+  const [view, setView] = useState('timeline');
+  const [source, setSource] = useState('project');
   const raf = useRef(0);
 
   const start = () => {
@@ -397,6 +434,21 @@ export function MapView({ m, autoplay = true, external = false }) {
         </div>
       </div>
 
+      {(m.subjects?.length ?? 0) > 0 && (
+        <div className="row map-views" role="group" aria-label="View">
+          <button type="button" className={`btn btn-sm${view === 'timeline' ? ' btn-selected' : ' btn-subtle'}`} aria-pressed={view === 'timeline'} onClick={() => setView('timeline')}>Timeline</button>
+          <button type="button" className={`btn btn-sm${view === 'city' ? ' btn-selected' : ' btn-subtle'}`} aria-pressed={view === 'city'} onClick={() => setView('city')}>City</button>
+          {view === 'city' && !external && (
+            <span className="row city-sources" role="group" aria-label="Whose requests">
+              <span className="city-sep" aria-hidden="true" />
+              <button type="button" className={`btn btn-sm${source === 'project' ? ' btn-selected' : ' btn-subtle'}`} aria-pressed={source === 'project'} onClick={() => setSource('project')}>{m.demo ? 'This demo council' : 'Your requests'}</button>
+              <button type="button" className={`btn btn-sm${source === 'barnet' ? ' btn-selected' : ' btn-subtle'}`} aria-pressed={source === 'barnet'} onClick={() => setSource('barnet')}>Barnet’s real log</button>
+            </span>
+          )}
+        </div>
+      )}
+
+      {view === 'city' ? <CityPanel m={m} external={external} source={external ? 'project' : source} /> : <>
       <figure className="map-figure">
         <div className="row-between map-bar">
           <div className="map-legend small" aria-label="Legend">
@@ -440,6 +492,7 @@ export function MapView({ m, autoplay = true, external = false }) {
           </table>
         </div>
       </details>
+      </>}
       <p className="cite">
         * At {hoursText(h.hoursPerRequest)} a request
         {h.hoursPerRequest === 5.35 ? ', the average for public authorities outside central government (Ipsos MORI for the Ministry of Justice, 2012)' : ''}.

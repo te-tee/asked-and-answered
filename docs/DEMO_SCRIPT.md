@@ -109,6 +109,9 @@ On screen: the **Repeat map** tab. Press **Replay it** as you start speaking. Po
 On screen while you say that line, show as small text: "Barnet, 9,049 requests: 36% (29% to 42%). Camden, 4,347
 requests: 20% (16% to 26%). Both pre-registered."
 
+As you say "real published logs", press **City**, then **Barnet's real log**. Let the towers rise and the city turn
+for two seconds; that shot also works as the video's opening frame.
+
 
 ### 7. Rovo and MCP (2:40–3:05)
 

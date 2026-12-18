@@ -22,3 +22,6 @@ Later write-ups, each with its own script under `scripts/proof/`: [PRECISION.md]
 is right), [NEIGHBOURS.md](NEIGHBOURS.md) (answered by a neighbouring council), [CONSISTENCY-CAMDEN.md](CONSISTENCY-CAMDEN.md)
 (refusing what was released before) and [SEASONS.md](SEASONS.md) (subjects that come back at the same time every year:
 `node scripts/proof/seasons.mjs barnet.csv camden.csv`).
+
+The Repeat City's Barnet data (`ui/src/data/barnet-city.json`, titles and dates only, with addresses and other details
+in titles removed) comes from the same replay: `node scripts/proof/city.mjs barnet.csv`.
