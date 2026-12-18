@@ -166,7 +166,7 @@ Open Government Licence v3.0. Method and measures: [PREREGISTRATION.md](PREREGIS
 | Requests replayed (received from ${FROM}) | ${r.requests} |
 | Coverage: an earlier answer suggested as *Asked and answered* or *Partly answered* | ${r.matched} (${pct(cov)}) |
 | Baseline coverage, exact title match | ${base.matched} (${pct(base.matched / base.requests)}) |
-| Precision on ${n} hand-judged suggestions | ${k}/${n} = ${pct(k / n)} (95% CI ${pct(lo)} to ${pct(hi)}) |
+| Precision on ${n} suggestions judged blind to the match score | ${k}/${n} = ${pct(k / n)} (95% CI ${pct(lo)} to ${pct(hi)}) |
 | **Estimated share of requests already answered once** | **${pct(cov * (k / n))}** (${pct(cov * lo)} to ${pct(cov * hi)}) |
 | Subjects asked three or more times | ${r.repeats.subjects} |
 | Requests that arrived after their subject's third ask | ${r.repeats.afterThird} |

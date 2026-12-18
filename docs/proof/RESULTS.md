@@ -1,8 +1,9 @@
 # Results: does "asked before" happen in real FOI data?
 
 **About one in three.** In the London Borough of Barnet's published log, an estimated **36%** of requests (95%
-interval 30% to 43%) asked for information the council had already sent to someone else, judging by the short titles
-alone. That is about 740 requests a year. Matching identical titles finds 10%.
+interval 29% to 42%) asked for information the council had already sent to someone else, judging by the short titles
+alone. That is about 730 requests a year. Matching identical titles finds 10%. When the app is confident (match score
+0.7 or more), its suggestion was right 62% of the time.
 
 Data: London Borough of Barnet, FOI requests received 2021-26 (10,744 requests, February 2021 to September 2026).
 Contains public sector information licensed under the Open Government Licence v3.0. Method, measures and thresholds
@@ -18,8 +19,8 @@ against requests answered before the day it arrived.
 | Requests replayed | 9,049 |
 | Coverage: an earlier answer suggested as *Asked and answered* or *Partly answered* | 6,298 (69.6%) |
 | Baseline coverage, exact title match | 940 (10.4%) |
-| Precision on 100 hand-judged suggestions | 52 of 100 (95% interval 42% to 62%) |
-| **Estimated share of requests already answered once** | **36.2%** (29.5% to 42.8%) |
+| Precision on 100 suggestions judged blind to the match score | 51 of 100 (95% interval 41% to 61%) |
+| **Estimated share of requests already answered once** | **35.5%** (28.8% to 42.2%) |
 | Subjects asked three or more times | 103: **not meaningful**, see below |
 | Requests that arrived after their subject's third ask | 6,768: **not meaningful**, see below |
 | Round-robins (near-identical within 21 days) | 585 groups, 1,751 requests: overstated, see below |
@@ -54,13 +55,15 @@ These cluster counts have not been hand-checked, so read them as indicative.
 
 ## How far to trust this
 
-- **Who judged.** The same AI assistant that built the matcher judged the 100 pairs, from the two titles and dates
-  only, without seeing the score. Every judgement is in [barnet-judged.csv](barnet-judged.csv) so a person can
-  re-judge it. The rule was strict: pairs that only share a broad word ("Housing information" and "Housing 2") were
-  judged not useful.
+- **Who judged.** The pre-registration said the pairs would be judged by hand. They weren't: the same AI assistant
+  that built the matcher judged the 100 pairs, from the two titles and dates only, without seeing the score. Every
+  judgement is in [barnet-judged.csv](barnet-judged.csv) so a person can re-judge it. The rule was strict: pairs that
+  only share a broad word ("Housing information" and "Housing 2") were judged not useful. A second pass with the same
+  rule changed one judgement (#76, "AI in Service Management" against "FOI request: AI", now not useful), which took
+  precision from 52 to 51 and the estimate from 36.2% to 35.5%.
 - **Titles only.** Barnet publishes a short case label, not the request's text, so the matcher saw a few words per
   request. On full request text, which the app reads in Jira, matching should be more precise.
-- **What precision depends on.** Suggestions scoring 0.7 or more were useful 39 times in 61 (64%); below 0.7, 13 in 39.
+- **What precision depends on.** Suggestions scoring 0.7 or more were useful 38 times in 61 (62%); below 0.7, 13 in 39 (33%).
   Officers see the score's words on every match, and the app only suggests.
 - **Recall isn't measured.** Repeats the matcher missed aren't counted, so 36% is more likely low than high.
 - **Encoding.** The file is Latin-1 and the script reads UTF-8; 22 bytes in 10,748 lines (mostly £ signs) read as
