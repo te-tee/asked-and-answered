@@ -417,4 +417,4 @@ app:
     memoryMB: 256
     architecture: arm64
   # Replace with your own app id: run `forge register` once (see README).
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/a6042d97-4407-4bbe-9670-d4ad8e6abf1e
