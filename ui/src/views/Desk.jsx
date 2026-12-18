@@ -67,9 +67,12 @@ function DeskHero({ stats, ready, rr, hours, batch, onDraftAll, onFilter }) {
       </div>
       <div className="desk-hero-side">
         {!!ready.length && (left ? (
-          <button type="button" className="btn btn-primary btn-lg" onClick={onDraftAll} disabled={!!batch}>
-            Draft all {left}
-          </button>
+          <div className="desk-hero-cta">
+            <button type="button" className="btn btn-primary btn-lg" onClick={onDraftAll} disabled={!!batch}>
+              Draft all {left}
+            </button>
+            {covered > left && left === ready.length && <span className="small muted">{left} drafts answer all {covered}</span>}
+          </div>
         ) : (
           <span className="pill pill-ok">Drafts saved for all {ready.length}</span>
         ))}
