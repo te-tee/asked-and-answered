@@ -2,6 +2,8 @@ import { getConfig } from './store.js';
 import { loadCorpus, assertProjectKey } from './corpus.js';
 import { findMatches } from './engine/matcher.js';
 import { compliance } from './engine/compliance.js';
+import { consistencyAudit } from './engine/consistency.js';
+import { addDays } from './engine/dates.js';
 import { today as todayFor } from './now.js';
 
 // The compliance view on the desk: twelve months of deadlines met, and what the open requests would do to that.
@@ -27,6 +29,7 @@ export async function complianceFor(projectKey) {
   return {
     projectKey: key,
     demo: corpus.records.some((x) => x.doc?.demo),
+    consistency: consistencyAudit(corpus.records, { since: addDays(today, -365), index: corpus.index }),
     ...compliance(corpus.records, { today, closures: config.closures, ready: (k) => ready.get(k) ?? null, rrOf: (k) => rr.get(k) ?? null }),
   };
 }

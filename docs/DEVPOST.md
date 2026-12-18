@@ -7,8 +7,8 @@ Copy each section into the matching Devpost field. Fill in the two links marked 
 - **Cover image:** `docs/img/cover.png` (3:2). Gallery, in order: `desk.png`, `arrival.png`, `ai-check.png`,
   `privacy.png`, `draft-all.png`, `repeat-map.png`, `own-log.png`, `deadlines.png`, `rovo.png`, `portal.png`.
 - **Category:** Apps for Specialized Industries
-- **Bonus prizes:** Best Rovo Agent (rovo:agent with three rovo:skill modules and eleven actions); Best app with
-  Atlassian MCP (rovo:mcp server with the same eleven tools, combined with SKILL.md files)
+- **Bonus prizes:** Best Rovo Agent (rovo:agent with three rovo:skill modules and twelve actions); Best app with
+  Atlassian MCP (rovo:mcp server with the same twelve tools, combined with SKILL.md files)
 - **Video:** TO FILL (public YouTube link)
 - **Installation link:** TO FILL (developer console > Distribution)
 - **Code:** https://github.com/te-tee/asked-and-answered
@@ -77,7 +77,7 @@ Asked & Answered turns a Jira Service Management project into a records desk.
 Asked & Answered is a Forge app with Custom UI (React and Vite): a Jira issue panel, an issue context panel with a
 status label worked out by a dynamic-properties function, a project page (the Records desk),
 an admin page with a demo loader, two Jira Service Management portal modules, an issue-created trigger that matches
-each request as it arrives, and an `llm` module for Claude through Forge LLMs. One resolver function serves the UI, and eleven action functions serve Rovo and MCP. The core is a set of pure modules with no Atlassian calls: the legal
+each request as it arrives, and an `llm` module for Claude through Forge LLMs. One resolver function serves the UI, and twelve action functions serve Rovo and MCP. The core is a set of pure modules with no Atlassian calls: the legal
 clock and holiday calendars computed from rules, a deterministic TF-IDF matcher with an FOI-specific concept
 dictionary and year comparison, round-robin and repeat grouping, draft letters per law, the as-of replay that also
 draws the repeat map, the ICO-banded deadline forecast, and pattern-based privacy findings. The AI is a second opinion
@@ -91,7 +91,7 @@ the portal runs as the app and only returns published answers. Request text is t
 of the quoted block the AI reads, and the requester's name never reaches Rovo. The repository's `docs/SECURITY.md` lists
 where every piece of data lives and why each permission is needed.
 
-We tested against an in-memory Jira, Service Management and Confluence (158 tests), and the same fake runs the real
+We tested against an in-memory Jira, Service Management and Confluence (168 tests), and the same fake runs the real
 backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
 
 ## How it meets the requirements
@@ -99,9 +99,9 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
 - Built on Forge, with modules in Jira, Jira Service Management, Confluence (through its REST API) and Rovo, and
   Claude through Forge LLMs.
 - Rovo: `rovo:agent` Records Officer with conversation starters; three `rovo:skill` modules (`answer-from-earlier`,
-  `weekly-records-review`, `clear-the-ready-pile`, each a SKILL.md); eleven `action` modules, eight that read and
+  `weekly-records-review`, `clear-the-ready-pile`, each a SKILL.md); twelve `action` modules, nine that read and
   three that change a request internally only after the user says yes.
-- MCP: a `rovo:mcp` server exposing the same eleven tools to MCP clients, paired with the skill.md files. When a client
+- MCP: a `rovo:mcp` server exposing the same twelve tools to MCP clients, paired with the skill.md files. When a client
   can't act as the user, a single request is read as the app only after Jira's permission check confirms the caller can
   browse it, and desk-wide reads never fall back.
 - Built during the submission period, in a new repository with its full history.
@@ -127,6 +127,9 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
   published so anyone can re-judge them.
 - A second council. Camden's 6,266 published responses, run the same pre-registered way, gave about 20% (16% to 26%).
   Lower than Barnet, and reported as measured.
+- A feature tested against itself. Before an officer refuses a request, the app checks the refusal against earlier
+  answers. On Camden's log, none of 40 cost refusals it flagged repeated a released answer: they asked for finer
+  detail or other years. So the warning is red only for the same question about the same years, and amber otherwise.
 
 ## What we learned
 

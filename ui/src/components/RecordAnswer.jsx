@@ -1,9 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { call, errorText } from '../api.js';
 import { OUTCOME } from './kinds.js';
+import { consistencyOf } from '@engine/consistency.js';
 
-/** For a request answered without a draft (by email, by post): record what was released, with the exemption checklist. */
-export default function RecordAnswer({ law, onDone }) {
+/** Before an answer is recorded: does it disagree with an earlier answer to the same question? */
+export function ConsistencyCheck({ check, onUseEarlier }) {
+  if (!check) return null;
+  return (
+    <div className={`banner banner-${check.tone === 'danger' ? 'error' : 'warn'} consist`} role="status">
+      <div className="stack-xs">
+        <span className="strong">{check.title}</span>
+        <span>{check.text}</span>
+        {check.cite && <span className="cite">{check.cite}</span>}
+        {onUseEarlier && check.tone === 'danger' && (
+          <div><button type="button" className="btn btn-sm" onClick={() => onUseEarlier(check.key)}>Draft an answer from {check.key}</button></div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** For a request answered without a draft (by email, by post), or refused: record what was released, with the
+ *  exemption checklist, checked against the earlier answers to the same question as the officer fills it in. */
+export default function RecordAnswer({ law, onDone, matches = [], onUseEarlier }) {
   const [laws, setLaws] = useState(null);
   const [outcome, setOutcome] = useState('released');
   const [summary, setSummary] = useState('');
@@ -17,6 +36,7 @@ export default function RecordAnswer({ law, onDone }) {
     call('exemptions', { law }).then(setLaws, (e) => setError(errorText(e)));
   }, [law]);
 
+  const check = consistencyOf({ outcome, exemptions: ex }, matches);
   const toggle = (x) => setEx((cur) => (cur.includes(x) ? cur.filter((y) => y !== x) : [...cur, x]));
   const submit = async (e) => {
     e.preventDefault();
@@ -67,6 +87,7 @@ export default function RecordAnswer({ law, onDone }) {
           })}
         </fieldset>
       )}
+      <ConsistencyCheck check={check} onUseEarlier={onUseEarlier} />
       <label className="check small">
         <input type="checkbox" checked={resolve} onChange={(e) => setResolve(e.target.checked)} /> Close the request
       </label>

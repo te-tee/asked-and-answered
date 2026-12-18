@@ -135,7 +135,7 @@ export const PAST = [
     R('released', '£412,000 in 2024; top languages Polish, Romanian, Arabic.', ['Translation spend 2024.xlsx'])],
   ['P36', 'uk-foia', 262, 222, P('Peter Shaw', null, 'member-of-public'), 'Interpreter costs 2024',
     'What did the council pay for interpreters and translators in 2024?',
-    R('released', 'Re-sent the 2024 translation and interpreting figures.', ['Translation spend 2024.xlsx'])],
+    R('refused', 'Refused on cost: finding every interpreter booking across all directorates would exceed the appropriate limit.', [], ['FOIA s.12 Cost of compliance exceeds the appropriate limit'])],
   ['P37', 'uk-foia', 120, 101, P('Nadia Hussain', 'Social Care Today', 'journalist'), 'Children’s social worker vacancies 2025',
     'How many children’s social worker posts were vacant at the end of each quarter in 2025?',
     R('released', 'Vacancy rate 18–22% across 2025; quarterly figures released.', ['Social worker vacancies 2025.xlsx'])],

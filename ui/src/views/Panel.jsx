@@ -173,8 +173,8 @@ export default function Panel() {
           <Clock clock={data.clock} pill={false}>{open && <ClockActions clock={data.clock} onRecord={record} busy={busy} />}</Clock>
           {open && (
             <details className="small">
-              <summary>Answered another way? Record it</summary>
-              <RecordAnswer law={doc.law} onDone={() => refresh('Answer recorded.')} />
+              <summary>Refusing, or answered another way? Record it</summary>
+              <RecordAnswer law={doc.law} matches={asked?.matches ?? []} onUseEarlier={draftFrom ? null : setDraftFrom} onDone={() => refresh('Answer recorded.')} />
             </details>
           )}
         </aside>

@@ -84,6 +84,7 @@ modules:
         - Draft everything that's ready from earlier answers
         - Has this request been asked before?
         - Check this letter for personal details
+        - Would refusing this contradict an earlier answer?
       actions:
         - find-asked-before
         - search-answers
@@ -96,6 +97,7 @@ modules:
         - ready-drafts
         - save-ready-drafts
         - privacy-check
+        - check-consistency
       skills:
         - answer-from-earlier
         - weekly-records-review
@@ -142,6 +144,7 @@ modules:
         - ready-drafts
         - save-ready-drafts
         - privacy-check
+        - check-consistency
   action:
     - key: find-asked-before
       name: Find what was asked before
@@ -350,6 +353,35 @@ modules:
           type: string
           required: false
           description: The request the letter answers, for example FOI-61, so the requester's own name isn't flagged.
+    - key: check-consistency
+      name: Check an answer against earlier ones
+      function: rovo-check-consistency
+      actionVerb: GET
+      description: >
+        Checks a planned answer (outcome and exemptions) against earlier answers to the same question, for example a
+        cost refusal of information released before. Without an outcome, lists answers sent in the last 12 months that
+        disagree with an earlier one. Changes nothing.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: false
+          description: The request the answer is for, for example FOI-63. Defaults to the current request.
+        outcome:
+          title: Planned outcome
+          type: string
+          required: false
+          description: One of released, part-released, refused, not-held, already-published. Leave empty to list answers already sent that disagree.
+        exemptions:
+          title: Exemptions
+          type: string
+          required: false
+          description: The exemptions planned, comma separated, as cited in the law, for example "FOIA s.12 Cost of compliance".
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example FOI. Used when no outcome is given. Defaults to the configured records project.
   trigger:
     # The moment a request is filed: set its legal due date, label it if it was answered before, and leave one
     # internal note naming the earlier answer. Nothing goes to the requester.
@@ -386,6 +418,8 @@ modules:
       handler: rovo.saveReadyDraftsTool
     - key: rovo-privacy-check
       handler: rovo.privacyCheckTool
+    - key: rovo-check-consistency
+      handler: rovo.checkConsistencyTool
 resources:
   - key: ui
     path: ui/dist

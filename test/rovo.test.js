@@ -16,6 +16,7 @@ import {
   readyDraftsTool,
   saveReadyDraftsTool,
   privacyCheckTool,
+  checkConsistencyTool,
 } from '../src/rovo.js';
 
 // The Records Officer's tools against the seeded Wrenmouth demo, the same world the video shows.
@@ -209,3 +210,25 @@ test('privacy-check finds a staff phone number and email, and offers the text wi
   assert.match(out.note, /not a guarantee/);
 });
 
+
+test('check-consistency flags a cost refusal of figures released before, and changes nothing', async () => {
+  const before = JSON.stringify(prop(hero.potholes) ?? null);
+  const out = await checkConsistencyTool({ issueKey: hero.potholes, outcome: 'refused', exemptions: 'FOIA s.12 Cost of compliance exceeds the appropriate limit' }, ctx);
+  assert.equal(out.consistent, false);
+  assert.equal(out.severity, 'hard to defend');
+  assert.match(out.finding, /released this on .*cost refusal now is hard to defend/);
+  assert.ok(out.comparedWith.length >= 1);
+  assert.equal(JSON.stringify(prop(hero.potholes) ?? null), before);
+  const ok = await checkConsistencyTool({ issueKey: hero.potholes, outcome: 'released' }, ctx);
+  assert.equal(ok.consistent, true);
+  const bad = await checkConsistencyTool({ issueKey: hero.potholes, outcome: 'maybe' }, ctx);
+  assert.match(bad.error, /outcome must be one of/);
+});
+
+test('check-consistency with no outcome lists answers already sent that disagree', async () => {
+  const out = await checkConsistencyTool({}, ctx);
+  assert.equal(out.disagreeing, 1);
+  assert.match(out.answers[0].title, /Interpreter costs 2024/);
+  assert.match(out.answers[0].finding, /released this on/);
+  assert.equal(out.answers[0].requester, undefined);
+});

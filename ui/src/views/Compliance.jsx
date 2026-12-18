@@ -242,6 +242,35 @@ function Months({ c }) {
   );
 }
 
+/** Answers already sent that disagree with an earlier answer to the same question: the ones a complaint would find. */
+function Consistency({ c }) {
+  const k = c.consistency;
+  if (!k?.count) return null;
+  return (
+    <div className="card cmp-consist">
+      <div className="row-between">
+        <div className="section-title">Answers that disagree with an earlier one</div>
+        <span className="small muted">Last 12 months</span>
+      </div>
+      <ul className="cmp-list">
+        {k.items.map((x) => (
+          <li key={x.key} className={`cmp-item cmp-consist-item ${x.check.tone === 'danger' ? 'fc-late' : 'fc-risk'}`}>
+            <i className="cmp-dot" />
+            <span className="cmp-item-main">
+              <span><IssueLink issueKey={x.key} /> {x.title}</span>
+              <span className="small cmp-consist-why">{saidOf(x)} on {formatDate(x.answeredAt, { year: false })}, but <IssueLink issueKey={x.check.key} /> {x.check.title.replace(/^\S+ /, '')}.</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="small muted">Information released once is released to anyone who asks, so these are the answers a complaint to the ICO would test first.</p>
+    </div>
+  );
+}
+
+const OUTCOME_SAID = { refused: 'Refused', 'not-held': 'Said not held', released: 'Released in full', 'part-released': 'Part released' };
+const saidOf = (x) => (x.check.tone === 'danger' && /cost/i.test(x.check.text) ? `${x.outcome === 'refused' ? 'Refused' : 'Partly refused'} on cost` : OUTCOME_SAID[x.outcome] ?? 'Answered');
+
 export function ComplianceView({ c }) {
   return (
     <div className="stack-lg cmp">
@@ -249,6 +278,7 @@ export function ComplianceView({ c }) {
       <ThisWeek c={c} />
       <Strip c={c} />
       <Months c={c} />
+      <Consistency c={c} />
     </div>
   );
 }

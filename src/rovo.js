@@ -8,6 +8,8 @@ import { complianceFor } from './compliance.js';
 import { privacyCheckText } from './privacy.js';
 import { readyRequests, saveReadyDrafts, MAX_BATCH } from './batch.js';
 import { describe, redact } from './engine/privacy.js';
+import { consistencyOf } from './engine/consistency.js';
+import { OUTCOMES } from './engine/request.js';
 
 // Rovo agent actions, also served as MCP tools (rovo:mcp lists the same action modules).
 //
@@ -339,6 +341,38 @@ export const privacyCheckTool = tool('privacy-check', async (payload, context) =
       withTheseRemoved: r.findings.length ? redact(text, r.findings) : null,
       aiCheck: r.ai ? 'ran' : 'off or unavailable: patterns only',
       note: 'A check, not a guarantee: the officer reads the letter before sending. Changes nothing.',
+    };
+  });
+});
+
+// Refusing what was released before is the answer a complaint to the regulator would test first. With a request and a
+// planned outcome, check that plan; with neither, list answers already sent in the last 12 months that disagree.
+export const checkConsistencyTool = tool('check-consistency', async (payload, context) => {
+  const outcome = payload.outcome ? String(payload.outcome).trim().toLowerCase() : null;
+  if (outcome && !OUTCOMES[outcome]) return { error: `outcome must be one of ${Object.keys(OUTCOMES).join(', ')}.` };
+  const exemptions = String(payload.exemptions ?? '').split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
+  if (outcome) {
+    const key = issueKeyOf(payload);
+    return withAccess(payload, context, key, async () => {
+      const a = await askedBefore(key);
+      const c = consistencyOf({ outcome, exemptions }, a.matches);
+      return {
+        issueKey: key,
+        planned: { outcome, exemptions },
+        consistent: !c,
+        ...(c ? { severity: c.tone === 'danger' ? 'hard to defend' : 'check', earlier: c.key, earlierAnsweredAt: c.answeredAt, finding: `${c.title}. ${c.text}`, principle: c.cite } : {}),
+        comparedWith: a.matches.filter((m) => m.kind === 'same' || m.kind === 'partial').map((m) => ({ key: m.key, match: m.label, answer: releaseOut(m.release) })),
+        note: 'A check against earlier answers, not legal advice: the officer decides. Changes nothing.',
+      };
+    });
+  }
+  return withAccess(payload, context, null, async () => {
+    const c = await complianceFor(projectKeyOf(payload));
+    return {
+      projectKey: c.projectKey,
+      disagreeing: c.consistency.count,
+      answers: c.consistency.items.map((x) => ({ key: x.key, title: x.title, answeredAt: x.answeredAt, outcome: x.outcome, exemptions: x.exemptions, earlier: x.check.key, finding: `${x.check.title}. ${x.check.text}` })),
+      note: c.consistency.count ? 'Answers in the last 12 months that disagree with an earlier answer to the same question. Changes nothing.' : 'No answer in the last 12 months disagrees with an earlier one. Changes nothing.',
     };
   });
 });

@@ -583,3 +583,8 @@ details[open] > summary { margin-bottom: 8px; }
 .setup-off .setup-text > span:first-child { color: var(--subtle); }
 .setup-action { display: inline-flex; align-items: center; gap: 8px; flex: none; }
 @media (max-width: 720px) { .setup-picks { grid-template-columns: 1fr; } }
+
+/* Answers that disagree with an earlier one (Deadlines tab) */
+.cmp-consist { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; }
+.cmp-consist-item .cmp-item-main { display: flex; flex-direction: column; gap: 2px; }
+.cmp-consist-why { color: var(--ds-text-subtle, #505258); }

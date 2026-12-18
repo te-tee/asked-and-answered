@@ -113,7 +113,7 @@ On screen: Rovo chat, Records Officer. Ask "Are we on track with our deadlines?"
 everything that's ready from earlier answers", and answer yes when it asks to save them.
 
 > The Records Officer is a Rovo agent. It rates the deadlines on the regulator's own bands, names the two requests that
-> decide this week, drafts the ready pile and saves nothing until you say yes. It never sees who asked. The same eleven
+> decide this week, drafts the ready pile and saves nothing until you say yes. It never sees who asked. The same twelve
 > tools are an MCP server.
 
 ### 8. Close (2:55–3:10)
