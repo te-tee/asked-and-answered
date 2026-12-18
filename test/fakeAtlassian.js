@@ -165,6 +165,7 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         const pm = jql.match(/project\s*=\s*"?([A-Z0-9_]+)"?/);
         let list = [...db.issues.values()].filter((i) => !pm || i.fields.project.key === pm[1]);
         if (/issue\.property\[aa\.request\]\.pub\s*=\s*1/.test(jql)) list = list.filter((i) => i.properties['aa.request']?.pub === 1);
+        if (/issue\.property\[aa\.request\]\.demo\s*=\s*1/.test(jql)) list = list.filter((i) => i.properties['aa.request']?.demo === 1);
         if (/statusCategory\s*!=\s*Done/i.test(jql)) list = list.filter((i) => i.fields.status.statusCategory.key !== 'done');
         if (asUser) list = list.filter((i) => browse(i.key));
         list.sort((a, b) => Number(b.id) - Number(a.id));

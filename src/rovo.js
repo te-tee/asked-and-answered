@@ -7,7 +7,7 @@ import { EVENT_TYPES } from './engine/clock.js';
 import { complianceFor } from './compliance.js';
 import { privacyCheckText } from './privacy.js';
 import { readyRequests, saveReadyDrafts, MAX_BATCH } from './batch.js';
-import { describe, redact } from './engine/privacy.js';
+import { describe, findPersonal, redact } from './engine/privacy.js';
 import { consistencyOf } from './engine/consistency.js';
 import { OUTCOMES } from './engine/request.js';
 
@@ -81,8 +81,17 @@ const BAND = { good: 'Good', adequate: 'Adequate', unsatisfactory: 'Unsatisfacto
 const scenarioOut = (x) => (x ? { rate: pct(x.rate), band: BAND[x.band] ?? null } : null);
 const SUGGEST_ONLY = 'Matches are suggestions: the officer checks the earlier answer before reusing it.';
 
+// Tool output can leave Atlassian: rovo:mcp serves these tools to outside AI clients. So personal details a pattern can
+// find (emails, phone numbers, addresses, ID and bank numbers...) are taken out of earlier answers' summaries and draft
+// letters before they go, e.g. a staff contact line in an old answer. Officers still see the full text in Jira.
+export const shield = (text) => {
+  if (!text) return text ?? null;
+  const found = findPersonal(text);
+  return found.length ? redact(text, found) : text;
+};
+
 // Requester names stay out of what the agent sees: it has no need for them and they are personal data.
-const releaseOut = (r) => (r ? { outcome: r.outcome, summary: r.summary ?? null, answeredAt: r.answeredAt ?? null, documents: (r.documents ?? []).map((d) => d.title) } : null);
+const releaseOut = (r) => (r ? { outcome: r.outcome, summary: shield(r.summary), answeredAt: r.answeredAt ?? null, documents: (r.documents ?? []).map((d) => d.title) } : null);
 const publishedOut = (p) => (p?.url ? { url: p.url, title: p.title ?? null } : null);
 
 function matchOut(m) {
@@ -111,7 +120,7 @@ export const findAskedBeforeTool = tool('find-asked-before', async (payload, con
       issueKey: key,
       matches: a.matches.map(matchOut),
       // how other councils answered the same question: guidance on what others released, never this council's answer
-      otherCouncils: a.elsewhere.map((e) => ({ council: e.council, title: e.title, answered: e.answeredAt, outcome: e.outcome, inTheirWords: e.said })),
+      otherCouncils: a.elsewhere.map((e) => ({ council: e.council, title: e.title, answered: e.answeredAt, outcome: e.outcome, inTheirWords: shield(e.said) })),
       askedTimes: a.asked.count,
       roundRobin: a.roundRobin ? { lead: a.roundRobin.lead, size: a.roundRobin.size, thisIsTheLead: a.roundRobin.isLead } : null,
       publishSuggested: a.publish ? { reason: `Asked ${a.publish.count} times (rule of ${a.publish.threshold})`, answerToPublish: a.publish.source } : null,
@@ -213,7 +222,7 @@ export const draftResponseTool = tool('draft-response', async (payload, context)
     // the letter greets the requester by name; the agent gets a placeholder (the panel's own draft keeps the name)
     const { issue } = await getRequest(key);
     const name = String(issue.doc.requester?.name ?? '').trim();
-    const letter = name.length > 1 ? draft.body.split(name).join('[requester name]') : draft.body;
+    const letter = shield(name.length > 1 ? draft.body.split(name).join('[requester name]') : draft.body);
     return {
       issueKey: key,
       from: { key: source.key, title: source.title, published: publishedOut(source.published) },
@@ -258,7 +267,7 @@ async function draftForAgent(key, sourceKey) {
   const { draft, source, match } = await draftFrom(key, sourceKey);
   const { issue } = await getRequest(key);
   const name = String(issue.doc.requester?.name ?? '').trim();
-  return { draft, source, match, issue, letter: name.length > 1 ? draft.body.split(name).join('[requester name]') : draft.body };
+  return { draft, source, match, issue, letter: shield(name.length > 1 ? draft.body.split(name).join('[requester name]') : draft.body) };
 }
 
 export const readyDraftsTool = tool('ready-drafts', async (payload, context) => {
