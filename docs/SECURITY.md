@@ -8,6 +8,9 @@ grievances. This page says where that data goes, who can see it and why the app 
 - **Nothing leaves Atlassian.** The manifest has no `external` egress. Storage is Jira issue and app properties,
   Confluence pages and the app's own Forge storage. The AI is Claude through Forge LLMs, which Atlassian hosts.
 - **People see only what Jira already lets them see.** Officer screens, Rovo and MCP read as the signed-in user.
+- **Personal details stay in Jira.** Rovo and MCP tool output can reach an outside AI client, so emails, phone numbers,
+  addresses, ID and bank numbers are removed from earlier answers and draft letters before they leave (`shield` in
+  `src/rovo.js`). Requester names were already kept out. External MCP access is off until a site admin enables it.
 - **The public sees only published answers.** Portal code returns disclosure-log pages and the request's own clock.
 - **AI suggests, people decide.** No model output is sent, published or saved without a person pressing a button.
 - **Every step is on the record.** Each request's **History** shows who drafted, sent, refused and published, each clock

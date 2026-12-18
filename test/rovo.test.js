@@ -61,6 +61,17 @@ test('find-asked-before names the earlier answer, says why, and keeps requesters
   noRequester(out);
 });
 
+test('personal details in an earlier answer stay in Jira: tool output (MCP clients too) has them removed', async () => {
+  // the demo's consultancy answer names a contract manager with a mobile number and an email
+  const found = await findAskedBeforeTool({ issueKey: hero.consultants }, ctx);
+  const draft = await draftResponseTool({ issueKey: hero.consultants }, ctx);
+  for (const text of [JSON.stringify(found), draft.letter]) {
+    assert.doesNotMatch(text, /07700 900461|priya\.shah@/, 'no staff phone or email leaves through a tool');
+  }
+  assert.match(found.matches[0].answer.summary, /\[phone number removed\].*\[email address removed\]/);
+  assert.match(found.matches[0].answer.summary, /14 consultancy contracts/, 'the rest of the answer is kept');
+});
+
 test('the issue key can come from the Rovo context instead of the input', async () => {
   const out = await findAskedBeforeTool({ context: { jira: { issueKey: hero.parking } } }, ctx);
   assert.equal(out.issueKey, hero.parking);

@@ -149,6 +149,17 @@ const steps = {
       state.prev = (await getConfig()).demo ?? null;
     });
     await eachOnce(state, 'delete', state.prev?.keys ?? [], (key) => retireIssue(key));
+    // Requests filed after the load ("Send a test request", "Check this site", the sandbox portal) aren't in prev.keys,
+    // so they survived a reload. They carry demo: 1 in their record: find those in the demo project and retire them too.
+    await once(state, 'strays-find', async () => {
+      const known = new Set(state.prev?.keys ?? []);
+      const project = state.prev?.projectKey;
+      if (!project) return void (state.strays = []);
+      const jql = `project = "${project}" AND issue.property[aa.request].demo = 1`;
+      const res = await jira.get(route`/rest/api/3/search/jql?jql=${jql}&fields=key&maxResults=100`).catch(() => ({ issues: [] }));
+      state.strays = (res.issues ?? []).map((i) => i.key).filter((k) => !known.has(k));
+    });
+    await eachOnce(state, 'delete-strays', state.strays ?? [], (key) => retireIssue(key));
   },
 
   async project(state) {

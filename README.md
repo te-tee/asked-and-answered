@@ -175,7 +175,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 186 tests, no site needed
+npm test                            # 189 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)
@@ -204,6 +204,15 @@ Then, on the site:
 4. Open any request: the **Asked & Answered** panel is on the right.
 5. Open the project's portal and choose **Information request** to see the search before sending.
 6. Open Rovo chat, choose **Records Officer** under agents and ask "What's due this week, and what's been asked before?"
+7. **From Claude Code or any MCP client** (tested with Claude Code against the demo site):
+   1. In [Atlassian Administration](https://admin.atlassian.com), open **Apps > Sites > your site > Connected apps >
+      Asked and Answered**. It's listed twice, once for Jira and once for Confluence: on **each**, open **View app
+      details** and under **Tools** press **Enable tools**. Until both are on, the client connects but lists no tools.
+   2. `claude mcp add --transport http asked-answered https://mcp.atlassian.com/forge/<app id>` (the UUID after
+      `app/` in `manifest.yml`), then `/mcp` in Claude Code and sign in with OAuth (no API key).
+   3. Ask "What's due this week in FOI?" The twelve tools run as you, with your Jira permissions. Personal details a
+      pattern can find (emails, phone numbers, addresses, ID and bank numbers) are removed from earlier answers and
+      draft letters before they leave Atlassian; officers still see the full text in Jira.
 
 To let others install it, open the app in the [developer console](https://developer.atlassian.com/console/myapps/),
 go to **Distribution**, start sharing and copy the installation link.

@@ -111,7 +111,10 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
   three that change a request internally only after the user says yes.
 - MCP: a `rovo:mcp` server exposing the same twelve tools to MCP clients, paired with the skill.md files. When a client
   can't act as the user, a single request is read as the app only after Jira's permission check confirms the caller can
-  browse it, and desk-wide reads never fall back.
+  browse it, and desk-wide reads never fall back. Because tool output can leave Atlassian, personal details a pattern
+  can find (emails, phone numbers, addresses, ID and bank numbers) are removed from earlier answers and draft letters
+  before they go; officers still see the full text in Jira. Tested from Claude Code as an external client: all twelve
+  tools, the three that write only after a yes.
 - Built during the submission period, in a new repository with its full history.
 
 ## Challenges we ran into

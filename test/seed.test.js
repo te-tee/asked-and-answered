@@ -172,3 +172,16 @@ test('a test request lands in the demo project and is recognised as asked before
   const own = await sendTestRequest({ title: 'Pothole compensation paid out in 2025', text: 'How many pothole compensation claims did the council pay in 2025, and how much was paid out in total?' });
   assert.ok(['same', 'partial'].includes((await desk()).open.find((o) => o.key === own.key).best?.kind));
 });
+
+test('loading again also clears requests filed after the load (test requests, the site check)', async () => {
+  fake.addIssue({ key: 'OTHER-1', summary: 'Not demo' });
+  await seedAll();
+  const a = await sendTestRequest();
+  const b = await sendTestRequest({ title: 'Library opening hours', text: 'When are the libraries open?' });
+  await runNextStep({ restart: true });
+  await seedAll();
+  const keys = [...fake.db.issues.keys()];
+  assert.ok(!keys.includes(a.key) && !keys.includes(b.key), 'test requests went with the old demo');
+  assert.equal(keys.filter((k) => k.startsWith('FOI-')).length, 82);
+  assert.ok(keys.includes('OTHER-1'), 'nothing outside the demo is touched');
+});
