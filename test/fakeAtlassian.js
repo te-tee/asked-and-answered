@@ -247,6 +247,7 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         }
       }
       if (path === '/rest/api/3/myself') return res(200, me);
+      if (path === '/rest/api/3/user' && method === 'GET') return q.get('accountId') === me.accountId ? res(200, me) : res(404, { errorMessages: ['No such user'] });
       // permission check for another account (the Rovo fallback): BROWSE_PROJECTS on the listed issues
       if (path === '/rest/api/3/permissions/check' && method === 'POST') {
         const ids = (body.projectPermissions ?? []).flatMap((p) => p.issues ?? []).map(String);

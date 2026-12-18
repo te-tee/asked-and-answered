@@ -1,6 +1,6 @@
 import ResolverModule from '@forge/resolver';
 import { runAsUser, runAsApp } from './data/http.js';
-import { assertIssueKey, getRequest, recordEvent, setTerms } from './service.js';
+import { assertIssueKey, getRequest, recordEvent, setTerms, peopleNames } from './service.js';
 import { getConfig, setConfig } from './store.js';
 import { cleanConfig, DEFAULT_CONFIG } from './engine/config.js';
 import { LAWS } from './engine/laws.js';
@@ -75,6 +75,7 @@ resolver.define('saveReadyDrafts', safe(async (req) => {
 resolver.define('seedStatus', safe(adminOnly(async () => seedStatus())));
 resolver.define('seedNext', safe(adminOnly(async (req) => runNextStep({ restart: !!req.payload?.restart }))));
 resolver.define('seedTestRequest', safe(adminOnly(async () => sendTestRequest())));
+resolver.define('peopleNames', safe(async (req) => peopleNames(req.payload?.ids)));
 resolver.define('siteCheckStatus', safe(adminOnly(async () => siteCheckStatus())));
 resolver.define('siteCheckNext', safe(adminOnly(async (req) => siteCheckNext({ restart: !!req.payload?.restart }))));
 resolver.define('draftAnswer', safe(async (req) => draftFrom(issueKeyOf(req), assertIssueKey(req.payload?.sourceKey))));

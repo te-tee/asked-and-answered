@@ -50,6 +50,7 @@ uses the published average cost of a request, and the team can change it in sett
 | ![AI check](docs/img/ai-check.png) | **Answer first, AI check beside it.** A request opens on its verdict: asked and answered before, by which request, and one button to draft from it. Through Forge LLMs, Claude lists what the new request asks for and ticks what the earlier answer covers ("5 of 5 covered"), so the officer sees at once whether the old answer is enough. **Rewrite in plain English** tidies a draft letter and is accepted only if every date, number and reference survives. The model runs on Atlassian's platform, and the app works the same without it. |
 | ![How other councils answered](docs/img/elsewhere.png) | **How other councils answered.** Add a neighbouring council's published log and each request shows what they did with the same question: Ashmere released it in part, Fenmoor refused it under s.31. Guidance for a consistent decision, never a draft. |
 | ![Privacy check](docs/img/privacy.png) | **Privacy check before anything goes out.** Before a letter is sent or an answer published, names, phone numbers, emails, addresses and other personal details about anyone other than the requester are found (by pattern, and by the AI check for names), shown crossed out, and replaced with a note on one press. |
+| ![A request's history](docs/img/history.png) | **A record of how each request was handled.** Under the deadline, **History** lists every step and who took it: when it arrived and what it matched, each clock stop, drafts, how many personal details the privacy check removed, the reply and its exemptions, and publishing. It's built from what the app already keeps, so a review or the regulator can see how a request was handled. |
 | ![Draft all](docs/img/draft-all.png) | **Draft all.** Every open request an earlier answer covers, drafted at once from that answer, each with what the privacy check found, and saved as internal notes after one yes. Requesters see nothing until the officer sends each one. |
 | ![Deadlines](docs/img/deadlines.png) | **Deadlines, rated with the ICO's bands.** The share of requests answered within 20 working days over the last 12 months, rated Good, Adequate or Unsatisfactory with the bands in the ICO's FOI self-assessment toolkit. It names the requests this week that decide the band, what the rate becomes if they go late, and a 20-working-day strip with bank holidays marked, so a round-robin landing after Christmas is seen in time. Below it, any answer from the last year that refused what an earlier answer had released. |
 | ![Context panel](docs/img/context.png) | **Known before anyone opens it.** A label in the request's right-hand panel says *Asked before*, *Round-robin of 12*, *Answered* or *Overdue*, worked out on the site without a click. Inside: the legal deadline, the earlier answer and one button that drafts the reply in a large dialog. |
@@ -172,7 +173,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 178 tests, no site needed
+npm test                            # 181 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)

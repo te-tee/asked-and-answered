@@ -46,6 +46,7 @@ export function requestDoc(stored, { defaultLaw, created }) {
     ...(doc.note ? { note: doc.note } : {}),
     ...(doc.publishPlanned ? { publishPlanned: 1 } : {}),
     ...(doc.termsBy ? { termsBy: doc.termsBy } : {}),
+    ...(isIsoDate(doc.termsAt) ? { termsAt: doc.termsAt } : {}),
     ...(doc.arrival ? { arrival: doc.arrival } : {}), // matched when it arrived: when, against which earlier answer
     ...(doc.history ? { history: doc.history } : {}), // past reply read on setup: when, and whether one was found
     ...(doc.demo ? { demo: 1 } : {}), // made by the demo loader; only these are removed by a demo reset

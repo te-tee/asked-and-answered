@@ -9,6 +9,7 @@ import Publish from '../components/Publish.jsx';
 import IssueLink from '../components/IssueLink.jsx';
 import PageLink from '../components/PageLink.jsx';
 import AiCheck from '../components/AiCheck.jsx';
+import History from '../components/History.jsx';
 import { OUTCOME, OUTCOME_TONE, lz } from '../components/kinds.js';
 import { formatDate } from '../format.js';
 
@@ -177,6 +178,7 @@ export default function Panel() {
               <RecordAnswer law={doc.law} matches={asked?.matches ?? []} onUseEarlier={draftFrom ? null : setDraftFrom} onDone={() => refresh('Answer recorded.')} />
             </details>
           )}
+          <History doc={doc} />
         </aside>
       </div>
     </div>

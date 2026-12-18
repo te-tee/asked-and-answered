@@ -49,6 +49,14 @@ export async function draftFrom(issueKey, sourceKey) {
   };
 }
 
+/** What the officer did with the privacy check before sending: counts only, never the details themselves. */
+function privacyNote(p) {
+  if (!p || typeof p !== 'object') return {};
+  const n = (x) => Math.max(0, Math.min(99, Math.floor(Number(x) || 0)));
+  const found = n(p.found);
+  return { privacy: { found, removed: Math.min(found, n(p.removed)) } };
+}
+
 function logEntry(what, account, extra = {}) {
   return { what, at: new Date().toISOString(), by: account ?? null, ...extra };
 }
@@ -74,7 +82,7 @@ async function postComment(issueKey, body, mode) {
  * @param opts.group      stamp the round-robin this request leads, so the same answer can go to the others
  */
 export async function sendAnswer(issueKey, opts = {}, account) {
-  const { sourceKey = null, body = '', release, mode = 'reply', resolve = true, group = false } = opts;
+  const { sourceKey = null, body = '', release, mode = 'reply', resolve = true, group = false, privacy = null } = opts;
   if (!MODES.includes(mode)) throw user('Unknown way to answer');
   const config = await getConfig();
   const issue = await loadIssue(assertIssueKey(issueKey), config);
@@ -111,7 +119,7 @@ export async function sendAnswer(issueKey, opts = {}, account) {
     const rr = corpus.rr.find((g) => g.members.some((m) => m.key === issue.key));
     if (rr) doc.group = { lead: issue.key, members: rr.members.map((m) => m.key).filter((k) => k !== issue.key) };
   }
-  doc.log.push(logEntry(mode === 'reply' ? 'answered' : 'recorded', account, { outcome: clean.outcome, ...(sourceKey ? { source: sourceKey } : {}), ...(doc.group?.lead === issue.key ? { group: doc.group.members.length } : {}) }));
+  doc.log.push(logEntry(mode === 'reply' ? 'answered' : 'recorded', account, { outcome: clean.outcome, ...(sourceKey ? { source: sourceKey } : {}), ...(doc.group?.lead === issue.key ? { group: doc.group.members.length } : {}), ...(mode === 'reply' ? privacyNote(privacy) : {}) }));
   await writeRequestProp(issue.key, doc);
 
   let resolved = false;

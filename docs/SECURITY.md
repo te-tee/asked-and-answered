@@ -10,16 +10,19 @@ grievances. This page says where that data goes, who can see it and why the app 
 - **People see only what Jira already lets them see.** Officer screens, Rovo and MCP read as the signed-in user.
 - **The public sees only published answers.** Portal code returns disclosure-log pages and the request's own clock.
 - **AI suggests, people decide.** No model output is sent, published or saved without a person pressing a button.
+- **Every step is on the record.** Each request's **History** shows who drafted, sent, refused and published, each clock
+  stop, and how many personal details the privacy check removed (counts only, never the details).
 
 ## Where data lives
 
 | What | Where | Who can read it |
 |---|---|---|
-| Request record: received date, clock, law, decision, release | Issue property `aa.request` | Anyone who can browse the issue |
+| Request record: received date, clock, law, decision, release, and the log behind **History** (step, time, account id, privacy-check counts) | Issue property `aa.request` | Anyone who can browse the issue |
 | Cached AI checks, keyed by a fingerprint of both texts | Issue property `aa.ai` | Anyone who can browse the issue |
 | Settings (working days, holidays, space) | App property `asked-answered-config` | Changed only from the admin page |
 | Portal counts: shown, opened, helped, per page id | App property `asked-answered-portal` | Officers, as totals on the desk |
 | Demo loader progress | App property `asked-answered-seed` | Admin page |
+| Last **Check this site** run: each check's result and when it ran | App property `asked-answered-sitecheck` | Admin page |
 | Other councils' published answers: title, answer date, outcome, their words for it, link | Forge app storage (`storage:app`), keys `neighbours` and `neighbours-<council>-<n>` | Shown to officers on each request; added and removed only from the admin page. Read from a CSV in the browser; each row is checked again on the server (short fields, ISO dates, known outcomes, http(s) links only) |
 | Published answers | Confluence disclosure-log space | Whoever the space allows; text is HTML-escaped |
 
