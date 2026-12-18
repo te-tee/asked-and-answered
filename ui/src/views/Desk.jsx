@@ -10,6 +10,7 @@ import Compliance from './Compliance.jsx';
 import AnswerDraft from '../components/AnswerDraft.jsx';
 import { OUTCOME } from '../components/kinds.js';
 import { clockPill } from '../components/Clock.jsx';
+import { ASKED_AGAIN } from '../proofResults.js';
 
 const FILTERS = [
   ['fresh', 'Needs a fresh answer'],
@@ -340,6 +341,8 @@ export default function Desk({ context }) {
           <section className="stack">
             <h2 className="desk-h2">Publish next</h2>
             {publishCandidates.length ? (
+              <>
+              <p className="small subtlest rail-why">{ASKED_AGAIN}</p>
               <ul className="list">
                 {publishCandidates.map((c) => (
                   <li key={c.keys.join()} className="card stack rail-card">
@@ -351,6 +354,7 @@ export default function Desk({ context }) {
                   </li>
                 ))}
               </ul>
+              </>
             ) : (
               <p className="small muted">Nothing has been asked {data.config.ruleOfThree} times without being published.</p>
             )}
