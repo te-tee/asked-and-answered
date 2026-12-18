@@ -1,0 +1,351 @@
+{
+ "from": "2024-03-01",
+ "reported": 4347,
+ "costRefused": 480,
+ "flagged": 488,
+ "byKind": {
+  "cost": 253,
+  "refused": 115,
+  "not-held": 120,
+  "personal": 0
+ },
+ "costAgainstReleased": 253,
+ "costSameYears": 1,
+ "red": 3,
+ "judged": {
+  "n": 40,
+  "yes": 0,
+  "share": 0,
+  "ci": [
+   0,
+   0.08762453925039232
+  ],
+  "estimate": 0,
+  "estimateCi": [
+   0,
+   22
+  ]
+ },
+ "sample": [
+  {
+   "key": "C-CAM12973",
+   "source": "C-CAM5092",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.6,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM12436",
+   "source": "C-CAM8953",
+   "kind": "same",
+   "period": "unstated",
+   "score": 1,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM10990",
+   "source": "C-CAM8507",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.58,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM11187",
+   "source": "C-CAM10638",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.78,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM14272",
+   "source": "C-CAM13857",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.68,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM10338",
+   "source": "C-CAM10034",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.56,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM9271",
+   "source": "C-CAM7453",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.61,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM12323",
+   "source": "C-CAM7797",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.98,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM12474",
+   "source": "C-CAM11925",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.68,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM13345",
+   "source": "C-CAM12593",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.55,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM8182",
+   "source": "C-CAM4587",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.65,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM11899",
+   "source": "C-CAM8844",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.53,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM11083",
+   "source": "C-CAM5342",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.81,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM11257",
+   "source": "C-CAM4464",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.82,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM11418",
+   "source": "C-CAM10011",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.94,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM10035",
+   "source": "C-CAM9648",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.72,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM12573",
+   "source": "C-CAM9065",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.77,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM8515",
+   "source": "C-CAM5914",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.79,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM12725",
+   "source": "C-CAM12357",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.51,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM10381",
+   "source": "C-CAM5341",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.7,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM8908",
+   "source": "C-CAM4647",
+   "kind": "same",
+   "period": "unstated",
+   "score": 1,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM11864",
+   "source": "C-CAM8805",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.65,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM10001",
+   "source": "C-CAM9720",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.88,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM14166",
+   "source": "C-CAM6224",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.76,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM12258",
+   "source": "C-CAM9648",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.62,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM11687",
+   "source": "C-CAM7081",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.57,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM11032",
+   "source": "C-CAM10244",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.62,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM11843",
+   "source": "C-CAM7714",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.65,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM12179",
+   "source": "C-CAM9136",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.86,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM8741",
+   "source": "C-CAM5489",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.5,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM10483",
+   "source": "C-CAM7982",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.85,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM7907",
+   "source": "C-CAM7762",
+   "kind": "same",
+   "period": "unstated",
+   "score": 1,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM12609",
+   "source": "C-CAM11866",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.51,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM10548",
+   "source": "C-CAM6421",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.54,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM10141",
+   "source": "C-CAM4887",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.57,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM10994",
+   "source": "C-CAM9806",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.55,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM11133",
+   "source": "C-CAM6643",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.75,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM10756",
+   "source": "C-CAM8191",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.66,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM14441",
+   "source": "C-CAM8207",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.87,
+   "flag": "warn"
+  },
+  {
+   "key": "C-CAM8919",
+   "source": "C-CAM4647",
+   "kind": "same",
+   "period": "unstated",
+   "score": 0.68,
+   "flag": "warn"
+  }
+ ]
+}

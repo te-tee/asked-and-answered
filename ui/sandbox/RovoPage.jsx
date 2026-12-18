@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { site } from './site.js';
 import { formatDate } from '../src/format.js';
 import { nav } from './nav.js';
-import { findAskedBeforeTool, deskSummaryTool, requestClockTool, draftResponseTool, searchAnswersTool, deadlineForecastTool, readyDraftsTool, saveReadyDraftsTool, privacyCheckTool } from '../../src/rovo.js';
+import { findAskedBeforeTool, deskSummaryTool, requestClockTool, draftResponseTool, searchAnswersTool, deadlineForecastTool, readyDraftsTool, saveReadyDraftsTool, privacyCheckTool, checkConsistencyTool } from '../../src/rovo.js';
 
 // Rovo itself isn't in the sandbox. This page runs the Records Officer's real actions on the demo site and lays out
 // what they return, so judges can see exactly what the agent works from. In Jira, Rovo writes the reply.
@@ -169,11 +169,25 @@ function Search({ r }) {
   );
 }
 
+function Consistency({ r }) {
+  if (r.consistent) return <p>No earlier answer to the same question released this, so the planned answer agrees with the record.</p>;
+  return (
+    <div className="stack">
+      <p><strong>Refusing it would contradict <Key k={r.earlier} />, answered {formatDate(r.earlierAnsweredAt)}.</strong> {r.finding.split('. ').slice(1).join('. ')}</p>
+      <ul className="sb-rovo-list">
+        {r.comparedWith.slice(0, 3).map((m) => <li key={m.key}><span className="strong">{m.match}:</span> <Key k={m.key} /> {m.answer?.summary}</li>)}
+      </ul>
+      <p className="small muted">{r.principle}</p>
+    </div>
+  );
+}
+
 // The questions shown first: drafting the ready pile, asked-before, a search. The rest sit behind "More questions".
-const STARTERS = [2, 4, 7, 0];
+const STARTERS = [2, 8, 4, 0];
 
 export default function RovoPage() {
   const k = site.hero.consultants;
+  const pot = site.hero.potholes;
   const ASKS = [
     { q: "What's due this week, and what's been asked before?", tool: 'desk-summary', run: () => deskSummaryTool({}, ctx), View: DeskSummary },
     { q: 'Are we on track with our deadlines?', tool: 'deadline-forecast', run: () => deadlineForecastTool({}, ctx), View: Forecast },
@@ -202,6 +216,12 @@ export default function RovoPage() {
     { q: `When is ${k} due, and why?`, tool: 'request-clock', run: () => requestClockTool({ issueKey: k }, ctx), View: Clock },
     { q: `Draft a reply to ${k} from the earlier answer`, tool: 'draft-response', run: () => draftResponseTool({ issueKey: k }, ctx), View: Draft },
     { q: 'Has anyone asked about parking fines?', tool: 'search-answers', run: () => searchAnswersTool({ query: 'parking fines' }, ctx), View: Search },
+    {
+      q: `Can we refuse ${pot} on cost?`,
+      tool: 'check-consistency',
+      run: () => checkConsistencyTool({ issueKey: pot, outcome: 'refused', exemptions: 'FOIA s.12 Cost of compliance exceeds the appropriate limit' }, ctx),
+      View: Consistency,
+    },
   ];
   const [turns, setTurns] = useState([]);
   const [busy, setBusy] = useState(null);

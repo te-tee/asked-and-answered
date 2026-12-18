@@ -5,8 +5,8 @@ it's yours to do. Steps 1 to 3 take a few minutes; leave the most time for the v
 
 ## 1. Merge the pull requests
 
-#1 to #42 are merged. Merge #43 to #48 into main in order, each with **Create a merge commit**. Each one contains the
-ones before it, so a squash merge would make the next one conflict. If you'd rather keep it short, merging #48 alone
+#1 to #42 are merged. Merge #43 to #49 into main in order, each with **Create a merge commit**. Each one contains the
+ones before it, so a squash merge would make the next one conflict. If you'd rather keep it short, merging #49 alone
 brings in everything and you can close the others.
 
 ## 2. Turn on the sandbox site

@@ -36,6 +36,7 @@ export function replay(records, { from = null, ruleOfThree = 3, examples = 8 } =
         key: best.key,
         title: best.title,
         kind: best.kind,
+        period: best.period,
         score: best.score,
         answeredOn: answeredOn(index.byKey.get(best.key)),
         // only counts if the earlier answer was already on the disclosure log when this request arrived
