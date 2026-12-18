@@ -79,23 +79,25 @@ privacy check opens with the staff member's name, phone and email crossed out. P
 > Before it goes, the privacy check removes a staff member's name, phone and email. The app suggests; the officer
 > decides.
 
-### 4. Twelve requests, one answer (1:35–1:55)
+### 4. Twelve requests, one answer, two neighbours (1:35–2:05)
 
-On screen: "Cyber attacks on the council 2021-2025". The round-robin note. Draft from the earlier answer; the 2025 gap
-is marked. Type a line for 2025. Tick **Then send the same answer to the other 11 requests**. Send.
+On screen: "Cyber attacks on the council 2021-2025". The round-robin note. Scroll to **How other councils answered**
+and hold for a beat on Ashmere (released in part) and Fenmoor (refused, s.31). Draft from the earlier answer; the 2025
+gap is marked. Type a line for 2025. Tick **Then send the same answer to the other 11 requests**. Send.
 
-> Twelve journalists sent the same request in one week. The earlier answer stops at 2024, so the draft marks 2025 and
-> won't send until it's filled. Fill it once, and all twelve get their answer.
+> Twelve journalists sent the same request in one week. Next door, Ashmere released part of it and Fenmoor refused it,
+> so the officer can see how others decided. The earlier answer stops at 2024, so the draft marks 2025 and won't send
+> until it's filled. Fill it once, and all twelve get their answer.
 
-### 5. Draft all (1:55–2:10)
+### 5. Draft all (2:05–2:15)
 
 On screen: Records desk, **Open requests**. Press **Draft all**, point at the list, press **Save**. The rows show
 **Draft saved**.
 
-> The rest of the pile: one press drafts every request an earlier answer covers, privacy-checks each one, and saves
-> them as internal notes. Nothing reaches a requester until the officer sends it.
+> The rest of the pile: one press drafts them all, privacy-checks each one and saves them as internal notes. Nothing
+> reaches a requester until the officer sends it.
 
-### 6. The repeat map (2:10–2:30)
+### 6. The repeat map (2:15–2:35)
 
 On screen: the **Repeat map** tab. Press **Replay it** as you start speaking. Point at **31 of 82**.
 
@@ -107,7 +109,7 @@ On screen while you say that line, show as small text: "Barnet, 9,049 requests: 
 requests: 20% (16% to 26%). Both pre-registered."
 
 
-### 7. Rovo and MCP (2:30–2:55)
+### 7. Rovo and MCP (2:35–3:00)
 
 On screen: Rovo chat, Records Officer. Ask "Are we on track with our deadlines?" Let it answer. Then ask "Draft
 everything that's ready from earlier answers", and answer yes when it asks to save them.
@@ -116,7 +118,7 @@ everything that's ready from earlier answers", and answer yes when it asks to sa
 > decide this week, drafts the ready pile and saves nothing until you say yes. It never sees who asked. The same twelve
 > tools are an MCP server.
 
-### 8. Close (2:55–3:10)
+### 8. Close (3:00–3:15)
 
 On screen: the Records desk as you speak, then `docs/video/outro.mp4` (7 seconds, no voice).
 
