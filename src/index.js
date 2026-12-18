@@ -1,4 +1,4 @@
-import Resolver from '@forge/resolver';
+import ResolverModule from '@forge/resolver';
 import { runAsUser, runAsApp } from './data/http.js';
 import { assertIssueKey, getRequest, recordEvent, setTerms } from './service.js';
 import { getConfig, setConfig } from './store.js';
@@ -15,6 +15,9 @@ import { complianceFor } from './compliance.js';
 import { readyPreview, saveReadyDrafts } from './batch.js';
 import { aiStatus, checkMatch, polishLetter } from './ai.js';
 import { privacyCheck } from './privacy.js';
+
+// @forge/resolver is CommonJS; with "type": "module" the Forge bundler hands back module.exports, so unwrap .default.
+const Resolver = ResolverModule.default ?? ResolverModule;
 
 // Resolver functions called from the Custom UI via @forge/bridge invoke().
 const resolver = new Resolver();
