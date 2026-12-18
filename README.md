@@ -26,7 +26,8 @@ the answer.
 requests a year. Matching identical titles finds 10%. The test was [pre-registered](docs/proof/PREREGISTRATION.md)
 before the data was run, and the [results](docs/proof/RESULTS.md) include the two things it showed were wrong, now fixed.
 A second council, Camden, [replicated it](docs/proof/RESULTS-CAMDEN.md) at a lower rate: about **20%** (16% to 26%)
-of 4,347 requests.
+of 4,347 requests. Reading the judged pairs made the matcher stricter: a strong match was then right
+[6 times in 10](docs/proof/PRECISION.md) on a fresh sample from each council.
 
 ## What it does
 
@@ -170,7 +171,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 172 tests, no site needed
+npm test                            # 174 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)

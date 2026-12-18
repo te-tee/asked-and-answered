@@ -1,0 +1,666 @@
+{
+ "seed": 20261218,
+ "perCouncil": 50,
+ "barnet": {
+  "name": "London Borough of Barnet",
+  "records": 10744,
+  "requests": 9049,
+  "matched": 5277,
+  "matchedShare": 58.3,
+  "byKind": {
+   "same": 5275,
+   "partial": 2,
+   "period": 27,
+   "related": 3522,
+   "none": 223
+  },
+  "previous": {
+   "matched": 6298,
+   "matchedShare": 69.6
+  },
+  "sample": [
+   {
+    "key": "B-10963936",
+    "source": "B-8259828",
+    "kind": "same",
+    "score": 0.53
+   },
+   {
+    "key": "B-8283533",
+    "source": "B-8068396",
+    "kind": "same",
+    "score": 0.94
+   },
+   {
+    "key": "B-11635263",
+    "source": "B-8248096",
+    "kind": "same",
+    "score": 0.74
+   },
+   {
+    "key": "B-8335928",
+    "source": "B-8247807",
+    "kind": "same",
+    "score": 0.65
+   },
+   {
+    "key": "B-16775577",
+    "source": "B-7627276",
+    "kind": "same",
+    "score": 0.83
+   },
+   {
+    "key": "B-14175616",
+    "source": "B-12333296",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-13865264",
+    "source": "B-12314704",
+    "kind": "same",
+    "score": 0.65
+   },
+   {
+    "key": "B-11379392",
+    "source": "B-8252131",
+    "kind": "same",
+    "score": 0.64
+   },
+   {
+    "key": "B-11647337",
+    "source": "B-8386446",
+    "kind": "same",
+    "score": 0.81
+   },
+   {
+    "key": "B-14369221",
+    "source": "B-9982116",
+    "kind": "same",
+    "score": 0.59
+   },
+   {
+    "key": "B-9706556",
+    "source": "B-7540844",
+    "kind": "same",
+    "score": 0.87
+   },
+   {
+    "key": "B-17282186",
+    "source": "B-13560996",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-13415488",
+    "source": "B-11974040",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-15833377",
+    "source": "B-15143960",
+    "kind": "same",
+    "score": 0.65
+   },
+   {
+    "key": "B-16942779",
+    "source": "B-14379252",
+    "kind": "same",
+    "score": 0.66
+   },
+   {
+    "key": "B-13832413",
+    "source": "B-8392336",
+    "kind": "same",
+    "score": 0.78
+   },
+   {
+    "key": "B-12432508",
+    "source": "B-8359843",
+    "kind": "same",
+    "score": 0.51
+   },
+   {
+    "key": "B-16695974",
+    "source": "B-11852961",
+    "kind": "same",
+    "score": 0.56
+   },
+   {
+    "key": "B-8439892",
+    "source": "B-8372233",
+    "kind": "same",
+    "score": 0.55
+   },
+   {
+    "key": "B-17594120",
+    "source": "B-11631140",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-13422544",
+    "source": "B-7625576",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-11612444",
+    "source": "B-9837974",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-14114847",
+    "source": "B-13020629",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-13093708",
+    "source": "B-10456976",
+    "kind": "same",
+    "score": 0.76
+   },
+   {
+    "key": "B-15729812",
+    "source": "B-8294129",
+    "kind": "same",
+    "score": 0.92
+   },
+   {
+    "key": "B-14021142",
+    "source": "B-7094984",
+    "kind": "same",
+    "score": 0.93
+   },
+   {
+    "key": "B-16081272",
+    "source": "B-7876744",
+    "kind": "same",
+    "score": 0.64
+   },
+   {
+    "key": "B-16117093",
+    "source": "B-7931980",
+    "kind": "same",
+    "score": 0.53
+   },
+   {
+    "key": "B-8920601",
+    "source": "B-8405296",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-8571161",
+    "source": "B-8544212",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-8270828",
+    "source": "B-8187796",
+    "kind": "same",
+    "score": 0.54
+   },
+   {
+    "key": "B-15694960",
+    "source": "B-14773432",
+    "kind": "same",
+    "score": 0.72
+   },
+   {
+    "key": "B-10097497",
+    "source": "B-8793910",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-15198680",
+    "source": "B-12333296",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-18384044",
+    "source": "B-7407908",
+    "kind": "same",
+    "score": 0.69
+   },
+   {
+    "key": "B-16312036",
+    "source": "B-13843209",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-11455012",
+    "source": "B-11021160",
+    "kind": "same",
+    "score": 0.87
+   },
+   {
+    "key": "B-8309189",
+    "source": "B-7620280",
+    "kind": "same",
+    "score": 0.58
+   },
+   {
+    "key": "B-10361324",
+    "source": "B-8322329",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-8386446",
+    "source": "B-7692416",
+    "kind": "same",
+    "score": 0.75
+   },
+   {
+    "key": "B-17491972",
+    "source": "B-11099884",
+    "kind": "same",
+    "score": 0.71
+   },
+   {
+    "key": "B-10355424",
+    "source": "B-8311980",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-17098528",
+    "source": "B-8242296",
+    "kind": "same",
+    "score": 0.99
+   },
+   {
+    "key": "B-10207976",
+    "source": "B-9024120",
+    "kind": "same",
+    "score": 0.65
+   },
+   {
+    "key": "B-12704616",
+    "source": "B-8554712",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-13018228",
+    "source": "B-9902797",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "B-14667376",
+    "source": "B-13684384",
+    "kind": "same",
+    "score": 0.58
+   },
+   {
+    "key": "B-8386880",
+    "source": "B-7154540",
+    "kind": "same",
+    "score": 0.53
+   },
+   {
+    "key": "B-10471409",
+    "source": "B-7376548",
+    "kind": "same",
+    "score": 0.68
+   },
+   {
+    "key": "B-11123480",
+    "source": "B-9143276",
+    "kind": "same",
+    "score": 0.5
+   }
+  ],
+  "precision": {
+   "useful": 30,
+   "judged": 50,
+   "lo": 0.4618118910275937,
+   "hi": 0.7239181021375425
+  },
+  "estimate": {
+   "share": 0.34989501602387,
+   "lo": 0.2693094650185227,
+   "hi": 0.4221588932456417
+  }
+ },
+ "camden": {
+  "name": "London Borough of Camden",
+  "records": 6266,
+  "requests": 4347,
+  "matched": 2151,
+  "matchedShare": 49.5,
+  "byKind": {
+   "same": 2148,
+   "partial": 3,
+   "period": 18,
+   "related": 2060,
+   "none": 118
+  },
+  "previous": {
+   "matched": 2403,
+   "matchedShare": 55.3
+  },
+  "sample": [
+   {
+    "key": "C-CAM8784",
+    "source": "C-CAM7437",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "C-CAM12595",
+    "source": "C-CAM7415",
+    "kind": "same",
+    "score": 0.75
+   },
+   {
+    "key": "C-CAM12841",
+    "source": "C-CAM5687",
+    "kind": "same",
+    "score": 0.54
+   },
+   {
+    "key": "C-CAM13320",
+    "source": "C-CAM7944",
+    "kind": "same",
+    "score": 0.71
+   },
+   {
+    "key": "C-CAM12939",
+    "source": "C-CAM12635",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "C-CAM12095",
+    "source": "C-CAM4466",
+    "kind": "same",
+    "score": 0.84
+   },
+   {
+    "key": "C-CAM12378",
+    "source": "C-CAM7232",
+    "kind": "same",
+    "score": 0.63
+   },
+   {
+    "key": "C-CAM11352",
+    "source": "C-CAM10754",
+    "kind": "same",
+    "score": 0.71
+   },
+   {
+    "key": "C-CAM14235",
+    "source": "C-CAM9396",
+    "kind": "same",
+    "score": 0.59
+   },
+   {
+    "key": "C-CAM12620",
+    "source": "C-CAM11408",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "C-CAM7462",
+    "source": "C-CAM7274",
+    "kind": "same",
+    "score": 0.63
+   },
+   {
+    "key": "C-CAM10735",
+    "source": "C-CAM9027",
+    "kind": "same",
+    "score": 0.56
+   },
+   {
+    "key": "C-CAM13560",
+    "source": "C-CAM6846",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "C-CAM14345",
+    "source": "C-CAM4941",
+    "kind": "same",
+    "score": 0.59
+   },
+   {
+    "key": "C-CAM13062",
+    "source": "C-CAM9594",
+    "kind": "same",
+    "score": 0.97
+   },
+   {
+    "key": "C-CAM12093",
+    "source": "C-CAM11972",
+    "kind": "same",
+    "score": 0.58
+   },
+   {
+    "key": "C-CAM8154",
+    "source": "C-CAM4672",
+    "kind": "same",
+    "score": 0.56
+   },
+   {
+    "key": "C-CAM7745",
+    "source": "C-CAM6141",
+    "kind": "same",
+    "score": 0.63
+   },
+   {
+    "key": "C-CAM8118",
+    "source": "C-CAM4501",
+    "kind": "same",
+    "score": 0.83
+   },
+   {
+    "key": "C-CAM13373",
+    "source": "C-CAM10969",
+    "kind": "same",
+    "score": 0.53
+   },
+   {
+    "key": "C-CAM7732",
+    "source": "C-CAM6535",
+    "kind": "same",
+    "score": 0.55
+   },
+   {
+    "key": "C-CAM7399",
+    "source": "C-CAM5076",
+    "kind": "same",
+    "score": 0.65
+   },
+   {
+    "key": "C-CAM11626",
+    "source": "C-CAM10946",
+    "kind": "same",
+    "score": 0.53
+   },
+   {
+    "key": "C-CAM14329",
+    "source": "C-CAM11723",
+    "kind": "same",
+    "score": 0.56
+   },
+   {
+    "key": "C-CAM12548",
+    "source": "C-CAM10299",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "C-CAM7664",
+    "source": "C-CAM5092",
+    "kind": "same",
+    "score": 0.55
+   },
+   {
+    "key": "C-CAM9806",
+    "source": "C-CAM7743",
+    "kind": "same",
+    "score": 0.8
+   },
+   {
+    "key": "C-CAM13175",
+    "source": "C-CAM12342",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "C-CAM9868",
+    "source": "C-CAM8365",
+    "kind": "same",
+    "score": 0.68
+   },
+   {
+    "key": "C-CAM11908",
+    "source": "C-CAM5558",
+    "kind": "same",
+    "score": 0.64
+   },
+   {
+    "key": "C-CAM10858",
+    "source": "C-CAM9868",
+    "kind": "same",
+    "score": 0.53
+   },
+   {
+    "key": "C-CAM10204",
+    "source": "C-CAM8993",
+    "kind": "same",
+    "score": 0.56
+   },
+   {
+    "key": "C-CAM13714",
+    "source": "C-CAM10219",
+    "kind": "same",
+    "score": 0.87
+   },
+   {
+    "key": "C-CAM11913",
+    "source": "C-CAM8642",
+    "kind": "same",
+    "score": 0.81
+   },
+   {
+    "key": "C-CAM12250",
+    "source": "C-CAM11500",
+    "kind": "same",
+    "score": 0.78
+   },
+   {
+    "key": "C-CAM14377",
+    "source": "C-CAM11690",
+    "kind": "same",
+    "score": 0.94
+   },
+   {
+    "key": "C-CAM11256",
+    "source": "C-CAM7846",
+    "kind": "same",
+    "score": 0.5
+   },
+   {
+    "key": "C-CAM7769",
+    "source": "C-CAM5282",
+    "kind": "same",
+    "score": 0.57
+   },
+   {
+    "key": "C-CAM8501",
+    "source": "C-CAM7773",
+    "kind": "same",
+    "score": 0.55
+   },
+   {
+    "key": "C-CAM8472",
+    "source": "C-CAM8186",
+    "kind": "same",
+    "score": 0.6
+   },
+   {
+    "key": "C-CAM9816",
+    "source": "C-CAM5639",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "C-CAM11770",
+    "source": "C-CAM10245",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "C-CAM14030",
+    "source": "C-CAM11281",
+    "kind": "same",
+    "score": 0.72
+   },
+   {
+    "key": "C-CAM11108",
+    "source": "C-CAM9810",
+    "kind": "same",
+    "score": 0.55
+   },
+   {
+    "key": "C-CAM11945",
+    "source": "C-CAM8151",
+    "kind": "same",
+    "score": 0.6
+   },
+   {
+    "key": "C-CAM7936",
+    "source": "C-CAM7193",
+    "kind": "same",
+    "score": 0.58
+   },
+   {
+    "key": "C-CAM14149",
+    "source": "C-CAM12579",
+    "kind": "same",
+    "score": 0.53
+   },
+   {
+    "key": "C-CAM7284",
+    "source": "C-CAM4938",
+    "kind": "same",
+    "score": 0.58
+   },
+   {
+    "key": "C-CAM11704",
+    "source": "C-CAM9769",
+    "kind": "same",
+    "score": 1
+   },
+   {
+    "key": "C-CAM10206",
+    "source": "C-CAM9867",
+    "kind": "same",
+    "score": 1
+   }
+  ],
+  "precision": {
+   "useful": 29,
+   "judged": 50,
+   "lo": 0.4423319668777783,
+   "hi": 0.7062520276543307
+  },
+  "estimate": {
+   "share": 0.28699792960662523,
+   "lo": 0.21887648050473918,
+   "hi": 0.3494704650297827
+  }
+ }
+}

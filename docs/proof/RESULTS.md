@@ -28,8 +28,8 @@ against requests answered before the day it arrived.
 | Requests that arrived after their subject's third ask | 6,768: **not meaningful**, see below |
 | Round-robins (near-identical within 21 days) | 585 groups, 1,751 requests: overstated, see below |
 
-The matcher used by the app today gives the same coverage, baseline and sample, so the first five rows hold for the
-current app.
+Since then the app's matcher has become stricter about what it calls *Answered before*: strong matches now cover
+58.3% of requests, and on a fresh sample 60% of them were right. See [PRECISION.md](PRECISION.md).
 
 ## What the real data showed was wrong
 

@@ -95,7 +95,7 @@ the portal runs as the app and only returns published answers. Request text is t
 of the quoted block the AI reads, and the requester's name never reaches Rovo. The repository's `docs/SECURITY.md` lists
 where every piece of data lives and why each permission is needed.
 
-We tested against an in-memory Jira, Service Management and Confluence (172 tests), and the same fake runs the real
+We tested against an in-memory Jira, Service Management and Confluence (174 tests), and the same fake runs the real
 backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
 
 ## How it meets the requirements
@@ -131,6 +131,9 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
   published so anyone can re-judge them.
 - A second council. Camden's 6,266 published responses, run the same pre-registered way, gave about 20% (16% to 26%).
   Lower than Barnet, and reported as measured.
+- Measured, then made stricter. The judged pairs showed most wrong matches shared a single title word, so a strong
+  match now needs two. On fresh samples nobody tuned on, 60% of Barnet's and 58% of Camden's strong matches were
+  right, up from 51% and 37%, at the cost of about 1 useful match in 10 shown as Related instead.
 - A feature tested against itself. Before an officer refuses a request, the app checks the refusal against earlier
   answers. On Camden's log, none of 40 cost refusals it flagged repeated a released answer: they asked for finer
   detail or other years. So the warning is red only for the same question about the same years, and amber otherwise.

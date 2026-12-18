@@ -21,6 +21,14 @@ export const KIND_LABEL = {
 const TITLE_WEIGHT = 2;
 const MONEY_WEIGHT = 1.3;
 
+// Each title concept with how many words it stands for: a phrase folded to one concept ("parking fines" -> pcn,
+// "fly-tipping") counts as two words of evidence, a single word as one.
+function titleMass(list) {
+  const m = new Map();
+  for (const { c, phrase } of list) m.set(c, Math.max(m.get(c) ?? 0, phrase ? 2 : 1));
+  return m;
+}
+
 /** Turn one request into what matching needs. */
 export function prepare(r) {
   const title = String(r.title ?? '');
@@ -38,7 +46,7 @@ export function prepare(r) {
   };
   add(tc, TITLE_WEIGHT);
   add(bc, 1);
-  return { ...r, title, text, tf, surface, bi: new Set([...bigrams(tc), ...bigrams(bc)]), years: yearsIn(`${title} ${text}`), refs: refsIn(title) };
+  return { ...r, title, text, tf, surface, tc: titleMass(tc), bi: new Set([...bigrams(tc), ...bigrams(bc)]), years: yearsIn(`${title} ${text}`), refs: refsIn(title) };
 }
 
 /** Index a corpus of prepared (or raw) requests. */
@@ -113,22 +121,43 @@ export function compare(index, q, d) {
   }
   const score = Math.min(1, cos + 0.08 * bi);
   shared.sort((a, b) => b.weight - a.weight);
-  return { score, shared, ...periodOf(q.years, d.years), cases: casesOf(q.refs, d.refs) };
+  let titleShared = 0;
+  if (q.tc && d.tc) for (const [c, n] of q.tc) if (d.tc.has(c)) titleShared += Math.min(n, d.tc.get(c));
+  return { score, shared, titleShared, ...periodOf(q.years, d.years), cases: casesOf(q.refs, d.refs) };
 }
 
-/** Whether two titles name the same case: 'same', 'other' (both name cases, none in common), or 'none'. */
+/**
+ * Whether two titles name the same case: 'same', 'other' (both name cases, none in common), 'one' (only one names a
+ * case: a question about one planning application is not answered by a general one, nor the other way round), or
+ * 'none'.
+ */
 export function casesOf(qRefs = [], dRefs = []) {
-  if (!qRefs.length || !dRefs.length) return 'none';
+  if (!qRefs.length && !dRefs.length) return 'none';
+  if (!qRefs.length || !dRefs.length) return 'one';
   return qRefs.some((r) => dRefs.includes(r)) ? 'same' : 'other';
 }
 
+/**
+ * Whether two titles share enough to call a match "answered before". When we judged real council logs, most wrong
+ * matches shared a single title word ("parking", "housing", "pension fund" asked two different ways). So a strong
+ * match needs two shared title words (a folded phrase such as "parking fines" counts as two), or titles that are close to identical ("Potholes" and "Pothole information").
+ * Anything weaker is shown as related, for the officer to judge.
+ */
+export const STRONG = { minTitleShared: 2, nearIdentical: 0.85 };
+export function isStrong({ score, titleShared }) {
+  if (titleShared === undefined || score >= STRONG.nearIdentical) return true;
+  return titleShared >= STRONG.minTitleShared;
+}
+
 /** Classify a comparison into what the officer sees. */
-export function kindOf({ score, period, cases }) {
+export function kindOf(cmp) {
+  const { score, period, cases } = cmp;
   // a different planning application or case is at most related, however alike the titles read
-  if (cases === 'other') return score >= THRESHOLDS.related ? 'related' : null;
-  if (period === 'other') return score >= THRESHOLDS.period ? 'period' : score >= THRESHOLDS.related ? 'related' : null;
-  if (score >= THRESHOLDS.same) return period === 'partial' ? 'partial' : 'same';
-  return score >= THRESHOLDS.related ? 'related' : null;
+  if (cases === 'other' || cases === 'one') return score >= THRESHOLDS.related ? 'related' : null;
+  if (score < THRESHOLDS.related) return null;
+  if (!isStrong(cmp)) return 'related';
+  if (period === 'other') return score >= THRESHOLDS.period ? 'period' : 'related';
+  return score >= THRESHOLDS.same ? (period === 'partial' ? 'partial' : 'same') : 'related';
 }
 
 const KIND_RANK = { same: 0, partial: 1, period: 2, related: 3 };

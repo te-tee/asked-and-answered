@@ -116,3 +116,19 @@ test('titles naming different planning applications are only related, and the sa
   assert.equal(kind.A, 'same');
   assert.equal(kind.B, 'related');
 });
+
+test('one shared title word is only related; a shared phrase or near-identical titles still count', () => {
+  const idx = buildIndex([
+    { key: 'A', title: 'Residential parking permits issued' },
+    { key: 'B', title: 'Housing allocations policy and waiting list' },
+    { key: 'C', title: 'Parking fines issued in 2024' },
+    { key: 'D', title: 'Potholes' },
+    { key: 'E', title: 'Library opening hours' },
+    { key: 'F', title: 'planning application data' },
+  ]);
+  const kind = (title) => Object.fromEntries(findMatches(idx, { key: 'Q', title }, { limit: 6 }).map((m) => [m.key, m.kind]));
+  assert.equal(kind('Housing information')['B'], 'related', 'one broad shared word');
+  assert.equal(kind('Number of parking tickets in 2024')['C'], 'same', '"parking tickets" and "parking fines" are one phrase, two words');
+  assert.equal(kind('Potholes')['D'], 'same', 'identical titles');
+  assert.equal(kind('objections to planning application 2024/0030P')['F'], 'related', 'one case against a general question');
+});

@@ -65,3 +65,13 @@ test('case references are read as references, not as years', async () => {
   assert.deepEqual(refsIn('follow on to CAM12873, PCN CU72212755'), ['cu72212755']);
   assert.deepEqual(refsIn('spending 2020-2024 and 2024/25'), []);
 });
+
+test('lettered case numbers and the years in Act names are not periods', async () => {
+  const { refsIn, yearsIn } = await import('../src/engine/text.js');
+  assert.deepEqual(refsIn('HMO licence HMOAA/23/67946'), ['hmoaa2367946']);
+  assert.deepEqual(yearsIn('HMO licence HMOAA/23/67946'), []);
+  assert.deepEqual(yearsIn('enforcement file ENF/0673/21'), []);
+  assert.deepEqual(yearsIn('Housing Act 2004 improvement notices served in 2023'), ['2023']);
+  assert.deepEqual(yearsIn('Children Act 1989 section 17 spend 2024/25'), ['2024/25']);
+  assert.deepEqual(yearsIn('Licensing Regulations 2018'), []);
+});
