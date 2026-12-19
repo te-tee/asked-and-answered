@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { districtOf, cityLayout, OTHER } from '../src/engine/districts.js';
+import { districtOf, cityLayout, OTHER, cleanSubject, subjectName } from '../src/engine/districts.js';
 
 test('subjects fall into districts by the words in their titles', () => {
   assert.equal(districtOf('Bed and Breakfast Accommodation'), 'Housing');
@@ -40,4 +40,28 @@ test('a large city leaves subjects asked twice without a tower, and counts them'
   assert.equal(L.towers.length, 50);
   assert.equal(L.small, 150);
   assert.equal(L.districts[0].small, 150);
+});
+
+test('a subject is named without the request wording around it', () => {
+  assert.equal(cleanSubject('This is a request for Business Rates information'), 'Business Rates information');
+  assert.equal(cleanSubject('FOI Request - Looked After Children'), 'Looked After Children');
+  assert.equal(cleanSubject('Request for information regarding roadworks'), 'Roadworks');
+  assert.equal(cleanSubject('Bridge Condition FOI Request'), 'Bridge Condition');
+  assert.equal(cleanSubject('request for street works opening notices our ref: LON1/7908/JLH'), 'Street works opening notices');
+  assert.equal(cleanSubject('Section 106'), 'Section 106');
+  assert.equal(cleanSubject('Parking fines issued in 2024'), 'Parking fines issued in 2024');
+});
+
+test('a subject keeps its own title unless it was written as a request', () => {
+  const titles = ['This is a request for Business Rates information', 'Business Rates', 'Business Rates', 'Business Rates', 'Business rates credits'];
+  assert.equal(subjectName(titles[0], titles), 'Business Rates');
+  assert.equal(subjectName('Section 106', ['Section 106', 'S106 agreements', 'S106 agreements', 'S106 agreements']), 'Section 106');
+  assert.equal(subjectName('electric vehicle charging points', []), 'Electric vehicle charging points');
+  assert.equal(subjectName('FOI - Art Work', ['FOI - Art Work', 'Murals']), 'Art Work');
+});
+
+test('a subject named as a question takes the title its requests share', () => {
+  const titles = ['How many roads/streets in Barnet London Borough?', 'Potholes', 'Potholes', 'Potholes', 'Pothole repairs'];
+  assert.equal(subjectName(titles[0], titles), 'Potholes');
+  assert.equal(subjectName('What is the budget?', ['What is the budget?']), 'What is the budget?');
 });

@@ -340,15 +340,9 @@ function LaneDetail({ m, lane, onClose, external }) {
 }
 
 /** The same subjects as a city, with Barnet's real log one press away. */
-function CityPanel({ m, external, source }) {
-  const [barnet, setBarnet] = useState(null);
-  const [error, setError] = useState(null);
+function CityPanel({ m, external, source, barnet, error }) {
   const mine = useMemo(() => cityFromMap(m), [m]);
   const real = useMemo(() => (barnet ? cityFromLog(barnet) : null), [barnet]);
-  useEffect(() => {
-    if (source !== 'barnet' || barnet) return;
-    import('../data/barnet-city.json').then((x) => setBarnet(x.default), () => setError('Barnet’s log could not be loaded.'));
-  }, [source, barnet]);
   const city = source === 'barnet' ? real : mine;
   return (
     <div className="stack">
@@ -375,7 +369,14 @@ export function MapView({ m, autoplay = true, external = false }) {
   const [picked, setPicked] = useState(null);
   const [view, setView] = useState('timeline');
   const [source, setSource] = useState('project');
+  const [barnet, setBarnet] = useState(null);
+  const [barnetError, setBarnetError] = useState(null);
   const raf = useRef(0);
+  const onBarnet = view === 'city' && !external && source === 'barnet';
+  useEffect(() => {
+    if (!onBarnet || barnet) return;
+    import('../data/barnet-city.json').then((x) => setBarnet(x.default), () => setBarnetError('Barnet’s log could not be loaded.'));
+  }, [onBarnet, barnet]);
 
   const start = () => {
     cancelAnimationFrame(raf.current);
@@ -397,24 +398,46 @@ export function MapView({ m, autoplay = true, external = false }) {
   const shown = m.dots.filter((d) => t(d.received) <= until);
   const matchedNow = shown.filter((d) => d.kind === 'same' || d.kind === 'partial').length;
   const h = m.headline;
-  const running = play != null && play < 1;
+  const running = play != null && play < 1 && !onBarnet;
+  // with Barnet's city on screen, the banner speaks for Barnet's log, not the demo council
+  const bh = onBarnet && barnet ? {
+    matched: barnet.matched,
+    requests: barnet.requests,
+    hours: Math.round(barnet.requests * (barnet.checked.share / 100) * h.hoursPerRequest),
+    subjects: barnet.subjects.filter((x) => x.n >= 3).length,
+  } : null;
 
   return (
     <div className="stack map">
       <div className="map-hero">
         <div className="map-hero-main">
-          <span className="map-hero-n num" aria-live="off">{num(running ? matchedNow : h.matched)}<span className="map-hero-of"> of {num(running ? shown.length : h.requests)}</span></span>
-          <span className="map-hero-text">{external ? 'requests matched an earlier answer the day they arrived.' : 'requests had already been answered the day they arrived.'}</span>
-          {m.demo && REAL_DATA && <span className="map-hero-real small">{REAL_DATA.line}</span>}
-          {external && <span className="map-hero-real small">{MATCHES_RIGHT}</span>}
+          {bh ? (
+            <>
+              <span className="map-hero-n num" aria-live="off">{num(bh.matched)}<span className="map-hero-of"> of {num(bh.requests)}</span></span>
+              <span className="map-hero-text">real Barnet requests matched an earlier answer the day they arrived.</span>
+              <span className="map-hero-real small">Checked by hand, about {barnet.checked.share}% had truly been answered before ({barnet.checked.low} to {barnet.checked.high}%).</span>
+            </>
+          ) : (
+            <>
+              <span className="map-hero-n num" aria-live="off">{num(running ? matchedNow : h.matched)}<span className="map-hero-of"> of {num(running ? shown.length : h.requests)}</span></span>
+              <span className="map-hero-text">{external ? 'requests matched an earlier answer the day they arrived.' : 'requests had already been answered the day they arrived.'}</span>
+              {m.demo && REAL_DATA && <span className="map-hero-real small">{REAL_DATA.line}</span>}
+              {external && <span className="map-hero-real small">{MATCHES_RIGHT}</span>}
+            </>
+          )}
         </div>
         <div className="map-hero-side">
           <div className="stack-xs">
-            <span className="map-stat num">{num(running ? Math.round(matchedNow * h.hoursPerRequest) : h.hours)} h</span>
-            <span className="small muted">{external ? 'of officer time on requests that matched*' : 'of officer time went into questions already answered*'}</span>
+            <span className="map-stat num">{num(bh ? bh.hours : running ? Math.round(matchedNow * h.hoursPerRequest) : h.hours)} h</span>
+            <span className="small muted">{bh ? `of officer time on requests answered before, at the hand-checked ${barnet.checked.share}%*` : external ? 'of officer time on requests that matched*' : 'of officer time went into questions already answered*'}</span>
           </div>
           <div className="stack-xs">
-            {external && !m.publishedKnown ? (
+            {bh ? (
+              <>
+                <span className="map-stat num map-stat-warn">{num(bh.subjects)}</span>
+                <span className="small muted">subjects asked 3+ times</span>
+              </>
+            ) : external && !m.publishedKnown ? (
               <>
                 <span className="map-stat num map-stat-warn">{num(h.askedThrice)}</span>
                 <span className="small muted">{h.askedThrice === 1 ? 'subject' : 'subjects'} asked 3+ times</span>
@@ -454,7 +477,7 @@ export function MapView({ m, autoplay = true, external = false }) {
         )}
       </div>
 
-      {view === 'city' ? <CityPanel m={m} external={external} source={external ? 'project' : source} /> : <>
+      {view === 'city' ? <CityPanel m={m} external={external} source={external ? 'project' : source} barnet={barnet} error={barnetError} /> : <>
       <figure className="map-figure">
         <div className="row-between map-bar">
           <div className="map-legend small" aria-label="Legend">

@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useMemo, useState } from 'react';
-import { cityLayout } from '@engine/districts.js';
+import { cityLayout, subjectName } from '@engine/districts.js';
 import IssueLink from './IssueLink.jsx';
 import { formatDate, num, plural } from '../format.js';
 
@@ -145,7 +145,7 @@ export function cityFromMap(m) {
   const dot = new Map(m.dots.map((d) => [d.key, d]));
   const subjects = (m.subjects ?? []).map((s) => ({
     id: s.id,
-    title: s.title,
+    title: subjectName(s.title, s.keys.map((k) => dot.get(k)?.title).filter(Boolean)),
     n: s.requests,
     lit: s.answered,
     requests: () => s.keys.map((k) => dot.get(k)).filter(Boolean).map((d) => ({ key: d.key, received: d.received, title: d.title, kind: d.kind })),
@@ -162,7 +162,7 @@ export function cityFromLog(d) {
   return {
     subjects: d.subjects.map((s, i) => ({
       id: `b${i}`,
-      title: s.t,
+      title: subjectName(s.t, s.r.map((r) => r[1])),
       n: s.n,
       lit: s.a,
       requests: () => s.r.map(([received, title, k]) => ({ key: null, received, title, kind: KIND_OF[k] ?? 'new' })),
