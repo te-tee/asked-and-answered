@@ -8,6 +8,9 @@ Built for Atlassian Codegeist 2026, Apps for Specialized Industries. Runs entire
 **Try it without a site:** the [browser sandbox](https://te-tee.github.io/asked-and-answered/) runs the real backend and
 UI against an in-memory Jira, with a guided tour that lights up each part and asks you to press the real buttons.
 
+**Judging?** [JUDGES.md](JUDGES.md) is one page: a 3-minute path, where each criterion shows, and every number
+linked to its proof.
+
 ![Asked & Answered](docs/img/cover.png)
 
 ## Why
@@ -160,6 +163,7 @@ flowchart LR
 | Records Officer agent | `rovo:agent` | `rovo/prompt.txt`, `src/rovo.js` |
 | Skills | `rovo:skill` ×3 | `skills/answer-from-earlier`, `skills/weekly-records-review`, `skills/clear-the-ready-pile` |
 | MCP server | `rovo:mcp` | the same twelve actions |
+| Teamwork Graph connector: other councils' published answers, found by Rovo Search and Rovo Chat | `graph:connector`, `scheduledTrigger` | `src/graph.js`, `src/engine/graph.js`, `ui/src/components/Neighbours.jsx` |
 | Actions | `action` ×12 | read: `find-asked-before`, `search-answers`, `desk-summary`, `request-clock`, `draft-response`, `deadline-forecast`, `ready-drafts`, `privacy-check`, `check-consistency`; internal changes after the user says yes: `save-draft-note`, `save-ready-drafts`, `record-clock-event` |
 
 ## Deploy
@@ -176,7 +180,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 196 tests, no site needed
+npm test                            # 210 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)
@@ -214,6 +218,13 @@ Then, on the site:
    3. Ask "What's due this week in FOI?" The twelve tools run as you, with your Jira permissions. Personal details a
       pattern can find (emails, phone numbers, addresses, ID and bank numbers) are removed from earlier answers and
       draft letters before they leave Atlassian; officers still see the full text in Jira.
+
+8. **Teamwork Graph, so Rovo can find other councils' answers.** In [Atlassian Administration](https://admin.atlassian.com),
+   open **Apps > Sites > your site > Connected apps > Asked and Answered** (the Jira one), then **View app details >
+   Connections**, and under Teamwork Graph connectors press **Connect** on **Published FOI answers**. The demo's two
+   neighbouring councils are sent at once (a large log goes a little each hour), and **Settings > Other councils'
+   answers** says how many Rovo can find. Allow a few minutes for indexing, then search Rovo for "pothole
+   compensation": both councils' answers appear under the connector's name.
 
 To let others install it, open the app in the [developer console](https://developer.atlassian.com/console/myapps/),
 go to **Distribution**, start sharing and copy the installation link.

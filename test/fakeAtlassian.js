@@ -3,6 +3,8 @@
 // other call fails loudly so a new call can't slip through untested.
 import { __setForgeForTests } from '../src/data/http.js';
 import { __setKvsForTests, memoryKvs } from '../src/data/kvs.js';
+import { __setGraphForTests } from '../src/graph.js';
+import { fakeGraph } from './fakeGraph.js';
 
 const res = (status, body) => ({
   status,
@@ -17,6 +19,9 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
   // the app's own storage starts empty with each fake site
   const kvStore = memoryKvs();
   __setKvsForTests(kvStore);
+  // Teamwork Graph: a stand-in that keeps what it is sent
+  const graph = fakeGraph();
+  __setGraphForTests(graph);
   const db = {
     issues: new Map(), // key -> { id, key, fields, properties: {}, comments: [] }
     appProps: new Map(),
@@ -179,6 +184,7 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         });
       }
       // projects
+      if (path === '/rest/api/3/serverInfo' && method === 'GET') return res(200, { baseUrl: 'https://wrenmouth.atlassian.net' });
       if (path === '/rest/api/3/project/search' && method === 'GET') {
         const qq = (q.get('query') ?? '').toLowerCase();
         return res(200, { values: [...db.projects.values()].filter((p) => !qq || p.name.toLowerCase().includes(qq) || p.key.toLowerCase().includes(qq)) });
@@ -339,5 +345,5 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
   const userApi = { requestJira: gate(jira(true)), requestConfluence: gate(confluence(true)) };
   const appApi = { requestJira: jira(false), requestConfluence: confluence(false) };
   __setForgeForTests({ asUser: () => userApi, asApp: () => appApi });
-  return { db, addIssue, me, kv: kvStore, restore: () => (__setForgeForTests(null), __setKvsForTests(null)) };
+  return { db, addIssue, me, kv: kvStore, graph, restore: () => (__setForgeForTests(null), __setKvsForTests(null), __setGraphForTests(null)) };
 }

@@ -17,6 +17,7 @@ import { aiStatus, checkMatch, polishLetter } from './ai.js';
 import { privacyCheck } from './privacy.js';
 import { setupOptions, requestTypesOf, saveSetup, setupCheck, readPastReplies } from './setup.js';
 import { listNeighbours, saveNeighbour, removeNeighbour } from './neighbours.js';
+import { connectInSandbox, graphStatus, syncAfterChange } from './graph.js';
 import { siteCheckStatus, siteCheckNext } from './sitecheck.js';
 
 // @forge/resolver is CommonJS; with "type": "module" the Forge bundler hands back module.exports, so unwrap .default.
@@ -103,7 +104,15 @@ resolver.define('saveSetup', safe(adminOnly(async (req) => saveSetup(req.payload
 resolver.define('setupCheck', safe(adminOnly(async () => setupCheck())));
 resolver.define('readPastReplies', safe(adminOnly(async () => readPastReplies())));
 resolver.define('neighbours', safe(adminOnly(async () => ({ councils: await listNeighbours() }))));
-resolver.define('saveNeighbour', safe(adminOnly(async (req) => saveNeighbour({ name: req.payload?.name, answers: req.payload?.answers }))));
-resolver.define('removeNeighbour', safe(adminOnly(async (req) => removeNeighbour(String(req.payload?.id ?? '')))));
+resolver.define('saveNeighbour', safe(adminOnly(async (req) => {
+  const out = await saveNeighbour({ name: req.payload?.name, answers: req.payload?.answers });
+  return { ...out, graph: await syncAfterChange() };
+})));
+resolver.define('removeNeighbour', safe(adminOnly(async (req) => {
+  const out = await removeNeighbour(String(req.payload?.id ?? ''));
+  return { ...out, graph: await syncAfterChange() };
+})));
+resolver.define('graphStatus', safe(adminOnly(async () => graphStatus())));
+resolver.define('connectGraph', safe(adminOnly(async () => connectInSandbox())));
 
 export const handler = resolver.getDefinitions();
