@@ -14,7 +14,7 @@ test('a published answer becomes a document everyone on the site can find', () =
   assert.equal(o.id, 'ashmere--ABC-1400');
   assert.equal(o.updateSequenceNumber, 7);
   assert.equal(o.displayName, 'Ashmere Borough Council: Compensation claims for pothole damage, 2025');
-  assert.deepEqual(o.permissions, [{ accessControls: [{ principals: [{ type: 'EVERYONE' }] }] }]);
+  assert.deepEqual(o.permissions, [{ accessControls: [{ principals: [{ type: 'ATLASSIAN_WORKSPACE' }] }] }]);
   assert.equal(o.createdAt, '2026-11-10T00:00:00.000Z');
   const doc = o['atlassian:document'];
   assert.equal(doc.content.mimeType, 'text/plain');
