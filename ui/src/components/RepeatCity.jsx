@@ -1,0 +1,175 @@
+import React, { Suspense, lazy, useMemo, useState } from 'react';
+import { cityLayout } from '@engine/districts.js';
+import IssueLink from './IssueLink.jsx';
+import { formatDate, num, plural } from '../format.js';
+
+// The Repeat City: every subject asked more than once as a tower in its district. Height is how many requests were
+// about it; the lit part is how many matched an earlier answer the day they arrived. The 3D view loads on its own;
+// the list below it holds the same towers for keyboard and screen-reader users, and stands in if 3D can't be drawn.
+
+const CityStage = lazy(() => import('./CityStage.jsx'));
+
+const KIND = {
+  same: ['Already answered', 'md-same'],
+  partial: ['Partly answered', 'md-partial'],
+  first: ['First answer', 'md-first'],
+  open: ['Still open', 'md-open'],
+  new: ['New', 'md-new'],
+};
+const LIST = 12;
+const SHOWN = 40;
+const FEATURED = 7;
+
+function Detail({ s, district, external, onClose }) {
+  const [all, setAll] = useState(false);
+  const rows = s.requests();
+  const shown = all ? rows : rows.slice(0, SHOWN);
+  return (
+    <section className="card stack city-detail" aria-label={s.title}>
+      <div className="row-between" style={{ alignItems: 'flex-start' }}>
+        <div className="stack-xs">
+          <span className="small subtlest">{district}</span>
+          <h2 className="city-detail-title">{s.title}</h2>
+        </div>
+        <button type="button" className="btn btn-subtle btn-sm" onClick={onClose}>Close</button>
+      </div>
+      <div className="city-detail-bar" aria-hidden="true">
+        <span style={{ width: `${(s.lit / Math.max(1, s.n)) * 100}%` }} />
+      </div>
+      <p className="small muted" style={{ margin: 0 }}>
+        <span className="strong">{s.lit} of {plural(s.n, 'request')}</span> matched an earlier answer the day they arrived,
+        {' '}{formatDate(rows[0]?.received)} to {formatDate(rows.at(-1)?.received)}.
+      </p>
+      <ol className="city-requests" tabIndex={0} aria-label={`Requests about ${s.title}`}>
+        {shown.map((r, i) => (
+          <li key={i}>
+            <i className={`map-key ${KIND[r.kind]?.[1] ?? 'md-new'}`} aria-hidden="true" />
+            <span className="small subtlest city-date">{formatDate(r.received)}</span>
+            <span className="city-req-title">{r.key && !external ? <><IssueLink issueKey={r.key} /> </> : null}{r.title}</span>
+            <span className="small subtlest city-kind">{KIND[r.kind]?.[0] ?? 'New'}</span>
+          </li>
+        ))}
+      </ol>
+      {rows.length > SHOWN && (
+        <div><button type="button" className="btn btn-subtle btn-sm" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${rows.length}`}</button></div>
+      )}
+    </section>
+  );
+}
+
+/**
+ * @param city  { subjects: [{ id, title, n, lit, requests: () => [...] }], requests, matched, once, checked? }
+ */
+export default function RepeatCity({ city, external = false, caption, label }) {
+  const [picked, setPicked] = useState(null); // a tower index
+  const [flat, setFlat] = useState(() => typeof window !== 'undefined' && !window.WebGLRenderingContext);
+  const subjects = city.subjects;
+  const L = useMemo(() => cityLayout(subjects), [subjects]);
+  const towers = useMemo(() => L.towers.map((t) => ({ x: t.x, z: t.z, n: subjects[t.i].n, lit: subjects[t.i].lit, title: subjects[t.i].title, district: t.district, i: t.i })), [L, subjects]);
+  // the tallest tower in each district gets a label, tallest districts first
+  const featured = useMemo(() => {
+    const best = new Map();
+    towers.forEach((t, k) => { if (!best.has(t.district) || towers[best.get(t.district)].n < t.n) best.set(t.district, k); });
+    return [...best.values()].sort((a, b) => towers[b].n - towers[a].n).slice(0, FEATURED);
+  }, [towers]);
+  const byTower = towers.map((t) => t.i);
+  const lit = useMemo(() => subjects.reduce((a, s) => a + s.lit, 0), [subjects]);
+  const s = picked != null ? subjects[byTower[picked]] : null;
+  const pickSubject = (i) => {
+    const k = towers.findIndex((t) => t.i === i);
+    setPicked(k >= 0 ? k : null);
+  };
+  const share = city.requests ? Math.round((city.matched / city.requests) * 100) : 0;
+
+  return (
+    <div className="stack city">
+      {!flat ? (
+        <div className={`city-frame${s ? ' city-frame-picked' : ''}`}>
+          <Suspense fallback={<div className="city-stage skeleton" aria-busy="true" />}>
+            <CityStage towers={towers} districts={L.districts} featured={featured} selected={picked} onPick={setPicked} onFailed={() => setFlat(true)} />
+          </Suspense>
+          <div className="city-stat" aria-hidden="true">
+            {label && <span className="city-stat-label">{label}</span>}
+            <span className="city-stat-n num">{num(city.matched)}<span className="city-stat-of"> of {num(city.requests)}</span></span>
+            <span className="small">matched an earlier answer the day they arrived ({share}%)</span>
+            {city.checked && <span className="small city-stat-checked">Checked by hand: about <strong>{city.checked.share}%</strong> truly answered before</span>}
+          </div>
+          {s && <Detail key={s.id} s={s} district={towers[picked].district} external={external} onClose={() => setPicked(null)} />}
+        </div>
+      ) : (
+        <div className="card card-sunken small">This browser can't draw the 3D city, so here it is as a list.</div>
+      )}
+      {!flat && (
+        <div className="city-legend small" aria-hidden="true">
+          <span><i className="city-swatch city-swatch-lit" />Matched an earlier answer</span>
+          <span><i className="city-swatch city-swatch-rest" />First asked, or nothing to reuse</span>
+          <span className="subtlest">Height: requests about the subject. Drag to turn, scroll or + to zoom, click a tower.</span>
+        </div>
+      )}
+      <p className="sr-only">
+        {`A city of ${num(towers.length)} subjects in ${L.districts.length} districts, ${num(city.requests)} requests in all. ${num(lit)} of the requests in the towers matched an earlier answer the day they arrived.${city.checked ? ` Checked by hand, about ${city.checked.share}% had truly been answered before.` : ''} The list below holds the tallest towers, and each one opens its requests.`}
+      </p>
+      {caption && <p className="small subtlest">{caption}{L.small ? ` ${num(L.small)} subjects asked twice are counted but have no tower, so the city stays readable.` : ''}</p>}
+
+      {flat && s && <Detail key={s.id} s={s} district={towers[picked].district} external={external} onClose={() => setPicked(null)} />}
+
+      <details className="small" open={flat || undefined}>
+        <summary>Show the tallest towers as a list</summary>
+        <div className="table-wrap" style={{ marginTop: 8 }}>
+          <table className="table">
+            <thead><tr><th>Subject</th><th>District</th><th className="num">Requests</th><th className="num">Matched an earlier answer</th><th><span className="sr-only">Open</span></th></tr></thead>
+            <tbody>
+              {subjects.slice(0, flat ? SHOWN : LIST).map((x, i) => (
+                <tr key={x.id}>
+                  <td>{x.title}</td>
+                  <td>{towers.find((t) => t.i === i)?.district ?? '–'}</td>
+                  <td className="num">{x.n}</td>
+                  <td className="num">{x.lit}</td>
+                  <td><button type="button" className="btn btn-subtle btn-sm" onClick={() => pickSubject(i)} aria-label={`Show the requests about ${x.title}`}>Show</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {subjects.length > LIST && <p className="subtlest" style={{ marginTop: 6 }}>{plural(subjects.length, 'subject')} asked more than once in all.{city.once ? ` ${num(city.once)} more requests were asked only once.` : ''}</p>}
+      </details>
+    </div>
+  );
+}
+
+// the tallest first
+const tallestFirst = (a, b) => b.n - a.n || b.lit - a.lit;
+
+/** The project's own repeat map as a city. */
+export function cityFromMap(m) {
+  const dot = new Map(m.dots.map((d) => [d.key, d]));
+  const subjects = (m.subjects ?? []).map((s) => ({
+    id: s.id,
+    title: s.title,
+    n: s.requests,
+    lit: s.answered,
+    requests: () => s.keys.map((k) => dot.get(k)).filter(Boolean).map((d) => ({ key: d.key, received: d.received, title: d.title, kind: d.kind })),
+  }));
+  subjects.sort(tallestFirst);
+  const inTowers = subjects.reduce((a, x) => a + x.n, 0);
+  return { subjects, requests: m.headline.requests, matched: m.headline.matched, once: Math.max(0, m.headline.requests - inTowers) };
+}
+
+const KIND_OF = { s: 'same', p: 'partial', f: 'first', o: 'open', n: 'new' };
+
+/** Barnet's real log, from ui/src/data/barnet-city.json (scripts/proof/city.mjs). */
+export function cityFromLog(d) {
+  return {
+    subjects: d.subjects.map((s, i) => ({
+      id: `b${i}`,
+      title: s.t,
+      n: s.n,
+      lit: s.a,
+      requests: () => s.r.map(([received, title, k]) => ({ key: null, received, title, kind: KIND_OF[k] ?? 'new' })),
+    })).sort(tallestFirst),
+    requests: d.requests,
+    matched: d.matched,
+    once: d.once,
+    checked: d.checked,
+  };
+}

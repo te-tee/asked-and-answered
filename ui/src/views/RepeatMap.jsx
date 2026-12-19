@@ -5,6 +5,7 @@ import IssueLink from '../components/IssueLink.jsx';
 import PageLink from '../components/PageLink.jsx';
 import Publish from '../components/Publish.jsx';
 import ImportMap from '../components/ImportMap.jsx';
+import RepeatCity, { cityFromMap, cityFromLog } from '../components/RepeatCity.jsx';
 import { ASKED_AGAIN, MATCHES_RIGHT, REAL_DATA } from '../proofResults.js';
 import { formatDate, num, plural } from '../format.js';
 
@@ -338,11 +339,42 @@ function LaneDetail({ m, lane, onClose, external }) {
   );
 }
 
+/** The same subjects as a city, with Barnet's real log one press away. */
+function CityPanel({ m, external, source }) {
+  const [barnet, setBarnet] = useState(null);
+  const [error, setError] = useState(null);
+  const mine = useMemo(() => cityFromMap(m), [m]);
+  const real = useMemo(() => (barnet ? cityFromLog(barnet) : null), [barnet]);
+  useEffect(() => {
+    if (source !== 'barnet' || barnet) return;
+    import('../data/barnet-city.json').then((x) => setBarnet(x.default), () => setError('Barnet’s log could not be loaded.'));
+  }, [source, barnet]);
+  const city = source === 'barnet' ? real : mine;
+  return (
+    <div className="stack">
+      {error && <div className="banner banner-error">{error}</div>}
+      {city ? (
+        <RepeatCity
+          key={source}
+          city={city}
+          external={external || source === 'barnet'}
+          label={source === 'barnet' ? 'Barnet’s real log' : external ? 'Your log' : m.demo ? 'Wrenmouth, the demo council' : 'Your requests'}
+          caption={source === 'barnet'
+            ? `${barnet.attribution} Requests from ${formatDate(barnet.from)} to ${formatDate(barnet.to)}, titles only; addresses and other details in titles are removed. Lit parts are the app’s suggestions; the hand-checked share is lower. Districts are grouped by words in each title.`
+            : 'Each tower is a subject asked more than once, in a district grouped by words in its title. Its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived.'}
+        />
+      ) : !error && <div className="city-stage skeleton" aria-busy="true" />}
+    </div>
+  );
+}
+
 export function MapView({ m, autoplay = true, external = false }) {
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const [play, setPlay] = useState(autoplay && !reduced ? 0 : null);
   const [hover, setHover] = useState(null);
   const [picked, setPicked] = useState(null);
+  const [view, setView] = useState('timeline');
+  const [source, setSource] = useState('project');
   const raf = useRef(0);
 
   const start = () => {
@@ -397,16 +429,37 @@ export function MapView({ m, autoplay = true, external = false }) {
         </div>
       </div>
 
+      <div className="row-between map-toolbar">
+        {(m.subjects?.length ?? 0) > 0 ? (
+          <div className="seg" role="group" aria-label="View">
+            <button type="button" className={`seg-btn${view === 'timeline' ? ' seg-on' : ''}`} aria-pressed={view === 'timeline'} onClick={() => setView('timeline')}>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M1 12l4-5 3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>Timeline
+            </button>
+            <button type="button" className={`seg-btn${view === 'city' ? ' seg-on' : ''}`} aria-pressed={view === 'city'} onClick={() => setView('city')}>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 14V8h3v6M6.5 14V3h3v11M11 14V6h3v8M1 14.5h14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>City
+            </button>
+          </div>
+        ) : <span />}
+        {view === 'city' ? (
+          !external && (
+            <div className="seg" role="group" aria-label="Whose requests">
+              <button type="button" className={`seg-btn${source === 'project' ? ' seg-on' : ''}`} aria-pressed={source === 'project'} onClick={() => setSource('project')}>{m.demo ? 'Demo council' : 'Your requests'}</button>
+              <button type="button" className={`seg-btn${source === 'barnet' ? ' seg-on' : ''}`} aria-pressed={source === 'barnet'} onClick={() => setSource('barnet')}>Barnet’s real log</button>
+            </div>
+          )
+        ) : (
+          <button type="button" className="btn btn-sm map-play" onClick={() => { setPlay(0); start(); }} disabled={running}>
+            {running ? 'Replaying…' : t(m.to) - t(m.from) > 400 * DAY ? 'Replay it' : 'Replay the year'}
+          </button>
+        )}
+      </div>
+
+      {view === 'city' ? <CityPanel m={m} external={external} source={external ? 'project' : source} /> : <>
       <figure className="map-figure">
         <div className="row-between map-bar">
           <div className="map-legend small" aria-label="Legend">
             {LEGEND.map((k) => <span key={k}><i className={`map-key ${DOT[k].cls}`} />{DOT[k].short}</span>)}
             <span><i className="map-key-thread" />Line to the answer it could reuse</span>
-          </div>
-          <div className="row" style={{ gap: 8 }}>
-            <button type="button" className="btn btn-sm map-play" onClick={() => { setPlay(0); start(); }} disabled={running}>
-              {running ? 'Replaying…' : t(m.to) - t(m.from) > 400 * DAY ? 'Replay it' : 'Replay the year'}
-            </button>
           </div>
         </div>
         <div className="map-canvas">
@@ -440,6 +493,7 @@ export function MapView({ m, autoplay = true, external = false }) {
           </table>
         </div>
       </details>
+      </>}
       <p className="cite">
         * At {hoursText(h.hoursPerRequest)} a request
         {h.hoursPerRequest === 5.35 ? ', the average for public authorities outside central government (Ipsos MORI for the Ministry of Justice, 2012)' : ''}.

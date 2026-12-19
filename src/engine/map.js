@@ -36,8 +36,9 @@ export function monthTicks(from, to) {
  * @param opts.lanes            how many subjects get their own row
  * @param opts.hoursPerRequest  officer time one request takes, for the estimate
  * @param opts.ruleOfThree      asks before a subject should be on the disclosure log
+ * @param opts.subjectLimit     how many subjects the city view gets, busiest first
  */
-export function repeatMap(records, rep, { lanes = 8, hoursPerRequest = 5.35, ruleOfThree = 3 } = {}) {
+export function repeatMap(records, rep, { lanes = 8, hoursPerRequest = 5.35, ruleOfThree = 3, subjectLimit = 400 } = {}) {
   const byKey = new Map(records.map((r) => [r.key, r]));
   const pairs = rep.pairs ?? [];
   // Families of requests about the same subject. Each request joins one family and families never merge: linking
@@ -149,6 +150,20 @@ export function repeatMap(records, rep, { lanes = 8, hoursPerRequest = 5.35, rul
     },
     lanes: shown,
     others: { requests: dots.filter((d) => d.lane < 0).length, subjects: Math.max(0, ranked.length - shown.length) },
+    // every subject asked more than once, for the city view: one tower each, busiest first
+    subjects: ranked.slice(0, subjectLimit).map((f) => ({
+      id: f.id,
+      title: f.title,
+      requests: f.requests,
+      asks: f.asks,
+      answered: f.repeatsAnswered,
+      open: f.open,
+      published: !!f.published,
+      shouldPublish: f.shouldPublish,
+      first: f.firstReceived,
+      latest: f.latest,
+      keys: f.keys,
+    })),
     dots,
     threads,
   };

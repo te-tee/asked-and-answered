@@ -100,3 +100,22 @@ test("an imported log's map says when it doesn't know what was published", () =>
   records[0].published = { url: 'https://example.org/log/1', at: '2025-02-02' };
   assert.equal(repeatMap(records, replay(records)).publishedKnown, true);
 });
+
+test('the city gets every subject asked more than once, busiest first, with how many matched an earlier answer', () => {
+  const records = [
+    rec('A-1', 'Parking fines issued in 2024', '2025-01-10', '2025-02-01'),
+    rec('A-2', 'Library opening hours', '2025-01-12', '2025-01-20'),
+    rec('A-3', 'Number of parking fines issued in 2024', '2025-03-01', '2025-03-20'),
+    rec('A-4', 'Parking fines issued in 2024', '2025-04-02'),
+    rec('A-5', 'Pothole compensation claims', '2025-04-03'),
+  ];
+  const m = repeatMap(records, replay(records), { hoursPerRequest: 5 });
+  assert.equal(m.subjects.length, 1, 'subjects asked once get no tower');
+  const [s] = m.subjects;
+  assert.equal(s.requests, 3);
+  assert.equal(s.answered, 2, 'the two repeats matched the first answer');
+  assert.deepEqual(s.keys, ['A-1', 'A-3', 'A-4']);
+  assert.ok(s.answered <= s.requests);
+  const capped = repeatMap(records, replay(records), { subjectLimit: 0 });
+  assert.equal(capped.subjects.length, 0);
+});

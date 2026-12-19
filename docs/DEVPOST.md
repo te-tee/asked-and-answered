@@ -40,6 +40,10 @@ Asked & Answered turns a Jira Service Management project into a records desk.
   in each of the last two years and not yet this year, and offers last year's answer to publish first. Backtested on
   both councils' real logs with a rule fixed beforehand: those subjects came back on time about 2.5 times as often as
   others (43% against 17% at Barnet, 29% against 11% at Camden).
+- **The Repeat City.** The same subjects in 3D: one tower per subject in a district for its topic, its height the
+  number of requests and its lit part the ones that matched an earlier answer. One press shows Barnet's real log as a
+  city, with the hand-checked share (about 36%) beside the app's suggestions (58%). Click a tower to fly to it and
+  read its requests.
 - **Asked before, on every request.** Each new request is matched against every earlier answer: what was released,
   the exemptions used, the words that matched and the years each answer covers. A label in the request's right-hand
   panel ("Asked before", "Round-robin of 12", "Overdue") says it before anyone opens anything. Matching only suggests;
@@ -99,7 +103,7 @@ the portal runs as the app and only returns published answers. Request text is t
 of the quoted block the AI reads, and the requester's name never reaches Rovo. The repository's `docs/SECURITY.md` lists
 where every piece of data lives and why each permission is needed.
 
-We tested against an in-memory Jira, Service Management and Confluence (186 tests), and the same fake runs the real
+We tested against an in-memory Jira, Service Management and Confluence (193 tests), and the same fake runs the real
 backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
 
 ## How it meets the requirements
