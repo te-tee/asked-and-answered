@@ -1,6 +1,8 @@
 import React, { Suspense, lazy, useMemo, useState } from 'react';
 import { cityLayout, subjectName } from '@engine/districts.js';
 import IssueLink from './IssueLink.jsx';
+import PageLink from './PageLink.jsx';
+import Publish from './Publish.jsx';
 import { formatDate, num, plural } from '../format.js';
 
 // The Repeat City: every subject asked more than once as a tower in its district. Height is how many requests were
@@ -20,18 +22,37 @@ const LIST = 12;
 const SHOWN = 40;
 const FEATURED = 7;
 
+/** What a tower leads to: publishing its answer once, so the next person who asks finds it. */
+function Act({ s, external }) {
+  if (external) {
+    return <p className="small subtlest city-act" style={{ margin: 0 }}>This log is read only here. On your own requests, this is where you publish the answer once, so the next person finds it.</p>;
+  }
+  if (s.published?.url) {
+    return <p className="small city-act" style={{ margin: 0 }}>On the disclosure log: <PageLink url={s.published.url}>{s.published.title ?? 'published answer'}</PageLink></p>;
+  }
+  if (!s.firstAnswer) {
+    return <p className="small muted city-act" style={{ margin: 0 }}>Not answered yet. Its first answer is the one the others will reuse.</p>;
+  }
+  return (
+    <div className="city-act stack-xs">
+      <span className="small">Publish the answer from <IssueLink issueKey={s.firstAnswer} /> once, and the next person who asks finds it.</span>
+      <Publish sourceKey={s.firstAnswer} compact />
+    </div>
+  );
+}
+
 function Detail({ s, district, external, onClose }) {
   const [all, setAll] = useState(false);
   const rows = s.requests();
   const shown = all ? rows : rows.slice(0, SHOWN);
   return (
     <section className="card stack city-detail" aria-label={s.title}>
-      <div className="row-between" style={{ alignItems: 'flex-start' }}>
-        <div className="stack-xs">
+      <div className="row-between" style={{ alignItems: 'flex-start', flexWrap: 'nowrap', gap: 8 }}>
+        <div className="stack-xs" style={{ minWidth: 0 }}>
           <span className="small subtlest">{district}</span>
           <h2 className="city-detail-title">{s.title}</h2>
         </div>
-        <button type="button" className="btn btn-subtle btn-sm" onClick={onClose}>Close</button>
+        <button type="button" className="btn btn-subtle btn-sm" style={{ flexShrink: 0 }} onClick={onClose}>Close</button>
       </div>
       <div className="city-detail-bar" aria-hidden="true">
         <span style={{ width: `${(s.lit / Math.max(1, s.n)) * 100}%` }} />
@@ -40,6 +61,7 @@ function Detail({ s, district, external, onClose }) {
         <span className="strong">{s.lit} of {plural(s.n, 'request')}</span> matched an earlier answer the day they arrived,
         {' '}{formatDate(rows[0]?.received)} to {formatDate(rows.at(-1)?.received)}.
       </p>
+      <Act s={s} external={external} />
       <ol className="city-requests" tabIndex={0} aria-label={`Requests about ${s.title}`}>
         {shown.map((r, i) => (
           <li key={i}>
@@ -92,7 +114,7 @@ export default function RepeatCity({ city, external = false, caption, label }) {
             {label && <span className="city-stat-label">{label}</span>}
             <span className="city-stat-n num">{num(city.matched)}<span className="city-stat-of"> of {num(city.requests)}</span></span>
             <span className="small">matched an earlier answer the day they arrived ({share}%)</span>
-            {city.checked && <span className="small city-stat-checked">Checked by hand: about <strong>{city.checked.share}%</strong> truly answered before</span>}
+            {city.checked && <span className="small city-stat-checked">Checked by hand, about <strong>{city.checked.share}%</strong> were truly reusable. Matches are suggestions: the officer decides.</span>}
           </div>
           {s && <Detail key={s.id} s={s} district={towers[picked].district} external={external} onClose={() => setPicked(null)} />}
         </div>
@@ -107,7 +129,7 @@ export default function RepeatCity({ city, external = false, caption, label }) {
         </div>
       )}
       <p className="sr-only">
-        {`A city of ${num(towers.length)} subjects in ${L.districts.length} districts, ${num(city.requests)} requests in all. ${num(lit)} of the requests in the towers matched an earlier answer the day they arrived.${city.checked ? ` Checked by hand, about ${city.checked.share}% had truly been answered before.` : ''} The list below holds the tallest towers, and each one opens its requests.`}
+        {`A city of ${num(towers.length)} subjects in ${L.districts.length} districts, ${num(city.requests)} requests in all. ${num(lit)} of the requests in the towers matched an earlier answer the day they arrived.${city.checked ? ` Checked by hand, about ${city.checked.share}% were truly reusable; matches are suggestions and the officer decides.` : ''} The list below holds the tallest towers, and each one opens its requests.`}
       </p>
       {caption && <p className="small subtlest">{caption}{L.small ? ` ${num(L.small)} subjects asked twice are counted but have no tower, so the city stays readable.` : ''}</p>}
 
@@ -148,6 +170,8 @@ export function cityFromMap(m) {
     title: subjectName(s.title, s.keys.map((k) => dot.get(k)?.title).filter(Boolean)),
     n: s.requests,
     lit: s.answered,
+    firstAnswer: s.firstAnswer ?? null,
+    published: s.published ?? null,
     requests: () => s.keys.map((k) => dot.get(k)).filter(Boolean).map((d) => ({ key: d.key, received: d.received, title: d.title, kind: d.kind })),
   }));
   subjects.sort(tallestFirst);

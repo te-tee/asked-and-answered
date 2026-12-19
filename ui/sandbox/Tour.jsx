@@ -2,13 +2,13 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { site } from './site.js';
 import { nav } from './nav.js';
 
-// The judge tour: each step opens its page, scrolls the part it talks about into view, lights it and dims the rest,
-// and points at it. Some steps ask the judge to press the real button and move on by themselves when it works. The
+// The judge tour: each step opens its page, brings the part it talks about into view, lights it and dims the rest.
+// The card stays in one corner so Next is always in the same place. Some steps ask the judge to press the real button and move on by themselves when it works. The
 // dimming never blocks a click: the whole app stays usable while the tour is open.
 
 const PAD = 8;
-const CARD_W = 340;
-const GAP = 16;
+const EDGE = 24;
+const SETTLE_MS = 900;
 const FIND_MS = 6000;
 
 const visible = (el) => {
@@ -59,7 +59,7 @@ function steps() {
     { chapter: 'The year', page: { kind: 'desk' }, tab: 'map', target: { sel: '.seg-btn', text: 'Barnet' }, keep: true,
       title: 'Now a real council', text: 'Press "Barnet’s real log": 9,049 real requests.', act: { until: exists({ sel: '.city-stat-label', text: 'Barnet' }) } },
     { chapter: 'The year', page: { kind: 'desk' }, tab: 'map', target: { sel: '.city-frame' }, keep: true,
-      title: 'Every tower is a subject', text: 'Height is how often it was asked; green is how much matched an earlier answer. Click a tower to fly to it and read its requests.' },
+      title: 'Every tower is a subject', text: 'Height is how often it was asked; green is how much matched an earlier answer. Click a tower to fly to it. On your own requests, its panel publishes the answer once.' },
     // deadlines
     { chapter: 'Deadlines', page: { kind: 'desk' }, tab: 'compliance', target: { sel: '.cmp-rate', closest: 'section, .card, div[class*="cmp-hero"]' },
       title: 'Rated with the regulator’s bands', text: 'The share answered within 20 working days, rated Good, Adequate or Unsatisfactory as in the ICO’s toolkit.' },
@@ -79,33 +79,45 @@ function steps() {
 
 const CHAPTERS = (list) => [...new Set(list.map((s) => s.chapter))].map((c) => ({ name: c, first: list.findIndex((s) => s.chapter === c), count: list.filter((s) => s.chapter === c).length }));
 
-/** Where the card goes: beside the target if there's room, else below or above; the arrow points at the target. */
-function placeCard(r, cw, ch, vw, vh) {
-  const fitsRight = r.right + GAP + cw < vw - 12;
-  const fitsLeft = r.left - GAP - cw > 12;
-  const clampY = (y) => Math.max(12, Math.min(vh - ch - 12, y));
-  const clampX = (x) => Math.max(12, Math.min(vw - cw - 12, x));
-  const midY = r.top + r.height / 2;
-  const midX = r.left + r.width / 2;
-  if (r.height < vh * 0.7 && fitsRight) {
-    const y = clampY(midY - ch / 2);
-    return { x: r.right + GAP, y, side: 'left', arrow: Math.max(18, Math.min(ch - 18, midY - y)) };
-  }
-  if (r.height < vh * 0.7 && fitsLeft) {
-    const y = clampY(midY - ch / 2);
-    return { x: r.left - GAP - cw, y, side: 'right', arrow: Math.max(18, Math.min(ch - 18, midY - y)) };
-  }
-  if (r.bottom + GAP + ch < vh - 12) {
-    const x = clampX(midX - cw / 2);
-    return { x, y: r.bottom + GAP, side: 'top', arrow: Math.max(18, Math.min(cw - 18, midX - x)) };
-  }
-  if (r.top - GAP - ch > 12) {
-    const x = clampX(midX - cw / 2);
-    return { x, y: r.top - GAP - ch, side: 'bottom', arrow: Math.max(18, Math.min(cw - 18, midX - x)) };
-  }
-  // a target taller than the screen: the card sits inside it, bottom right
-  return { x: vw - cw - 24, y: vh - ch - 24, side: null, arrow: 0 };
+/**
+ * Where the card goes: always the same corner, bottom right, so Next stays under the judge's hand. Only when the lit
+ * part would sit under the card does it move to the bottom left.
+ */
+function dock(r, cw, ch, vw, vh) {
+  const right = { x: vw - cw - EDGE, y: vh - ch - EDGE, side: 'right' };
+  const left = { x: EDGE, y: vh - ch - EDGE, side: 'left' };
+  const under = (p) => !!r && r.left < p.x + cw + 12 && r.right > p.x - 12 && r.top < p.y + ch + 12 && r.bottom > p.y - 12;
+  if (!under(right)) return right;
+  if (!under(left)) return left;
+  return right;
 }
+/**
+ * Bring a target into the space above the card in one jump, so the card never covers it: centred there if it fits,
+ * else centred on the screen, else from its top. A target already in that space stays put.
+ */
+function bringIntoView(el, cardH) {
+  if (el.closest('.sb-modal-backdrop')) {
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    return;
+  }
+  const r = el.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const top = 72;
+  const bottom = vh - cardH - EDGE - 16;
+  let want;
+  if (r.height <= bottom - top) {
+    if (r.top >= top && r.bottom <= bottom) return;
+    want = top + (bottom - top - r.height) / 2;
+  } else if (r.height <= vh - top - 16) {
+    if (r.top >= top && r.bottom <= vh - 16) return;
+    want = top + (vh - top - 16 - r.height) / 2;
+  } else {
+    want = top;
+  }
+  window.scrollBy({ top: r.top - want, behavior: 'instant' });
+}
+const same = (a, b) => !!a && !!b && Math.abs(a.top - b.top) < 0.5 && Math.abs(a.left - b.left) < 0.5 && Math.abs(a.width - b.width) < 0.5 && Math.abs(a.height - b.height) < 0.5;
+const box = (r) => ({ top: r.top, left: r.left, width: r.width, height: r.height, right: r.right, bottom: r.bottom });
 
 export default function Tour({ onClose }) {
   const list = useRef(steps()).current;
@@ -113,7 +125,8 @@ export default function Tour({ onClose }) {
   const [rect, setRect] = useState(null);
   const [card, setCard] = useState(null);
   const [lost, setLost] = useState(false);
-  const [placed, setPlaced] = useState(false); // the card glides between steps, but doesn't fly in from a corner
+  const [placed, setPlaced] = useState(false); // the card glides between corners, but doesn't fly in from (0, 0)
+  const [glide, setGlide] = useState(false); // the light glides once to each new target, then follows it exactly
   const cardRef = useRef(null);
   const target = useRef(null);
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -124,7 +137,9 @@ export default function Tour({ onClose }) {
     // going back onto a step that needs an earlier press (an open dialog), go back to the press itself
     if (n < i) while (n > 0 && list[n]?.keep) n -= 1;
     const next = list[n];
-    setRect(null);
+    // on the same page the light glides from the last target to the next; on a new page it starts from the middle
+    const cur = list[i];
+    if (!cur || !next || next.keep || JSON.stringify(cur.page) !== JSON.stringify(next.page) || cur.tab !== next.tab) setRect(null);
     setLost(false);
     target.current = null;
     setI(n);
@@ -134,13 +149,21 @@ export default function Tour({ onClose }) {
     window.dispatchEvent(new CustomEvent('aa-desk-tab', { detail: next.tab ?? 'desk' }));
   }, [list, i]);
 
-  // find the target once the page has drawn it, bring it into view, then follow it as the page moves
+  // find the target once the page has drawn it and bring it into view at once; light it only when it has stopped
+  // moving, so the light goes straight there instead of chasing a scrolling page; then follow it exactly
   useEffect(() => {
-    if (!s) return undefined;
+    if (!s) {
+      setRect(null);
+      return undefined;
+    }
     let raf = 0;
     let alive = true;
+    let timer = 0;
     const t0 = performance.now();
-    let scrolled = false;
+    let found = 0;
+    let last = null;
+    let still = 0;
+    let lit = false;
     const tick = () => {
       if (!alive) return;
       const el = find(s.target);
@@ -154,18 +177,28 @@ export default function Tour({ onClose }) {
         return;
       }
       target.current = el;
-      if (!scrolled) {
-        scrolled = true;
-        const r = el.getBoundingClientRect();
-        const fits = r.height < window.innerHeight - 160;
-        el.scrollIntoView({ block: fits ? 'center' : 'start', behavior: reduced ? 'auto' : 'smooth' });
+      if (!found) found = performance.now();
+      let r = el.getBoundingClientRect();
+      still = same(last, r) ? still + 1 : 0;
+      last = box(r);
+      if (!lit) {
+        // wait until the page has stopped shifting, then jump it and move the light in the same frame
+        if (still >= 8 || performance.now() - found > SETTLE_MS) {
+          bringIntoView(el, cardRef.current?.offsetHeight ?? 240);
+          r = el.getBoundingClientRect();
+          last = box(r);
+          lit = true;
+          setGlide(!reduced);
+          setRect(box(r));
+          timer = setTimeout(() => alive && setGlide(false), 380);
+        }
+      } else {
+        setRect((old) => (same(old, r) ? old : box(r)));
       }
-      const r = el.getBoundingClientRect();
-      setRect((old) => (old && Math.abs(old.top - r.top) < 0.5 && Math.abs(old.left - r.left) < 0.5 && Math.abs(old.width - r.width) < 0.5 && Math.abs(old.height - r.height) < 0.5 ? old : { top: r.top, left: r.left, width: r.width, height: r.height, right: r.right, bottom: r.bottom }));
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => { alive = false; cancelAnimationFrame(raf); };
+    return () => { alive = false; cancelAnimationFrame(raf); clearTimeout(timer); };
   }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // a step that asks for a press moves on by itself once the press has worked
@@ -187,16 +220,23 @@ export default function Tour({ onClose }) {
     const ch = el.offsetHeight;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    if (!rect) {
-      setCard({ x: (vw - cw) / 2, y: Math.max(12, (vh - ch) / 2), side: null, arrow: 0, centred: true });
+    if (i < 0 || i >= list.length) {
+      setCard({ x: (vw - cw) / 2, y: Math.max(12, (vh - ch) / 2), side: 'centre' });
       return;
     }
-    const r = { ...rect, top: rect.top - PAD, left: rect.left - PAD, right: rect.right + PAD, bottom: rect.bottom + PAD, width: rect.width + PAD * 2, height: rect.height + PAD * 2 };
-    setCard(placeCard(r, cw, ch, vw, vh));
-  }, [rect, i, lost]);
+    const r = rect && { top: rect.top - PAD, left: rect.left - PAD, right: rect.right + PAD, bottom: rect.bottom + PAD };
+    const next = dock(r, cw, ch, vw, vh);
+    setCard((old) => (old && old.x === next.x && old.y === next.y ? old : next));
+  }, [rect, i, lost]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (card && !placed) requestAnimationFrame(() => setPlaced(true));
   }, [card, placed]);
+
+  // room below the page, so the last part of a page can still be brought above the card
+  useEffect(() => {
+    document.documentElement.classList.add('touring');
+    return () => document.documentElement.classList.remove('touring');
+  }, []);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -216,12 +256,12 @@ export default function Tour({ onClose }) {
 
   return (
     <>
-      <div className={`tour-dim${spot ? ' tour-dim-hole' : ''}${welcome || done ? ' tour-dim-full' : ''}`} aria-hidden="true"
+      <div className={`tour-dim${spot ? ' tour-dim-hole' : ''}${glide ? ' tour-dim-glide' : ''}${welcome || done ? ' tour-dim-full' : ''}`} aria-hidden="true"
         style={spot ? { top: spot.top, left: spot.left, width: spot.width, height: spot.height } : undefined}>
         {spot && s?.act && <span className="tour-pulse" />}
       </div>
-      <div ref={cardRef} className={`tour-card${placed ? ' tour-glide' : ''}${card?.side ? ` tour-from-${card.side}` : ''}`} role="dialog" aria-label="Guided tour" aria-live="polite"
-        style={card ? { transform: `translate(${card.x}px, ${card.y}px)`, '--arrow': `${card.arrow}px` } : { visibility: 'hidden' }}>
+      <div ref={cardRef} className={`tour-card${placed ? ' tour-glide' : ''}`} role="dialog" aria-label="Guided tour" aria-live="polite"
+        style={card ? { transform: `translate(${card.x}px, ${card.y}px)` } : { visibility: 'hidden' }}>
         {welcome ? (
           <div className="tour-body">
             <div className="row-between"><span className="tour-kicker">Guided tour · about 3 minutes</span><button type="button" className="tour-x" aria-label="Close the tour" onClick={onClose}>✕</button></div>

@@ -115,6 +115,8 @@ test('the city gets every subject asked more than once, busiest first, with how 
   assert.equal(s.requests, 3);
   assert.equal(s.answered, 2, 'the two repeats matched the first answer');
   assert.deepEqual(s.keys, ['A-1', 'A-3', 'A-4']);
+  assert.equal(s.firstAnswer, 'A-1', 'a tower knows the answer it would publish');
+  assert.equal(s.published, null);
   assert.ok(s.answered <= s.requests);
   const capped = repeatMap(records, replay(records), { subjectLimit: 0 });
   assert.equal(capped.subjects.length, 0);
