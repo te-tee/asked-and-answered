@@ -58,7 +58,9 @@ export function answerObject(council, a, { baseUrl, seq }) {
     // a connector without end-user sign-in must scope objects to the workspace; search skips 'EVERYONE' (not a documented principal)
     permissions: [{ accessControls: [{ principals: [{ type: 'ATLASSIAN_WORKSPACE' }] }] }],
     [OBJECT_TYPE]: {
-      type: { category: 'web-page', mimeType: 'text/plain' }, // the service's spelling; 'WEB_PAGE' is refused
+      // DOCUMENT, as Atlassian's own connector example and every working connector we compared use. 'web-page' was
+      // accepted and stored but never reached the search index; 'WEB_PAGE' is refused outright.
+      type: { category: 'DOCUMENT', mimeType: 'text/plain' },
       content: { mimeType: 'text/plain', text: answerText(council, a) },
       labels: ['freedom-of-information', 'disclosure-log', council.id],
     },

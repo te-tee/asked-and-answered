@@ -43,7 +43,8 @@ test('every link on the judges\' page goes somewhere', () => {
   assert.ok(links.length > 10);
   for (const l of links) {
     if (/^https:\/\//.test(l)) continue;
-    const [file, anchor] = l.split('#');
+    let [file, anchor] = l.split('#');
+    file ||= 'JUDGES.md'; // a link within the page
     assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `${file} should exist`);
     if (anchor) {
       const heads = read(file).split('\n').filter((x) => x.startsWith('#')).map((x) => x.replace(/^#+\s*/, '').toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-'));
