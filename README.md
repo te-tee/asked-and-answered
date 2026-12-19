@@ -6,7 +6,7 @@ everything you've already released, and every answer you release stops the next 
 Built for Atlassian Codegeist 2026, Apps for Specialized Industries. Runs entirely on Atlassian: no data leaves the site.
 
 **Try it without a site:** the [browser sandbox](https://te-tee.github.io/asked-and-answered/) runs the real backend and
-UI against an in-memory Jira, with a nine-step tour of the demo story.
+UI against an in-memory Jira, with a guided tour that lights up each part and asks you to press the real buttons.
 
 ![Asked & Answered](docs/img/cover.png)
 

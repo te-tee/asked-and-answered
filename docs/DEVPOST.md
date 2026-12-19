@@ -196,5 +196,5 @@ Forge, Forge LLMs, Claude, Jira Service Management, Jira, Confluence, Rovo, MCP,
 11. Rovo chat > Records Officer: "Are we on track with our deadlines?", then "Draft everything that's ready from
     earlier answers".
 
-No site? https://te-tee.github.io/asked-and-answered/ runs the same steps against an in-memory Jira, with a tour. The
+No site? https://te-tee.github.io/asked-and-answered/ runs the same steps against an in-memory Jira, with a guided tour in seven short chapters. The
 AI results there are simulated; on a site they come from Claude through Forge LLMs.
