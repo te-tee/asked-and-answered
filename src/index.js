@@ -17,7 +17,7 @@ import { aiStatus, checkMatch, polishLetter } from './ai.js';
 import { privacyCheck } from './privacy.js';
 import { setupOptions, requestTypesOf, saveSetup, setupCheck, readPastReplies } from './setup.js';
 import { listNeighbours, saveNeighbour, removeNeighbour } from './neighbours.js';
-import { connectInSandbox, graphStatus, syncAfterChange } from './graph.js';
+import { connectInSandbox, graphStatus, resendGraph, syncAfterChange } from './graph.js';
 import { siteCheckStatus, siteCheckNext } from './sitecheck.js';
 
 // @forge/resolver is CommonJS; with "type": "module" the Forge bundler hands back module.exports, so unwrap .default.
@@ -113,6 +113,7 @@ resolver.define('removeNeighbour', safe(adminOnly(async (req) => {
   return { ...out, graph: await syncAfterChange() };
 })));
 resolver.define('graphStatus', safe(adminOnly(async () => graphStatus())));
+resolver.define('resendGraph', safe(adminOnly(async () => resendGraph())));
 resolver.define('connectGraph', safe(adminOnly(async () => connectInSandbox())));
 
 export const handler = resolver.getDefinitions();

@@ -148,3 +148,20 @@ test('the sandbox can connect its stand-in; a real site is pointed to Atlassian 
   await assert.rejects(connectInSandbox(), /Atlassian Administration/);
   site.restore();
 });
+
+test('a council imported again (as a demo reload does) stays in the graph, and the admin page says it is held', async () => {
+  const site = fakeAtlassian();
+  const [ash] = demoNeighbours('2026-12-18');
+  await saveNeighbour(ash);
+  await onConnectionChange({ action: 'CREATED', connectionId: 'conn-reload' });
+  const n = site.graph.objects.size;
+  assert.ok(n > 0);
+  await saveNeighbour({ ...ash, answers: [...ash.answers] }); // a new import of the same log
+  await syncGraph();
+  assert.equal(site.graph.objects.size, n, 'nothing was wiped by a late delete');
+  assert.ok(!site.graph.calls.some((c) => c.op === 'delete'), 'a changed log is never deleted then sent');
+  const s = await graphStatus();
+  assert.equal(s.index.stored, true);
+  assert.equal(s.index.status, 'INDEXED');
+  site.restore();
+});

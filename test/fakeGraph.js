@@ -6,12 +6,30 @@ const CATEGORIES = ['POST', 'BLOGPOST', 'FORM', 'SHORTCUT', 'web-page', 'DRIVE',
 export function fakeGraph({ refuse = null } = {}) {
   const objects = new Map(); // `${connectionId}|${id}` -> { object, properties }
   const calls = [];
+  // A delete by properties lands late: the real graph applied one after a send that followed it at once, wiping the
+  // freshly sent answers (seen live, 19 Dec 2026). Here it is applied after the next call of any kind.
+  let late = [];
+  const settle = () => {
+    for (const { properties, connectionId } of late) {
+      for (const [k, v] of objects) {
+        if (k.startsWith(`${connectionId}|`) && Object.entries(properties).every(([p, val]) => v.properties[p] === val)) objects.delete(k);
+      }
+    }
+    late = [];
+  };
   return {
     simulated: true,
     objects,
     calls,
     async setObjects({ objects: list, properties = {}, connectionId }) {
       calls.push({ op: 'set', n: list.length, properties, connectionId });
+      try {
+        return this._set(list, properties, connectionId);
+      } finally {
+        settle();
+      }
+    },
+    _set(list, properties, connectionId) {
       if (refuse) return { success: false, error: refuse };
       if (!Array.isArray(list) || list.length < 1 || list.length > 100) return { success: false, error: 'objects must hold 1 to 100 items' };
       // the real service refuses the whole request when a category is outside its enum (seen live: "WEB_PAGE")
@@ -31,13 +49,29 @@ export function fakeGraph({ refuse = null } = {}) {
     },
     async deleteObjectsByProperties({ properties, objectType, connectionId }) {
       calls.push({ op: 'delete', properties, objectType, connectionId });
-      for (const [k, v] of objects) {
-        if (k.startsWith(`${connectionId}|`) && Object.entries(properties).every(([p, val]) => v.properties[p] === val)) objects.delete(k);
-      }
+      settle();
+      late.push({ properties, connectionId });
       return { success: true };
+    },
+    async deleteObjectsByExternalId({ objectType, externalIds, connectionId }) {
+      calls.push({ op: 'deleteIds', n: externalIds.length, objectType, connectionId });
+      settle();
+      if (externalIds.length > 100) return { success: false, error: 'at most 100 ids' };
+      for (const id of externalIds) objects.delete(`${connectionId}|${id}`);
+      return { success: true };
+    },
+    async getObjectByExternalId({ externalId, connectionId }) {
+      settle();
+      return { success: true, object: objects.get(`${connectionId}|${externalId}`)?.object ?? null };
+    },
+    async getObjectIndexStatusByExternalId({ objectType, externalId, connectionId }) {
+      settle();
+      const held = objects.has(`${connectionId}|${externalId}`);
+      return { success: true, objectType, externalId, entityId: externalId, status: held ? 'INDEXED' : 'NOT_INDEXED', checkedAt: new Date().toISOString() };
     },
     /** What Rovo Search would find for some words, the way a judge would try it. */
     search(words) {
+      settle();
       const terms = String(words).toLowerCase().split(/\s+/).filter(Boolean);
       return [...objects.values()].map((v) => v.object).filter((o) => terms.every((t) => o['atlassian:document'].content.text.toLowerCase().includes(t)));
     },

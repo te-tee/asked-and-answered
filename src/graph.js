@@ -13,6 +13,8 @@ const CONNECTION = 'graph-connection';
 const SYNCED = 'graph-synced';
 const STATUS = 'graph-status';
 const SITE = 'graph-site';
+const IDS = 'graph-ids:'; // + council id: the answer ids last sent for it
+const DELETE_BATCH = 100; // the most ids one deleteObjectsByExternalId call takes
 const BUDGET = 15; // calls per run: up to 1,500 answers, well inside a function's time limit
 
 let client = teamworkGraph;
@@ -52,7 +54,10 @@ export async function syncGraph({ budget = BUDGET } = {}) {
       const r = await client.deleteObjectsByProperties({ properties: { council: id }, objectType: OBJECT_TYPE, connectionId });
       calls += 1;
       if (failed(r)) errors.push(r?.error ?? 'Removing a council was refused.');
-      else delete synced[id];
+      else {
+        delete synced[id];
+        await kv.delete(IDS + id);
+      }
     }
     const baseUrl = plan.send.length ? await siteUrl() : '';
     for (const job of plan.send) {
@@ -64,15 +69,9 @@ export async function syncGraph({ budget = BUDGET } = {}) {
       if (!council) continue;
       const batches = councilBatches(council, { baseUrl, seq: Date.now() });
       const was = synced[job.id];
-      // a changed log replaces the old one, so answers dropped from it leave the graph too
-      if (job.from === 0 && was) {
-        const r = await client.deleteObjectsByProperties({ properties: { council: job.id }, objectType: OBJECT_TYPE, connectionId });
-        calls += 1;
-        if (failed(r)) {
-          errors.push(r?.error ?? 'Replacing a council was refused.');
-          continue;
-        }
-      }
+      // A changed log is sent over the old one: the same answer keeps its id, so it is updated in place. Answers
+      // dropped from the log are deleted by id once the new ones are in. Never delete-then-send: the graph applies a
+      // delete after a send that follows it at once, and wiped every freshly sent answer that way (seen live).
       let k = job.from;
       let accepted = job.from === 0 ? 0 : (was?.accepted ?? 0);
       let rejected = job.from === 0 ? 0 : (was?.rejected ?? 0);
@@ -88,7 +87,23 @@ export async function syncGraph({ budget = BUDGET } = {}) {
         rejected += no.length;
         if (no.length) console.warn('teamwork graph rejected', no.length, 'answers from', job.id, JSON.stringify(no[0]).slice(0, 300));
       }
-      synced[job.id] = { stamp: job.stamp, name: council.name, next: k < batches.length ? k : null, accepted, rejected };
+      const done = k >= batches.length;
+      if (done) {
+        const now = batches.flat().map((o) => o.id);
+        const keep = new Set(now);
+        const gone = ((await kv.get(IDS + job.id)) ?? []).filter((id) => !keep.has(id));
+        let i = 0;
+        for (; i < gone.length && calls < budget; i += DELETE_BATCH) {
+          const r = await client.deleteObjectsByExternalId({ objectType: OBJECT_TYPE, externalIds: gone.slice(i, i + DELETE_BATCH), connectionId });
+          calls += 1;
+          if (failed(r)) {
+            errors.push(r?.error ?? 'Removing old answers was refused.');
+            break;
+          }
+        }
+        await kv.set(IDS + job.id, [...now, ...gone.slice(i)]); // what is left to delete is tried on the next change
+      }
+      synced[job.id] = { stamp: job.stamp, name: council.name, next: done ? null : k, accepted, rejected };
     }
   } catch (e) {
     errors.push(e?.message ?? String(e));
@@ -117,7 +132,35 @@ export async function graphStatus() {
   const conn = await kv.get(CONNECTION);
   const example = await exampleDocument();
   if (!conn?.connectionId) return { connected: false, simulated, example };
-  return { ...((await kv.get(STATUS)) ?? { connected: true, answers: 0 }), since: conn.at, simulated, example };
+  const status = (await kv.get(STATUS)) ?? { connected: true, answers: 0 };
+  const index = example && status.answers ? await indexCheck(conn.connectionId, example.id) : null;
+  return { ...status, since: conn.at, simulated, example, index };
+}
+
+/**
+ * Whether search can find what was sent: Teamwork Graph keeps an object at once but indexes it for Rovo Search
+ * later. One answer stands in for the rest. Never throws: an unknown state is shown as unknown.
+ */
+async function indexCheck(connectionId, externalId) {
+  try {
+    if (!client.getObjectIndexStatusByExternalId) return null;
+    const [stored, idx] = await Promise.all([
+      client.getObjectByExternalId?.({ objectType: OBJECT_TYPE, externalId, connectionId }),
+      client.getObjectIndexStatusByExternalId({ objectType: OBJECT_TYPE, externalId, connectionId }),
+    ]);
+    if (stored?.success === false) console.warn('teamwork graph get object', JSON.stringify(stored).slice(0, 400));
+    const out = {
+      stored: stored?.success === false ? null : !!stored?.object,
+      status: idx?.success ? idx.status : 'UNKNOWN',
+      message: idx?.success ? (idx.message ?? null) : (idx?.error ?? null),
+      checkedAt: idx?.checkedAt ?? new Date().toISOString(),
+    };
+    console.log('teamwork graph index check', externalId, JSON.stringify(out).slice(0, 400));
+    return out;
+  } catch (e) {
+    console.warn('teamwork graph index check failed', e?.message);
+    return { stored: null, status: 'UNKNOWN', message: e?.message ?? null };
+  }
 }
 
 /** One answer as Rovo will see it, built from what is imported: no read from the graph is needed. */
@@ -128,7 +171,7 @@ async function exampleDocument() {
   const a = council?.answers?.[0];
   if (!a) return null;
   const o = answerObject(council, a, { baseUrl: '', seq: 0 });
-  return { title: o.displayName, text: o[OBJECT_TYPE].content.text };
+  return { id: o.id, title: o.displayName, text: o[OBJECT_TYPE].content.text };
 }
 
 /** The sandbox's stand-in for an admin pressing Connect in Atlassian Administration. Refused on a real site. */
@@ -155,6 +198,15 @@ export async function onConnectionChange(request) {
   if (old?.connectionId !== connectionId) await kv.delete(SYNCED); // a new connection starts empty: send everything
   await syncGraph();
   return { success: true };
+}
+
+/** An admin's "Send again": everything imported goes to the graph afresh, as on a new connection. */
+export async function resendGraph() {
+  const conn = await kv.get(CONNECTION);
+  if (!conn?.connectionId) throw Object.assign(new Error('Connect Teamwork Graph first.'), { user: true });
+  await kv.delete(SYNCED);
+  await syncGraph();
+  return graphStatus();
 }
 
 /** The hourly run. */
