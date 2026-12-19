@@ -38,7 +38,9 @@ export function fakeGraph({ refuse = null } = {}) {
       const accepted = [];
       const rejected = [];
       for (const o of list) {
-        const bad = !o.id || !o.url || !o.createdAt || !o.permissions || !o['atlassian:document']?.content?.mimeType || !o.displayName;
+        // documented principals only: the real graph keeps an 'EVERYONE' object but search never shows it
+        const who = (Array.isArray(o.permissions) ? o.permissions : [o.permissions]).flatMap((p) => p?.accessControls ?? []).flatMap((a) => a.principals ?? []);
+        const bad = !who.length || who.some((p) => !['USER', 'GROUP', 'ATLASSIAN_WORKSPACE', 'CONTAINER'].includes(p.type)) || !o.id || !o.url || !o.createdAt || !o.permissions || !o['atlassian:document']?.content?.mimeType || !o.displayName;
         if (bad) rejected.push({ entityType: 'atlassian:document', objectId: { id: o.id }, errors: [{ key: 'invalid', message: 'missing a required field' }] });
         else {
           objects.set(`${connectionId}|${o.id}`, { object: o, properties });

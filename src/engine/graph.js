@@ -1,6 +1,6 @@
 // Other councils' published answers as Teamwork Graph documents, so Rovo Search and Rovo Chat can find how anyone
 // answered a question, from anywhere on the site. Only what the councils published goes in: the title, the date,
-// the outcome in their words and the link to their answer. Every object is readable by everyone on the site,
+// the outcome in their words and the link to their answer. Every object is readable by everyone in the workspace,
 // because the answers are public already.
 
 export const OBJECT_TYPE = 'atlassian:document';
@@ -55,7 +55,8 @@ export function answerObject(council, a, { baseUrl, seq }) {
     url: answerUrl(a, baseUrl),
     createdAt: at,
     lastUpdatedAt: at,
-    permissions: [{ accessControls: [{ principals: [{ type: 'EVERYONE' }] }] }],
+    // a connector without end-user sign-in must scope objects to the workspace; search skips 'EVERYONE' (not a documented principal)
+    permissions: [{ accessControls: [{ principals: [{ type: 'ATLASSIAN_WORKSPACE' }] }] }],
     [OBJECT_TYPE]: {
       type: { category: 'web-page', mimeType: 'text/plain' }, // the service's spelling; 'WEB_PAGE' is refused
       content: { mimeType: 'text/plain', text: answerText(council, a) },
