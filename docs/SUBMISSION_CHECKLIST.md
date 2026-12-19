@@ -87,5 +87,5 @@ Follow [DEMO_SCRIPT.md](DEMO_SCRIPT.md). Upload to YouTube as **public**, under 
 ## 9. Submit on Devpost
 
 Copy from [DEVPOST.md](DEVPOST.md), fill in the video and installation links, choose **Apps for Specialized
-Industries**, tick **Best Rovo Agent** and **Best app with Atlassian MCP**, and add the GitHub link. Read the rules
+Industries**, tick **Best Rovo Agent**, **Best app with Atlassian MCP** and **Best Teamwork Graph Integration**, and add the GitHub link. Read the rules
 and terms on the submission form before you agree to them, then submit before the deadline.
