@@ -42,8 +42,8 @@ Asked & Answered turns a Jira Service Management project into a records desk.
   others (43% against 17% at Barnet, 29% against 11% at Camden).
 - **The Repeat City.** The same subjects in 3D: one tower per subject in a district for its topic, its height the
   number of requests and its lit part the ones that matched an earlier answer. One press shows Barnet's real log as a
-  city, with the hand-checked share (about 36%) beside the app's suggestions (58%). Click a tower to fly to it and
-  read its requests.
+  city, with the hand-checked share (about 36%) beside the app's suggestions (58%): the app suggests, the officer
+  decides. Click a tower to fly to it, read its requests and publish its answer once to the disclosure log.
 - **Asked before, on every request.** Each new request is matched against every earlier answer: what was released,
   the exemptions used, the words that matched and the years each answer covers. A label in the request's right-hand
   panel ("Asked before", "Round-robin of 12", "Overdue") says it before anyone opens anything. Matching only suggests;
