@@ -41,11 +41,14 @@ function RovoSearch({ councils }) {
   return (
     <div className="nb-graph stack-xs" aria-labelledby="nb-graph-title">
       <span id="nb-graph-title" className="strong">
-        {g.connected ? `Rovo can find ${plural(g.answers ?? 0, 'published answer')} from ${plural(g.councils ?? 0, 'council')}` : 'Rovo search: not connected yet'}
+        {!g.connected ? 'Rovo search: not connected yet'
+          : g.index && g.index.status !== 'INDEXED' && !g.simulated
+            ? `${plural(g.answers ?? 0, 'published answer')} from ${plural(g.councils ?? 0, 'council')} sent to Teamwork Graph`
+            : `Rovo can find ${plural(g.answers ?? 0, 'published answer')} from ${plural(g.councils ?? 0, 'council')}`}
       </span>
       {g.connected ? (
         <span className="small muted">
-          They're in Teamwork Graph, so anyone on this site can ask Rovo how another council answered.
+          {g.index?.status === 'INDEXED' || g.simulated ? 'Anyone on this site can ask Rovo how another council answered, or search for it.' : 'Once indexed, anyone on this site can ask Rovo how another council answered.'}
           {g.pending ? ' More are on the way: a large log is sent a little each hour.' : ''}
           {g.simulated ? ' Simulated in the sandbox: on your site this is Teamwork Graph.' : ''}
         </span>
