@@ -57,7 +57,7 @@ export function answerObject(council, a, { baseUrl, seq }) {
     lastUpdatedAt: at,
     permissions: [{ accessControls: [{ principals: [{ type: 'EVERYONE' }] }] }],
     [OBJECT_TYPE]: {
-      type: { category: 'WEB_PAGE', mimeType: 'text/plain' },
+      type: { category: 'web-page', mimeType: 'text/plain' }, // the service's spelling; 'WEB_PAGE' is refused
       content: { mimeType: 'text/plain', text: answerText(council, a) },
       labels: ['freedom-of-information', 'disclosure-log', council.id],
     },
