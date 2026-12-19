@@ -27,11 +27,11 @@ function RovoSearch({ councils }) {
     call('graphStatus').then(setG, () => setG(null));
   }, [stamp]);
   if (!g || (!g.connected && !councils?.length)) return null;
-  const connect = async () => {
+  const connect = async (what = 'connectGraph') => {
     setBusy(true);
     setErr(null);
     try {
-      setG(await call('connectGraph'));
+      setG(await call(what));
     } catch (e) {
       setErr(errorText(e));
     } finally {
@@ -54,6 +54,13 @@ function RovoSearch({ councils }) {
           An org admin connects it once in Atlassian Administration: Connected apps, Asked &amp; Answered, Connections. Then Rovo Search and Rovo Chat find these councils' answers from anywhere on the site.
         </span>
       )}
+      {g.connected && g.index && (
+        <span className="small muted" role="status">
+          {g.index.status === 'INDEXED' ? 'Search index: ready. Rovo finds these answers now.'
+            : g.index.stored === false ? 'Search index: Teamwork Graph does not hold these answers. Send them again.'
+            : 'Search index: Teamwork Graph holds them and is still indexing; search finds them once that is done.'}
+        </span>
+      )}
       {g.error && <span className="small nb-graph-error" role="status">Teamwork Graph said: {g.error}</span>}
       {err && <span className="small nb-graph-error" role="status">{err}</span>}
       {g.example && (
@@ -62,8 +69,11 @@ function RovoSearch({ councils }) {
           <div className="nb-graph-doc"><span className="strong">{g.example.title}</span><br />{g.example.text}</div>
         </details>
       )}
+      {g.connected && !g.simulated && (
+        <div><button type="button" className="btn btn-sm" onClick={() => connect('resendGraph')} disabled={busy}>{busy ? 'Sending…' : 'Send again'}</button></div>
+      )}
       {!g.connected && g.simulated && (
-        <div><button type="button" className="btn btn-sm" onClick={connect} disabled={busy}>{busy ? 'Connecting…' : 'Connect it in the sandbox'}</button></div>
+        <div><button type="button" className="btn btn-sm" onClick={() => connect()} disabled={busy}>{busy ? 'Connecting…' : 'Connect it in the sandbox'}</button></div>
       )}
     </div>
   );
