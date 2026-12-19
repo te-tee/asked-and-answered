@@ -45,8 +45,15 @@ export default function CityStage({ towers, districts, featured, selected, onPic
         onFrame: (project) => {
           // tower labels first, most important first; each takes the shortest stem that doesn't cover one already
           // placed, and stays hidden if none fits
+          // the stat card, the tools and the detail panel sit over the canvas, so their space counts as taken
+          const hr = host.current.getBoundingClientRect();
+          const W = host.current.clientWidth;
           const placed = [];
-          const fits = (b) => !placed.some((p) => b[0] < p[2] + 6 && b[2] > p[0] - 6 && b[1] < p[3] + 4 && b[3] > p[1] - 4);
+          for (const o of host.current.closest('.city-frame')?.querySelectorAll('.city-stat, .city-tools, .city-detail') || []) {
+            const r = o.getBoundingClientRect();
+            if (r.width && r.bottom > hr.top && r.top < hr.bottom) placed.push([r.left - hr.left, r.top - hr.top, r.right - hr.left, r.bottom - hr.top]);
+          }
+          const fits = (b) => b[0] >= 2 && b[2] <= W - 2 && !placed.some((p) => b[0] < p[2] + 6 && b[2] > p[0] - 6 && b[1] < p[3] + 4 && b[3] > p[1] - 4);
           const order = sel.current != null ? [sel.current, ...featured.filter((i) => i !== sel.current)] : featured;
           for (const [i, el] of tLabels.current) if (!order.includes(i)) el.style.visibility = 'hidden';
           for (const i of order) {

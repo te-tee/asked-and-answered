@@ -103,3 +103,53 @@ export function cityLayout(subjects, { cell = 1.3, street = 2.4, minTower = 3, l
   const small = [...groups.values()].reduce((a, g) => a + g.small, 0);
   return { towers, districts, width, depth, small, cut };
 }
+
+// Request wording that says nothing about the subject: "This is a request for", "FOI request -", "Please can you confirm".
+const LEAD = [
+  /^\s*(re|fw|fwd)\s*:\s*/i,
+  /^\s*(foi|eir|freedom of information( act)?)(\s+(act|request|enquiry))?\s*[-–:]\s*/i,
+  /^\s*(this is an?\s+)?(foi\s+|eir\s+|freedom of information\s+)?(request(s|ing)?|enquiry|query)\b(\s+(for|re|regarding|on|about|relating to|into|of|to))?(\s+(the\s+)?(information|details|data)\b)?(\s+(for|on|regarding|about|relating to|re|of))?\s*[:\-–]?\s*/i,
+  /^\s*(please|kindly|could you|can you|i would like|i'd like|i am writing to)(\s+(please|you))*(\s+(to\s+)?(confirm|provide|tell me|send|request|ask|know|share))?(\s+(me|us))?\s*[:\-–]?\s*/i,
+];
+// a sender's own reference at the end: "our ref: LON1/7908", "[Geldards LLP-114989.2]"
+const REF = /\s*(\[[^\]]*\]|\(?\b(our|your)?\s*ref(erence)?\b\s*[:.]?\s*[\w/.-]+\)?)\s*$/i;
+const TAIL = /\s*(under the freedom of information act( 2000)?|[-–:]?\s*(foi|eir)( request)?)\s*\.?\s*$/i;
+
+/** A subject's name as a reader would say it, without the request wording around it. */
+export function cleanSubject(title) {
+  const raw = String(title ?? '').trim();
+  let t = raw;
+  for (let k = 0; k < 3; k++) {
+    const before = t;
+    for (const re of LEAD) t = t.replace(re, '');
+    t = t.replace(TAIL, '').replace(REF, '');
+    if (t === before) break;
+  }
+  t = t.trim();
+  if (t.length < 3) return raw;
+  return t[0].toUpperCase() + t.slice(1);
+}
+
+/**
+ * A subject's name for the city. Its own title is kept unless it is written as a request ("This is a request for
+ * Business Rates information"); then the title most of its requests share is used, if one is common enough, and
+ * otherwise the same title without the request wording.
+ */
+export function subjectName(title, titles = []) {
+  const clean = cleanSubject(title);
+  // a title asked as a question ("How many roads are in Barnet?") is a request too
+  const asked = /\?\s*$|^\s*(how (many|much|often|long)|what|which|who|when|where|why|is|are|does|do|has|have|can|could|will|would)\b/i.test(String(title ?? ''));
+  // only a capital letter added: the title was already a subject
+  if (!asked && clean.toLowerCase() === String(title ?? '').trim().toLowerCase()) return clean;
+  const count = new Map();
+  for (const x of titles) {
+    const name = cleanSubject(x);
+    const key = name.toLowerCase().replace(/\s+/g, ' ');
+    const c = count.get(key) ?? { n: 0, name };
+    c.n += 1;
+    count.set(key, c);
+  }
+  const need = Math.max(3, Math.ceil(titles.length * 0.1));
+  const best = [...count.values()].filter((c) => c.n >= need).sort((a, b) => b.n - a.n || a.name.length - b.name.length)[0];
+  return best ? best.name : clean;
+}

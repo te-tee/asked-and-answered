@@ -160,10 +160,12 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
       const g = Math.min(1, Math.max(0, (grow - delayOf[i]) / 0.5));
       const e = 1 - (1 - g) ** 3;
       const h = heightOf(t) * e;
-      const hl = Math.max(0.0001, h * (t.lit / Math.max(1, t.n)));
-      const hr = Math.max(0.0001, h - hl);
-      lit.setMatrixAt(i, m4.makeScale(SIDE, hl, SIDE).setPosition(t.x, 0, t.z));
-      rest.setMatrixAt(i, m4.makeScale(SIDE, hr, SIDE).setPosition(t.x, hl, t.z));
+      const hl = h * Math.min(1, t.lit / Math.max(1, t.n));
+      const hr = h - hl;
+      // a part with no height is left out, not drawn paper-thin: a sliver on top of the other part
+      // shares its top face, and the two flicker against each other as the camera moves
+      lit.setMatrixAt(i, hl > 1e-3 ? m4.makeScale(SIDE, hl, SIDE).setPosition(t.x, 0, t.z) : m4.makeScale(0, 0, 0));
+      rest.setMatrixAt(i, hr > 1e-3 ? m4.makeScale(SIDE, hr, SIDE).setPosition(t.x, hl, t.z) : m4.makeScale(0, 0, 0));
     }
     lit.instanceMatrix.needsUpdate = true;
     rest.instanceMatrix.needsUpdate = true;
@@ -178,12 +180,16 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
   const dist = Math.max(radius * 2.15, TALLEST * 2.6, 14);
   const homePos = new THREE.Vector3(cx + dist * 0.6, dist * 0.62, cz + dist * 0.78);
   const introPos = new THREE.Vector3(cx + dist * 0.12, dist * 1.45, cz + dist * 0.22);
+  // a depth range that fits this city: too wide a range leaves too little precision, and nearby faces flicker
+  camera.near = Math.max(0.25, dist * 0.004);
+  camera.far = dist * 4 + span * 4;
+  camera.updateProjectionMatrix();
   camera.position.copy(reduced ? homePos : introPos);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(homeTarget);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
-  controls.minDistance = 3;
+  controls.minDistance = Math.max(3, camera.near * 12);
   controls.maxDistance = dist * 3;
   controls.maxPolarAngle = Math.PI * 0.46;
   controls.screenSpacePanning = false;
