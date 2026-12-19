@@ -384,6 +384,29 @@ modules:
           type: string
           required: false
           description: The Jira project key, for example FOI. Used when no outcome is given. Defaults to the configured records project.
+  graph:connector:
+    # Other councils' published answers in Teamwork Graph, so Rovo Search and Rovo Chat can find how anyone answered
+    # a question. An org admin connects it once: Atlassian Administration, Connected apps, Asked & Answered,
+    # Connections. Only what the councils published goes in, readable by everyone on the site.
+    - key: aa-disclosure-logs
+      name: Published FOI answers
+      capabilities:
+        replicatesPermissions: false
+        syncFidelity: mirror
+        supportsIncrementalSync: true
+      icons:
+        light: https://raw.githubusercontent.com/te-tee/asked-and-answered/main/icons/connector.png
+        dark: https://raw.githubusercontent.com/te-tee/asked-and-answered/main/icons/connector.png
+      objectTypes:
+        - atlassian:document
+      datasource:
+        onConnectionChange:
+          function: graph-connection
+  scheduledTrigger:
+    # carries on sending a large log a little each hour; does nothing when the graph is up to date
+    - key: aa-graph-sync
+      function: graph-sync
+      interval: hour
   trigger:
     # The moment a request is filed: set its legal due date, label it if it was answered before, and leave one
     # internal note naming the earlier answer. Nothing goes to the requester.
@@ -422,6 +445,10 @@ modules:
       handler: rovo.privacyCheckTool
     - key: rovo-check-consistency
       handler: rovo.checkConsistencyTool
+    - key: graph-connection
+      handler: graph.onConnectionChange
+    - key: graph-sync
+      handler: graph.scheduledSync
 resources:
   - key: ui
     path: ui/dist
@@ -448,6 +475,9 @@ permissions:
     - delete:page:confluence
     - storage:app
     - write:confluence-content
+    - read:object:jira
+    - write:object:jira
+    - delete:object:jira
 app:
   runtime:
     name: nodejs24.x

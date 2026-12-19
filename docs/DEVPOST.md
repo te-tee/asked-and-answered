@@ -8,7 +8,8 @@ Copy each section into the matching Devpost field. Fill in the two links marked 
   `privacy.png`, `draft-all.png`, `repeat-map.png`, `own-log.png`, `deadlines.png`, `rovo.png`, `portal.png`.
 - **Category:** Apps for Specialized Industries
 - **Bonus prizes:** Best Rovo Agent (rovo:agent with three rovo:skill modules and twelve actions); Best app with
-  Atlassian MCP (rovo:mcp server with the same twelve tools, combined with SKILL.md files)
+  Atlassian MCP (rovo:mcp server with the same twelve tools, combined with SKILL.md files); Best Teamwork Graph
+  Integration (a graph:connector that makes other councils' published answers findable in Rovo Search and Rovo Chat)
 - **Video:** TO FILL (public YouTube link)
 - **Installation link:** TO FILL (developer console > Distribution)
 - **Code:** https://github.com/te-tee/asked-and-answered
@@ -77,6 +78,10 @@ Asked & Answered turns a Jira Service Management project into a records desk.
 - **Records Officer, a Rovo agent.** "Are we on track?" gives the rate, its band and the requests that decide it.
   "Draft everything that's ready" drafts the pile, privacy-checks each letter and saves them once you say yes. It never
   sends or publishes, and requester names never reach it.
+- **Other councils' answers, in Rovo.** Once an org admin connects the Teamwork Graph connector, every published
+  answer the team imported from a neighbouring council's disclosure log is a document in Teamwork Graph. Anyone on the
+  site can ask Rovo "how did other councils answer pothole compensation?" and get each council's outcome in its own
+  words. Only published answers go in, readable by everyone, because they are public already.
 - **Your own log, mapped.** Any council can drop a CSV export of its own FOI log under the repeat map and see its own
   repeats in seconds, each request checked only against answers given before it arrived. The file is read in the
   browser; nothing is uploaded or saved.
@@ -103,7 +108,7 @@ the portal runs as the app and only returns published answers. Request text is t
 of the quoted block the AI reads, and the requester's name never reaches Rovo. The repository's `docs/SECURITY.md` lists
 where every piece of data lives and why each permission is needed.
 
-We tested against an in-memory Jira, Service Management and Confluence (196 tests), and the same fake runs the real
+We tested against an in-memory Jira, Service Management and Confluence (210 tests), and the same fake runs the real
 backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
 
 ## How it meets the requirements
@@ -119,6 +124,9 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
   can find (emails, phone numbers, addresses, ID and bank numbers) are removed from earlier answers and draft letters
   before they go; officers still see the full text in Jira. Tested from Claude Code as an external client: all twelve
   tools, the three that write only after a yes.
+- Teamwork Graph: a `graph:connector` (Published FOI answers) built with `@forge/teamwork-graph`. Each published
+  answer is an `atlassian:document` readable by everyone on the site; each council's answers are tagged so a removed
+  or re-imported council leaves the graph cleanly, and an hourly `scheduledTrigger` carries on with a large log.
 - Built during the submission period, in a new repository with its full history.
 
 ## Challenges we ran into

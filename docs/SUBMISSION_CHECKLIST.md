@@ -67,6 +67,9 @@ should be on the desk marked *New today*, and within a few seconds Jira's own qu
 version, press **Load the demo again** first.
 To check it works beyond the demo, in settings pick a service project of your own under **Your records project**, then
 **Read past replies**.
+Then connect Teamwork Graph (README, Deploy, step 8) and search Rovo for "pothole compensation". If both neighbouring
+councils' answers show, tell me and I'll move the connector to "seen live" in [JUDGES.md](../JUDGES.md); if not, send
+me what **Settings > Other councils' answers** says under Rovo.
 Tell me anything that looks wrong, with a screenshot if you can, and I'll fix it.
 
 ## 7. Share the installation link

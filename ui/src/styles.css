@@ -625,6 +625,10 @@ details[open] > summary { margin-bottom: 8px; }
 .nb-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
 .nb-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); }
 .nb-row:first-child { border-top: 0; padding-top: 0; }
+.nb-graph { padding: 10px 12px; border-radius: 6px; background: var(--sunken); }
+.nb-graph-error { color: var(--danger); }
+.nb-graph summary { min-height: 24px; display: list-item; padding: 4px 0; cursor: pointer; }
+.nb-graph-doc { margin-top: 6px; padding: 8px 10px; border-left: 2px solid var(--border-bold); background: var(--surface); }
 
 .desk-hero-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 

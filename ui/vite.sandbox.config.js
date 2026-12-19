@@ -19,6 +19,7 @@ export default defineConfig({
       '@forge/resolver': here('./sandbox/forge-resolver.js'),
       '@forge/llm': here('./sandbox/forge-llm.js'),
       '@forge/kvs': here('./sandbox/forge-kvs.js'),
+      '@forge/teamwork-graph': here('./sandbox/forge-teamwork-graph.js'),
     },
   },
   server: { fs: { allow: [here('..')] } },

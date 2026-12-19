@@ -17,6 +17,58 @@ const FIELDS = [
 ];
 const MAX_BYTES = 15 * 1024 * 1024;
 
+/** Whether Rovo can find these councils' answers: the Teamwork Graph connector, connected by an org admin. */
+function RovoSearch({ councils }) {
+  const [g, setG] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const stamp = (councils ?? []).map((c) => `${c.id}:${c.count}`).join(',');
+  useEffect(() => {
+    call('graphStatus').then(setG, () => setG(null));
+  }, [stamp]);
+  if (!g || (!g.connected && !councils?.length)) return null;
+  const connect = async () => {
+    setBusy(true);
+    setErr(null);
+    try {
+      setG(await call('connectGraph'));
+    } catch (e) {
+      setErr(errorText(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="nb-graph stack-xs" aria-labelledby="nb-graph-title">
+      <span id="nb-graph-title" className="strong">
+        {g.connected ? `Rovo can find ${plural(g.answers ?? 0, 'published answer')} from ${plural(g.councils ?? 0, 'council')}` : 'Rovo search: not connected yet'}
+      </span>
+      {g.connected ? (
+        <span className="small muted">
+          They're in Teamwork Graph, so anyone on this site can ask Rovo how another council answered.
+          {g.pending ? ' More are on the way: a large log is sent a little each hour.' : ''}
+          {g.simulated ? ' Simulated in the sandbox: on your site this is Teamwork Graph.' : ''}
+        </span>
+      ) : (
+        <span className="small muted">
+          An org admin connects it once in Atlassian Administration: Connected apps, Asked &amp; Answered, Connections. Then Rovo Search and Rovo Chat find these councils' answers from anywhere on the site.
+        </span>
+      )}
+      {g.error && <span className="small nb-graph-error" role="status">Teamwork Graph said: {g.error}</span>}
+      {err && <span className="small nb-graph-error" role="status">{err}</span>}
+      {g.example && (
+        <details className="small">
+          <summary>What Rovo sees for one answer</summary>
+          <div className="nb-graph-doc"><span className="strong">{g.example.title}</span><br />{g.example.text}</div>
+        </details>
+      )}
+      {!g.connected && g.simulated && (
+        <div><button type="button" className="btn btn-sm" onClick={connect} disabled={busy}>{busy ? 'Connecting…' : 'Connect it in the sandbox'}</button></div>
+      )}
+    </div>
+  );
+}
+
 export default function Neighbours() {
   const [councils, setCouncils] = useState(null);
   const [name, setName] = useState('');
@@ -110,6 +162,7 @@ export default function Neighbours() {
           ))}
         </ul>
       )}
+      <RovoSearch councils={councils} />
       {!file && !full && (
         <div>
           <input ref={input} type="file" accept=".csv,.tsv,.txt,text/csv" onChange={pick} hidden />

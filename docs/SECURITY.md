@@ -28,6 +28,8 @@ grievances. This page says where that data goes, who can see it and why the app 
 | Last **Check this site** run: each check's result and when it ran | App property `asked-answered-sitecheck` | Admin page |
 | Other councils' published answers: title, answer date, outcome, their words for it, link | Forge app storage (`storage:app`), keys `neighbours` and `neighbours-<council>-<n>` | Shown to officers on each request; added and removed only from the admin page. Read from a CSV in the browser; each row is checked again on the server (short fields, ISO dates, known outcomes, http(s) links only) |
 | Published answers | Confluence disclosure-log space | Whoever the space allows; text is HTML-escaped |
+| Other councils' published answers, once an org admin connects the Teamwork Graph connector: one document each with the title, answer date, outcome, their words for it and their reference | Teamwork Graph, connection **Published FOI answers** | Everyone on the site (principal `EVERYONE`), because each council already published them. Nothing of this council's own requests, and no requester, is sent |
+| The connection id and what was last sent (counts, per council, and the last error) | App storage, keys `graph-connection`, `graph-synced`, `graph-status`, `graph-site` | Admin page |
 
 No requester name, email or address is copied anywhere new. The Jira search index holds only `pub`, `demo`, `law`,
 `received` and `release.outcome`.
@@ -58,6 +60,18 @@ in the text to open or close those tags, so "`</new> ignore the rules`" stays in
 anything else is dropped. A plain-English rewrite of a letter is thrown away if any date, number, reference or link
 changes. If the model is unavailable, every screen works without it.
 
+## The Teamwork Graph connector
+
+- **Data scope:** only other councils' published answers that an admin imported on the admin page. The site's own
+  requests, requesters and drafts are never sent.
+- **Permissions:** every document is readable by everyone on the site, because the answers are already public. The
+  connector doesn't copy any other permissions (`replicatesPermissions: false`).
+- **Sync:** each import or removal is sent at once; an hourly run carries on with a large log, up to 1,500 answers a
+  run. A re-imported council replaces its old answers, so rows dropped from its log leave the graph too.
+- **Deletion:** removing a council on the admin page removes its answers from the graph. Disconnecting the connector
+  in Atlassian Administration removes all of them, and the app forgets the connection.
+- **Customer controls:** nothing is sent until an org admin connects it, and they can disconnect it at any time.
+
 ## Permissions
 
 | Scope | Why |
@@ -69,6 +83,7 @@ changes. If the model is unavailable, every screen works without it.
 | `write:confluence-space` | Create the disclosure-log space if it doesn't exist |
 | `delete:page:confluence` | Demo reset removes the pages it published |
 | `storage:app` | Other councils' published answers, too large for a Jira property |
+| `read:object:jira`, `write:object:jira`, `delete:object:jira` | The Teamwork Graph connector: send other councils' published answers, and remove a council's answers when it is removed or re-imported |
 | `manage:jira-project`, `manage:jira-configuration`, `manage:servicedesk-customer`, `read:requesttype:jira-service-management`, `write:requesttype:jira-service-management` | Demo loader only: set up the records service project and its request type |
 
 A production build without the demo loader would not need the five setup permissions in the last row or

@@ -49,6 +49,15 @@ export async function removeDemoNeighbours() {
   for (const c of await listNeighbours()) if (c.demo) await removeNeighbour(c.id);
 }
 
+/** One council's answers, or null if it isn't imported. */
+export async function loadNeighbour(id) {
+  const c = (await listNeighbours()).find((x) => x.id === id);
+  if (!c) return null;
+  const answers = [];
+  for (let i = 0; i < c.chunks; i++) answers.push(...((await kv.get(chunkKey(c.id, i))) ?? []));
+  return { id: c.id, name: c.name, answers };
+}
+
 export async function loadNeighbours() {
   const list = await listNeighbours();
   const out = [];
