@@ -1,5 +1,8 @@
 // A stand-in for Teamwork Graph (@forge/teamwork-graph): keeps the objects it is sent, per connection, and answers
 // with the same shapes the SDK does. Used by the tests and by the browser sandbox.
+// The categories Teamwork Graph accepted on 19 Dec 2026, as its own error message listed them.
+const CATEGORIES = ['POST', 'BLOGPOST', 'FORM', 'SHORTCUT', 'web-page', 'DRIVE', 'SPREADSHEET', 'CODE', 'FOLDER', 'PAGE', 'OTHER', 'PDF', 'KNOWLEDGE_ARTICLE', 'AUDIO', 'PRESENTATION', 'VIDEO', 'ARCHIVE', 'NEWS_ARTICLE', 'ARTICLE', 'NOTEBOOK', 'IMAGE', 'DOCUMENT'];
+
 export function fakeGraph({ refuse = null } = {}) {
   const objects = new Map(); // `${connectionId}|${id}` -> { object, properties }
   const calls = [];
@@ -11,6 +14,9 @@ export function fakeGraph({ refuse = null } = {}) {
       calls.push({ op: 'set', n: list.length, properties, connectionId });
       if (refuse) return { success: false, error: refuse };
       if (!Array.isArray(list) || list.length < 1 || list.length > 100) return { success: false, error: 'objects must hold 1 to 100 items' };
+      // the real service refuses the whole request when a category is outside its enum (seen live: "WEB_PAGE")
+      const wrong = list.find((o) => !CATEGORIES.includes(o['atlassian:document']?.type?.category));
+      if (wrong) return { success: false, error: `Bad Request - Cannot deserialize value of type AtlassianDocumentCategory from String "${wrong['atlassian:document']?.type?.category}"` };
       const accepted = [];
       const rejected = [];
       for (const o of list) {
