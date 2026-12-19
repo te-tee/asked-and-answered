@@ -485,3 +485,12 @@ app:
     architecture: arm64
   # Replace with your own app id: run `forge register` once (see README).
   id: ari:cloud:ecosystem::app/a6042d97-4407-4bbe-9670-d4ad8e6abf1e
+  # How Rovo and MCP clients name and find the skills and tools: tag at most 8 characters, description at most 100,
+  # keywords at most 50 characters together. Required for rovo:skill and rovo:mcp from 5 Jan 2027.
+  rovo:
+    tag: foi
+    description: Find FOI requests answered before, draft replies from them and track legal deadlines
+    keywords:
+      - foi-requests
+      - disclosure-log
+      - deadlines

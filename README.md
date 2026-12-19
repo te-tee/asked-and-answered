@@ -232,7 +232,7 @@ sharing and copy the installation link.
 
 ## Test it as a judge
 
-**Setting up a site?** Follow the numbered steps in [JUDGES.md](JUDGES.md#set-it-up-on-your-own-site-step-by-step-about-10-minutes):
+**Setting up a site?** Follow the numbered steps in [JUDGES.md](JUDGES.md#on-your-own-site-10-minutes):
 install, load the demo, check, then the optional Rovo, MCP and Teamwork Graph parts.
 
 With the demo loaded, **Check this site** (in settings, under the demo) shows in about a minute that each part works
