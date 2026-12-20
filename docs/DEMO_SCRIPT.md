@@ -1,6 +1,6 @@
 # Demo video script
 
-About 3 minutes 20 seconds. Devpost allows up to 5 minutes; a shorter video keeps judges watching to the end. Upload it to YouTube as
+About 3 minutes 25 seconds. Devpost allows up to 5 minutes; a shorter video keeps judges watching to the end. Upload it to YouTube as
 public and put the link in the submission.
 
 ## Before you record
@@ -16,6 +16,8 @@ public and put the link in the submission.
      customer account, not the admin.
   6. Rovo chat with the Records Officer agent open.
   7. The Confluence space "Wrenmouth FOI Disclosure Log".
+  8. Rovo search (the search box at the top of Jira), with the Teamwork Graph connector connected (JUDGES.md, Bonus
+     parts) and the app's Settings saying "Search index: ready".
 - Browser zoom 110–125% so text reads on a phone. Hide bookmarks and other tabs.
 - Rehearse once with the [sandbox](https://te-tee.github.io/asked-and-answered/) if the site is slow.
 - The real-data result (about a third, Barnet, `docs/proof/RESULTS.md`) is in scenes 1 and 6. Say "about a third",
@@ -30,7 +32,7 @@ public and put the link in the submission.
 
 ## Scenes
 
-Eight scenes plus the intro and outro clips, about 3 minutes 20 seconds. The video says who it's for and what hurts in the first 20 seconds, then
+Eight scenes plus the intro and outro clips, about 3 minutes 25 seconds. The video says who it's for and what hurts in the first 20 seconds, then
 shows one request arriving and being recognised, then one press after another that saves the officer work. Speak over
 what's on screen and let each result land for a beat. If a scene runs long, cut scene 6 first.
 
@@ -51,7 +53,7 @@ On screen: the Records desk, **Open requests**. Point at **17 of 22**.
 
 Sources to show as small text: GOV.UK FOI statistics annual 2025; London Borough of Barnet FOI log, replayed.
 
-### 2. A request arrives (0:20–0:55)
+### 2. A request arrives (0:30–0:55)
 
 On screen: the portal in the private window, Information request form. Type "pothole compensation" in **Search our
 published answers first**: nothing is published. Fill the form's own fields: summary "Pothole compensation paid in
@@ -110,24 +112,28 @@ On screen while you say that line, show as small text: "Barnet, 9,049 requests: 
 requests: 20% (16% to 26%). Both pre-registered."
 
 As you say "real published logs", press **City**, then **Barnet's real log**. Let the towers rise and the city turn
-for two seconds; that shot also works as the video's opening frame.
+for two seconds; that shot also works as the video's opening frame. If there's time, click the **Housing** tower: the
+camera flies to it and its requests open beside it.
 
 
-### 7. Rovo and MCP (2:40–3:05)
+### 7. Rovo, Teamwork Graph and MCP (2:40–3:10)
 
 On screen: Rovo chat, Records Officer. Ask "Are we on track with our deadlines?" Let it answer. Then ask "Draft
-everything that's ready from earlier answers", and answer yes when it asks to save them.
+everything that's ready from earlier answers", and answer yes when it asks to save them. Then, in Rovo search at the
+top of Jira, type "pothole compensation": Ashmere's answer comes up under **Published FOI answers**.
 
 > The Records Officer is a Rovo agent. It rates the deadlines on the regulator's own bands, names the two requests that
 > decide this week, drafts the ready pile and saves nothing until you say yes. It never sees who asked. The same twelve
-> tools are an MCP server.
+> tools are an MCP server. And other councils' published answers are in Teamwork Graph, so anyone on the site can ask
+> Rovo how another council answered.
 
-### 8. Close (3:05–3:20)
+### 8. Close (3:10–3:25)
 
 On screen: the Records desk as you speak, then `docs/video/outro.mp4` (7 seconds, no voice).
 
 > Asked & Answered runs on Atlassian: Forge, Jira Service Management, Confluence, Rovo and Claude on Atlassian's own
-> platform. Every answer you give stops the next identical request. Try it in the sandbox, no site needed.
+> platform. Every answer you give stops the next identical request. Try it in the sandbox, no site needed: a guided
+> tour starts by itself.
 
 Say "runs on Atlassian" only if `forge eligibility` passed (Submission checklist, step 5).
 
@@ -138,4 +144,6 @@ Say "runs on Atlassian" only if `forge eligibility` passed (Submission checklist
 - A step on the site is slow: cut it in editing, or record that scene in the sandbox.
 - Rovo answers differently: that's expected; keep any answer that lists due requests and earlier answers. If it fails,
   show the sandbox's Rovo page instead (it opens on "Are we on track?"; press "Draft everything that's ready") and say it's the agent's actions running.
+- Rovo search doesn't show the councils' answers: check the app's Settings says "Search index: ready" and wait a few
+  minutes, or leave the search out; the agent part of scene 7 stands on its own.
 - Start over: Settings, **Load the demo again** replaces only what the loader made.
