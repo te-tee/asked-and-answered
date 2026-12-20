@@ -10,6 +10,9 @@ its script and its caveats.
 | Camden requests that had been answered before (pre-registered) | **20%** (16% to 26%) | AI model | [RESULTS-CAMDEN.md](RESULTS-CAMDEN.md) |
 | Strong matches right, fresh sample, matcher as it is now | **62%** Barnet (28 of 45), **57%** Camden (28 of 49) | AI model | [PRECISION.md](PRECISION.md) |
 | The same kind of pairs, as a person judged 94 of them blind | **88%** (83 of 94), against **59%** from the AI model on the same pairs | A person | [BLIND.md](BLIND.md) |
+| The same 100 pairs, a second person | **87%** (75 of 86) | A person | [BLIND.md](BLIND.md) |
+| Published pairs where Claude, in the app, agrees with the AI model | **86%** (132 of 154), unclear on **48%** | AI model | [CLAUDE-CHECK.md](CLAUDE-CHECK.md) |
+| Matches Claude also backs that the AI model judged right | **82%** (99 of 121) | AI model | [CLAUDE-CHECK.md](CLAUDE-CHECK.md) |
 | Barnet requests the app suggests an earlier answer for | **5,047 of 9,049** (56%) | No judging | [PRECISION.md](PRECISION.md) |
 | Barnet requests a neighbouring council had answered | **22.9%** (15.7% to 30.7%) | AI model | [NEIGHBOURS.md](NEIGHBOURS.md) |
 | Refusals that contradicted an earlier release | **0 of 40** | AI model | [CONSISTENCY-CAMDEN.md](CONSISTENCY-CAMDEN.md) |
@@ -18,5 +21,6 @@ its script and its caveats.
 
 **Who judged.** "AI model" means the AI assistant that built the matcher judged a sample from titles and dates, without
 the score. That is a weakness, so every judged pair is published, and [BLIND.md](BLIND.md) had a person judge 100 of
-them blind, with what we would report written down first. The person called more pairs useful than the AI model did,
-never fewer, so we quote the AI model's stricter figures and show the person's beside them. "No judging" rows are counts straight from the logs.
+them blind, with what we would report written down first. A second person judged the same 100, and Claude in the app checked all 300. Each
+called more pairs useful than the AI model did, never fewer, so we quote the AI model's stricter figures and show the
+others beside them. "No judging" rows are counts straight from the logs.

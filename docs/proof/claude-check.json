@@ -1,0 +1,2397 @@
+{
+"note": "Settings > Check the proof with Claude, run on production on 20 Dec 2026 after the fix in #90. Titles and dates only. Exported with Copy results.",
+"rows": [
+{
+"id": "B001",
+"blind": "P035",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title only says 'Service level agreement' without naming the parties or service, so it may or may not cover the Capita procureme"
+},
+{
+"id": "B002",
+"blind": "P026",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern illegal vapes, but the earlier title is vague and may cover a different period or aspect; the new request focuses on seizures o"
+},
+{
+"id": "B003",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles concern potholes, but neither says what information, area or period is requested, so overlap cannot be determined."
+},
+{
+"id": "B004",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "same",
+"reason": "Titles are identical and dates are only nine days apart, so the new request very likely asks for the same information as the earlier one."
+},
+{
+"id": "B005",
+"blind": "P023",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new request is about print across London boroughs, while the earlier title only names Barnet and an FOI, so the subject of the earlier r"
+},
+{
+"id": "B006",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "The new request concerns roadworks caused by sewage issues, while the earlier one is a count of roadworks in 2021-2022; only the topic overl"
+},
+{
+"id": "B007",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern food hygiene ratings, so the earlier answer may help, but the 2021 data predates the new request and the scope of 'full' rating"
+},
+{
+"id": "B008",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'Crossover' gives no location or detail, so it may or may not concern 18-20 Sunnyfield, and the two requests may cover dif"
+},
+{
+"id": "B009",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are the same generic phrase 'Housing Information', which does not reveal what was actually asked, so the overlap cannot be judge"
+},
+{
+"id": "B010",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern safeguarding referrals and may overlap in period, but the earlier also covers reviews and its scope and dates are unclear."
+},
+{
+"id": "B011",
+"blind": "P047",
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles concern allotments, but neither says what information is wanted, so it is impossible to tell whether the requests overlap."
+},
+{
+"id": "B012",
+"blind": "P028",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern no recourse to public funds support, and the earlier request on children in need likely overlaps with the new one on families, "
+},
+{
+"id": "B013",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the Dedicated Schools Grant, but the earlier request also covers SEND indicators and was answered two years before, so the budg"
+},
+{
+"id": "B014",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic ('Housing data' and 'Housing 2') and do not say what housing information was requested, so they cannot be compared."
+},
+{
+"id": "B015",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "The new title says it is a follow-up on Barnet Pension Fund, but neither title shows what information each asked for, so overlap cannot be j"
+},
+{
+"id": "B016",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both titles concern the council's ERP system and likely ask for similar details, but the titles are too brief to confirm the same questions,"
+},
+{
+"id": "B017",
+"blind": "P011",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern unaccompanied asylum-seeking children, but the titles don't show the specific data requested, and the periods may differ (2021 "
+},
+{
+"id": "B018",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "Housing repairs and pothole repairs are different subjects (council housing versus road maintenance); they share only the word 'repairs'."
+},
+{
+"id": "B019",
+"blind": "P100",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles concern trading standards, but neither says what specific information or complaint is meant, so any overlap cannot be judged."
+},
+{
+"id": "B020",
+"blind": "P088",
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "The two requests cite different HMO licence numbers (HMOAA/23/67946 and HMOAA/20/63003), so they concern different cases and the earlier ans"
+},
+{
+"id": "B021",
+"blind": "P053",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new title 'AI' is too vague, and 'AI Sushi' could be about anything, so the titles do not show whether they overlap."
+},
+{
+"id": "B022",
+"blind": "P070",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new title is broad about digital transformation; the earlier asks for staff details of the digital transformation head. Overlap is possi"
+},
+{
+"id": "B023",
+"blind": "P031",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title is generic and does not name a location, so it may or may not cover Hadley Green parking restrictions."
+},
+{
+"id": "B024",
+"blind": "P065",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title only names the private rented sector without saying what was asked, so it may or may not cover complaints; the periods als"
+},
+{
+"id": "B025",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Titles are identical and dates are close, suggesting a likely repeat, but neither title specifies scope, area or period, so the overlap can'"
+},
+{
+"id": "B026",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles concern special educational needs, but neither says which data is requested, so the overlap in content or period cannot be judge"
+},
+{
+"id": "B027",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles are just 'noise complaints' with no place, period or detail, so it is unclear whether they ask for the same information."
+},
+{
+"id": "B028",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title gives no location or premises, so it is impossible to tell whether it concerned the same Boulevard N11 address."
+},
+{
+"id": "B029",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Titles are nearly identical but too generic to show what information is requested; the new request may ask for different details or a later "
+},
+{
+"id": "B030",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern unregistered children's homes, but the new request asks specifically about serious incidents and a later period, so the earlier"
+},
+{
+"id": "B031",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern children with EHCPs/SEND in independent special schools; the earlier data may overlap with council-funded placements, but the s"
+},
+{
+"id": "B032",
+"blind": "P061",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both concern looked after children, but the titles don't say which data each asks for, so overlap in scope or period can't be judged."
+},
+{
+"id": "B033",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "The new request seems to concern job titles in a wellbeing area, while the earlier one concerned senior IT staff names, titles and emails; o"
+},
+{
+"id": "B034",
+"blind": "P062",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern communications team spend, so the earlier answer may cover part of the new request, but the new one also asks about email signa"
+},
+{
+"id": "B035",
+"blind": "P032",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic ('Financial Years' Spend' and 'Cost Request') and do not say what spending or costs are being asked about."
+},
+{
+"id": "B036",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "Homecare contracts (social care) and environmental contracts are different service areas; they share only the word 'contracts'."
+},
+{
+"id": "B037",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "The earlier title says only 'Private Landlord data' for 2022-2025, without saying if it covers enforcement action, so overlap with the new r"
+},
+{
+"id": "B038",
+"blind": "P030",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic about files; neither identifies a subject, case or records, so it is impossible to tell whether they overlap."
+},
+{
+"id": "B039",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles name adult social care, but neither says which information is wanted, so it cannot be determined whether the earlier answer cove"
+},
+{
+"id": "B040",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic housing references with no detail on what information is requested, so overlap cannot be determined."
+},
+{
+"id": "B041",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern RAAC in council buildings; the earlier request on public buildings likely overlaps with non-residential ones, but the new one a"
+},
+{
+"id": "B042",
+"blind": "P086",
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern traveller/unauthorised encampments, but neither title gives the specific information, place or period requested, and the dates "
+},
+{
+"id": "B043",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic 'Housing' labels with no detail on the data, place or period requested, so overlap cannot be judged."
+},
+{
+"id": "B044",
+"blind": "P073",
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "The titles are identical but generic. They do not show what HMO licensing information each request asks for, though the closeness in dates s"
+},
+{
+"id": "B045",
+"blind": "P001",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both concern blue badges, but the earlier title is generic and the new one targets hidden disabilities; scope of the earlier request is unkn"
+},
+{
+"id": "B046",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles concern roadworks, but neither says what information, area or period is requested, so overlap cannot be judged."
+},
+{
+"id": "B047",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'Bus lanes' is too vague to show whether it covered permitted vehicles in camera-enforced lanes; it might overlap but cann"
+},
+{
+"id": "B048",
+"blind": "P099",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern children not in school or education, but the titles give no detail on the data requested, and the earlier answer covers a 2021 "
+},
+{
+"id": "B049",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern seized vapes; the earlier also covers cigarettes, and its period ended before this request, so it may only partly cover the new"
+},
+{
+"id": "B050",
+"blind": "P075",
+"council": "barnet",
+"judged": "useful",
+"claude": "same",
+"reason": "Titles are identical and dates are only nine days apart, so both likely ask for the same no-known-next-of-kin information, though neither ti"
+},
+{
+"id": "B051",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new title 'LTN' gives no detail, so it may or may not overlap with the earlier request about LTN consulting fees."
+},
+{
+"id": "B052",
+"blind": "P018",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles name only a broad housing topic; 'Housing allocation' and 'Housing 2' do not show what information was requested or whether it o"
+},
+{
+"id": "B053",
+"blind": "P007",
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "The two requests cite different enforcement case reference numbers (ENF/0673/21 and ENF/0157/19), so they concern different cases."
+},
+{
+"id": "B054",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic about planning permissions with no stated place, period or specific details, so overlap in the information requested"
+},
+{
+"id": "B055",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern cyber attacks, but the titles don't show which details or time periods each asks about, so overlap cannot be judged."
+},
+{
+"id": "B056",
+"blind": "P020",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "The new request covers the same firewall, anti-virus and Enterprise Agreement contracts plus Power BI; the 2023 answer may be outdated but o"
+},
+{
+"id": "B057",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "Both concern the Multi-Agency Safeguarding Hub, but strategy meetings and referrals are different information, so the earlier answer would n"
+},
+{
+"id": "B058",
+"blind": "P038",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern council money for the coronation; the earlier asks about funds allocated and the new about spend, so the earlier answer likely "
+},
+{
+"id": "B059",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "One concerns special educational needs and disability performance and targets; the other concerns housing targets. They share only the word "
+},
+{
+"id": "B060",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern BELS data, but the earlier request covered multiple services; the new title is broader and unspecified, so the overlap is likel"
+},
+{
+"id": "B061",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern parking tickets at the same Rodborough Road/Finchley Road junction, but the earlier one covers PCN counts for code 32T in a per"
+},
+{
+"id": "B062",
+"blind": "P049",
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern home education, but the titles do not show what data each asks for, and the periods may differ."
+},
+{
+"id": "B063",
+"blind": "P024",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Nicotine pouch seizures are a subset of nicotine-containing product seizures, but the new request is broader and covers a later period."
+},
+{
+"id": "B064",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic ('Housing Information' and 'Housing 2') and give no detail about what housing information was requested."
+},
+{
+"id": "B065",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic ('Housing Information' and 'Housing 2') and give no detail about what information was requested, so overlap cannot b"
+},
+{
+"id": "B066",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "same",
+"reason": "The new request is a follow-up or clarification about the same property, 32 Stewards Holte Walk, and the earlier answer, given three days be"
+},
+{
+"id": "B067",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Identical titles suggest the same subject, but the new request is from March 2024 and the earlier was answered September 2023, so periods ma"
+},
+{
+"id": "B068",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "Period products and social care support products are different subjects, and nothing suggests the earlier answer covers menstrual product su"
+},
+{
+"id": "B069",
+"blind": "P066",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles concern CCTV, but the earlier title is too vague to show whether it asked about spending or some other aspect."
+},
+{
+"id": "B070",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles are just 'Planning enforcement' with no detail on site, case or data requested, so we cannot tell whether they seek the same inf"
+},
+{
+"id": "B071",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "Different contravention codes (62 vs 53), and the new request is for a specific road, while the earlier one is about unspecified Code 53 dat"
+},
+{
+"id": "B072",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern dog fouling, but the titles don't show what each asks for, such as complaint counts, fines or periods, so overlap can't be judg"
+},
+{
+"id": "B073",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "The new request concerns council leasing of properties from private landlords, while the earlier asked for a list of commercial properties; "
+},
+{
+"id": "B074",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "The requests concern different properties on Hamilton Road (2 Hamilton Road annex versus 129 Hamilton Road), and the earlier answer is from "
+},
+{
+"id": "B075",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern HMOs (houses in multiple occupation), but the titles are too vague to show whether they request the same data, area or period."
+},
+{
+"id": "B076",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both concern AI, but the earlier title does not say what was asked, so overlap with service management use cannot be judged."
+},
+{
+"id": "B077",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title is a broad topic about cycleways in Barnet, and the new one concerns A1000 cycleway proposals; overlap depends on the earl"
+},
+{
+"id": "B078",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern PCNs at the same location (Essex Park/north of Wentworth Avenue N3); the earlier covers the pedestrian zone at the junction, an"
+},
+{
+"id": "B079",
+"blind": "P080",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier request 'Bus Lanes' is generic and may or may not cover Regents Park Road; the four-year gap and unknown scope prevent a firm ju"
+},
+{
+"id": "B080",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "Asset management software and performance management software are different systems, so they only share the general topic of software."
+},
+{
+"id": "B081",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'London Borough of Barnet- FOI' gives no indication of its subject, so overlap with PRU capacity cannot be determined."
+},
+{
+"id": "B082",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern short breaks or respite care, likely overlapping in subject, but the titles don't show matching scope, and the new request may "
+},
+{
+"id": "B083",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new request concerns PCNs on one road, while the earlier 'Parking Ticket Data' title does not say what place or period it covered."
+},
+{
+"id": "B084",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles are broad waste topics; the specific information sought in each is not stated, and the periods are years apart, so overlap canno"
+},
+{
+"id": "B085",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern dropped kerbs, but the new title doesn't say whether it asks about PCN statistics, policy or one case, so overlap can't be judg"
+},
+{
+"id": "B086",
+"blind": "P048",
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles only say 'direct payments' with no detail on what is asked or the period covered, so overlap cannot be determined."
+},
+{
+"id": "B087",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the same property, but the new title is broad and may cover visits or other records. The earlier answer covers visits up to Dec"
+},
+{
+"id": "B088",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title names only adult social care and a year range, with no mention of waiting lists, so overlap in content cannot be determine"
+},
+{
+"id": "B089",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title \"PCNs issued\" gives no location or period, so we cannot tell whether it covers Essex Park or overlaps March 2025."
+},
+{
+"id": "B090",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern long-term empty homes in the council's area; the earlier one is about the council tax premium, so it may cover some data but th"
+},
+{
+"id": "B091",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern highways asset management software, but the new request is narrower (structures, supplier and costs) and the earlier title does"
+},
+{
+"id": "B092",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title is too generic to show whether it covered specified accommodation, and it was answered in 2021, so its overlap with the ne"
+},
+{
+"id": "B093",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "same",
+"reason": "Titles are identical, including the same spelling error, and the earlier request was answered shortly before the new one, so it likely cover"
+},
+{
+"id": "B094",
+"blind": "P005",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the Edgware Town Centre development; the new request narrows to environmental concerns about the Ballymore/TFL scheme, so the e"
+},
+{
+"id": "B095",
+"blind": "P016",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both ask about fly-tipping incidents, but the new request adds enforcement outcomes and is dated years later, so the earlier answer may cove"
+},
+{
+"id": "B096",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "The titles are identical, but 'No Known Next of Kin' could cover different cases, periods or lists, and the titles don't say which."
+},
+{
+"id": "B097",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles are just 'Potholes' with no detail on place, period or information sought, so overlap cannot be judged."
+},
+{
+"id": "B098",
+"blind": "P060",
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern ICT spending, but the titles don't show the scope, period or detail requested, so overlap can't be judged."
+},
+{
+"id": "B099",
+"blind": "P057",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'Libraries' is too vague to tell whether it covered closures, so overlap with the new request cannot be judged."
+},
+{
+"id": "C001",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'planning application data' is too vague to tell whether it covers application 2024/0030P or any overlapping information."
+},
+{
+"id": "C002",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the council's Learning Management System. The earlier answer on supplier and contract details would likely help, but the new ti"
+},
+{
+"id": "C003",
+"blind": "P076",
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both concern SEND, but the titles are broad and give no detail on what information was requested, so overlap cannot be judged."
+},
+{
+"id": "C004",
+"blind": "P015",
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "The new title names the same topic but gives no detail on what is asked (spend, providers, languages, policy) or on the period, so overlap w"
+},
+{
+"id": "C005",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "One asks about transport provision being included in EHCPs; the other asks about SEN provision spending. They share only the SEN topic, and "
+},
+{
+"id": "C006",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new title 'residential parking' is too vague to tell whether it concerns permits, and the earlier answer is about three years older."
+},
+{
+"id": "C007",
+"blind": "P010",
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "Section 215 notices concern untidy land or buildings, while Section 80 demolition notices are a separate building control process; they only"
+},
+{
+"id": "C008",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "The new request covers contract details for several systems, including adult social care case management, which probably overlaps with the e"
+},
+{
+"id": "C009",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Agency workers and agency staff likely refer to the same topic, but titles give no detail on the specific information or period requested, s"
+},
+{
+"id": "C010",
+"blind": "P091",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the council's social care case management system; the new request is broader, covering procurement, contracts and decisions, so"
+},
+{
+"id": "C011",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title names only the estate, so it is unclear whether that answer covered heating; the new request asks specifically about heati"
+},
+{
+"id": "C012",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both concern asylum dispersal, but the earlier title is a vague 'follow up' and may or may not cover grant funding."
+},
+{
+"id": "C013",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern second home council tax and the earlier answer likely covers related data, but the new request specifically asks about appeals,"
+},
+{
+"id": "C014",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern e-bike bays; the new title is broader and may include hire bays, but it is three years later, and the earlier answer may be out"
+},
+{
+"id": "C015",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Titles are identical but too vague to show what information about the pension fund each asks for, or whether the scope matches."
+},
+{
+"id": "C016",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title, 'residential properties', is too vague to show what information was requested, so overlap with the Housing Act improvemen"
+},
+{
+"id": "C017",
+"blind": "P094",
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new title is generic 'healthy streets consultation' with no location; it may or may not concern Goldhurst Terrace, so overlap cannot be "
+},
+{
+"id": "C018",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern adult disability supported living services, but the new request asks about provider costs, including residential care, and the "
+},
+{
+"id": "C019",
+"blind": "P093",
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title only names the Homes for Ukraine scheme without saying what was asked, so it may or may not cover sponsor safeguarding."
+},
+{
+"id": "C020",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are the generic 'pre-application advice' with no site, applicant or period, so it cannot be told whether they seek the same info"
+},
+{
+"id": "C021",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "same",
+"reason": "Titles are essentially identical, asking about asylum dispersal grant funding, and the earlier request was answered about a week before the "
+},
+{
+"id": "C022",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are vague references to planning; they do not say which proposals, sites or questions, so any overlap cannot be judged."
+},
+{
+"id": "C023",
+"blind": "P050",
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'Road bridges questions' is too vague to tell whether it covered half-joint reinforced concrete bridges, which is a specif"
+},
+{
+"id": "C024",
+"blind": "P078",
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title is generic and does not say which traffic management order it concerned, so overlap with the Christchurch Hill order canno"
+},
+{
+"id": "C025",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern council garages, but the titles do not say what is asked in either request, so overlap cannot be judged."
+},
+{
+"id": "C026",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both ask for the number of noise complaints at the council, but the earlier answer covers an unspecified, older period, so it may only partl"
+},
+{
+"id": "C027",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern looked-after children, but the earlier title is too vague to show whether it covered the breakdowns the new request seeks."
+},
+{
+"id": "C028",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both concern special educational needs, but the titles are broad and do not show what information each request asks for or whether the scope"
+},
+{
+"id": "C029",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "The earlier request covers communal heating and hot water systems, probably the same subject, but its location is not stated. The new one is"
+},
+{
+"id": "C030",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "The earlier title 'training' is too vague to show whether it covered cybersecurity training, so overlap cannot be determined."
+},
+{
+"id": "C031",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern deprivation of liberty orders for under 18s, but the new request has no stated period, so the earlier 2021-2023 figures may onl"
+},
+{
+"id": "C032",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles ask for GIS shapefiles, but neither says which dataset or area, so it is unclear whether they want the same data."
+},
+{
+"id": "C033",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "The new title 'our SACRE' gives no detail about what is asked; it may overlap with the earlier SACRE request but the scope is unknown."
+},
+{
+"id": "C034",
+"blind": "P081",
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Titles are identical but vague, and the dates are three days apart; the titles do not show whether the requests ask for the same information"
+},
+{
+"id": "C035",
+"blind": "P034",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the council's biodiversity duty; the new title is broad and likely overlaps with the earlier request on implementing the 2021 E"
+},
+{
+"id": "C036",
+"blind": "P089",
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern traffic PCNs (parking and moving traffic), but the new request is broader and the earlier one covered only overturned or refund"
+},
+{
+"id": "C037",
+"blind": "P085",
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are just 'council tax' with no detail on what information is sought, so overlap cannot be judged."
+},
+{
+"id": "C038",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Titles are near-identical and vague ('and related matters'); the specific questions and period covered are not stated, so overlap cannot be "
+},
+{
+"id": "C039",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "The new request explicitly follows on from an earlier request about the same property, 33-35 Jamestown Road, so the earlier answer is likely"
+},
+{
+"id": "C040",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are vague: 'multiple contract working' and 'contracts details' could concern the same or different contract information, so the "
+},
+{
+"id": "C041",
+"blind": "P056",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Identical titles suggest the same subject, but the periods may differ and the specific information sought is unclear. The earlier answer lik"
+},
+{
+"id": "C042",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Titles are identical in topic, but the new request is later and may cover a newer period; the earlier answer helps but may be out of date."
+},
+{
+"id": "C043",
+"blind": "P052",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern vision impairment education services, but the titles are vague and the periods differ by two years; the earlier answer may help"
+},
+{
+"id": "C044",
+"blind": "P017",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both ask for elective home education registration counts; the earlier covers 2018/19 to 2022/23, while the new one asks for newly registered"
+},
+{
+"id": "C045",
+"blind": "P042",
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'short lets' is too vague to tell whether it covered enforcement action or complaints, so overlap with the new request can"
+},
+{
+"id": "C046",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "EHC plan needs assessment requests (children's special educational needs) differ from adult care and support needs assessments under the Car"
+},
+{
+"id": "C047",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern HMO licensing, but the new request seeks the register itself while the earlier one asked unspecified questions about applicatio"
+},
+{
+"id": "C048",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "The new request seeks FPNs issued by the council generally, which may include pavement parking; the earlier answer covers only that subset, "
+},
+{
+"id": "C049",
+"blind": "P063",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "The new request covers housing development and acquisition activities, so the earlier property acquisitions answer may cover part of it, but"
+},
+{
+"id": "C050",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title only names Royal Parks and a reference number, which could be a planning application. It does not show whether it concerne"
+},
+{
+"id": "C051",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are just 'council tax', which is too vague to show whether they ask for the same information, though the close dates hint at a p"
+},
+{
+"id": "C052",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the Ethical Care Charter and provider implementation; the new request focuses on pay compliance in home care, which likely fall"
+},
+{
+"id": "C053",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "'Care auditing solutions' and 'social care IT' may overlap if the earlier request covered audit software, but the titles don't show this."
+},
+{
+"id": "C054",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern the council's housing allocation policy; the earlier answer likely describes the policy as of 2023, which helps with identifyin"
+},
+{
+"id": "C055",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern emergency/temporary accommodation; the new request is narrower (HMOs) and two years later, so the earlier answer may give some "
+},
+{
+"id": "C056",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern unaccompanied asylum-seeking children; the new one targets care leavers, the earlier one children in care, so overlap is likely"
+},
+{
+"id": "C057",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new title 'estate parking' is too vague to tell whether it concerns the Brassey Road / Barlow Road estate or the same period."
+},
+{
+"id": "C058",
+"blind": "P079",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern gender-neutral toilets; the earlier covers conversion of single-sex toilets, so it likely overlaps with the new request but the"
+},
+{
+"id": "C059",
+"blind": "P004",
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "Both concern heating and hot water charges, but they cover different named buildings (Denton versus Oakshott Court) and different periods."
+},
+{
+"id": "C060",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "The earlier request covers the total number of CCTV cameras, which is part of the new request. The new one also asks how many are made by Ch"
+},
+{
+"id": "C061",
+"blind": "P064",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both ask about reported potholes; the earlier request likely covers pothole reports up to Nov 2024, overlapping the new Jan 2019 to July 202"
+},
+{
+"id": "C062",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern EHC needs assessments, but the new request also covers plans and is far later; the earlier answer covers only assessment reques"
+},
+{
+"id": "C063",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new title \"Supporting People at Home\" is too vague to tell whether it concerns people with no recourse to public funds or something else"
+},
+{
+"id": "C064",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "Families First Partnership is a children's social care reform programme; Housing First is a homelessness programme. They share only the word"
+},
+{
+"id": "C065",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "The earlier request seeks data on noise complaints in general, which may include dog-related complaints, but its scope and period are unclea"
+},
+{
+"id": "C066",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'air conditioning' is too vague to show whether it covered the council's main office or staff buildings, so overlap cannot"
+},
+{
+"id": "C067",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both concern fly-tipping, but the earlier title is too vague to show whether it covered fixed penalty notices, and the periods may not overl"
+},
+{
+"id": "C068",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic planning permission topics; neither specifies what information, area or period, so overlap cannot be judged."
+},
+{
+"id": "C069",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern self-build, but the new title is vague and may ask about the register, permissions or completions; the earlier answer may cover"
+},
+{
+"id": "C070",
+"blind": "P014",
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "The new title 'books borrowed' is too vague to tell whether it wants top-10 lists, years overlapping 2019-2023, or something else."
+},
+{
+"id": "C071",
+"blind": "P044",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the Social Housing Decarbonisation Fund; the new request is broader and may cover Wave 1, which the earlier answer addressed."
+},
+{
+"id": "C072",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both concern service charges, but the new title does not say what it asks. It may overlap with the earlier request on council housing tenant"
+},
+{
+"id": "C073",
+"blind": "P097",
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "A list of floating bus stops might identify some of the named stops, but the new request asks about funding for converting specific stops, w"
+},
+{
+"id": "C074",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'children's homes' is too vague to tell whether it covered unregistered placements, and the period differs."
+},
+{
+"id": "C075",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both concern special educational needs, but the titles are broad and do not show which specific information either request asked for, so any"
+},
+{
+"id": "C076",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern a named individual's role, but the titles don't say whether it is the same person or the same information requested."
+},
+{
+"id": "C077",
+"blind": "P022",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern removal of Union flags from council-area property, but the new request asks for spending since 2020 while the earlier one asked"
+},
+{
+"id": "C078",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern residential family centres/assessment centres, so the earlier answer may cover related placement data, but the new request seek"
+},
+{
+"id": "C079",
+"blind": "P009",
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "A self-build register is a planning/housing duty, while Building Regulations is a separate building control topic; they share only a general"
+},
+{
+"id": "C080",
+"blind": "P012",
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "Both concern 16-24 year olds, but one asks about housing approaches and the other about employability support services; the information and "
+},
+{
+"id": "C081",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic; neither names a site, application or period, so it is unclear whether the earlier answer overlaps with the new requ"
+},
+{
+"id": "C082",
+"blind": "P008",
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "The new request seeks emails to the Chief Executive, while the earlier one concerned names, dates and pay of chief executives; they share on"
+},
+{
+"id": "C083",
+"blind": "P077",
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new title 'systems' is too vague to tell whether it concerns software systems or something else, so any overlap with the earlier request"
+},
+{
+"id": "C084",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'High rise buildings' is too vague to tell whether it covered disabled residents or PEEPs; it may overlap but cannot be co"
+},
+{
+"id": "C085",
+"blind": "P082",
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new title 'council tax' is too broad to tell whether it asks about arrears or something else, so any overlap with the earlier request is"
+},
+{
+"id": "C086",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both ask for active permits across Camden's controlled parking zones; the new request is for a later date and names resident or business per"
+},
+{
+"id": "C087",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles mention pensions, but neither says what is being asked (employee numbers, costs, scheme details), so overlap cannot be judged."
+},
+{
+"id": "C088",
+"blind": "P096",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the same junction and apparently the same PCN; the new request follows on from the earlier one and likely seeks overlapping or "
+},
+{
+"id": "C089",
+"blind": "P071",
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "The new request is about communications systems and technology, while the earlier one is about correspondence on a specific planning applica"
+},
+{
+"id": "C090",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern no recourse to public funds support; the new request focuses on child health and development, so the earlier answer may cover o"
+},
+{
+"id": "C091",
+"blind": "P029",
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "Both concern the evening and night-time economy, but one asks about venue closures and the other about how the ENTE strategy was developed."
+},
+{
+"id": "C092",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern the council's CCTV cameras. The earlier answer gave the number of fixed cameras, which may help, but the new request asks about"
+},
+{
+"id": "C093",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Titles are identical but vague; they could be asking for the same data or different periods or details, so the overlap cannot be confirmed."
+},
+{
+"id": "C094",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern Highgate West Hill traffic; the new request's 'traffic data' is vague and may cover lane closures, so the earlier answer could "
+},
+{
+"id": "C095",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "A local election and a general election are different polls, and the titles give no sign that the information requested overlaps."
+},
+{
+"id": "C096",
+"blind": "P059",
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "One asks about terms of reference for SEND (special educational needs), the other about a specific planning application; the topics are unre"
+},
+{
+"id": "C097",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new title 'drug testing' is vague; it could cover the earlier children's drug and alcohol testing topic, but the subject, scope and peri"
+},
+{
+"id": "C098",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Graffiti cleaning is typically part of street cleaning, so the earlier budget answer may overlap, but it may not break out graffiti or cover"
+},
+{
+"id": "C099",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles mention a pension fund but give no detail on what information is requested, so it is impossible to tell whether they overlap."
+},
+{
+"id": "C100",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "One asks about procuring food, the other about procuring social housing; they share only the word 'procuring' and cover different subjects."
+},
+{
+"id": "P001",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both seek ward-level election data; the new request asks for results at polling district/ward level while the earlier covered turnout only, "
+},
+{
+"id": "P002",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title says 'Business Case Request' without naming a subject, so it could be the IT staffing business case or an unrelated one."
+},
+{
+"id": "P003",
+"blind": "P033",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the council's facilities management arrangements; the earlier answer on contracts and frameworks likely names contractors, but "
+},
+{
+"id": "P004",
+"blind": "P072",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "The new request covers PCN revenue plus permit revenue; the earlier PCN revenue answer likely covers part of it, though periods are unknown."
+},
+{
+"id": "P005",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new request asks about the software supplier for children and youth offending services; the earlier title 'Youth Offending Service' is t"
+},
+{
+"id": "P006",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles are just 'Fleet' with no detail on what information is sought, and they were made eight months apart, so the scope cannot be com"
+},
+{
+"id": "P007",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "Library management system and case management system are different software systems; they share only the words 'management system'."
+},
+{
+"id": "P008",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "Both mention East Finchley, but one concerns a planned controlled parking zone and the other recycling, so the earlier answer would not help"
+},
+{
+"id": "P009",
+"blind": "P090",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern animal licences, and 'Animal Activity Licences' is a specific licence category that likely falls within the broader 'Animal Lic"
+},
+{
+"id": "P010",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern private rented sector complaints, but the new request is undated and may cover a later period than the 2023 answer, so the earl"
+},
+{
+"id": "P011",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles name private sector housing but give no detail on what information is requested, so it is unclear whether the earlier answer wou"
+},
+{
+"id": "P012",
+"blind": "P037",
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles are generic mentions of recycling; neither states what data, place or period was requested, so overlap cannot be judged."
+},
+{
+"id": "P013",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are vague references to housing; they do not say what information is requested, so overlap cannot be judged."
+},
+{
+"id": "P014",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "partial",
+"reason": "The new request covers penalty notices along with attendance contracts and parenting orders; the earlier 'Fines/Penalty notices' request may"
+},
+{
+"id": "P015",
+"blind": "P003",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'Double yellow lines' gives no location or scheme, so it cannot be matched to the Stockton Gardens proposal."
+},
+{
+"id": "P016",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the council's corporate property/asset management; the earlier answer may cover the asset system or data, but the titles are va"
+},
+{
+"id": "P017",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern noise at pubs, but one asks about restrictions imposed and the other about complaints; the topics overlap and the periods may n"
+},
+{
+"id": "P018",
+"blind": "P027",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the planning guarantee; the new request focuses on major applications and Reg 9A compliance, so the earlier answer may overlap "
+},
+{
+"id": "P019",
+"blind": "P046",
+"council": "barnet",
+"judged": "not useful",
+"claude": "partial",
+"reason": "The earlier request covers penalty charge notices borough-wide, which would include High Road North Finchley, though a street-level breakdow"
+},
+{
+"id": "P020",
+"blind": "P074",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Identical titles suggest the same information, but the new request is dated over two years later, so the earlier answer may only cover part "
+},
+{
+"id": "P021",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic technology topics with no detail on what information is requested, so overlap cannot be judged."
+},
+{
+"id": "P022",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Titles are identical, but neither gives a place, road or period, so we cannot tell whether the two requests cover the same records."
+},
+{
+"id": "P023",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Titles are too vague: 'SEND costs' is a specific topic, while 'Council spend' could be anything, so overlap cannot be determined."
+},
+{
+"id": "P024",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern supported living for LD/ASD adults, but the earlier one also covers MH and is dated August 2023, while the new one is from Octo"
+},
+{
+"id": "P025",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern foster carers, but the titles don't say which information is requested, and the periods (2025 versus 2022) may not overlap."
+},
+{
+"id": "P026",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles name only the broad topic of social housing, so it is unclear what specific information each asked for. The earlier request also"
+},
+{
+"id": "P027",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern asbestos in council-managed buildings, so the earlier answer is relevant. But it dates from 2022 and the scope is unclear, so i"
+},
+{
+"id": "P028",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern recycling and waste processing, but the titles don't show whether the earlier request covered collected and rejected tonnages o"
+},
+{
+"id": "P029",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Titles are nearly identical but too generic to tell which type of fixed penalty notice or period each covers; they may overlap or differ."
+},
+{
+"id": "P030",
+"blind": "P002",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic references to cleaning with no detail on what information is sought, though the dates are close together and may sug"
+},
+{
+"id": "P031",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic; 'Council Tax' alone doesn't reveal whether the earlier request covered rebates, so overlap can't be determined."
+},
+{
+"id": "P032",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "The earlier request included commissioning contacts alongside alternative provision providers, so its answer may cover the new request, but "
+},
+{
+"id": "P033",
+"blind": "P039",
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles concern fostering placements, but neither says which data or period is requested, so it cannot be told whether the earlier answe"
+},
+{
+"id": "P034",
+"blind": "P068",
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles refer only to the council's fleet, with no detail on what information is wanted, so it is unclear whether they overlap."
+},
+{
+"id": "P035",
+"blind": "P084",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern Gypsy and Traveller stopping arrangements in the council's area, but the earlier one concerns unauthorised camping in 2021 and "
+},
+{
+"id": "P036",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Titles are near-identical but give no detail on what is asked about short breaks; the new request may cover a different period or questions."
+},
+{
+"id": "P037",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "The earlier request covers supported accommodation for both looked after children and care leavers, so it likely overlaps with the new reque"
+},
+{
+"id": "P038",
+"blind": "P019",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the no right turn restriction at Finchley Road and Rodborough Road, NW11, but the turn direction is reversed and the new title "
+},
+{
+"id": "P039",
+"blind": "P006",
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are vague references to property, so it is impossible to tell what information either request actually sought or whether they ov"
+},
+{
+"id": "P040",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern animal activity licences, but the titles give no scope or period; the earlier answer may help though the new request is later a"
+},
+{
+"id": "P041",
+"blind": "P092",
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern planning committee decisions; the new request adds political composition and may cover a later period, so the earlier answer on"
+},
+{
+"id": "P042",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern fly tipping, but the titles don't say what data, place or period each covers, so overlap can't be judged."
+},
+{
+"id": "P043",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "The earlier request covered case management systems for both adults' and children's social care, so it overlaps with the new children's requ"
+},
+{
+"id": "P044",
+"blind": "P025",
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "The new request seems to ask for correspondence between council employees, while the earlier one concerns communications staff and spending;"
+},
+{
+"id": "P045",
+"blind": "P067",
+"council": "barnet",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Identical generic titles, but nothing shows what was asked about temporary accommodation, and the requests are about 20 months apart, so the"
+},
+{
+"id": "P046",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both ask for PCN revenue, but the periods are unspecified; the earlier answer (2023) may cover earlier years and not the period the new requ"
+},
+{
+"id": "P047",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'Contract awards' is too generic to tell whether it covered the RGE Services Ltd fire maintenance contract."
+},
+{
+"id": "P048",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "different",
+"reason": "New request concerns in-year transfer applications for one school; earlier concerns primary-to-secondary transfer statistics, a different ad"
+},
+{
+"id": "P049",
+"blind": null,
+"council": "barnet",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new title only says 'permit parking query' without stating what is asked; the earlier request covers permit numbers over five years, whi"
+},
+{
+"id": "P050",
+"blind": null,
+"council": "barnet",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern damp and mould in housing, but the new request is broader (housing generally) and the earlier covers only private rented, so ov"
+},
+{
+"id": "P051",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Titles are identical but vague; the requested periods or specific accounts are not stated, so it is unclear whether the earlier answer cover"
+},
+{
+"id": "P052",
+"blind": "P041",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern diplomatic vehicles, so the earlier answer likely covers the same subject. The new request is two years later and its exact sco"
+},
+{
+"id": "P053",
+"blind": "P095",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern children with EHCPs educated outside school settings (EOTAS), but the earlier answer is from 2023 and the new request's wording"
+},
+{
+"id": "P054",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'looked after children' is too broad to show whether it covered residential care provision, and the period it covered is u"
+},
+{
+"id": "P055",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are just 'planning applications' with no place, period or detail, so it cannot be told whether they ask for the same information"
+},
+{
+"id": "P056",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern unaccompanied asylum-seeking children, but the new request covers placements for looked after children too, and the earlier ans"
+},
+{
+"id": "P057",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the Haverstock Hill cycle lane; the new request's broad 'various questions' may include parking space removal, but the titles d"
+},
+{
+"id": "P058",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern the Community Infrastructure Levy; the new request asks specifically for breakdown and redistribution of the local portion, whi"
+},
+{
+"id": "P059",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern older people's care home placements and spending, but the periods are unstated and likely differ; the earlier answer may cover "
+},
+{
+"id": "P060",
+"blind": "P043",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Titles are identical, so the earlier answer likely covers the same subject, but the new request is five months later and may cover a differe"
+},
+{
+"id": "P061",
+"blind": "P058",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern Levelling Up Fund; the earlier asks about funds received and the new about projects, so the answer likely overlaps but is not i"
+},
+{
+"id": "P062",
+"blind": "P069",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "The new request includes missed bin collections, which overlaps with the earlier request, but the earlier one's period is unspecified and th"
+},
+{
+"id": "P063",
+"blind": "P055",
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "The new title 'empty property' is too vague to tell whether it means council-owned or private empty homes, and the two requests are about 2."
+},
+{
+"id": "P064",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern pothole claims, but the new request asks for monthly figures on vehicle damage claims received and accepted, while the earlier "
+},
+{
+"id": "P065",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern NNDR properties; the earlier request sought property uses, so its answer may cover part of the new request, but the new title i"
+},
+{
+"id": "P066",
+"blind": "P087",
+"council": "camden",
+"judged": "useful",
+"claude": "same",
+"reason": "Both ask for complaints about improperly parked or left electric hire bikes in the council area, and the earlier answer was given just a day"
+},
+{
+"id": "P067",
+"blind": "P040",
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "Both involve trade unions, but one concerns misconduct by union representatives and the other concerns payments made to unions; the informat"
+},
+{
+"id": "P068",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern households placed outside the borough, but the earlier asks for postcodes and the new one for homeless placements, possibly ove"
+},
+{
+"id": "P069",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern Camden's public toilets; the new request is broader ('various questions') and may overlap with the earlier 2019-2022 data, but "
+},
+{
+"id": "P070",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern costs of pedestrianising Camden High Street; the earlier gives a total trial cost estimate, which overlaps the new request's de"
+},
+{
+"id": "P071",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern council staffing and pay; the earlier request covers wages of all full-time employees over 10 years, which may overlap the new "
+},
+{
+"id": "P072",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern grounds maintenance; the new one adds play areas and may cover a different period, so the earlier contract answer may only part"
+},
+{
+"id": "P073",
+"blind": "P021",
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'council tax' is too vague to show whether it covered exempt properties, so overlap with the new request cannot be judged."
+},
+{
+"id": "P074",
+"blind": "P083",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "The earlier request covers PSPOs along with ASB injunctions and dispersal orders, so it overlaps with the new request for copies of final PS"
+},
+{
+"id": "P075",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are vague references to a funding gap with no stated subject, area or period, so it is not possible to tell if they overlap."
+},
+{
+"id": "P076",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are broad adult social care topics; without the request text it's unclear whether the earlier answer covered reablement or a dif"
+},
+{
+"id": "P077",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern housing disrepair, but the new title is too vague to show whether it seeks claims data, and the periods may not overlap."
+},
+{
+"id": "P078",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are just 'recruitment', so they don't say what information is requested or whether the scope and period overlap."
+},
+{
+"id": "P079",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "The new request seeks s106 agreements generally, which would include Canal Reach, so the earlier answer covers part of it, but its scope is "
+},
+{
+"id": "P080",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern dementia support services funded or commissioned by the council, but the earlier request asked for total cost in 2023 and the n"
+},
+{
+"id": "P081",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'S106 agreements' is too vague to show whether it covered public open spaces, bonds or timings, or which years."
+},
+{
+"id": "P082",
+"blind": "P036",
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern drug and alcohol testing in children's services; the earlier covers 2024 and the new request's period is unspecified but likely"
+},
+{
+"id": "P083",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title is a generic CIL topic; the new request is about agricultural buildings and CIL, and the earlier scope is not stated."
+},
+{
+"id": "P084",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern EHCPs in independent and non-maintained special schools, but the new title is vague and the periods differ; the earlier pupil c"
+},
+{
+"id": "P085",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles are generic; \"major planning applications\" may be a subset of \"planning applications\", but the scope, period and detail requeste"
+},
+{
+"id": "P086",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern paternity leave at the council; the earlier answer likely covers the policy or related details, but the new request is later an"
+},
+{
+"id": "P087",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern home-to-school transport, but the new request adds post-16 provision and a specific three-year period; the earlier title is vag"
+},
+{
+"id": "P088",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "partial",
+"reason": "Both concern heat networks. The earlier request on Heat Network Regulations notification likely covers networks the council operates, which "
+},
+{
+"id": "P089",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles concern special educational needs, but they are too broad to show what was actually asked, so the overlap cannot be judged."
+},
+{
+"id": "P090",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "The earlier request covers the 0-19 Healthy Child Programme plus other services, so its answer likely contains part of what the new request "
+},
+{
+"id": "P091",
+"blind": null,
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern parking suspensions, but the titles give no location, period or specific details, so overlap with the earlier answer cannot be "
+},
+{
+"id": "P092",
+"blind": "P013",
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "Both titles name the Housing Revenue Account, but neither says which figures or period are requested, so the overlap cannot be judged."
+},
+{
+"id": "P093",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "The new request asks about spending on cycle lanes, while the earlier one asked about usage data; same topic and place but different informa"
+},
+{
+"id": "P094",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The earlier title 'agency staff' is too vague to show whether it covered the SEND service, and its period may not overlap the new request."
+},
+{
+"id": "P095",
+"blind": "P051",
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both concern the Bourne Estate, but the titles do not say what information is wanted, so overlap with the earlier works request cannot be ju"
+},
+{
+"id": "P096",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "different",
+"reason": "One asks for school admission applications and offers; the other asks about pupil exclusions. They share only the primary and secondary scho"
+},
+{
+"id": "P097",
+"blind": "P098",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both concern children placed in settings not registered with Ofsted; the earlier covers numbers of under-18s, the new one may seek wider inf"
+},
+{
+"id": "P098",
+"blind": null,
+"council": "camden",
+"judged": "not useful",
+"claude": "unclear",
+"reason": "The new title is very broad (pension fund investments) and could overlap with climate risk advice, but it does not say which aspect of inves"
+},
+{
+"id": "P099",
+"blind": "P054",
+"council": "camden",
+"judged": "useful",
+"claude": "partial",
+"reason": "Both ask for noise complaints received by the council, but the periods are unspecified and the earlier answer (March 2025) would only cover "
+},
+{
+"id": "P100",
+"blind": "P045",
+"council": "camden",
+"judged": "useful",
+"claude": "unclear",
+"reason": "Both titles are generic IT contract requests; without details of scope, suppliers or period, we cannot tell whether the information overlaps"
+}
+]
+}

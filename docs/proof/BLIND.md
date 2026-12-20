@@ -70,5 +70,23 @@ right for any one pair.
 figures too low, not too high. So we keep the AI judge's stricter figures wherever we quote precision, and quote the
 person's 88% beside them as the looser reading. The true figure is probably between the two.
 
-**Still to come.** Settings > Check the proof with Claude runs the app's own AI check on these pairs. When it has run,
-its results go here as a third view.
+## A second person (added 20 Dec 2026)
+
+A second person judged the same 100 pairs, from the same titles and dates: a friend of the entrant who is studying for
+a master's in data analytics. They are not an FOI officer and didn't build the app. Their verdicts are in
+[blind-verdicts-second.csv](blind-verdicts-second.csv); `node scripts/proof/agreement.mjs` scores them in
+[agreement-results.json](agreement-results.json).
+
+**They called 75 of 86 useful (87%; 79% to 93%)**, with 11 not useful and 14 can't tell.
+
+- **Against the entrant:** the same verdict on 92 of 100. All 8 differences are pairs the entrant called useful and
+  they called can't tell. Where both gave a verdict, they agree on all 86. That is closer than two people usually
+  agree, so we count it as one more reading, not as two independent ones.
+- **Against the AI judge:** they agree on 66 of 86 (77%). Like the entrant, they never turned down a pair the AI judge
+  accepted, and they accepted 20 it turned down.
+
+**Claude** has also checked these pairs, in the app: [CLAUDE-CHECK.md](CLAUDE-CHECK.md).
+
+**What we do with it.** The readings all go one way. None of the two people or Claude turned down a pair the AI
+judge accepted. They differ from it only on how to read a broad earlier title. The AI judge is the strictest of the four, so its figures
+stay the ones we quote.

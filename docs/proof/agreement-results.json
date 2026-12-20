@@ -1,0 +1,180 @@
+{
+ "claude": {
+  "checked": 299,
+  "missing": [
+   "B100"
+  ],
+  "verdicts": {
+   "same": 6,
+   "partial": 115,
+   "different": 33,
+   "unclear": 145
+  },
+  "unclear": {
+   "n": 145,
+   "of": 299,
+   "pct": 48,
+   "ci": [
+    43,
+    54
+   ]
+  },
+  "unclearAiJudgeUseful": {
+   "n": 47,
+   "of": 145,
+   "pct": 32,
+   "ci": [
+    25,
+    40
+   ]
+  },
+  "agreeWithAiJudge": {
+   "n": 132,
+   "of": 154,
+   "pct": 86,
+   "ci": [
+    79,
+    90
+   ]
+  },
+  "claudeSaysUseful": {
+   "n": 121,
+   "of": 154,
+   "pct": 79,
+   "ci": [
+    71,
+    84
+   ]
+  },
+  "aiJudgeUsefulWhenClaudeSaysUseful": {
+   "n": 99,
+   "of": 121,
+   "pct": 82,
+   "ci": [
+    74,
+    88
+   ]
+  },
+  "aiJudgeUsefulOnClaudeJudged": {
+   "n": 99,
+   "of": 154,
+   "pct": 64,
+   "ci": [
+    56,
+    71
+   ]
+  },
+  "claudeDifferentWhereAiJudgeUseful": 0,
+  "claudeUsefulWhereAiJudgeNot": 22
+ },
+ "firstPerson": {
+  "who": "the entrant",
+  "useful": 83,
+  "notUseful": 11,
+  "cantTell": 6,
+  "precision": {
+   "n": 83,
+   "of": 94,
+   "pct": 88,
+   "ci": [
+    80,
+    93
+   ]
+  },
+  "agreeWithAiJudge": {
+   "n": 66,
+   "of": 94,
+   "pct": 70,
+   "ci": [
+    60,
+    79
+   ]
+  },
+  "usefulWhereAiJudgeNot": 28,
+  "notUsefulWhereAiJudgeUseful": 0,
+  "agreeWithClaude": {
+   "n": 53,
+   "of": 55,
+   "pct": 96,
+   "ci": [
+    88,
+    99
+   ]
+  },
+  "usefulWhenClaudeSaysUseful": {
+   "n": 43,
+   "of": 43,
+   "pct": 100,
+   "ci": [
+    92,
+    100
+   ]
+  }
+ },
+ "secondPerson": {
+  "who": "the entrant's friend, a data analytics master's student, not an FOI officer",
+  "useful": 75,
+  "notUseful": 11,
+  "cantTell": 14,
+  "precision": {
+   "n": 75,
+   "of": 86,
+   "pct": 87,
+   "ci": [
+    79,
+    93
+   ]
+  },
+  "agreeWithAiJudge": {
+   "n": 66,
+   "of": 86,
+   "pct": 77,
+   "ci": [
+    67,
+    84
+   ]
+  },
+  "usefulWhereAiJudgeNot": 20,
+  "notUsefulWhereAiJudgeUseful": 0,
+  "agreeWithClaude": {
+   "n": 53,
+   "of": 54,
+   "pct": 98,
+   "ci": [
+    90,
+    100
+   ]
+  },
+  "usefulWhenClaudeSaysUseful": {
+   "n": 43,
+   "of": 43,
+   "pct": 100,
+   "ci": [
+    92,
+    100
+   ]
+  }
+ },
+ "people": {
+  "sameVerdict": 92,
+  "bothGaveVerdict": {
+   "n": 86,
+   "of": 86,
+   "pct": 100,
+   "ci": [
+    96,
+    100
+   ]
+  },
+  "differences": [
+   "P100: useful / can't tell",
+   "P070: useful / can't tell",
+   "P080: useful / can't tell",
+   "P078: useful / can't tell",
+   "P082: useful / can't tell",
+   "P003: useful / can't tell",
+   "P025: useful / can't tell",
+   "P021: useful / can't tell"
+  ]
+ }
+}

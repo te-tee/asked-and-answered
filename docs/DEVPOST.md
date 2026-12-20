@@ -120,7 +120,7 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
 - Measured, then made stricter. The judged pairs showed most wrong matches shared a single title word, so a strong
   match now needs two, and one common word like "Housing" on its own is only Related. On fresh samples nobody tuned
   on, 62% of Barnet's and 57% of Camden's strong matches were right, up from 51% and 37%, at the cost of about 1
-  useful match in 10 shown as Related instead. An AI model judged the samples; every pair is published. A person then judged 100 of them blind and called 88% useful where the AI model called 59%, so we quote the stricter figures.
+  useful match in 10 shown as Related instead. An AI model judged the samples; every pair is published. Two people then judged 100 of them blind and called 88% and 87% useful where the AI model called 59%, and Claude in the app agreed with the AI model on 86% of the pairs it could judge. We quote the strictest figures.
 - A check judges can run. **Check this site** files a real request and waits for Jira's own trigger to match it, then
   ticks ten parts of the app on the installed site in about a minute, so a judge sees it working before reading on.
 - A feature tested against itself. Before an officer refuses a request, the app checks the refusal against earlier
