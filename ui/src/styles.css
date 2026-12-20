@@ -713,3 +713,9 @@ details[open] > summary { margin-bottom: 8px; }
 .part-text { line-height: 20px; }
 .part-meta { gap: 6px; }
 .portal-q { min-height: 44px; width: 100%; }
+
+/* R5: the city through time, and "try to stump Barnet" */
+.city-time { gap: 10px; align-items: center; }
+.city-time-range { min-width: 160px; accent-color: var(--ok-bold, #1f845a); }
+.city-stump { gap: 8px; align-items: center; }
+.city-stump .input { flex: 1 1 260px; min-width: 0; }

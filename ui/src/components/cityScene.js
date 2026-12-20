@@ -23,7 +23,8 @@ const isDark = () => document.documentElement.dataset.colorMode === 'dark';
 
 /**
  * @param el      the element the canvas fills
- * @param plan    { towers: [{ x, z, n, lit }], districts: [{ name, x, z, w, d }] }
+ * @param plan    { towers: [{ x, z, n, lit, when?, litWhen? }], districts: [{ name, x, z, w, d }] }
+ *                 when / litWhen: sorted dates of the tower's requests and of its lit ones, for the time-lapse
  * @param opts    { reduced, onHover(i | null, clientX, clientY), onPick(i | null), onFrame(project) }
  */
 export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame } = {}) {
@@ -56,6 +57,19 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
   const TALLEST = Math.min(26, Math.max(6, span * 0.36));
   const unit = TALLEST / max;
   const heightOf = (t) => Math.max(0.12, t.n * unit);
+  // the time-lapse: a tower holds only the requests received up to `at` (null: all of them)
+  let at = null;
+  const upTo = (dates, n) => {
+    if (!at || !dates) return n;
+    let lo = 0;
+    let hi = dates.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (dates[mid] <= at) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  };
 
   // light: a soft sky and one sun that casts shadows across the streets
   const hemi = new THREE.HemisphereLight(0xffffff, 0x9aa1ad, 1.5);
@@ -159,8 +173,9 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
       const t = towers[i];
       const g = Math.min(1, Math.max(0, (grow - delayOf[i]) / 0.5));
       const e = 1 - (1 - g) ** 3;
-      const h = heightOf(t) * e;
-      const hl = h * Math.min(1, t.lit / Math.max(1, t.n));
+      const n = upTo(t.when, t.n);
+      const h = n ? Math.max(0.12, n * unit) * e : 0;
+      const hl = h * Math.min(1, upTo(t.litWhen, t.lit) / Math.max(1, n));
       const hr = h - hl;
       // a part with no height is left out, not drawn paper-thin: a sliver on top of the other part
       // shares its top face, and the two flicker against each other as the camera moves
@@ -338,6 +353,12 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
       const d = off.length();
       if (d < controls.minDistance || d > controls.maxDistance) return;
       flyTo(controls.target.clone().add(off), controls.target.clone(), 350);
+    },
+    /** Show the city as it stood on `date` (YYYY-MM-DD), or whole with null. */
+    setTime(date) {
+      at = date;
+      grow = 1;
+      place();
     },
     replay() {
       if (reduced) return;
