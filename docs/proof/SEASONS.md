@@ -52,6 +52,10 @@ Ranges are 95% Wilson intervals. Full numbers and the first twelve picks that ca
 - **It doesn't say why.** Some subjects follow the financial year or an annual report; others are campaigns that
   repeat. The desk shows the dates so an officer can judge.
 - **It is not a forecast of workload.** It names a few subjects worth publishing early, nothing more.
+- **The comparison is generous to the rule.** Picked subjects had been asked at least twice; the comparison subjects
+  once. Subjects asked more often come back more often whatever the season, so part of the 2.5 times is popularity,
+  not timing. The fair test, against subjects asked as often but off their anniversary, hasn't been run, so treat the
+  gap as an upper bound. (Found by a reviewer on 20 Dec 2026.)
 
 ## In the app
 

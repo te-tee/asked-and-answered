@@ -63,7 +63,9 @@ has all three. On a free developer site Rovo is off: everything works except the
 | Barnet requests the app suggests an earlier answer for (the city) | **5,277 of 9,049** | [PRECISION.md](docs/proof/PRECISION.md) |
 | Barnet requests a neighbouring council had answered | **22.9%** (15.7% to 30.7%) | [NEIGHBOURS.md](docs/proof/NEIGHBOURS.md) |
 | Refusals that contradicted an earlier release | **0 of 40** | [CONSISTENCY-CAMDEN.md](docs/proof/CONSISTENCY-CAMDEN.md) |
-| "Likely soon" picks that came back on time, against other subjects | **43%** against **17%** (Barnet) | [SEASONS.md](docs/proof/SEASONS.md) |
+| Barnet answered on time, as its requests more than doubled (its own due dates, post hoc) | **96.7%** in 2022, **91.4%** in 2025 | [TIME.md](docs/proof/TIME.md) |
+| Days to answer a repeat against a new request (median, working days) | **16** against **16** | [TIME.md](docs/proof/TIME.md) |
+| "Likely soon" picks that came back on time, against other subjects (asked less often, so a generous comparison) | **43%** against **17%** (Barnet) | [SEASONS.md](docs/proof/SEASONS.md) |
 
 Every sample and judgement is in [docs/proof](docs/proof), with the script that made it. The app suggests and an
 officer decides: 58% suggested at Barnet against 36% judged on a sample is that gap, said openly in the app.

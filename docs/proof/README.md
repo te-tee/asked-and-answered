@@ -21,7 +21,8 @@ node scripts/proof/replay-csv.mjs path/to/FOI-requests-received-2021-26.csv --ju
 Later write-ups, each with its own script under `scripts/proof/`: [PRECISION.md](PRECISION.md) (how often a strong match
 is right), [NEIGHBOURS.md](NEIGHBOURS.md) (answered by a neighbouring council), [CONSISTENCY-CAMDEN.md](CONSISTENCY-CAMDEN.md)
 (refusing what was released before) and [SEASONS.md](SEASONS.md) (subjects that come back at the same time every year:
-`node scripts/proof/seasons.mjs barnet.csv camden.csv`).
+`node scripts/proof/seasons.mjs barnet.csv camden.csv`) and [TIME.md](TIME.md) (Barnet's on-time rate each year, and how long
+repeats took against new requests, post hoc: `node scripts/proof/time.mjs barnet.csv`).
 
 The Repeat City's Barnet data (`ui/src/data/barnet-city.json`, titles and dates only, with addresses and other details
 in titles removed) comes from the same replay: `node scripts/proof/city.mjs barnet.csv`.
