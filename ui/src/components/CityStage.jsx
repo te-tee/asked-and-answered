@@ -11,7 +11,7 @@ const short = (s, n = 34) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
  * @param districts  [{ name, x, z, w, d, towers, small }]
  * @param featured   tower indexes that get a label, most important first
  */
-export default function CityStage({ towers, districts, featured, selected, onPick, onFailed }) {
+export default function CityStage({ towers, districts, featured, selected, onPick, onFailed, at = null }) {
   const host = useRef(null);
   const tip = useRef(null);
   const tLabels = useRef(new Map());
@@ -103,6 +103,11 @@ export default function CityStage({ towers, districts, featured, selected, onPic
     };
   }, [towers, districts]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // the time-lapse: the city as it stood on `at`
+  useEffect(() => {
+    if (ready) city.current?.setTime(at);
+  }, [at, ready]);
+
   useEffect(() => {
     city.current?.select(selected);
     if (selected != null) city.current?.flyTo(selected);
@@ -111,7 +116,7 @@ export default function CityStage({ towers, districts, featured, selected, onPic
   const labelled = selected != null && !featured.includes(selected) ? [...featured, selected] : featured;
   return (
     <div className="city-stage" ref={host}>
-      {ready && labelled.map((i) => (
+      {ready && !at && labelled.map((i) => (
         <span key={i} className={`city-label${i === selected ? ' city-label-picked' : ''}`} ref={(el) => { if (el) tLabels.current.set(i, el); else tLabels.current.delete(i); }} aria-hidden="true">
           <span className="city-label-n num">{towers[i].n}</span> {short(towers[i].title)}
         </span>
