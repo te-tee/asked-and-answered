@@ -1,0 +1,402 @@
+{
+ "P001": {
+  "file": "barnet-judged.csv",
+  "n": 45
+ },
+ "P002": {
+  "file": "precision-judged.csv",
+  "n": 30
+ },
+ "P003": {
+  "file": "precision-judged.csv",
+  "n": 15
+ },
+ "P004": {
+  "file": "camden-judged.csv",
+  "n": 59
+ },
+ "P005": {
+  "file": "barnet-judged.csv",
+  "n": 94
+ },
+ "P006": {
+  "file": "precision-judged.csv",
+  "n": 39
+ },
+ "P007": {
+  "file": "barnet-judged.csv",
+  "n": 53
+ },
+ "P008": {
+  "file": "camden-judged.csv",
+  "n": 82
+ },
+ "P009": {
+  "file": "camden-judged.csv",
+  "n": 79
+ },
+ "P010": {
+  "file": "camden-judged.csv",
+  "n": 7
+ },
+ "P011": {
+  "file": "barnet-judged.csv",
+  "n": 17
+ },
+ "P012": {
+  "file": "camden-judged.csv",
+  "n": 80
+ },
+ "P013": {
+  "file": "precision-judged.csv",
+  "n": 92
+ },
+ "P014": {
+  "file": "camden-judged.csv",
+  "n": 70
+ },
+ "P015": {
+  "file": "camden-judged.csv",
+  "n": 4
+ },
+ "P016": {
+  "file": "barnet-judged.csv",
+  "n": 95
+ },
+ "P017": {
+  "file": "camden-judged.csv",
+  "n": 44
+ },
+ "P018": {
+  "file": "barnet-judged.csv",
+  "n": 52
+ },
+ "P019": {
+  "file": "precision-judged.csv",
+  "n": 38
+ },
+ "P020": {
+  "file": "barnet-judged.csv",
+  "n": 56
+ },
+ "P021": {
+  "file": "precision-judged.csv",
+  "n": 73
+ },
+ "P022": {
+  "file": "camden-judged.csv",
+  "n": 77
+ },
+ "P023": {
+  "file": "barnet-judged.csv",
+  "n": 5
+ },
+ "P024": {
+  "file": "barnet-judged.csv",
+  "n": 63
+ },
+ "P025": {
+  "file": "precision-judged.csv",
+  "n": 44
+ },
+ "P026": {
+  "file": "barnet-judged.csv",
+  "n": 2
+ },
+ "P027": {
+  "file": "precision-judged.csv",
+  "n": 18
+ },
+ "P028": {
+  "file": "barnet-judged.csv",
+  "n": 12
+ },
+ "P029": {
+  "file": "camden-judged.csv",
+  "n": 91
+ },
+ "P030": {
+  "file": "barnet-judged.csv",
+  "n": 38
+ },
+ "P031": {
+  "file": "barnet-judged.csv",
+  "n": 23
+ },
+ "P032": {
+  "file": "barnet-judged.csv",
+  "n": 35
+ },
+ "P033": {
+  "file": "precision-judged.csv",
+  "n": 3
+ },
+ "P034": {
+  "file": "camden-judged.csv",
+  "n": 35
+ },
+ "P035": {
+  "file": "barnet-judged.csv",
+  "n": 1
+ },
+ "P036": {
+  "file": "precision-judged.csv",
+  "n": 82
+ },
+ "P037": {
+  "file": "precision-judged.csv",
+  "n": 12
+ },
+ "P038": {
+  "file": "barnet-judged.csv",
+  "n": 58
+ },
+ "P039": {
+  "file": "precision-judged.csv",
+  "n": 33
+ },
+ "P040": {
+  "file": "precision-judged.csv",
+  "n": 67
+ },
+ "P041": {
+  "file": "precision-judged.csv",
+  "n": 52
+ },
+ "P042": {
+  "file": "camden-judged.csv",
+  "n": 45
+ },
+ "P043": {
+  "file": "precision-judged.csv",
+  "n": 60
+ },
+ "P044": {
+  "file": "camden-judged.csv",
+  "n": 71
+ },
+ "P045": {
+  "file": "precision-judged.csv",
+  "n": 100
+ },
+ "P046": {
+  "file": "precision-judged.csv",
+  "n": 19
+ },
+ "P047": {
+  "file": "barnet-judged.csv",
+  "n": 11
+ },
+ "P048": {
+  "file": "barnet-judged.csv",
+  "n": 86
+ },
+ "P049": {
+  "file": "barnet-judged.csv",
+  "n": 62
+ },
+ "P050": {
+  "file": "camden-judged.csv",
+  "n": 23
+ },
+ "P051": {
+  "file": "precision-judged.csv",
+  "n": 95
+ },
+ "P052": {
+  "file": "camden-judged.csv",
+  "n": 43
+ },
+ "P053": {
+  "file": "barnet-judged.csv",
+  "n": 21
+ },
+ "P054": {
+  "file": "precision-judged.csv",
+  "n": 99
+ },
+ "P055": {
+  "file": "precision-judged.csv",
+  "n": 63
+ },
+ "P056": {
+  "file": "camden-judged.csv",
+  "n": 41
+ },
+ "P057": {
+  "file": "barnet-judged.csv",
+  "n": 99
+ },
+ "P058": {
+  "file": "precision-judged.csv",
+  "n": 61
+ },
+ "P059": {
+  "file": "camden-judged.csv",
+  "n": 96
+ },
+ "P060": {
+  "file": "barnet-judged.csv",
+  "n": 98
+ },
+ "P061": {
+  "file": "barnet-judged.csv",
+  "n": 32
+ },
+ "P062": {
+  "file": "barnet-judged.csv",
+  "n": 34
+ },
+ "P063": {
+  "file": "camden-judged.csv",
+  "n": 49
+ },
+ "P064": {
+  "file": "camden-judged.csv",
+  "n": 61
+ },
+ "P065": {
+  "file": "barnet-judged.csv",
+  "n": 24
+ },
+ "P066": {
+  "file": "barnet-judged.csv",
+  "n": 69
+ },
+ "P067": {
+  "file": "precision-judged.csv",
+  "n": 45
+ },
+ "P068": {
+  "file": "precision-judged.csv",
+  "n": 34
+ },
+ "P069": {
+  "file": "precision-judged.csv",
+  "n": 62
+ },
+ "P070": {
+  "file": "barnet-judged.csv",
+  "n": 22
+ },
+ "P071": {
+  "file": "camden-judged.csv",
+  "n": 89
+ },
+ "P072": {
+  "file": "precision-judged.csv",
+  "n": 4
+ },
+ "P073": {
+  "file": "barnet-judged.csv",
+  "n": 44
+ },
+ "P074": {
+  "file": "precision-judged.csv",
+  "n": 20
+ },
+ "P075": {
+  "file": "barnet-judged.csv",
+  "n": 50
+ },
+ "P076": {
+  "file": "camden-judged.csv",
+  "n": 3
+ },
+ "P077": {
+  "file": "camden-judged.csv",
+  "n": 83
+ },
+ "P078": {
+  "file": "camden-judged.csv",
+  "n": 24
+ },
+ "P079": {
+  "file": "camden-judged.csv",
+  "n": 58
+ },
+ "P080": {
+  "file": "barnet-judged.csv",
+  "n": 79
+ },
+ "P081": {
+  "file": "camden-judged.csv",
+  "n": 34
+ },
+ "P082": {
+  "file": "camden-judged.csv",
+  "n": 85
+ },
+ "P083": {
+  "file": "precision-judged.csv",
+  "n": 74
+ },
+ "P084": {
+  "file": "precision-judged.csv",
+  "n": 35
+ },
+ "P085": {
+  "file": "camden-judged.csv",
+  "n": 37
+ },
+ "P086": {
+  "file": "barnet-judged.csv",
+  "n": 42
+ },
+ "P087": {
+  "file": "precision-judged.csv",
+  "n": 66
+ },
+ "P088": {
+  "file": "barnet-judged.csv",
+  "n": 20
+ },
+ "P089": {
+  "file": "camden-judged.csv",
+  "n": 36
+ },
+ "P090": {
+  "file": "precision-judged.csv",
+  "n": 9
+ },
+ "P091": {
+  "file": "camden-judged.csv",
+  "n": 10
+ },
+ "P092": {
+  "file": "precision-judged.csv",
+  "n": 41
+ },
+ "P093": {
+  "file": "camden-judged.csv",
+  "n": 19
+ },
+ "P094": {
+  "file": "camden-judged.csv",
+  "n": 17
+ },
+ "P095": {
+  "file": "precision-judged.csv",
+  "n": 53
+ },
+ "P096": {
+  "file": "camden-judged.csv",
+  "n": 88
+ },
+ "P097": {
+  "file": "camden-judged.csv",
+  "n": 73
+ },
+ "P098": {
+  "file": "precision-judged.csv",
+  "n": 97
+ },
+ "P099": {
+  "file": "barnet-judged.csv",
+  "n": 48
+ },
+ "P100": {
+  "file": "barnet-judged.csv",
+  "n": 19
+ }
+}

@@ -63,8 +63,9 @@ has all three. On a free developer site Rovo is off: everything works except the
 | Barnet requests a neighbouring council had answered | **22.9%** (15.7% to 30.7%) | [NEIGHBOURS.md](docs/proof/NEIGHBOURS.md) |
 | Refusals that contradicted an earlier release | **0 of 40** | [CONSISTENCY-CAMDEN.md](docs/proof/CONSISTENCY-CAMDEN.md) |
 | "Likely soon" picks that came back on time, against other subjects | **43%** against **17%** (Barnet) | [SEASONS.md](docs/proof/SEASONS.md) |
+| Barnet requests answered on time, as requests nearly doubled | **96.9%** in 2021, **91.6%** in 2025 | [ONTIME.md](docs/proof/ONTIME.md) |
 
-Every sample and judgement is in [docs/proof](docs/proof), with the script that made it. The app suggests and an
+Every sample and judgement is in [docs/proof](docs/proof), with the script that made it, and [SUMMARY.md](docs/proof/SUMMARY.md) has every number in one table. The app suggests and an
 officer decides: 56% suggested at Barnet against 36% in a judged sample is that gap, said openly in the app. Every
 sample so far was judged by an AI model, not by a person, and each proof page says so.
 [test/judges.test.js](test/judges.test.js) fails if any number here stops matching its proof file.

@@ -117,6 +117,21 @@ export async function cachedCheck(issue, source) {
   return hit?.fp === fp && hit.result ? { available: true, ...hit.result, model: hit.model, cached: true } : null;
 }
 
+/**
+ * The app's own match check on two titles alone, for re-checking the published proof samples. Returns
+ * { verdict, reason, model } or null when the model is unavailable or gave no usable answer.
+ */
+export async function checkTitles(newTitle, earlierTitle) {
+  const status = await aiStatus();
+  if (!status.available) return null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const r = await ask(CHECK_SYSTEM, checkPrompt({ summary: newTitle, text: '' }, { summary: earlierTitle, text: '', release: null }));
+    const out = r && parseCheck(r.text);
+    if (out) return { verdict: out.verdict, reason: out.reason, model: status.model };
+  }
+  return null;
+}
+
 /** Rewrite a letter in plain English. Returns { ok, letter, model } or { ok: false, reason }. */
 export async function polishLetter(issueKey, letter) {
   const config = await getConfig();

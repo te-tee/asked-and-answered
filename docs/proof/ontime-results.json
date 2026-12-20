@@ -1,0 +1,49 @@
+{
+ "source": "London Borough of Barnet, FOI requests received 2021-26 (Open Government Licence v3.0)",
+ "rule": "on time = Date completed on or before Date due",
+ "years": [
+  {
+   "year": "2021",
+   "answered": 1250,
+   "onTime": 1211,
+   "share": 96.9
+  },
+  {
+   "year": "2022",
+   "answered": 1615,
+   "onTime": 1549,
+   "share": 95.9
+  },
+  {
+   "year": "2023",
+   "answered": 1782,
+   "onTime": 1675,
+   "share": 94
+  },
+  {
+   "year": "2024",
+   "answered": 1982,
+   "onTime": 1833,
+   "share": 92.5
+  },
+  {
+   "year": "2025",
+   "answered": 2395,
+   "onTime": 2195,
+   "share": 91.6
+  },
+  {
+   "year": "2026",
+   "answered": 1711,
+   "onTime": 1595,
+   "share": 93.2
+  }
+ ],
+ "total": {
+  "answered": 10735,
+  "onTime": 10058,
+  "share": 93.7
+ },
+ "leftOut": 9,
+ "cases": 10744
+}

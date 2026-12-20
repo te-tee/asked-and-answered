@@ -17,6 +17,7 @@ const CLAIMS = [
   { page: ['**22.9%** (15.7% to 30.7%)'], file: 'docs/proof/NEIGHBOURS.md', has: ['22.9%', '15.7% to 30.7%'] },
   { page: ['**0 of 40**'], file: 'docs/proof/CONSISTENCY-CAMDEN.md', has: ['**0**', 'sample of 40'] },
   { page: ['**43%** against **17%** (Barnet)'], file: 'docs/proof/SEASONS.md', has: ['43% of picked subjects', 'against 17%'] },
+  { page: ['**96.9%** in 2021, **91.6%** in 2025'], file: 'docs/proof/ONTIME.md', has: ['| 2021 | 1,250 | 1,211 | 96.9% |', '| 2025 | 2,395 | 2,195 | 91.6% |'] },
 ];
 
 test('every number on the judges\' page stands in its proof file', () => {
@@ -61,7 +62,14 @@ test('the page counts the agent\'s actions as the manifest does', () => {
 
 test('no page or screen says a person checked the samples', () => {
   // Every sample so far was judged by an AI model. "By hand" would claim a person did it.
-  const files = ['JUDGES.md', 'README.md', 'docs/DEVPOST.md', 'docs/DEMO_SCRIPT.md', 'docs/proof/NEIGHBOURS.md',
+  const files = ['JUDGES.md', 'README.md', 'docs/DEVPOST.md', 'docs/DEMO_SCRIPT.md', 'docs/proof/NEIGHBOURS.md', 'docs/proof/README.md', 'docs/proof/SUMMARY.md',
     'ui/src/components/RepeatCity.jsx', 'ui/src/views/RepeatMap.jsx'];
   for (const f of files) assert.doesNotMatch(read(f), /checked by hand|hand-checked|judged by hand/i, f);
+});
+
+test('the on-time page matches its counts file', () => {
+  const o = JSON.parse(read('docs/proof/ontime-results.json'));
+  const md = read('docs/proof/ONTIME.md');
+  for (const y of o.years) assert.ok(md.includes(`${y.answered.toLocaleString('en-GB')} | ${y.onTime.toLocaleString('en-GB')} | ${y.share.toFixed(1)}%`), `ONTIME.md should have ${y.year}`);
+  assert.ok(md.includes(`**${o.total.answered.toLocaleString('en-GB')}** | **${o.total.onTime.toLocaleString('en-GB')}** | **${o.total.share}%**`));
 });
