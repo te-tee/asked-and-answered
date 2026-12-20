@@ -20,6 +20,23 @@ const CLAIMS = [
   { page: ['**96.9%** in 2021, **91.6%** in 2025'], file: 'docs/proof/ONTIME.md', has: ['| 2021 | 1,250 | 1,211 | 96.9% |', '| 2025 | 2,395 | 2,195 | 91.6% |'] },
 ];
 
+test('the blind judging on the pages is what the person\'s verdicts score to', () => {
+  const r = JSON.parse(read('docs/proof/blind-results.json'));
+  const person = `**${r.matcher.pct}%** (${r.matcher.n} of ${r.matcher.of})`;
+  const ai = `**${r.aiJudge.pct}%** from the AI model`;
+  assert.ok(page.includes(person) && page.includes(ai), 'JUDGES.md should quote the blind figures');
+  assert.ok(page.includes('](docs/proof/BLIND.md)'));
+  const summary = read('docs/proof/SUMMARY.md');
+  assert.ok(summary.includes(person) && summary.includes(ai), 'SUMMARY.md should quote the blind figures');
+  const blind = read('docs/proof/BLIND.md');
+  assert.ok(blind.includes(`**${r.matcher.n} of ${r.matcher.of} (${r.matcher.pct}%)**`));
+  assert.ok(blind.includes(`${r.aiJudge.n} of ${r.aiJudge.of} (${r.aiJudge.pct}%)`));
+  assert.ok(blind.includes(`kappa ${r.kappa}`));
+  const off = r.agreeWithAiJudge.of - r.agreeWithAiJudge.n;
+  assert.equal(r.disagree.personUsefulAiNot.length + r.disagree.personNotAiUseful.length, off);
+  assert.ok(blind.includes(`All ${off}`));
+});
+
 test('every number on the judges\' page stands in its proof file', () => {
   for (const c of CLAIMS) {
     for (const p of c.page) assert.ok(page.includes(p), `JUDGES.md should say ${p}`);

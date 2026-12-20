@@ -31,8 +31,9 @@ requests a year. Matching identical titles finds 10%. The test was [pre-register
 before the data was run, and the [results](docs/proof/RESULTS.md) include the two things it showed were wrong, now fixed.
 A second council, Camden, [replicated it](docs/proof/RESULTS-CAMDEN.md) at a lower rate: about **20%** (16% to 26%)
 of 4,347 requests. Reading the judged pairs made the matcher stricter: on a fresh sample from each council, about
-[6 in 10](docs/proof/PRECISION.md) of its strong matches were the same question. An AI model judged these samples,
-not a person, and every judged pair is published so anyone can re-judge it.
+[6 in 10](docs/proof/PRECISION.md) of its strong matches were the same question. An AI model judged these samples, and
+every judged pair is published. A person then judged 100 of them [blind](docs/proof/BLIND.md) and called 88% useful
+where the AI model called 59%, so we quote the stricter figures.
 
 ## What it does
 

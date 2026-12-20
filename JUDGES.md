@@ -59,6 +59,7 @@ has all three. On a free developer site Rovo is off: everything works except the
 | Barnet requests answered before (pre-registered) | **36%** (29% to 42%) | [RESULTS.md](docs/proof/RESULTS.md) |
 | Camden requests answered before (pre-registered) | **20%** (16% to 26%) | [RESULTS-CAMDEN.md](docs/proof/RESULTS-CAMDEN.md) |
 | Strong matches right, on a fresh sample nobody tuned on | **28 of 45** Barnet, **28 of 49** Camden | [PRECISION.md](docs/proof/PRECISION.md) |
+| The same kind of pairs, judged blind by a person | **88%** (83 of 94), against **59%** from the AI model | [BLIND.md](docs/proof/BLIND.md) |
 | Barnet requests the app suggests an earlier answer for (the city) | **5,047 of 9,049** | [PRECISION.md](docs/proof/PRECISION.md) |
 | Barnet requests a neighbouring council had answered | **22.9%** (15.7% to 30.7%) | [NEIGHBOURS.md](docs/proof/NEIGHBOURS.md) |
 | Refusals that contradicted an earlier release | **0 of 40** | [CONSISTENCY-CAMDEN.md](docs/proof/CONSISTENCY-CAMDEN.md) |
@@ -66,8 +67,9 @@ has all three. On a free developer site Rovo is off: everything works except the
 | Barnet requests answered on time, as requests nearly doubled | **96.9%** in 2021, **91.6%** in 2025 | [ONTIME.md](docs/proof/ONTIME.md) |
 
 Every sample and judgement is in [docs/proof](docs/proof), with the script that made it, and [SUMMARY.md](docs/proof/SUMMARY.md) has every number in one table. The app suggests and an
-officer decides: 56% suggested at Barnet against 36% in a judged sample is that gap, said openly in the app. Every
-sample so far was judged by an AI model, not by a person, and each proof page says so.
+officer decides: 56% suggested at Barnet against 36% in a judged sample is that gap, said openly in the app. The
+samples were judged by an AI model, and each proof page says so. A person then judged 100 of the pairs blind and
+called more of them useful, never fewer, so we quote the AI model's stricter figures.
 [test/judges.test.js](test/judges.test.js) fails if any number here stops matching its proof file.
 
 ## Seen live
