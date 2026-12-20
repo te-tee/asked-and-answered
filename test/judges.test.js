@@ -73,3 +73,12 @@ test('the on-time page matches its counts file', () => {
   for (const y of o.years) assert.ok(md.includes(`${y.answered.toLocaleString('en-GB')} | ${y.onTime.toLocaleString('en-GB')} | ${y.share.toFixed(1)}%`), `ONTIME.md should have ${y.year}`);
   assert.ok(md.includes(`**${o.total.answered.toLocaleString('en-GB')}** | **${o.total.onTime.toLocaleString('en-GB')}** | **${o.total.share}%**`));
 });
+
+test('the city\'s requests, towers and the rest, add up to its headline, so playing the years ends on it', () => {
+  const city = JSON.parse(read('ui/src/data/barnet-city.json'));
+  const all = [...city.subjects.flatMap((s) => s.r), ...city.others];
+  assert.equal(all.length, city.requests);
+  assert.equal(all.filter((r) => r[2] === 's' || r[2] === 'p').length, city.matched);
+  const broad = JSON.parse(read('docs/proof/broad-results.json'));
+  assert.equal(city.precision.share, broad.barnet.fresh.precision);
+});

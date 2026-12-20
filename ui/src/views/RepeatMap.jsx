@@ -6,6 +6,7 @@ import PageLink from '../components/PageLink.jsx';
 import Publish from '../components/Publish.jsx';
 import ImportMap from '../components/ImportMap.jsx';
 import RepeatCity, { cityFromMap, cityFromLog } from '../components/RepeatCity.jsx';
+import StumpBarnet from '../components/StumpBarnet.jsx';
 import { ASKED_AGAIN, MATCHES_RIGHT, REAL_DATA } from '../proofResults.js';
 import { formatDate, num, plural } from '../format.js';
 
@@ -358,6 +359,7 @@ function CityPanel({ m, external, source, barnet, error }) {
             : 'Each tower is a subject asked more than once, in a district grouped by words in its title. Its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived.'}
         />
       ) : !error && <div className="city-stage skeleton" aria-busy="true" />}
+      {source === 'barnet' && barnet && <StumpBarnet log={barnet} />}
     </div>
   );
 }
