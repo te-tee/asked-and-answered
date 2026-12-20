@@ -175,7 +175,7 @@ function DraftAll({ batch, setBatch, onSaved }) {
           <li key={x.key}>
             <span><IssueLink issueKey={x.key} /> {x.title}</span>
             <span className="small muted">from {x.from}{x.roundRobin ? `, answers all ${x.roundRobin}` : ''}</span>
-            {x.privacy ? <span className="lozenge lz-warn">{x.privacy}</span> : x.needsEdit ? <span className="lozenge lz-info">New years to fill in</span> : x.namesChecked === false ? <span className="lozenge lz-warn" title="Names have no fixed pattern and the AI check is off">Names not checked</span> : <span className="lozenge lz-ok">Clean</span>}
+            {x.privacy ? <span className="lozenge lz-warn">{x.privacy}</span> : x.needsEdit ? <span className="lozenge lz-info">Gaps to fill in</span> : x.namesChecked === false ? <span className="lozenge lz-warn" title="Names have no fixed pattern and the AI check is off">Names not checked</span> : <span className="lozenge lz-ok">Clean</span>}
           </li>
         ))}
       </ul>

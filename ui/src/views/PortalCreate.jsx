@@ -80,8 +80,8 @@ export default function PortalCreate() {
     <div className="portal stack">
       <label className="field">
         <span className="strong">Search our published answers first</span>
-        <input className="input input-lg" value={q} onChange={(e) => setQ(e.target.value)} placeholder="For example: consultancy contracts 2025" aria-describedby="pc-help" />
-        <span id="pc-help" className="small muted">If it's been answered, you can read it now instead of waiting up to 20 working days.</span>
+        <textarea className="input input-lg portal-q" rows={q.includes('\n') || q.length > 80 ? 4 : 1} value={q} onChange={(e) => setQ(e.target.value)} placeholder="For example: consultancy contracts 2025" aria-describedby="pc-help" />
+        <span id="pc-help" className="small muted">If it's been answered, you can read it now instead of waiting up to 20 working days. Several questions? Number them (1. 2. 3.) and we'll check each one.</span>
       </label>
       {!typed && popular.length > 0 && (
         <div className="portal-popular small">
@@ -90,7 +90,39 @@ export default function PortalCreate() {
         </div>
       )}
       {loading && <div className="stack"><div className="skeleton" style={{ height: 72 }} /><div className="skeleton" style={{ height: 72 }} /></div>}
-      {!loading && res?.suggestions?.length > 0 && (
+      {!loading && res?.parts && (
+        <section className="stack" aria-live="polite">
+          <span className="small strong subtle">
+            {res.parts.filter((p) => p.answer).length
+              ? `${res.parts.filter((p) => p.answer).length} of your ${res.parts.length} questions already ${res.parts.filter((p) => p.answer).length === 1 ? 'has' : 'have'} a published answer`
+              : `None of your ${res.parts.length} questions has a published answer yet`}
+          </span>
+          <ol className="parts-list">
+            {res.parts.map((p) => (
+              <li key={p.n} className={`part part-${p.answer ? 'answered' : 'new'}`}>
+                <span className="part-n" aria-hidden="true">{p.n}</span>
+                <div className="stack-xs grow">
+                  <span className="part-text">{p.text}</span>
+                  {p.answer ? (
+                    <span className="small">
+                      <span className="lozenge lz-ok">Published</span>{' '}
+                      <PageLink url={p.answer.url} onOpen={() => open(p.answer)}>{p.answer.title}</PageLink>
+                      {p.answer.summary ? `: ${p.answer.summary}` : ''}
+                      {!!p.answer.missing?.length && <span className="portal-years"> It doesn't cover {p.answer.missing.join(' and ')}, so keep that in your request.</span>}
+                    </span>
+                  ) : (
+                    <span className="small muted">Not published yet: keep this in your request and we'll answer it.</span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+          {res.parts.some((p) => p.answer) && res.parts.some((p) => !p.answer) && (
+            <span className="small">You can leave the published ones out of your request below. You'll still get a full answer to the rest within 20 working days.</span>
+          )}
+        </section>
+      )}
+      {!loading && !res?.parts && res?.suggestions?.length > 0 && (
         <section className="stack" aria-live="polite">
           <span className="small strong subtle">{res.suggestions.length === 1 ? 'Already answered' : `${res.suggestions.length} answers already published`}</span>
           <ul className="list">
@@ -113,7 +145,7 @@ export default function PortalCreate() {
           </ul>
         </section>
       )}
-      {!loading && res?.enabled && typed && !res.suggestions.length && (
+      {!loading && res?.enabled && typed && !res.parts && !res.suggestions.length && (
         <div className="portal-none small">Nothing we've published matches that yet. Send your request below and we'll answer it.</div>
       )}
     </div>

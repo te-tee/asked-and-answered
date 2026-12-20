@@ -8,7 +8,7 @@ import { roundRobinGroups, repeatClusters } from './engine/groups.js';
 // Everything a project has been asked, as matching sees it. Read from Jira with the reader's own access (officers) or
 // as the app (the portal, which only ever gets published answers out of it). One search call per 100 requests.
 
-export const CORPUS_FIELDS = 'summary,description,created,status,resolutiondate,duedate,assignee,reporter';
+export const CORPUS_FIELDS = 'summary,description,created,status,resolutiondate,duedate,assignee,reporter,issuetype,parent';
 export const CORPUS_MAX = 2000;
 const PROJECT_KEY_RE = /^[A-Z][A-Z0-9_]{0,19}$/;
 
@@ -58,7 +58,8 @@ export async function loadRecords(projectKey, config, { client = jira, jql: extr
         ? route`/rest/api/3/search/jql?jql=${jql}&fields=${CORPUS_FIELDS}&properties=${REQUEST_PROP}&maxResults=100&nextPageToken=${token}`
         : route`/rest/api/3/search/jql?jql=${jql}&fields=${CORPUS_FIELDS}&properties=${REQUEST_PROP}&maxResults=100`,
     );
-    for (const i of page.issues ?? []) out.push(recordOf(i, config));
+    // a team's sub-task for one question of a request is part of that request, not a request of its own
+    for (const i of page.issues ?? []) if (!i.fields?.parent && !i.fields?.issuetype?.subtask) out.push(recordOf(i, config));
     token = page.isLast === false || page.nextPageToken ? page.nextPageToken : undefined;
   } while (token && out.length < CORPUS_MAX);
   return out.sort((a, b) => (a.received < b.received ? -1 : a.received > b.received ? 1 : Number(a.id) - Number(b.id)));

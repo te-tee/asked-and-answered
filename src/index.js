@@ -7,6 +7,7 @@ import { LAWS } from './engine/laws.js';
 import { askedBefore, desk } from './desk.js';
 import { runNextStep, seedStatus, sendTestRequest } from './seed/seed.js';
 import { draftFrom, sendAnswer, answerMember, exemptionsFor } from './answer.js';
+import { askTeam } from './parts.js';
 import { publishPreview, publishAnswer } from './publish.js';
 import { portalSuggest, portalTrack, portalStatus } from './portal.js';
 import { proof } from './proof.js';
@@ -81,6 +82,7 @@ resolver.define('siteCheckStatus', safe(adminOnly(async () => siteCheckStatus())
 resolver.define('siteCheckNext', safe(adminOnly(async (req) => siteCheckNext({ restart: !!req.payload?.restart }))));
 resolver.define('draftAnswer', safe(async (req) => draftFrom(issueKeyOf(req), assertIssueKey(req.payload?.sourceKey))));
 resolver.define('sendAnswer', safe(async (req) => sendAnswer(issueKeyOf(req), req.payload ?? {}, req.context.accountId)));
+resolver.define('askTeam', safe(async (req) => askTeam(issueKeyOf(req), req.payload?.n, req.context.accountId)));
 resolver.define('answerMember', safe(async (req) => answerMember(issueKeyOf(req), assertIssueKey(req.payload?.memberKey), req.context.accountId)));
 resolver.define('exemptions', safe(async (req) => exemptionsFor(req.payload?.law)));
 resolver.define('publishPreview', safe(async (req) => publishPreview(assertIssueKey(req.payload?.sourceKey))));

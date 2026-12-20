@@ -28,7 +28,8 @@ has all three. On a free developer site Rovo is off: everything works except the
 2. **Load the demo.** Jira **Settings > Apps > Asked & Answered > Load the demo** (3 minutes): a fictional council
    with 82 requests and a disclosure log. If a step stops on a brief Atlassian error, press **Continue loading**.
 3. **Check it.** **Run the check**, below the demo: expect **10 of 10 passed** in about a minute.
-4. **Try it.** Start with the three requests the loader names, or the [nine-step walkthrough](README.md#test-it-as-a-judge).
+4. **Try it.** Start with the three requests the loader names. On the pothole one, 1 of 3 questions was answered
+   before: press **Send to Highways** on a new one. Or follow the [nine-step walkthrough](README.md#test-it-as-a-judge).
 5. **Bonus parts.** In [Atlassian Administration](https://admin.atlassian.com) > **Apps > Sites** > your site >
    **Connected apps**, Asked and Answered is listed twice (Jira and Confluence). That's normal.
    - **Rovo agent:** nothing to switch on. In **Ask Rovo**, choose **Records Officer** (listed once per install) and ask

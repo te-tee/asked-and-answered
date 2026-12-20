@@ -40,6 +40,13 @@ of 4,347 requests. Reading the judged pairs made the matcher stricter: a strong 
 ready ones listed soonest deadline first, each beside the answer it can reuse. **Draft all 6** drafts them at once.
 A request that arrives this minute shows up here marked *New today*, with its earlier answer ready.
 
+**Question by question.** A request that asks several things is split into its questions, and each is checked on its
+own: "1 of 3 questions answered before (FOI-17), 2 new". The draft answers the known ones from their earlier answers
+and leaves a gap for each new one. **Send to Highways** puts a new question on the team that usually holds it, as a
+Jira sub-task of the request: the question only (never who asked), due back five working days before the legal
+deadline, and marked *back* when the team closes it. On the portal, someone who types numbered questions sees which
+are already published before they send.
+
 ![Repeat map](docs/img/repeat-map.png)
 
 **The repeat map.** The year at a glance: 31 of the demo council's 82 requests had already been answered the day they
