@@ -9,6 +9,7 @@ import Publish from '../components/Publish.jsx';
 import IssueLink from '../components/IssueLink.jsx';
 import PageLink from '../components/PageLink.jsx';
 import AiCheck from '../components/AiCheck.jsx';
+import NewParts from '../components/NewParts.jsx';
 import History from '../components/History.jsx';
 import { OUTCOME, OUTCOME_TONE, lz } from '../components/kinds.js';
 import { formatDate } from '../format.js';
@@ -76,7 +77,7 @@ const VERDICT_ICON = {
   neutral: <path d="M12 8v5M12 16v.01" />,
 };
 
-export function Verdict({ v, clock, onDraft, drafting, ai = false }) {
+export function Verdict({ v, clock, onDraft, drafting, ai = false, canAsk = false, issueKey = null, sent = [], askWhole = null }) {
   if (!v) return <div className="verdict"><div className="skeleton" style={{ width: 36, height: 36, borderRadius: 18 }} /><div className="stack grow"><div className="skeleton" style={{ width: '45%', height: 18 }} /><div className="skeleton" style={{ width: '80%' }} /></div></div>;
   return (
     <section className={`verdict verdict-${v.tone}`} aria-label="Summary">
@@ -89,7 +90,8 @@ export function Verdict({ v, clock, onDraft, drafting, ai = false }) {
           {clock && <span className={`${clockPill(clock.badge.tone)} verdict-pill`}>{clock.badge.text}</span>}
         </div>
         <p className="verdict-text">{v.text}</p>
-        {ai && v.cta && v.kind && <AiCheck sourceKey={v.cta.key} kind={v.kind} compact />}
+        {ai && v.cta && v.kind && <AiCheck sourceKey={v.cta.key} kind={v.kind} compact issueKey={issueKey} sent={sent} open={canAsk} />}
+        {askWhole && !v.cta && <div className="verdict-ask"><NewParts issueKey={issueKey} parts={[askWhole]} sent={sent.filter((p) => p.whole)} whole /></div>}
         {v.cta && onDraft && (
           <div style={{ marginTop: 8 }}>
             <button type="button" className="btn btn-primary" onClick={() => onDraft(v.cta.key)} disabled={drafting}>{v.cta.label}</button>
@@ -140,15 +142,33 @@ export default function Panel() {
 
   if (error && !data) return <div className="panel"><div className="banner banner-error">{error}</div></div>;
   if (!data) return <div className="panel"><Verdict v={null} /><div className="skeleton" style={{ height: 120 }} /></div>;
+  if (data.issue.subtask) {
+    // a part sent to a team: the team answers here, and the records team puts it in the letter
+    return (
+      <div className="panel">
+        <section className="verdict verdict-info" aria-label="Summary">
+          <span className="verdict-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">{VERDICT_ICON.info}</svg>
+          </span>
+          <div className="stack grow" style={{ gap: 2 }}>
+            <h2 className="verdict-title">Part of {data.issue.parentKey ? <IssueLink issueKey={data.issue.parentKey} /> : 'a request'}</h2>
+            <p className="verdict-text">Add the information in a comment here. The records team puts it in the letter and sends it before the legal deadline.</p>
+          </div>
+        </section>
+      </div>
+    );
+  }
   const doc = { ...data.issue.doc, key: data.issue.key };
   const answered = !!doc.release;
   const open = data.issue.statusCategory !== 'done' && !answered;
   const v = verdictOf({ asked, doc, clock: data.clock });
+  // a round-robin is answered (and its teams asked) once, at its lead
+  const canAsk = open && !(asked?.roundRobin && !asked.roundRobin.isLead);
   return (
     <div className="panel">
       {error && <div className="banner banner-error">{error}</div>}
       {notice && <div className="banner banner-ok" role="status">{notice}</div>}
-      <Verdict v={askedError && !answered ? { tone: 'neutral', title: 'Earlier answers are unavailable', text: askedError } : v} clock={data.clock} onDraft={open && !draftFrom ? setDraftFrom : null} drafting={!!draftFrom} ai={open} />
+      <Verdict v={askedError && !answered ? { tone: 'neutral', title: 'Earlier answers are unavailable', text: askedError } : v} clock={data.clock} onDraft={open && !draftFrom ? setDraftFrom : null} drafting={!!draftFrom} ai={open} canAsk={canAsk} issueKey={data.issue.key} sent={doc.parts ?? []} askWhole={canAsk && asked && !askedError ? data.issue.summary : null} />
       {draftFrom && (
         <AnswerDraft
           key={draftFrom}

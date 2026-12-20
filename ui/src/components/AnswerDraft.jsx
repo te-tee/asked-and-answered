@@ -7,7 +7,7 @@ import { Spark, byLine } from './AiCheck.jsx';
 import PrivacyFindings, { combine } from './Privacy.jsx';
 import { describe, redact } from '@engine/privacy.js';
 
-const GAP = '[add the new information here before sending]';
+import { GAP } from '@engine/parts.js';
 
 /**
  * Draft a response from an earlier answer, edit it, and send it (or keep it as an internal note).
@@ -148,7 +148,11 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
       )}
       {hasGap && (
         <div className="banner banner-warn small row-between">
-          <span>The earlier answer doesn't cover every year asked for. {gaps > 1 ? `Fill in the ${gaps} parts` : 'Fill in the part'} in square brackets before sending.</span>
+          <span>
+            {state.parts?.new?.length
+              ? `${state.parts.line ?? 'Some parts are new'}. ${gaps > 1 ? `Fill in the ${gaps} parts` : 'Fill in the part'} in square brackets before sending${state.parts.asked?.length ? '; their teams have them as sub-tasks' : ''}.`
+              : `The earlier answer doesn't cover every year asked for. ${gaps > 1 ? `Fill in the ${gaps} parts` : 'Fill in the part'} in square brackets before sending.`}
+          </span>
           <button type="button" className="btn btn-sm" onClick={goToGap}>Go to the gap</button>
         </div>
       )}
