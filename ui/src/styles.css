@@ -726,3 +726,12 @@ details[open] > summary { margin-bottom: 8px; }
 .chip-static { cursor: default; }
 .dot-ok { background: var(--ds-icon-success, #22a06b); }
 .recheck { gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ds-border, rgba(9, 30, 66, 0.14)); }
+.city-swatch-maybe { background: color-mix(in srgb, var(--ok-bold) 45%, #ffffff); }
+html[data-color-mode='dark'] .city-swatch-maybe { background: color-mix(in srgb, var(--ok-bold) 55%, var(--surface)); }
+
+/* Try to stump Barnet */
+.stump { max-width: 760px; }
+.stump-form { flex-wrap: nowrap; gap: 8px; }
+.stump-form .input { flex: 1 1 auto; min-width: 0; }
+.stump-hits { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.stump-verdict { font-size: 15px; }

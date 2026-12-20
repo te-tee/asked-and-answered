@@ -11,7 +11,7 @@ const short = (s, n = 34) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
  * @param districts  [{ name, x, z, w, d, towers, small }]
  * @param featured   tower indexes that get a label, most important first
  */
-export default function CityStage({ towers, districts, featured, selected, onPick, onFailed }) {
+export default function CityStage({ towers, districts, featured, selected, onPick, onFailed, precision = null, onTime }) {
   const host = useRef(null);
   const tip = useRef(null);
   const tLabels = useRef(new Map());
@@ -19,14 +19,21 @@ export default function CityStage({ towers, districts, featured, selected, onPic
   const city = useRef(null);
   const sel = useRef(selected);
   const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const timeCb = useRef(onTime);
+  timeCb.current = onTime;
   sel.current = selected;
 
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     let c;
     try {
-      c = createCity(host.current, { towers, districts }, {
+      c = createCity(host.current, { towers, districts, precision }, {
         reduced,
+        onTime: (day) => {
+          if (day == null) setPlaying(false);
+          timeCb.current?.(day);
+        },
         onPick: (i) => onPick(i),
         onHover: (i, x, y) => {
           const el = tip.current;
@@ -60,10 +67,13 @@ export default function CityStage({ towers, districts, featured, selected, onPic
             const el = tLabels.current.get(i);
             if (!el) continue;
             const p = project.tower(i);
+            // while the years play, a label counts the requests that have arrived so far
+            const nEl = el.firstChild;
+            if (nEl && nEl.textContent !== String(p.n)) nEl.textContent = String(p.n);
             const w = el.offsetWidth;
             const h = el.offsetHeight;
             let shown = false;
-            if (p.visible) {
+            if (p.visible && !p.empty) {
               for (const stem of STEMS) {
                 const b = [p.x - w / 2, p.y - stem - h, p.x + w / 2, p.y];
                 if (b[1] < 2 || !fits(b)) continue;
@@ -128,7 +138,15 @@ export default function CityStage({ towers, districts, featured, selected, onPic
           <button type="button" className="btn btn-sm city-tool" onClick={() => city.current?.zoom(0.75)} aria-label="Zoom in" title="Zoom in">+</button>
           <button type="button" className="btn btn-sm city-tool" onClick={() => city.current?.zoom(1.33)} aria-label="Zoom out" title="Zoom out">−</button>
           <button type="button" className="btn btn-sm" onClick={() => { onPick(null); city.current?.home(); }}>Reset view</button>
-          <button type="button" className="btn btn-sm" onClick={() => { onPick(null); city.current?.replay(); }}>Build it again</button>
+          {city.current?.canPlay ? (
+            playing ? (
+              <button type="button" className="btn btn-sm" onClick={() => city.current?.stop()}>Stop</button>
+            ) : (
+              <button type="button" className="btn btn-sm" onClick={() => { onPick(null); city.current?.home(); city.current?.play(); setPlaying(true); }}>Play the years</button>
+            )
+          ) : (
+            !city.current?.reduced && <button type="button" className="btn btn-sm" onClick={() => { onPick(null); city.current?.replay(); }}>Build it again</button>
+          )}
         </div>
       )}
     </div>

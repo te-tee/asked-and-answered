@@ -23,11 +23,15 @@ const isDark = () => document.documentElement.dataset.colorMode === 'dark';
 
 /**
  * @param el      the element the canvas fills
- * @param plan    { towers: [{ x, z, n, lit }], districts: [{ name, x, z, w, d }] }
- * @param opts    { reduced, onHover(i | null, clientX, clientY), onPick(i | null), onFrame(project) }
+ * @param plan    { towers: [{ x, z, n, lit, when?, litWhen? }], districts: [{ name, x, z, w, d }], precision? }
+ *                when and litWhen: sorted day numbers of the tower's requests and of its matched ones, for the
+ *                time-lapse. precision: the share of matches a judged sample found right (0 to 1); the lit part is
+ *                then drawn in two greens, an even estimate per tower.
+ * @param opts    { reduced, onHover(i | null, clientX, clientY), onPick(i | null), onFrame(project), onTime(day | null) }
  */
-export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame } = {}) {
+export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame, onTime } = {}) {
   const { towers, districts } = plan;
+  const right = plan.precision > 0 && plan.precision < 1 ? plan.precision : null;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
@@ -91,22 +95,22 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
   const box = new THREE.BoxGeometry(1, 1, 1);
   box.translate(0, 0.5, 0);
   const litMat = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.05 });
+  const maybeMat = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.03 });
   const restMat = new THREE.MeshStandardMaterial({ roughness: 0.7, metalness: 0.02 });
+  // from the ground up: matched and likely right, matched but may not be the same (only with a precision), the rest
   const lit = new THREE.InstancedMesh(box, litMat, Math.max(1, towers.length));
+  const maybe = new THREE.InstancedMesh(box, maybeMat, Math.max(1, towers.length));
   const rest = new THREE.InstancedMesh(box, restMat, Math.max(1, towers.length));
-  lit.count = towers.length;
-  rest.count = towers.length;
-  for (const m of [lit, rest]) {
+  const parts = [lit, maybe, rest];
+  for (const m of parts) m.count = towers.length;
+  for (const m of parts) {
     m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     m.castShadow = true;
     m.receiveShadow = true;
     scene.add(m);
   }
   const white = new THREE.Color(1, 1, 1);
-  for (let i = 0; i < towers.length; i++) {
-    lit.setColorAt(i, white);
-    rest.setColorAt(i, white);
-  }
+  for (let i = 0; i < towers.length; i++) for (const m of parts) m.setColorAt(i, white);
 
   const colors = {};
   let hovered = null;
@@ -118,11 +122,14 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
     colors.rest = dark ? cssColor('--border-bold', '#758195').lerp(surface, 0.25) : new THREE.Color('#cbd1da');
     colors.pick = cssColor('--accent-bold', '#6e5dc6');
     colors.pickRest = colors.pick.clone().lerp(surface, 0.5);
+    // matched but maybe not the same question: the same green, paler
+    colors.maybe = colors.lit.clone().lerp(dark ? surface : new THREE.Color('#ffffff'), dark ? 0.45 : 0.55);
     const floor = cssColor('--sunken', '#f7f8f9');
     ground.material.opacity = dark ? 0.35 : 0.14;
     plateMat.color.copy(dark ? cssColor('--raised', '#22272b').lerp(surface, 0.2) : new THREE.Color('#eceef2'));
     // at night the matched floors glow a little
     litMat.emissive.copy(colors.lit).multiplyScalar(dark ? 0.35 : 0.06);
+    maybeMat.emissive.copy(colors.maybe).multiplyScalar(dark ? 0.18 : 0.03);
     hemi.intensity = dark ? 0.9 : 1.5;
     sun.intensity = dark ? 1.6 : 2.4;
     // the ground fades into the frame's own colour, so the city has no edge
@@ -132,14 +139,15 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
   const tint = () => {
     const faded = new THREE.Color();
     const bright = colors.lit.clone().lerp(new THREE.Color(1, 1, 1), 0.18);
+    const brightMaybe = colors.maybe.clone().lerp(new THREE.Color(1, 1, 1), 0.18);
     for (let i = 0; i < towers.length; i++) {
       const on = i === hovered || i === selected;
       const back = selected != null && !on;
       lit.setColorAt(i, on ? bright : back ? faded.copy(colors.lit).lerp(colors.rest, 0.6) : colors.lit);
+      maybe.setColorAt(i, on ? brightMaybe : back ? faded.copy(colors.maybe).lerp(colors.rest, 0.6) : colors.maybe);
       rest.setColorAt(i, on ? colors.pickRest : colors.rest);
     }
-    lit.instanceColor.needsUpdate = true;
-    rest.instanceColor.needsUpdate = true;
+    for (const m of parts) m.instanceColor.needsUpdate = true;
   };
   paint();
   const themeWatch = new MutationObserver(() => {
@@ -154,24 +162,46 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
   const delayOf = new Float32Array(towers.length);
   rank.forEach((i, r) => { delayOf[i] = (r / Math.max(1, towers.length)) * 0.5; });
   const m4 = new THREE.Matrix4();
+  // the time-lapse: with a cutoff day, each tower holds only the requests that had arrived by then
+  let cutoff = null;
+  const upTo = (list, day) => {
+    let lo = 0;
+    let hi = list.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (list[mid] <= day) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  };
+  const countsOf = (t) => (cutoff == null || !t.when ? [t.n, t.lit] : [upTo(t.when, cutoff), upTo(t.litWhen ?? [], cutoff)]);
+  const set = (m, i, h, y, t) => m.setMatrixAt(i, h > 1e-3 ? m4.makeScale(SIDE, h, SIDE).setPosition(t.x, y, t.z) : m4.makeScale(0, 0, 0));
   const place = () => {
     for (let i = 0; i < towers.length; i++) {
       const t = towers[i];
       const g = Math.min(1, Math.max(0, (grow - delayOf[i]) / 0.5));
       const e = 1 - (1 - g) ** 3;
-      const h = heightOf(t) * e;
-      const hl = h * Math.min(1, t.lit / Math.max(1, t.n));
+      const [n, nl] = countsOf(t);
+      const h = n ? Math.max(0.12, n * unit) * e : 0;
+      const hl = h * Math.min(1, nl / Math.max(1, n));
+      const hTrue = right ? hl * right : hl;
+      const hMaybe = hl - hTrue;
       const hr = h - hl;
-      // a part with no height is left out, not drawn paper-thin: a sliver on top of the other part
+      // a part with no height is left out, not drawn paper-thin: a sliver on top of another part
       // shares its top face, and the two flicker against each other as the camera moves
-      lit.setMatrixAt(i, hl > 1e-3 ? m4.makeScale(SIDE, hl, SIDE).setPosition(t.x, 0, t.z) : m4.makeScale(0, 0, 0));
-      rest.setMatrixAt(i, hr > 1e-3 ? m4.makeScale(SIDE, hr, SIDE).setPosition(t.x, hl, t.z) : m4.makeScale(0, 0, 0));
+      set(lit, i, hTrue, 0, t);
+      set(maybe, i, hMaybe, hTrue, t);
+      set(rest, i, hr, hl, t);
     }
-    lit.instanceMatrix.needsUpdate = true;
-    rest.instanceMatrix.needsUpdate = true;
-    lit.computeBoundingSphere();
-    rest.computeBoundingSphere();
+    for (const m of parts) {
+      m.instanceMatrix.needsUpdate = true;
+      m.computeBoundingSphere();
+    }
   };
+  const first = Math.min(...towers.flatMap((t) => (t.when?.length ? [t.when[0]] : [])));
+  const last = Math.max(...towers.flatMap((t) => (t.when?.length ? [t.when.at(-1)] : [])));
+  const canLapse = Number.isFinite(first) && Number.isFinite(last) && last > first;
+  let lapse = null; // { t0, ms }
 
   // camera: from high above, down to a three-quarter view
   const cx = (minX + maxX) / 2;
@@ -226,7 +256,7 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
     const r = renderer.domElement.getBoundingClientRect();
     ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
     raycaster.setFromCamera(ndc, camera);
-    const [hit] = raycaster.intersectObjects([lit, rest], false);
+    const [hit] = raycaster.intersectObjects(parts, false);
     return hit?.instanceId ?? null;
   };
   const onMove = (ev) => {
@@ -274,7 +304,10 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
     return { x: ((v.x + 1) / 2) * el.clientWidth, y: ((1 - v.y) / 2) * el.clientHeight, visible: v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 };
   };
   const project = {
-    tower: (i) => toScreen(towers[i].x, heightOf(towers[i]) * Math.min(1, grow) + 0.15, towers[i].z),
+    tower: (i) => {
+      const n = countsOf(towers[i])[0];
+      return { ...toScreen(towers[i].x, (n ? Math.max(0.12, n * unit) : 0) * Math.min(1, grow) + 0.15, towers[i].z), empty: !n, n };
+    },
     // a district's name sits on the front edge of its plate
     district: (k) => toScreen(districts[k].x, 0, districts[k].z + districts[k].d / 2),
   };
@@ -287,6 +320,13 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
     if (grow < 1) {
       grow = Math.min(1, (now - riseFrom) / RISE_MS);
       place();
+    }
+    if (lapse) {
+      const k = Math.min(1, (now - lapse.t0) / lapse.ms);
+      cutoff = k >= 1 ? null : first + (last - first) * k;
+      if (k >= 1) lapse = null;
+      place();
+      onTime?.(cutoff);
     }
     if (fly) {
       const k = Math.min(1, (now - fly.t0) / fly.ms);
@@ -347,6 +387,27 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
       controls.autoRotate = false;
       fly = intro();
     },
+    /** With reduced motion nothing animates, so there is nothing to play or build again. */
+    reduced,
+    /** Whether the towers carry dates, so the years can be played. */
+    canPlay: canLapse && !reduced,
+    /** Play the years: the city grows request by request, in the order the requests arrived. */
+    play(ms = 12000) {
+      if (!canLapse || reduced) return;
+      grow = 1;
+      lapse = { t0: performance.now(), ms };
+      cutoff = first;
+      place();
+      onTime?.(cutoff);
+    },
+    /** Stop playing and show the whole city. */
+    stop() {
+      if (!lapse) return;
+      lapse = null;
+      cutoff = null;
+      place();
+      onTime?.(null);
+    },
     dispose() {
       alive = false;
       cancelAnimationFrame(raf);
@@ -357,11 +418,11 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
       plateGeo.dispose();
       plateMat.dispose();
       litMat.dispose();
+      maybeMat.dispose();
       restMat.dispose();
       ground.geometry.dispose();
       ground.material.dispose();
-      lit.dispose();
-      rest.dispose();
+      for (const m of parts) m.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     },
