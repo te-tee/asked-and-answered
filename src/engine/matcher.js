@@ -1,4 +1,4 @@
-import { concepts, bigrams, yearsIn, refsIn, MONEY_CONCEPTS, highlight, formatYears } from './text.js';
+import { concepts, bigrams, yearsIn, refsIn, MONEY_CONCEPTS, highlight, formatYears, partPeriodIn, asksLatest } from './text.js';
 
 // "Asked before" matching. Each request becomes a weighted bag of concepts (title counts double); two requests are
 // compared by cosine similarity of their TF-IDF vectors, plus a small bonus when they share word pairs. Years are
@@ -193,9 +193,18 @@ export function findMatches(index, query, { filter = () => true, limit = 5 } = {
     if (d.key && d.key === q.key) continue;
     if (!filter(d)) continue;
     const cmp = compare(index, q, d);
-    const kind = kindOf(cmp);
+    let kind = kindOf(cmp);
     if (!kind) continue;
-    out.push({ item: d, kind, ...cmp });
+    // Same words and years, but the earlier answer stopped part way ("to date", "Jan–Jun"), or this asks for "the latest"
+    // and the earlier figures were sent, not published: partly answered, never "answered before".
+    let partPeriod = null;
+    let stale = null;
+    if (kind === 'same' || kind === 'partial') {
+      partPeriod = partPeriodIn(`${d.text ?? ''} ${d.release?.summary ?? ''}`);
+      if (!partPeriod && !q.years.length && !d.published) stale = asksLatest(`${q.title} ${q.text}`);
+      if ((partPeriod || stale) && kind === 'same') kind = 'partial';
+    }
+    out.push({ item: d, kind, partPeriod, stale, ...cmp });
   }
   out.sort((a, b) => KIND_RANK[a.kind] - KIND_RANK[b.kind] || b.score - a.score || String(b.item.received ?? '').localeCompare(String(a.item.received ?? '')));
   return out.slice(0, limit).map((m) => explain(q, m));
@@ -215,6 +224,8 @@ export function explain(q, m) {
     yearsAnswered: m.item.years,
     yearsCovered: m.covered,
     yearsMissing: m.missing,
+    partPeriod: m.partPeriod ?? null,
+    stale: m.stale ?? null,
     sharedConcepts: terms,
     wordsInRequest: words(q),
     wordsInMatch: words(m.item),

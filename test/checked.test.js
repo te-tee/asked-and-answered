@@ -114,3 +114,17 @@ test('Resolve is refused while a part sent to a team is open, and allowed once i
   assert.deepEqual(await partsValidator({ issue: {} }), { result: true });
 });
 
+
+test('"not the same" on the match the arrival trigger named takes its label off the queue', async () => {
+  const { matchOnArrival } = await import('../src/arrival.js');
+  const key = hero.consultants;
+  const issue = fake.db.issues.get(key);
+  const doc = issue.properties['aa.request'];
+  delete doc.arrival;
+  await matchOnArrival(key, { retryMs: 0 });
+  const named = issue.properties['aa.request'].arrival?.matched;
+  assert.ok(named && issue.fields.labels?.some((l) => /answered/.test(l)));
+  await judgeMatch(key, named, false, 'acc-officer');
+  assert.ok(!issue.fields.labels?.some((l) => l === 'answered-before' || l === 'partly-answered'));
+  await judgeMatch(key, named, null, 'acc-officer');
+});

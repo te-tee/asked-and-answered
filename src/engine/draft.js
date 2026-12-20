@@ -34,6 +34,8 @@ export function draftFromEarlier({ law, request, source, match = {}, org = 'Reco
     notes.push(`${qualified.join(' and ')} ${qualified.length > 1 ? 'need' : 'needs'} the public interest weighed again today. Last time's balance may not hold now.`);
   }
   const partial = match.period === 'partial' && match.yearsMissing?.length;
+  const partPeriod = match.partPeriod ?? null;
+  const stale = !partPeriod && match.stale ? match.stale : null;
   const refused = r.outcome === 'refused' || r.outcome === 'not-held';
   const lines = [];
   const greet = request.requester?.name ? `Dear ${request.requester.name},` : 'Dear requester,';
@@ -71,9 +73,12 @@ export function draftFromEarlier({ law, request, source, match = {}, org = 'Reco
     if (r.exemptions?.length) lines.push('', `As before, some information is withheld under ${r.exemptions.join('; ')}.`);
   }
   if (partial) lines.push('', `For ${formatYears(match.yearsMissing)}: [add the new information here before sending].`);
+  if (partPeriod) lines.push('', `The earlier answer covered only part of the period ("${partPeriod}"). For the rest: [add the new information here before sending].`);
+  if (stale) lines.push('', `You asked for the ${stale} figures. Up-to-date figures: [add the new information here before sending].`);
   lines.push('', L.reviewRights, '', 'Yours sincerely,', org);
 
-  const outcome = kind === 'already-published' ? (partial ? 'part-released' : 'already-published') : r.outcome ?? 'released';
+  const incomplete = partial || partPeriod || stale;
+  const outcome = kind === 'already-published' ? (incomplete ? 'part-released' : 'already-published') : r.outcome ?? 'released';
   const summary =
     kind === 'already-published'
       ? `Pointed to the published answer from ${source.key}${partial ? ` for ${formatYears(match.yearsCovered)}; ${formatYears(match.yearsMissing)} answered separately` : ''}.`
@@ -81,7 +86,7 @@ export function draftFromEarlier({ law, request, source, match = {}, org = 'Reco
   return {
     kind,
     cite,
-    needsEdit: !!partial,
+    needsEdit: !!incomplete,
     subject: `Your request ${request.key}: ${request.title}`,
     body: lines.join('\n'),
     release: { outcome, summary: summary.slice(0, 2000), documents: documents.slice(0, 20), exemptions: exemptions.slice(0, 10) },

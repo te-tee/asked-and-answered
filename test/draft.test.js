@@ -80,3 +80,13 @@ test('reusing a qualified exemption reminds the officer to weigh the public inte
   const eir = { ...source, release: { ...source.release, exemptions: ['EIR reg 12(5)(e) Commercial confidentiality', 'EIR reg 12(4)(a) Information not held'] } };
   assert.equal(draftFromEarlier({ law: 'uk-eir', request, source: eir }).notes[0], 'EIR reg 12(5)(e) needs the public interest weighed again today. Last time\'s balance may not hold now.');
 });
+test('an earlier answer that stopped part way, or a request for the latest figures, leaves a gap to fill', () => {
+  const request = { key: 'FOI-9', title: 'Pothole claims 2025', received: '2026-03-01' };
+  const source = { key: 'FOI-2', release: { outcome: 'released', summary: '412 claims Jan–Jun 2025', answeredAt: '2025-08-01' } };
+  const part = draftFromEarlier({ law: 'uk-foia', request, source, match: { period: 'same', partPeriod: 'Jan–Jun' } });
+  assert.equal(part.needsEdit, true);
+  assert.match(part.body, /covered only part of the period \("Jan–Jun"\)\. For the rest: \[add the new information here before sending\]/);
+  const old = draftFromEarlier({ law: 'uk-foia', request, source, match: { period: 'unstated', stale: 'latest' } });
+  assert.equal(old.needsEdit, true);
+  assert.match(old.body, /latest figures\. Up-to-date figures: \[add the new information here before sending\]/);
+});
