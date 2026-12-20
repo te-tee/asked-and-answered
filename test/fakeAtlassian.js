@@ -33,6 +33,8 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
     serviceDesks: [],
     counters: {},
     requestTypes: [],
+    components: [], // { id, project, name, description }
+    subtaskType: true, // false: the project has no sub-task work type
     nextId: 10000,
   };
   const me = { accountId, displayName };
@@ -226,11 +228,32 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
       }
       if (path === '/rest/api/3/issue' && method === 'POST') {
         const pk = body.fields.project.key;
+        if (db.rejectSubtaskFields && body.fields.parent && (body.fields.duedate || body.fields.components)) return res(400, { errors: { duedate: 'Field cannot be set. It is not on the appropriate screen.' } });
         const n = (db.counters[pk] = (db.counters[pk] ?? 0) + 1);
         const i = addIssue({ key: `${pk}-${n}`, summary: body.fields.summary });
         i.fields.description = body.fields.description ?? null;
+        if (body.fields.parent) {
+          const parent = db.issues.get(body.fields.parent.key);
+          if (!parent) return res(400, { errors: { parent: 'no parent' } });
+          i.fields.parent = { key: parent.key };
+          i.fields.issuetype = { id: body.fields.issuetype?.id, name: 'Sub-task', subtask: true };
+        }
+        if (body.fields.duedate) i.fields.duedate = body.fields.duedate;
+        if (body.fields.labels) i.fields.labels = body.fields.labels;
+        if (body.fields.components) i.fields.components = body.fields.components.map((c) => db.components.find((x) => x.id === c.id) ?? c);
         created(i.key);
         return res(201, { id: i.id, key: i.key });
+      }
+      if ((m = path.match(/^\/rest\/api\/3\/issue\/createmeta\/([^/]+)\/issuetypes$/)) && method === 'GET') {
+        const types = [{ id: '10100', name: 'Service request', subtask: false }];
+        if (db.subtaskType) types.push({ id: '10102', name: 'Sub-task', subtask: true });
+        return res(200, { issueTypes: types, maxResults: 50, startAt: 0, total: types.length });
+      }
+      if ((m = path.match(/^\/rest\/api\/3\/project\/([^/]+)\/components$/)) && method === 'GET') return res(200, db.components.filter((c) => c.project === decodeURIComponent(m[1])));
+      if (path === '/rest/api/3/component' && method === 'POST') {
+        const c = { id: String(db.nextId++), project: body.project, name: body.name, description: body.description ?? '' };
+        db.components.push(c);
+        return res(201, c);
       }
       // workflow: Open -> In Progress -> Resolved, plus Canceled
       if ((m = path.match(/^\/rest\/api\/3\/issue\/([^/]+)\/transitions$/))) {

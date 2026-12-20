@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { call } from '../api.js';
+import { newPartsOf, partsLine } from '@engine/parts.js';
+import NewParts from './NewParts.jsx';
 
 export const SIMULATED = 'sandbox-simulated';
 
@@ -23,7 +25,7 @@ const VERDICT = {
  * The AI's second opinion on one match: what the new request asks for, ticked where the earlier answer covers it.
  * Shows nothing when Forge LLMs isn't available, so the panel looks the same without it.
  */
-export default function AiCheck({ sourceKey, kind, compact = false }) {
+export default function AiCheck({ sourceKey, kind, compact = false, issueKey = null, sent = [], open = false }) {
   const [state, setState] = useState({ loading: true });
   useEffect(() => {
     let live = true;
@@ -47,6 +49,8 @@ export default function AiCheck({ sourceKey, kind, compact = false }) {
     );
   const disagrees = kind === 'same' && state.verdict === 'different';
   const covered = state.asks.filter((a) => a.covered).length;
+  const line = partsLine({ available: true, ...state });
+  const fresh = newPartsOf({ available: true, ...state });
   if (compact) {
     // in the summary at the top: the verdict and a tick for each thing asked; the reasoning only when it isn't a yes
     return (
@@ -55,7 +59,7 @@ export default function AiCheck({ sourceKey, kind, compact = false }) {
           <Spark />
           <span className="ai-label">AI check</span>
           <span className="ai-verdict">{disagrees ? 'Disagrees: a different question' : VERDICT[state.verdict]}</span>
-          {state.asks.length > 1 && <span className="small subtlest">{covered} of {state.asks.length} covered</span>}
+          {line && !disagrees && <span className="small subtlest ai-parts-line">{line}</span>}
         </div>
         {state.asks.length > 0 && (
           <ul className="ai-chips" aria-label="What this request asks for">
@@ -69,6 +73,7 @@ export default function AiCheck({ sourceKey, kind, compact = false }) {
           </ul>
         )}
         {state.verdict !== 'same' && <p className="ai-reason small">{state.reason}</p>}
+        {!disagrees && fresh.length > 0 && <NewParts issueKey={issueKey} sourceKey={sourceKey} parts={fresh} sent={sent} open={open} />}
         <div className="ai-foot">{byLine(state.model)}</div>
       </div>
     );

@@ -63,6 +63,7 @@ export async function matchOnArrival(issueKey, { retryMs = 3000, projectKey, at 
   const { issue, clock } = req;
   const project = projectKey ?? config.projectKey;
   if (!project || issue.projectKey !== project) return { skipped: 'not the records project' };
+  if (issue.subtask) return { skipped: 'a part sent to a team, not a request' };
   if (issue.doc.arrival) return { skipped: 'already matched' };
   if (issue.statusCategory === 'done' || issue.doc.release) return { skipped: 'already answered' };
 

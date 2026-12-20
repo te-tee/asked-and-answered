@@ -6,6 +6,8 @@ import { loadCorpus } from './corpus.js';
 import { findMatches, whySentence } from './engine/matcher.js';
 import { cleanRelease } from './engine/request.js';
 import { draftFromEarlier, draftForGroupMember } from './engine/draft.js';
+import { newPartsOf, withNewParts, partsLine, GAP } from './engine/parts.js';
+import { checkMatch, cachedCheck } from './ai.js';
 import { lawOf } from './engine/laws.js';
 import { resolveIssue } from './workflow.js';
 import { today as todayFor } from './now.js';
@@ -26,8 +28,12 @@ async function matchBetween(issue, sourceKey, config) {
   return { match: m ?? null, corpus };
 }
 
-/** A draft response to `issueKey` from the earlier answer on `sourceKey`. Read-only. */
-export async function draftFrom(issueKey, sourceKey) {
+/**
+ * A draft response to `issueKey` from the earlier answer on `sourceKey`. Read-only.
+ * check: 'run' asks the AI which parts the earlier answer covers (the request panel), 'cached' uses a check already
+ * stored (batches and agents, so they never wait on the model). New parts get a gap each in the letter.
+ */
+export async function draftFrom(issueKey, sourceKey, { check = 'cached' } = {}) {
   const config = await getConfig();
   const issue = await loadIssue(assertIssueKey(issueKey), config);
   const source = await loadIssue(assertIssueKey(sourceKey), config);
@@ -43,8 +49,12 @@ export async function draftFrom(issueKey, sourceKey) {
     org: config.orgName,
     logPublic: config.logPublic === true,
   });
+  const ai = config.aiEnabled === false ? null : check === 'run' ? await checkMatch(issue.key, source.key).catch(() => null) : await cachedCheck(issue, source);
+  const parts = newPartsOf(ai);
+  const out = withNewParts(draft, parts, lawOf(issue.doc.law).reviewRights);
   return {
-    draft,
+    draft: out,
+    parts: parts.length ? { line: partsLine(ai), new: parts, asked: (issue.doc.parts ?? []).filter((p) => parts.includes(p.text)) } : null,
     source: { key: source.key, title: source.summary, release: source.doc.release, published },
     match: match && { kind: match.kind, label: match.label, score: match.score, why: whySentence(match) },
   };
@@ -92,7 +102,7 @@ export async function sendAnswer(issueKey, opts = {}, account) {
   const text = String(body ?? '').trim();
   if (mode !== 'record' && text.length < 20) throw user('The letter is empty.');
   if (text.length > 8000) throw user('The letter is longer than 8,000 characters. Attach the rest as a document.');
-  if (/\[add the new information here before sending\]/.test(text) && mode === 'reply') throw user('Fill in the new years (the part in square brackets) before sending.');
+  if (text.includes(GAP) && mode === 'reply') throw user('Fill in the parts in square brackets before sending.');
 
   const today = todayFor(config.timeZone);
   const doc = { ...issue.doc, log: [...(issue.doc.log ?? [])] };

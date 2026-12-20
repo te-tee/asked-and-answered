@@ -2,6 +2,7 @@ import ResolverModule from '@forge/resolver';
 import { runAsUser, runAsApp } from './data/http.js';
 import { assertIssueKey, getRequest, recordEvent, setTerms, peopleNames } from './service.js';
 import { getConfig, setConfig } from './store.js';
+import { askTeams, partsStatus } from './parts.js';
 import { cleanConfig, DEFAULT_CONFIG } from './engine/config.js';
 import { LAWS } from './engine/laws.js';
 import { askedBefore, desk } from './desk.js';
@@ -79,7 +80,9 @@ resolver.define('seedTestRequest', safe(adminOnly(async () => sendTestRequest())
 resolver.define('peopleNames', safe(async (req) => peopleNames(req.payload?.ids)));
 resolver.define('siteCheckStatus', safe(adminOnly(async () => siteCheckStatus())));
 resolver.define('siteCheckNext', safe(adminOnly(async (req) => siteCheckNext({ restart: !!req.payload?.restart }))));
-resolver.define('draftAnswer', safe(async (req) => draftFrom(issueKeyOf(req), assertIssueKey(req.payload?.sourceKey))));
+resolver.define('draftAnswer', safe(async (req) => draftFrom(issueKeyOf(req), assertIssueKey(req.payload?.sourceKey), { check: 'run' })));
+resolver.define('askTeams', safe(async (req) => askTeams(issueKeyOf(req), req.payload?.sourceKey ? assertIssueKey(req.payload.sourceKey) : null, req.context.accountId)));
+resolver.define('partsStatus', safe(async (req) => partsStatus(issueKeyOf(req))));
 resolver.define('sendAnswer', safe(async (req) => sendAnswer(issueKeyOf(req), req.payload ?? {}, req.context.accountId)));
 resolver.define('answerMember', safe(async (req) => answerMember(issueKeyOf(req), assertIssueKey(req.payload?.memberKey), req.context.accountId)));
 resolver.define('exemptions', safe(async (req) => exemptionsFor(req.payload?.law)));

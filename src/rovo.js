@@ -231,6 +231,7 @@ export const draftResponseTool = tool('draft-response', async (payload, context)
       cite: draft.cite ?? null,
       needsEdit: !!draft.needsEdit,
       ...(draft.notes?.length ? { checkBeforeSending: draft.notes } : {}),
+      ...(draft.newParts?.length ? { newParts: draft.newParts } : {}),
       subject: draft.subject,
       letter,
       note: `Nothing has been sent. ${draft.needsEdit ? 'The part in square brackets needs the new information first. ' : ''}The officer reviews and sends it from the Asked & Answered panel on ${key}.`,
@@ -288,6 +289,7 @@ export const readyDraftsTool = tool('ready-drafts', async (payload, context) => 
         draftKind: draft.kind,
         needsEdit: !!draft.needsEdit,
         ...(draft.notes?.length ? { checkBeforeSending: draft.notes } : {}),
+      ...(draft.newParts?.length ? { newParts: draft.newParts } : {}),
         hasDraftNote: (issue.doc.log ?? []).some((l) => l.what === 'draft-note'),
         letter,
       });

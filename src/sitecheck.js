@@ -56,8 +56,9 @@ async function openDueDates(projectKey) {
   const out = new Map();
   let token;
   do {
-    const page = await jira.get(route`/rest/api/3/search/jql?jql=${`project = ${projectKey} AND statusCategory != Done`}&fields=duedate&maxResults=100${token ? `&nextPageToken=${token}` : ''}`);
-    for (const i of page.issues ?? []) out.set(i.key, i.fields?.duedate ?? null);
+    const page = await jira.get(route`/rest/api/3/search/jql?jql=${`project = ${projectKey} AND statusCategory != Done`}&fields=duedate,issuetype&maxResults=100${token ? `&nextPageToken=${token}` : ''}`);
+    // a part sent to a team carries its own, earlier date on purpose
+    for (const i of page.issues ?? []) if (i.fields?.issuetype?.subtask !== true) out.set(i.key, i.fields?.duedate ?? null);
     token = page.nextPageToken;
   } while (token);
   return out;

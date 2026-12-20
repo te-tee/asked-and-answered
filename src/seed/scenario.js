@@ -12,6 +12,13 @@ export const ORG = { name: 'Wrenmouth City Council', team: 'Information Governan
 export const PROJECT = { key: 'FOI', name: 'Wrenmouth Information Requests' };
 export const SPACE = { key: 'WRENFOI', name: 'Wrenmouth FOI Disclosure Log' };
 export const REQUEST_TYPE = { name: 'Information request', description: 'Ask for recorded information held by Wrenmouth City Council (FOI or EIR).' };
+// Teams in the demo project (Jira components). New parts of a request go to the team whose words they share.
+export const TEAMS = [
+  { name: 'IT and digital', description: 'Cyber security, computers, software, systems, data, licences and AI tools.' },
+  { name: 'Finance', description: 'Costs, spending, budgets, payments, payouts and contract values.' },
+  { name: 'Highways and parking', description: 'Roads, potholes, parking fines, streets and traffic.' },
+  { name: 'Housing', description: 'Homelessness, temporary accommodation and council homes.' },
+];
 export const SYNTH_NOTE = 'Demo data: Wrenmouth City Council and everyone in it are fictional.';
 
 const P = (name, org, kind) => ({ name, org, kind });

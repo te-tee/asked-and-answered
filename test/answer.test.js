@@ -107,7 +107,7 @@ test('a draft with new years left to fill in cannot be sent', async () => {
   const a = await askedBefore(hero.cyber);
   const { draft } = await draftFrom(hero.cyber, a.matches[0].key);
   assert.equal(draft.needsEdit, true);
-  await assert.rejects(sendAnswer(hero.cyber, { body: draft.body, release: draft.release }), /Fill in the new years/);
+  await assert.rejects(sendAnswer(hero.cyber, { body: draft.body, release: draft.release }), /Fill in the parts/);
 });
 
 test('a round-robin is answered once, then the same letter goes to the other eleven', async () => {

@@ -106,6 +106,17 @@ export async function checkMatch(issueKey, sourceKey) {
   return { available: true, ...out, model: status.model, cached: false };
 }
 
+/**
+ * The stored AI check for this pair, if it is still current. Never calls the model, so a batch of drafts stays fast;
+ * the request panel runs the check itself (checkMatch) when it opens.
+ */
+export async function cachedCheck(issue, source) {
+  if (!source?.doc?.release) return null;
+  const fp = fingerprint(CHECK_SYSTEM, issue.summary, issue.text, source.summary, source.text, source.doc.release);
+  const hit = (await readAi(issue.key).catch(() => ({}))).checks?.[source.key];
+  return hit?.fp === fp && hit.result ? { available: true, ...hit.result, model: hit.model, cached: true } : null;
+}
+
 /** Rewrite a letter in plain English. Returns { ok, letter, model } or { ok: false, reason }. */
 export async function polishLetter(issueKey, letter) {
   const config = await getConfig();

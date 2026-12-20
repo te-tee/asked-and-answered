@@ -706,3 +706,15 @@ details[open] > summary { margin-bottom: 8px; }
 /* Checks for the officer on a draft (never part of the letter) */
 .draft-notes { margin: 0; padding: 8px 12px 8px 28px; border-radius: 6px; background: var(--info-bg); color: var(--ds-text, inherit); }
 .draft-notes li + li { margin-top: 4px; }
+
+/* New parts of a request, sent to teams as sub-tasks */
+.ai-parts-line { font-weight: 600; color: var(--ds-text-subtle, inherit); }
+.new-parts { gap: 8px; padding-top: 8px; border-top: 1px solid var(--ds-border, rgba(9, 30, 66, 0.14)); }
+.new-parts-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.new-parts-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; font-size: 13px; }
+.np-text { min-width: 0; }
+.np-meta { color: var(--ds-text-subtle, inherit); white-space: nowrap; }
+.danger-text { color: var(--danger); }
+@media (max-width: 560px) { .new-parts-list li { grid-template-columns: 1fr auto; } .np-meta { grid-column: 1 / -1; grid-row: 2; white-space: normal; } }
+.verdict-ask { margin-top: 10px; max-width: 680px; }
+.verdict-ask .new-parts { border-top: 0; padding-top: 0; }
