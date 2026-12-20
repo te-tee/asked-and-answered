@@ -5,6 +5,7 @@ import SiteCheck from '../components/SiteCheck.jsx';
 import Setup from '../components/Setup.jsx';
 import Neighbours from '../components/Neighbours.jsx';
 import { Spark } from '../components/AiCheck.jsx';
+import ProofRecheck from '../components/ProofRecheck.jsx';
 
 export default function Admin() {
   const [settings, setSettings] = useState(null);
@@ -93,6 +94,7 @@ export default function Admin() {
             {ai.available ? `On: ${ai.model === 'sandbox-simulated' ? 'simulated in the sandbox' : ai.model}.` : ai.enabled === false ? 'Off.' : `Not available yet: ${ai.reason ?? 'Forge LLMs is not enabled for this app'}. After an app update that adds AI, a site admin approves it under Apps > Manage apps.`}
           </div>
         )}
+        <ProofRecheck />
       </section>
       <div><button className="btn btn-primary" type="submit">Save settings</button></div>
       <DemoLoader />

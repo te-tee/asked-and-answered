@@ -1,0 +1,806 @@
+{
+ "seed": 20261220,
+ "drawn": "34 from barnet-judged.csv, 33 from camden-judged.csv, 33 from precision-judged.csv",
+ "pairs": [
+  {
+   "id": "P001",
+   "council": "barnet",
+   "new_request": "Blue badge Hidden Disabiliites",
+   "received": "2026-05-19",
+   "earlier_answer": "Blue Badges",
+   "earlier_answered": "2025-11-11"
+  },
+  {
+   "id": "P002",
+   "council": "barnet",
+   "new_request": "Cleaning FOI",
+   "received": "2022-11-04",
+   "earlier_answer": "Cleaning information",
+   "earlier_answered": "2022-11-01"
+  },
+  {
+   "id": "P003",
+   "council": "barnet",
+   "new_request": "Proposed Double Yellow Lines, Stockton Gardens NW7 (Ref: SCR679-08)",
+   "received": "2026-03-13",
+   "earlier_answer": "Double yellow lines",
+   "earlier_answered": "2025-04-24"
+  },
+  {
+   "id": "P004",
+   "council": "camden",
+   "new_request": "Heat and hot water charges for Denton",
+   "received": "2024-05-01",
+   "earlier_answer": "estimated property service charge for Heating/Hot Water/Gas Supply for Oakshott Court",
+   "earlier_answered": "2023-10-06"
+  },
+  {
+   "id": "P005",
+   "council": "barnet",
+   "new_request": "Environmental concerns -Ballymore / TFL development, Edgware Town Centre",
+   "received": "2024-03-28",
+   "earlier_answer": "Edgware Town Centre Development",
+   "earlier_answered": "2024-01-22"
+  },
+  {
+   "id": "P006",
+   "council": "barnet",
+   "new_request": "FOI Property",
+   "received": "2023-08-04",
+   "earlier_answer": "Council property",
+   "earlier_answered": "2022-08-05"
+  },
+  {
+   "id": "P007",
+   "council": "barnet",
+   "new_request": "enforcement reference number : ENF/0673/21",
+   "received": "2022-05-16",
+   "earlier_answer": "enforcement request reference: ENF/0157/19.",
+   "earlier_answered": "2021-04-26"
+  },
+  {
+   "id": "P008",
+   "council": "camden",
+   "new_request": "emails to the Chief Executive and related matters",
+   "received": "2024-09-06",
+   "earlier_answer": "chief executive and interim chief executives, names, dates, pay, bonuses, current chief executive salary and bonuses",
+   "earlier_answered": "2023-01-13"
+  },
+  {
+   "id": "P009",
+   "council": "camden",
+   "new_request": "self-build register",
+   "received": "2025-05-12",
+   "earlier_answer": "Building Regulations",
+   "earlier_answered": "2024-11-29"
+  },
+  {
+   "id": "P010",
+   "council": "camden",
+   "new_request": "section 215 notices",
+   "received": "2025-08-22",
+   "earlier_answer": "number of Section 80 demolition notice applications",
+   "earlier_answered": "2025-07-15"
+  },
+  {
+   "id": "P011",
+   "council": "barnet",
+   "new_request": "Unaccompanied children seeking asylum",
+   "received": "2022-12-27",
+   "earlier_answer": "Unaccompanied Asylum Seeker Children",
+   "earlier_answered": "2021-06-14"
+  },
+  {
+   "id": "P012",
+   "council": "camden",
+   "new_request": "number of young people aged 16-24 who have approached the council for housing",
+   "received": "2025-09-11",
+   "earlier_answer": "employability support services for young people aged 16-24",
+   "earlier_answered": "2023-02-02"
+  },
+  {
+   "id": "P013",
+   "council": "camden",
+   "new_request": "Housing Revenue Account",
+   "received": "2025-12-10",
+   "earlier_answer": "Housing Revenue account",
+   "earlier_answered": "2025-06-02"
+  },
+  {
+   "id": "P014",
+   "council": "camden",
+   "new_request": "books borrowed",
+   "received": "2025-01-20",
+   "earlier_answer": "the top 10 borrowed books from libraries in calendar years: 2019, 2020, 2021, 2022 and 2023",
+   "earlier_answered": "2023-12-01"
+  },
+  {
+   "id": "P015",
+   "council": "camden",
+   "new_request": "interpretation and translation",
+   "received": "2024-05-28",
+   "earlier_answer": "amount spent by the Council on translation, interpretation and language services",
+   "earlier_answered": "2024-01-19"
+  },
+  {
+   "id": "P016",
+   "council": "barnet",
+   "new_request": "Fly-tipping incidents and enforcement outcomes",
+   "received": "2026-07-17",
+   "earlier_answer": "Fly tipping Incidents",
+   "earlier_answered": "2022-02-23"
+  },
+  {
+   "id": "P017",
+   "council": "camden",
+   "new_request": "the number of newly registered and total children registered for elective home education",
+   "received": "2024-03-11",
+   "earlier_answer": "children registered for elective home education between 2018/19 - 2022/23",
+   "earlier_answered": "2023-11-24"
+  },
+  {
+   "id": "P018",
+   "council": "barnet",
+   "new_request": "Housing allocation",
+   "received": "2024-12-02",
+   "earlier_answer": "Housing 2",
+   "earlier_answered": "2024-04-25"
+  },
+  {
+   "id": "P019",
+   "council": "barnet",
+   "new_request": "No Right Turn, Finchley Road to Rodborough Road, NW11",
+   "received": "2022-06-08",
+   "earlier_answer": "Rodborough Road into Finchley Road (NW11) - Code 32T - Number of PCN's",
+   "earlier_answered": "2021-09-28"
+  },
+  {
+   "id": "P020",
+   "council": "barnet",
+   "new_request": "Contracts for Firewall, Anti-virus, Microsoft Enterprise Agreement, and Power BI",
+   "received": "2025-06-09",
+   "earlier_answer": "Firewall, Anti-virus, and Enterprise Agreement",
+   "earlier_answered": "2023-11-13"
+  },
+  {
+   "id": "P021",
+   "council": "camden",
+   "new_request": "properties exempt from Council Tax",
+   "received": "2025-11-21",
+   "earlier_answer": "council tax",
+   "earlier_answered": "2025-09-04"
+  },
+  {
+   "id": "P022",
+   "council": "camden",
+   "new_request": "how much the council has spent since 1 January 2020 on removing Union Jack / British flags from public property",
+   "received": "2025-10-16",
+   "earlier_answer": "number of Union flags (Union Jacks) removed across the council area",
+   "earlier_answered": "2025-10-07"
+  },
+  {
+   "id": "P023",
+   "council": "barnet",
+   "new_request": "Print in London Boroughs",
+   "received": "2023-03-08",
+   "earlier_answer": "London Borough of Barnet- FOI",
+   "earlier_answered": "2022-12-23"
+  },
+  {
+   "id": "P024",
+   "council": "barnet",
+   "new_request": "Seizures involving nicotine-containing products",
+   "received": "2026-02-26",
+   "earlier_answer": "Nicotine pouch seizures",
+   "earlier_answered": "2025-02-28"
+  },
+  {
+   "id": "P025",
+   "council": "barnet",
+   "new_request": "Council Employees Communication Correspondence",
+   "received": "2023-07-19",
+   "earlier_answer": "Communications Staff / Spending",
+   "earlier_answered": "2023-02-01"
+  },
+  {
+   "id": "P026",
+   "council": "barnet",
+   "new_request": "Seizure of Illegal Disposable Vapes",
+   "received": "2024-01-11",
+   "earlier_answer": "illegal vapes",
+   "earlier_answered": "2023-06-06"
+  },
+  {
+   "id": "P027",
+   "council": "barnet",
+   "new_request": "Planning Guarantee Compliance (Reg 9A) - Major Applications",
+   "received": "2026-02-23",
+   "earlier_answer": "The Planning Guarantee",
+   "earlier_answered": "2024-04-30"
+  },
+  {
+   "id": "P028",
+   "council": "barnet",
+   "new_request": "NRPF Families",
+   "received": "2022-11-28",
+   "earlier_answer": "FOI - NRPF for Children in Need",
+   "earlier_answered": "2022-11-23"
+  },
+  {
+   "id": "P029",
+   "council": "camden",
+   "new_request": "Evening & Night Time Economy (ENTE) Venue Closures",
+   "received": "2024-03-28",
+   "earlier_answer": "Information regarding the Evening & Night-Time Economy (ENTE) Strategy Development Process",
+   "earlier_answered": "2024-02-14"
+  },
+  {
+   "id": "P030",
+   "council": "barnet",
+   "new_request": "File Management",
+   "received": "2022-06-27",
+   "earlier_answer": "Case File Request",
+   "earlier_answered": "2021-06-14"
+  },
+  {
+   "id": "P031",
+   "council": "barnet",
+   "new_request": "Parking restrictions on Hadley Green",
+   "received": "2025-12-29",
+   "earlier_answer": "Parking Restrictions Information",
+   "earlier_answered": "2025-10-08"
+  },
+  {
+   "id": "P032",
+   "council": "barnet",
+   "new_request": "Financial Years' Spend",
+   "received": "2024-10-29",
+   "earlier_answer": "Cost Request",
+   "earlier_answered": "2023-12-12"
+  },
+  {
+   "id": "P033",
+   "council": "barnet",
+   "new_request": "Facilities management contractors used",
+   "received": "2024-03-01",
+   "earlier_answer": "Information on Facilities Management Contracts and/or Frameworks",
+   "earlier_answered": "2022-05-26"
+  },
+  {
+   "id": "P034",
+   "council": "camden",
+   "new_request": "Biodiversity Duty",
+   "received": "2024-10-03",
+   "earlier_answer": "implementation of the 'biodiversity duty' of the 2021 Environment Act",
+   "earlier_answered": "2024-07-29"
+  },
+  {
+   "id": "P035",
+   "council": "barnet",
+   "new_request": "Service Level Agreement - Barnet Council and Capita for procurement service",
+   "received": "2024-11-29",
+   "earlier_answer": "Service level agreement",
+   "earlier_answered": "2021-11-24"
+  },
+  {
+   "id": "P036",
+   "council": "camden",
+   "new_request": "substance misuse testing, including drug and alcohol screening of parents with parenting concerns",
+   "received": "2025-05-06",
+   "earlier_answer": "children, drug and alcohol testing 2024",
+   "earlier_answered": "2025-01-15"
+  },
+  {
+   "id": "P037",
+   "council": "barnet",
+   "new_request": "Recycling data",
+   "received": "2026-04-24",
+   "earlier_answer": "Recycling",
+   "earlier_answered": "2024-12-18"
+  },
+  {
+   "id": "P038",
+   "council": "barnet",
+   "new_request": "Spend on coronation of King Charles III",
+   "received": "2023-04-04",
+   "earlier_answer": "Funds allocated for HM King Charles III coronation.",
+   "earlier_answered": "2023-03-08"
+  },
+  {
+   "id": "P039",
+   "council": "barnet",
+   "new_request": "FOI - Fostering/Placements",
+   "received": "2023-07-21",
+   "earlier_answer": "FOI - Foster Placements",
+   "earlier_answered": "2023-01-12"
+  },
+  {
+   "id": "P040",
+   "council": "camden",
+   "new_request": "misconduct by trade union reps",
+   "received": "2024-07-22",
+   "earlier_answer": "money paid by the council to trade unions and name(s) of the trade union(s)",
+   "earlier_answered": "2023-02-21"
+  },
+  {
+   "id": "P041",
+   "council": "camden",
+   "new_request": "diplomatic vehicles",
+   "received": "2026-04-07",
+   "earlier_answer": "vehicles of diplomatic missions.",
+   "earlier_answered": "2024-04-26"
+  },
+  {
+   "id": "P042",
+   "council": "camden",
+   "new_request": "Enforcement action on short term lets/complaints about short term lets",
+   "received": "2025-02-19",
+   "earlier_answer": "short lets",
+   "earlier_answered": "2024-09-17"
+  },
+  {
+   "id": "P043",
+   "council": "camden",
+   "new_request": "compensation paid to teachers",
+   "received": "2026-04-07",
+   "earlier_answer": "compensation paid to teachers",
+   "earlier_answered": "2025-11-06"
+  },
+  {
+   "id": "P044",
+   "council": "camden",
+   "new_request": "Social Housing Decarbonisation fund",
+   "received": "2024-05-16",
+   "earlier_answer": "Social Housing Decarbonisation Fund - Wave 1 funding",
+   "earlier_answered": "2023-10-23"
+  },
+  {
+   "id": "P045",
+   "council": "camden",
+   "new_request": "IT contract details",
+   "received": "2025-05-02",
+   "earlier_answer": "IT contracts",
+   "earlier_answered": "2025-03-27"
+  },
+  {
+   "id": "P046",
+   "council": "barnet",
+   "new_request": "Parking tickets issued on High Road North Finchley.",
+   "received": "2022-10-02",
+   "earlier_answer": "The number of penalty charge notices issued in your borough",
+   "earlier_answered": "2022-09-07"
+  },
+  {
+   "id": "P047",
+   "council": "barnet",
+   "new_request": "Allotment info",
+   "received": "2023-07-17",
+   "earlier_answer": "Allotments",
+   "earlier_answered": "2023-04-17"
+  },
+  {
+   "id": "P048",
+   "council": "barnet",
+   "new_request": "FOI Request - direct payments",
+   "received": "2024-08-22",
+   "earlier_answer": "FOI - Direct Payments",
+   "earlier_answered": "2023-10-30"
+  },
+  {
+   "id": "P049",
+   "council": "barnet",
+   "new_request": "Home Education data",
+   "received": "2025-09-30",
+   "earlier_answer": "Home Education",
+   "earlier_answered": "2024-12-05"
+  },
+  {
+   "id": "P050",
+   "council": "camden",
+   "new_request": "reinforced concrete half-joint road bridges",
+   "received": "2025-03-24",
+   "earlier_answer": "Road bridges questions",
+   "earlier_answered": "2023-12-20"
+  },
+  {
+   "id": "P051",
+   "council": "camden",
+   "new_request": "Redman House / Bourne Estate",
+   "received": "2026-01-13",
+   "earlier_answer": "works on the Bourne Estate",
+   "earlier_answered": "2024-09-10"
+  },
+  {
+   "id": "P052",
+   "council": "camden",
+   "new_request": "vision impairment (VI) education services",
+   "received": "2026-10-06",
+   "earlier_answer": "education vision impairment",
+   "earlier_answered": "2024-11-11"
+  },
+  {
+   "id": "P053",
+   "council": "barnet",
+   "new_request": "FOI request: AI",
+   "received": "2023-10-31",
+   "earlier_answer": "AI Sushi",
+   "earlier_answered": "2023-03-02"
+  },
+  {
+   "id": "P054",
+   "council": "camden",
+   "new_request": "noise complaints received by the council",
+   "received": "2025-12-03",
+   "earlier_answer": "data regarding noise complaints received by the council",
+   "earlier_answered": "2025-03-25"
+  },
+  {
+   "id": "P055",
+   "council": "camden",
+   "new_request": "empty property",
+   "received": "2026-08-11",
+   "earlier_answer": "Empty Council properties",
+   "earlier_answered": "2024-02-01"
+  },
+  {
+   "id": "P056",
+   "council": "camden",
+   "new_request": "Planning Performance Agreements",
+   "received": "2026-05-19",
+   "earlier_answer": "Planning Performance Agreements",
+   "earlier_answered": "2025-11-20"
+  },
+  {
+   "id": "P057",
+   "council": "barnet",
+   "new_request": "Closure of public libraries",
+   "received": "2022-12-06",
+   "earlier_answer": "Libraries",
+   "earlier_answered": "2022-05-11"
+  },
+  {
+   "id": "P058",
+   "council": "camden",
+   "new_request": "projects under the Government’s ‘Levelling Up Fund’",
+   "received": "2024-04-08",
+   "earlier_answer": "Funds received for Levelling Up",
+   "earlier_answered": "2024-03-22"
+  },
+  {
+   "id": "P059",
+   "council": "camden",
+   "new_request": "SEND Terms of Reference",
+   "received": "2026-02-13",
+   "earlier_answer": "planning application reference 2024/1364/P",
+   "earlier_answered": "2025-07-07"
+  },
+  {
+   "id": "P060",
+   "council": "barnet",
+   "new_request": "ICT Procurement",
+   "received": "2023-05-25",
+   "earlier_answer": "ICT expenditure",
+   "earlier_answered": "2022-08-15"
+  },
+  {
+   "id": "P061",
+   "council": "barnet",
+   "new_request": "Channel 4 News freedom of information request - looked after children",
+   "received": "2024-02-28",
+   "earlier_answer": "Looked After Children",
+   "earlier_answered": "2023-10-23"
+  },
+  {
+   "id": "P062",
+   "council": "barnet",
+   "new_request": "Email signatures and communications team spend",
+   "received": "2025-02-04",
+   "earlier_answer": "Communications & Public Relations Spend",
+   "earlier_answered": "2024-05-07"
+  },
+  {
+   "id": "P063",
+   "council": "camden",
+   "new_request": "information regarding the Council's housing development and acquisition activities",
+   "received": "2026-08-28",
+   "earlier_answer": "property acquisitions",
+   "earlier_answered": "2026-02-27"
+  },
+  {
+   "id": "P064",
+   "council": "camden",
+   "new_request": "total Number of Reported Potholes from January 2019 to the most recent available data",
+   "received": "2025-07-21",
+   "earlier_answer": "all road potholes reported to the council",
+   "earlier_answered": "2024-11-27"
+  },
+  {
+   "id": "P065",
+   "council": "barnet",
+   "new_request": "housing complaints from residents living in the private rented sector",
+   "received": "2023-04-19",
+   "earlier_answer": "private rented sector housing.",
+   "earlier_answered": "2021-09-30"
+  },
+  {
+   "id": "P066",
+   "council": "barnet",
+   "new_request": "CCTV spend",
+   "received": "2023-05-09",
+   "earlier_answer": "CCTV",
+   "earlier_answered": "2022-07-25"
+  },
+  {
+   "id": "P067",
+   "council": "barnet",
+   "new_request": "Temporary Accommodation",
+   "received": "2024-08-08",
+   "earlier_answer": "Temporary Accommodation",
+   "earlier_answered": "2022-11-22"
+  },
+  {
+   "id": "P068",
+   "council": "barnet",
+   "new_request": "Fleet Information",
+   "received": "2025-08-12",
+   "earlier_answer": "Fleet",
+   "earlier_answered": "2024-07-10"
+  },
+  {
+   "id": "P069",
+   "council": "camden",
+   "new_request": "Graffiti incidents, Damp and mould complaints, Littering enforcement, Missed bin collections, Community Protection Notices (CPNs)",
+   "received": "2025-07-21",
+   "earlier_answer": "the number of missed bin collections and complaints",
+   "earlier_answered": "2024-12-03"
+  },
+  {
+   "id": "P070",
+   "council": "barnet",
+   "new_request": "Digital transformation in the council",
+   "received": "2022-10-24",
+   "earlier_answer": "Details of Head/Manager of Digital Transformation",
+   "earlier_answered": "2021-08-13"
+  },
+  {
+   "id": "P071",
+   "council": "camden",
+   "new_request": "communications systems and technology",
+   "received": "2024-10-21",
+   "earlier_answer": "communications regarding 2023/0282/P",
+   "earlier_answered": "2024-07-11"
+  },
+  {
+   "id": "P072",
+   "council": "barnet",
+   "new_request": "PCN and permit revenue",
+   "received": "2022-07-11",
+   "earlier_answer": "Query regarding PCN revenue",
+   "earlier_answered": "2022-05-03"
+  },
+  {
+   "id": "P073",
+   "council": "barnet",
+   "new_request": "HMO Licensing Information",
+   "received": "2026-05-21",
+   "earlier_answer": "HMO Licensing Information",
+   "earlier_answered": "2026-05-15"
+  },
+  {
+   "id": "P074",
+   "council": "barnet",
+   "new_request": "S278 and S38 agreements",
+   "received": "2026-05-27",
+   "earlier_answer": "S278 and S38 agreements",
+   "earlier_answered": "2024-03-18"
+  },
+  {
+   "id": "P075",
+   "council": "barnet",
+   "new_request": "No Known Next of Kin",
+   "received": "2023-08-11",
+   "earlier_answer": "No Known Next of Kin",
+   "earlier_answered": "2023-08-02"
+  },
+  {
+   "id": "P076",
+   "council": "camden",
+   "new_request": "Special Educational Needs & Disability (SEND) and related matters",
+   "received": "2024-08-19",
+   "earlier_answer": "special educational needs",
+   "earlier_answered": "2024-06-20"
+  },
+  {
+   "id": "P077",
+   "council": "camden",
+   "new_request": "systems",
+   "received": "2026-11-03",
+   "earlier_answer": "software systems",
+   "earlier_answered": "2025-09-02"
+  },
+  {
+   "id": "P078",
+   "council": "camden",
+   "new_request": "a copy of the traffic management order for the motor vehicles prohibition on Christchurch Hill, NW3",
+   "received": "2026-07-23",
+   "earlier_answer": "Traffic management order",
+   "earlier_answered": "2025-07-22"
+  },
+  {
+   "id": "P079",
+   "council": "camden",
+   "new_request": "gender-neutral toilets",
+   "received": "2025-04-07",
+   "earlier_answer": "Conversation of single-sex toilets to gender-neutral facilities",
+   "earlier_answered": "2025-02-26"
+  },
+  {
+   "id": "P080",
+   "council": "barnet",
+   "new_request": "Bus Lane on Regents Park Road",
+   "received": "2025-09-03",
+   "earlier_answer": "Bus Lanes",
+   "earlier_answered": "2021-11-08"
+  },
+  {
+   "id": "P081",
+   "council": "camden",
+   "new_request": "new homes",
+   "received": "2025-07-21",
+   "earlier_answer": "new homes",
+   "earlier_answered": "2025-07-18"
+  },
+  {
+   "id": "P082",
+   "council": "camden",
+   "new_request": "council tax",
+   "received": "2024-04-15",
+   "earlier_answer": "council tax arrears",
+   "earlier_answered": "2024-03-22"
+  },
+  {
+   "id": "P083",
+   "council": "camden",
+   "new_request": "copies of all final Public Spaces Protection Orders (PSPOs)",
+   "received": "2026-11-04",
+   "earlier_answer": "Public Space Protection Orders (PSPOs), Anti-Social Behaviour Injunctions (ASBIs) and Dispersal Orders",
+   "earlier_answered": "2026-01-05"
+  },
+  {
+   "id": "P084",
+   "council": "barnet",
+   "new_request": "Temporary stopping arrangement for Gypsies and Travellers",
+   "received": "2026-08-13",
+   "earlier_answer": "Gypsies/travellers stopping/camping in Barnet",
+   "earlier_answered": "2021-07-13"
+  },
+  {
+   "id": "P085",
+   "council": "camden",
+   "new_request": "Council tax",
+   "received": "2026-09-01",
+   "earlier_answer": "council tax",
+   "earlier_answered": "2026-08-18"
+  },
+  {
+   "id": "P086",
+   "council": "barnet",
+   "new_request": "Traveller encampments",
+   "received": "2026-05-21",
+   "earlier_answer": "Unauthorised Encampments",
+   "earlier_answered": "2023-08-14"
+  },
+  {
+   "id": "P087",
+   "council": "camden",
+   "new_request": "complaints received about improperly left/parked/left electric hire bikes",
+   "received": "2026-01-20",
+   "earlier_answer": "complaints around poorly parked/left electric bikes in your authority area",
+   "earlier_answered": "2026-01-19"
+  },
+  {
+   "id": "P088",
+   "council": "barnet",
+   "new_request": "Request for information on HMO licence HMOAA/23/67946",
+   "received": "2025-07-24",
+   "earlier_answer": "HMO no: HMOAA/20/63003",
+   "earlier_answered": "2022-05-04"
+  },
+  {
+   "id": "P089",
+   "council": "camden",
+   "new_request": "Penalty Charge Notices (PCNs) of any type (parking, bus lane, moving traffic, etc.)",
+   "received": "2025-09-01",
+   "earlier_answer": "traffic-related (both parking and moving traffic) Penalty Charge Notices (PCNs) overturned/refunded",
+   "earlier_answered": "2025-01-23"
+  },
+  {
+   "id": "P090",
+   "council": "barnet",
+   "new_request": "Animal Licences",
+   "received": "2024-02-26",
+   "earlier_answer": "Animal Activity Licences",
+   "earlier_answered": "2022-09-21"
+  },
+  {
+   "id": "P091",
+   "council": "camden",
+   "new_request": "information relating to your authority’s planning, commissioning, procurement, implementation, and contract management of social work and social care information management / case management systems, including the decisions that have led to your current system position",
+   "received": "2026-03-12",
+   "earlier_answer": "social care management system",
+   "earlier_answered": "2023-03-15"
+  },
+  {
+   "id": "P092",
+   "council": "barnet",
+   "new_request": "Planning committee decisions and political composition",
+   "received": "2026-05-19",
+   "earlier_answer": "Planning Committee decisions",
+   "earlier_answered": "2023-12-14"
+  },
+  {
+   "id": "P093",
+   "council": "camden",
+   "new_request": "safeguarding issues regarding Homes for Ukraine sponsors",
+   "received": "2024-04-07",
+   "earlier_answer": "Homes for Ukraine scheme",
+   "earlier_answered": "2023-07-25"
+  },
+  {
+   "id": "P094",
+   "council": "camden",
+   "new_request": "healthy streets consultation",
+   "received": "2024-07-09",
+   "earlier_answer": "Goldhurst Terrace - Safe and healthy Streets Consultation",
+   "earlier_answered": "2024-04-17"
+  },
+  {
+   "id": "P095",
+   "council": "camden",
+   "new_request": "children and young people with EHCPs educated outside a named school placement",
+   "received": "2026-05-08",
+   "earlier_answer": "children with Education, Health and Care plan (EHCp) that are Educated Other Than At School (EOTAS)",
+   "earlier_answered": "2023-08-15"
+  },
+  {
+   "id": "P096",
+   "council": "camden",
+   "new_request": "follow on from CAM11473. please provide the following information in relation to the junction of Maple Street and Tottenham Court Road (PCN CU72212755, contravention 29",
+   "received": "2025-11-27",
+   "earlier_answer": "traffic information about Junction of Maple Street and Tottenham Court Road in regard to a PCN",
+   "earlier_answered": "2025-11-26"
+  },
+  {
+   "id": "P097",
+   "council": "camden",
+   "new_request": "funding the changes to the following bus stops to make them into floating bus stops",
+   "received": "2025-08-21",
+   "earlier_answer": "list of all floating bus stops",
+   "earlier_answered": "2024-11-15"
+  },
+  {
+   "id": "P098",
+   "council": "camden",
+   "new_request": "nformation about looked after children placed by your authority in settings that are not registered by OFSTED",
+   "received": "2026-10-16",
+   "earlier_answer": "the number of children aged under 18 placed in accommodation not registered with Ofsted as a children’s home",
+   "earlier_answered": "2026-05-05"
+  },
+  {
+   "id": "P099",
+   "council": "barnet",
+   "new_request": "Children not in school",
+   "received": "2024-09-09",
+   "earlier_answer": "Pupil data: Children not in education",
+   "earlier_answered": "2021-11-17"
+  },
+  {
+   "id": "P100",
+   "council": "barnet",
+   "new_request": "FOI: Info regarding trading standards complaint",
+   "received": "2024-09-20",
+   "earlier_answer": "Trading Standards",
+   "earlier_answered": "2023-07-21"
+  }
+ ]
+}

@@ -4,6 +4,7 @@ import { assertIssueKey, getRequest, recordEvent, setTerms, peopleNames } from '
 import { getConfig, setConfig } from './store.js';
 import { askTeams, partsStatus } from './parts.js';
 import { judgeMatch } from './checked.js';
+import { recheckStatus, recheckNext, recheckExport } from './recheck.js';
 import { cleanConfig, DEFAULT_CONFIG } from './engine/config.js';
 import { LAWS } from './engine/laws.js';
 import { askedBefore, desk } from './desk.js';
@@ -117,6 +118,9 @@ resolver.define('removeNeighbour', safe(adminOnly(async (req) => {
   const out = await removeNeighbour(String(req.payload?.id ?? ''));
   return { ...out, graph: await syncAfterChange() };
 })));
+resolver.define('recheckStatus', safe(adminOnly(async () => recheckStatus())));
+resolver.define('recheckNext', safe(adminOnly(async (req) => recheckNext({ restart: !!req.payload?.restart }))));
+resolver.define('recheckExport', safe(adminOnly(async () => recheckExport())));
 resolver.define('graphStatus', safe(adminOnly(async () => graphStatus())));
 resolver.define('resendGraph', safe(adminOnly(async () => resendGraph())));
 resolver.define('connectGraph', safe(adminOnly(async () => connectInSandbox())));

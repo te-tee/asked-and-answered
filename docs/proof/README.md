@@ -1,5 +1,7 @@
 # Proof
 
+Every number in one table: [SUMMARY.md](SUMMARY.md).
+
 Two pieces of evidence, kept apart on purpose.
 
 1. **The replay, in the app** (Records desk → Repeat map). Every request in the project is replayed on the day it
@@ -8,7 +10,7 @@ Two pieces of evidence, kept apart on purpose.
    it shows how the method works and proves nothing, and the page says so.
 2. **The real-data test**, written down before it was run: [PREREGISTRATION.md](PREREGISTRATION.md). It runs the same
    replay (`src/engine/replay.js`) on five years of a London council's published FOI log (Open Government Licence
-   v3.0) and hand-checks a random sample of the suggestions. Results land in `RESULTS.md` as measured.
+   v3.0) and judges a random sample of the suggestions (an AI model judged it; [BLIND.md](BLIND.md) adds a person). Results land in `RESULTS.md` as measured.
 
 To run it:
 
@@ -20,7 +22,7 @@ node scripts/proof/replay-csv.mjs path/to/FOI-requests-received-2021-26.csv --ju
 
 Later write-ups, each with its own script under `scripts/proof/`: [PRECISION.md](PRECISION.md) (how often a strong match
 is right), [NEIGHBOURS.md](NEIGHBOURS.md) (answered by a neighbouring council), [CONSISTENCY-CAMDEN.md](CONSISTENCY-CAMDEN.md)
-(refusing what was released before) and [SEASONS.md](SEASONS.md) (subjects that come back at the same time every year:
+(refusing what was released before), [ONTIME.md](ONTIME.md) (how often Barnet answers on time) and [SEASONS.md](SEASONS.md) (subjects that come back at the same time every year:
 `node scripts/proof/seasons.mjs barnet.csv camden.csv`).
 
 The Repeat City's Barnet data (`ui/src/data/barnet-city.json`, titles and dates only, with addresses and other details
