@@ -80,6 +80,7 @@ function DeskHero({ stats, ready, rr, hours, batch, onDraftAll, onFilter }) {
         <div className="desk-hero-facts">
           {due > 0 && <button type="button" className="chip" onClick={() => onFilter('week')}><span className={`dot ${stats.overdue ? 'dot-danger' : 'dot-warn'}`} />{due} due in 7 days{stats.overdue ? `, ${stats.overdue} overdue` : ''}</button>}
           {rr.length > 0 && <button type="button" className="chip" onClick={() => onFilter('rr')}><span className="dot dot-info" />{plural(rr.length, 'round-robin')} of {stats.inRoundRobin}</button>}
+          {stats.officers?.checked > 0 && <span className="chip chip-static" title="Matches officers marked the same question or answered from, out of all they judged"><span className="dot dot-ok" />Officers confirmed {stats.officers.confirmed} of {stats.officers.checked}</span>}
         </div>
       </div>
     </section>

@@ -718,3 +718,10 @@ details[open] > summary { margin-bottom: 8px; }
 @media (max-width: 560px) { .new-parts-list li { grid-template-columns: 1fr auto; } .np-meta { grid-column: 1 / -1; grid-row: 2; white-space: normal; } }
 .verdict-ask { margin-top: 10px; max-width: 680px; }
 .verdict-ask .new-parts { border-top: 0; padding-top: 0; }
+
+/* An officer's word on a suggested match */
+.match-actions { gap: 8px; align-items: center; flex-wrap: wrap; }
+.judge { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.match-actions .judge { margin-left: auto; }
+.chip-static { cursor: default; }
+.dot-ok { background: var(--ds-icon-success, #22a06b); }

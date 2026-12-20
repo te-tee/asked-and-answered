@@ -407,6 +407,11 @@ modules:
     - key: aa-graph-sync
       function: graph-sync
       interval: hour
+  jira:workflowValidator:
+    - key: aa-parts-answered
+      name: Parts sent to teams are answered
+      description: Stops a request being resolved while a part sent to a team as a sub-task is still open.
+      function: parts-validator
   trigger:
     # The moment a request is filed: set its legal due date, label it if it was answered before, and leave one
     # internal note naming the earlier answer. Nothing goes to the requester.
@@ -449,6 +454,8 @@ modules:
       handler: graph.onConnectionChange
     - key: graph-sync
       handler: graph.scheduledSync
+    - key: parts-validator
+      handler: validator.partsValidator
 resources:
   - key: ui
     path: ui/dist

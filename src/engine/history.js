@@ -56,7 +56,8 @@ export function historyOf(doc) {
   if (doc.termsAt) add(2, doc.termsAt, 'Law or received date corrected', doc.termsBy ?? null);
   const log = doc.log ?? [];
   for (const l of log) {
-    if (l.what === 'parts-asked') add(3, l.at, `${l.whole ? 'Sent' : plural(l.count ?? 1, 'new part') + ' sent'} to ${l.teams?.length ? l.teams.join(' and ') : 'the teams'}`, l.by);
+    if (l.what === 'match-checked') add(3, l.at, l.same ? `Confirmed ${l.source} answers the same question` : `Marked ${l.source} not the same question`, l.by);
+    else if (l.what === 'parts-asked') add(3, l.at, `${l.whole ? 'Sent' : plural(l.count ?? 1, 'new part') + ' sent'} to ${l.teams?.length ? l.teams.join(' and ') : 'the teams'}`, l.by);
     else if (l.what === 'draft-note') add(3, l.at, `Draft saved as an internal note${l.source ? `, from ${l.source}` : ''}`, l.by);
     else if (l.what === 'answered' || l.what === 'recorded') {
       if (l.privacy) add(4, l.at, privacyLine(l.privacy), l.by, l.privacy.found > l.privacy.removed ? 'warn' : l.privacy.ai === false && !(l.privacy.found > 0) ? undefined : 'ok');

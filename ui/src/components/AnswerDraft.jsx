@@ -110,7 +110,7 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
         }
       }
       setStep('done');
-      onDone?.(mode);
+      onDone?.(mode, out);
     } catch (e) {
       setError(errorText(e));
       setStep('edit');

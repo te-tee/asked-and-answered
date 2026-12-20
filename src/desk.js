@@ -11,6 +11,7 @@ import { portalStats } from './portal.js';
 import { withNeighbours } from './neighbours.js';
 import { elsewhere } from './engine/neighbours.js';
 import { likelySoon } from './engine/seasons.js';
+import { officerSaid, officerTally } from './engine/request.js';
 
 // The two read models the officer works from: "Asked before" on one request, and the records desk for the project.
 
@@ -60,11 +61,22 @@ export async function askedBefore(issueKey) {
       seen.get(g).answeredWith.push(m.key);
       continue;
     }
-    const out = { ...m, why: whySentence(m), answeredWith: [], periodNote: periodNote(m) };
+    const said = officerSaid(issue.doc, m.key);
+    const out = {
+      ...m,
+      why: whySentence(m),
+      answeredWith: [],
+      periodNote: periodNote(m),
+      officer: said === true ? 'confirmed' : said === false ? 'not-same' : null,
+      // an officer said it isn't the same question: it stays visible, but only as related, and nothing drafts from it
+      ...(said === false ? { kind: 'related', label: 'Not the same: an officer checked', matchedAs: m.kind } : {}),
+    };
     if (g) seen.set(g, out);
     matches.push(out);
     if (matches.length === 5) break;
   }
+  // what an officer turned down goes after everything else
+  matches.sort((a, b) => (a.officer === 'not-same') - (b.officer === 'not-same'));
   const rr = corpus.rr.find((g) => g.members.some((m) => m.key === issue.key)) ?? null;
   const { count, cluster } = askedCount(corpus.clusters, issue.key, { rr: corpus.rr, byKey: corpus.index.byKey });
   const candidate = cluster && publishCandidates([cluster], config.ruleOfThree).length ? cluster : null;
@@ -96,7 +108,7 @@ export async function desk(projectKey) {
     .map((r) => {
       const clock = computeClock({ law: r.law, received: r.received, events: r.events, today, closures: config.closures });
       const q = corpus.index.byKey.get(r.key);
-      const [best] = findMatches(corpus.index, q, { filter: answered, limit: 1 });
+      const [best] = findMatches(corpus.index, q, { filter: (d) => answered(d) && officerSaid(r.doc, d.key) !== false, limit: 1 });
       const g = rrOf.get(r.key);
       return slim(r, {
         clock: { state: clock.state, dueDate: clock.dueDate, daysLeft: clock.daysLeft, badge: clock.badge, lawShort: clock.lawShort },
@@ -126,6 +138,8 @@ export async function desk(projectKey) {
     answeredElsewhere: open.filter((o) => o.elsewhere.length && !(o.best && (o.best.kind === 'same' || o.best.kind === 'partial'))).length,
     answered: corpus.records.filter(answered).length,
     answeredToday: corpus.records.filter((r) => r.release?.answeredAt === today).length,
+    // how officers judged the app's suggestions: marked the same, used to answer, or marked not the same
+    officers: officerTally(corpus.records.map((r) => r.doc)),
   };
   const candidates = publishCandidates(corpus.clusters, config.ruleOfThree).map((c) => ({ ...c, sourceTitle: corpus.index.byKey.get(c.source)?.title ?? c.title }));
   const portal = await portalStats().catch(() => ({ shown: 0, opened: 0, helped: 0 }));
