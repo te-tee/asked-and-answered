@@ -7,7 +7,9 @@ import PAIRS from './proof/recheck-pairs.js';
 // admin page calls again until all are done. The result says how often Claude agrees with the published judgements,
 // and how often a match is right when the matcher and Claude both say it is.
 
-const KEY = 'proof-recheck';
+// v2: the first version sent the officer's check, which needs an answer's text, so it turned every pair down; its
+// results are left behind rather than mixed in
+const KEY = 'proof-recheck-v2';
 const PER_CALL = 3;
 
 const useful = (verdict) => verdict === 'same' || verdict === 'partial';
@@ -15,7 +17,9 @@ const pct = (a, b) => (b ? Math.round((100 * a) / b) : null);
 
 /** Agreement and precision from the results so far. */
 export function summarize(results, pairs = PAIRS) {
-  const done = pairs.filter((p) => results[p.id]);
+  const checked = pairs.filter((p) => results[p.id]);
+  // "unclear" is Claude's can't tell: counted, and left out of the shares, as in the blind judging
+  const done = checked.filter((p) => results[p.id].verdict !== 'unclear');
   const agree = done.filter((p) => useful(results[p.id].verdict) === p.judged).length;
   const claudeYes = done.filter((p) => useful(results[p.id].verdict));
   const both = claudeYes.filter((p) => p.judged).length;
@@ -27,7 +31,9 @@ export function summarize(results, pairs = PAIRS) {
   };
   return {
     total: pairs.length,
-    done: done.length,
+    done: checked.length,
+    unclear: checked.length - done.length,
+    judged: done.length,
     agree,
     agreeShare: pct(agree, done.length),
     // every pair was a match the matcher suggested, so its precision is the share judged useful
@@ -51,7 +57,7 @@ export async function recheckNext({ restart = false } = {}) {
   s ??= { startedAt: new Date().toISOString(), results: {}, failed: {} };
   const todo = PAIRS.filter((p) => !s.results[p.id] && (s.failed[p.id] ?? 0) < 2).slice(0, PER_CALL);
   for (const p of todo) {
-    const r = await checkTitles(p.newTitle, p.earlierTitle).catch(() => null);
+    const r = await checkTitles({ newTitle: p.newTitle, received: p.received, earlierTitle: p.earlierTitle, answered: p.answered }).catch(() => null);
     if (r) s.results[p.id] = { verdict: r.verdict, reason: String(r.reason ?? '').slice(0, 140), model: r.model };
     else s.failed[p.id] = (s.failed[p.id] ?? 0) + 1;
   }

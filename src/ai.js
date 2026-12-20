@@ -1,7 +1,7 @@
 import { jiraApp, route } from './data/http.js';
 import { getConfig } from './store.js';
 import { assertIssueKey, loadIssue } from './service.js';
-import { CHECK_SYSTEM, POLISH_SYSTEM, PRIVACY_SYSTEM, checkPolish, checkPrompt, fingerprint, parseCheck, parsePrivacy, pickModel, polishPrompt, privacyPrompt } from './engine/ai.js';
+import { CHECK_SYSTEM, POLISH_SYSTEM, PRIVACY_SYSTEM, TITLE_SYSTEM, checkPolish, checkPrompt, fingerprint, parseCheck, parsePrivacy, parseTitleCheck, pickModel, polishPrompt, privacyPrompt, titlePrompt } from './engine/ai.js';
 
 // Claude through Forge LLMs: the model runs on Atlassian's platform, so request text never leaves it, and the app
 // still qualifies for Runs on Atlassian. Everything here degrades to "no AI": the app works the same without it.
@@ -121,13 +121,14 @@ export async function cachedCheck(issue, source) {
  * The app's own match check on two titles alone, for re-checking the published proof samples. Returns
  * { verdict, reason, model } or null when the model is unavailable or gave no usable answer.
  */
-export async function checkTitles(newTitle, earlierTitle) {
+/** Settings > Check the proof with Claude: one published pair, judged from its titles and dates alone. */
+export async function checkTitles(pair) {
   const status = await aiStatus();
   if (!status.available) return null;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const r = await ask(CHECK_SYSTEM, checkPrompt({ summary: newTitle, text: '' }, { summary: earlierTitle, text: '', release: null }));
-    const out = r && parseCheck(r.text);
-    if (out) return { verdict: out.verdict, reason: out.reason, model: status.model };
+    const r = await ask(TITLE_SYSTEM, titlePrompt(pair), { max: 200 });
+    const out = r && parseTitleCheck(r.text);
+    if (out) return { ...out, model: status.model };
   }
   return null;
 }

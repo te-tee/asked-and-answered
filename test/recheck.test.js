@@ -36,6 +36,14 @@ test('agreement and precision are worked out from the verdicts', () => {
   assert.equal(s.bothPrecision, 50);
   assert.deepEqual(s.barnet, { pairs: 2, matcherRight: 1, claudeSaysUseful: 1, bothRight: 1 });
   assert.equal(summarize({}, pairs).bothPrecision, null);
+  // Claude's "unclear" is counted and left out of the shares, like the person's "can't tell"
+  const u = summarize({ a: { verdict: 'same' }, b: { verdict: 'unclear' }, c: { verdict: 'partial' }, d: { verdict: 'different' } }, pairs);
+  assert.equal(u.done, 4);
+  assert.equal(u.unclear, 1);
+  assert.equal(u.judged, 3);
+  assert.equal(u.agree, 3);
+  assert.equal(u.agreeShare, 100);
+  assert.equal(u.bothPrecision, 100);
 });
 
 test('the re-check runs a few pairs a call, carries on where it stopped, and exports every row', async () => {
@@ -44,9 +52,14 @@ test('the re-check runs a few pairs a call, carries on where it stopped, and exp
     list: async () => ({ models: [{ model: 'claude-sonnet-test', status: 'active', class: 'sonnet' }] }),
     chat: async (prompt) => {
       n++;
+      const system = prompt.messages[0].content[0].text;
       const text = prompt.messages[1].content[0].text;
-      assert.match(text, /Answer given: \(no summary recorded\)/, 'titles only, as the judge saw them');
-      return { choices: [{ message: { role: 'assistant', content: [{ type: 'text', text: '{"asks":["x"],"covered":[0],"verdict":"same","reason":"Both ask for the same."}' }] } }] };
+      // the question the published judgements answered, from what their judge saw: titles and dates, no answer text
+      assert.match(system, /would the earlier answer help an officer answer the new request\?/);
+      assert.match(system, /only share a topic, a place or a word/);
+      assert.doesNotMatch(text, /Answer given|Outcome|Request:/);
+      assert.match(text, /<new>\nTitle: .+\nReceived: \d{4}-\d\d-\d\d\n<\/new>\n<earlier>\nTitle: .+\nAnswered: \d{4}-\d\d-\d\d\n<\/earlier>/);
+      return { choices: [{ message: { role: 'assistant', content: [{ type: 'text', text: '{"verdict":"same","reason":"Both ask for the same."}' }] } }] };
     },
   });
   await aiStatus({ fresh: true });

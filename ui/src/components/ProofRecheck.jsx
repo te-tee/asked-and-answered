@@ -56,7 +56,7 @@ export default function ProofRecheck() {
       {started && (
         <>
           <div className="progress" role="progressbar" aria-label="Pairs checked" aria-valuemin={0} aria-valuemax={m.total} aria-valuenow={m.done}><i style={{ width: `${(100 * m.done) / m.total}%` }} /></div>
-          <span className="small">{m.done} of {m.total} checked{s.failed ? `, ${s.failed} with no answer` : ''}.</span>
+          <span className="small">{m.done} of {m.total} checked{m.unclear ? `, ${m.unclear} too unclear to judge from the titles` : ''}{s.failed ? `, ${s.failed} with no answer` : ''}.</span>
           {m.done >= 20 && (
             <p className="small">
               Claude agrees with the judgements on <strong>{m.agreeShare}%</strong>. When the matcher and Claude both say a match is right, <strong>{m.bothPrecision}%</strong> were judged useful, against {m.matcherPrecision}% for the matcher alone.

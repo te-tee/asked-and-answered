@@ -164,6 +164,14 @@ export async function chat(prompt) {
   if (system.includes('<requester>')) {
     await wait(700);
     text = JSON.stringify(personal(section(user, 'text'), (user.match(/<requester>(.*?)<\/requester>/) ?? [])[1] ?? ''));
+  } else if (system.includes('second judge')) {
+    // Check the proof with Claude: a rough stand-in from shared title words; the page says these numbers mean nothing
+    await wait(150);
+    const words = (b) => new Set((field(section(user, b), 'Title') ?? '').toLowerCase().match(/[a-z]{4,}/g) ?? []);
+    const a = words('new');
+    const shared = [...words('earlier')].filter((w) => a.has(w)).length;
+    const verdict = shared >= 2 ? 'same' : shared === 1 ? 'partial' : 'different';
+    text = JSON.stringify({ verdict, reason: 'Simulated in the sandbox from shared title words.' });
   } else if (system.includes('<letter>')) {
     await wait(1400);
     text = polish(section(user, 'letter'));
