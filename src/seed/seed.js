@@ -276,7 +276,7 @@ const steps = {
         events: r.open ? r.events : [...(r.events ?? []), { type: 'answered', at: r.answeredAt }],
         requester: r.requester,
         release: r.open ? null : { ...cleanRelease(r.release), answeredAt: r.answeredAt },
-        answeredFrom: r.answeredFrom ? { key: k[r.answeredFrom], why: 'Same request from the same network (round-robin)', by: null, at: r.answeredAt } : null,
+        answeredFrom: r.answeredFrom ? { key: k[r.answeredFrom], kind: 'round-robin', why: 'Same request from the same network (round-robin)', by: null, at: r.answeredAt } : null,
         group: r.group ? { lead: k[r.group] } : null,
         published: null,
         pub: 0,

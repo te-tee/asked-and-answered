@@ -132,6 +132,14 @@ export default function Panel() {
       setBusy(false);
     }
   };
+  const judge = async (sourceKey, same) => {
+    try {
+      setAsked(await call('judgeMatch', { sourceKey, same }));
+      if (data) announceChange(data.issue.key);
+    } catch (e) {
+      setError(errorText(e));
+    }
+  };
   const refresh = (msg) => {
     setDraftFrom(null);
     if (msg) setNotice(msg);
@@ -177,14 +185,14 @@ export default function Panel() {
           requester={doc.requester}
           roundRobin={asked?.roundRobin}
           onCancel={() => setDraftFrom(null)}
-          onDone={(mode) => refresh(mode === 'note' ? 'Saved as an internal note.' : 'Sent and recorded.')}
+          onDone={(mode, out) => refresh(mode === 'note' ? 'Saved as an internal note.' : out?.leftOpen?.length ? `Sent and recorded. Left open while ${out.leftOpen.length === 1 ? 'a part is' : `${out.leftOpen.length} parts are`} still with the teams.` : 'Sent and recorded.')}
         />
       )}
       <div className="panel-grid">
         <div className="stack-lg panel-main">
           {answered && <Answered doc={doc} onPublished={() => refresh('Published to the disclosure log.')} />}
           {asked ? (
-            <AskedBefore data={asked} lead={v?.cta?.key} onDraft={open ? setDraftFrom : null} drafting={!!draftFrom} onPublished={() => refresh('Published to the disclosure log.')} />
+            <AskedBefore data={asked} lead={v?.cta?.key} onDraft={open ? setDraftFrom : null} drafting={!!draftFrom} onPublished={() => refresh('Published to the disclosure log.')} onJudge={judge} />
           ) : (
             !askedError && <div className="stack"><div className="skeleton" style={{ width: '30%' }} /><div className="skeleton" style={{ height: 96 }} /></div>
           )}

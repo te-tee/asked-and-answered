@@ -8,6 +8,7 @@ import { cleanRelease } from './engine/request.js';
 import { draftFromEarlier, draftForGroupMember } from './engine/draft.js';
 import { newPartsOf, withNewParts, partsLine, GAP } from './engine/parts.js';
 import { checkMatch, cachedCheck } from './ai.js';
+import { openParts } from './validator.js';
 import { lawOf } from './engine/laws.js';
 import { resolveIssue } from './workflow.js';
 import { today as todayFor } from './now.js';
@@ -135,13 +136,16 @@ export async function sendAnswer(issueKey, opts = {}, account) {
   await writeRequestProp(issue.key, doc);
 
   let resolved = false;
-  if (resolve) resolved = await resolveIssue(issue.key).catch((e) => (console.warn('not resolved', issue.key, e.message), false));
+  // a request whose parts are still with their teams stays open: the workflow check would refuse it anyway
+  const leftOpen = resolve && doc.parts?.length ? await openParts(issue.key).catch(() => []) : [];
+  if (resolve && !leftOpen.length) resolved = await resolveIssue(issue.key).catch((e) => (console.warn('not resolved', issue.key, e.message), false));
   const next = { ...issue, doc };
   return {
     key: issue.key,
     mode,
     posted,
     resolved,
+    ...(leftOpen.length ? { leftOpen } : {}),
     clock: clockOf(next, config, today),
     group: doc.group?.lead === issue.key ? doc.group : null,
     config: publicConfig(config),

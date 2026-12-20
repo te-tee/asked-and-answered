@@ -52,7 +52,7 @@ uses the published average cost of a request, and the team can change it in sett
 |---|---|
 | ![Barnet's real log as a city](docs/img/city.png) | **The Repeat City.** The repeat map's **City** view turns every subject asked more than once into a tower, standing in a district for its topic (Housing, Planning, Roads and parking...). Its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived. One press shows **Barnet's real log**: 9,049 requests, with the share a judged sample found (about 36%) beside the app's suggestions (56%). The app suggests and the officer decides. Click a tower and the camera flies to it, lists its requests and offers to publish its answer once to the disclosure log; zoom, reset and a list of the tallest towers work from the keyboard too. It runs in the sandbox, in light and [dark](docs/img/city-dark.png). |
 | ![Asked before](docs/img/asked-before.png) | **Asked before, on every request.** Earlier answers that look like this request, best first, with what was released, the exemptions used, the words that matched and the years each answer covers. Labelled *Answered before*, *Partly answered* ("covers 2021–2024; 2025 is new"), *Same question, other years* or *Related*. Matching only suggests; the officer decides. |
-| ![AI check](docs/img/ai-check.png) | **Answer first, AI check beside it.** A request opens on its verdict: asked and answered before, by which request, and one button to draft from it. Through Forge LLMs, Claude lists what the new request asks for and ticks what the earlier answer covers ("5 of 5 covered"), so the officer sees at once whether the old answer is enough. **Rewrite in plain English** tidies a draft letter and is accepted only if every date, number and reference survives. The model runs on Atlassian's platform, and the app works the same without it. |
+| ![AI check](docs/img/ai-check.png) | **Answer first, AI check beside it.** A request opens on its verdict: asked and answered before, by which request, and one button to draft from it. Through Forge LLMs, Claude lists what the new request asks for and ticks what the earlier answer covers ("2 of 4 parts answered before · 2 new"). The draft answers the old parts and leaves a gap for each new one, and **Ask the teams** sends each new part to the team that holds it as a Jira sub-task, due before the legal date. **Rewrite in plain English** tidies a draft letter and is accepted only if every date, number and reference survives. The model runs on Atlassian's platform, and the app works the same without it. |
 | ![How other councils answered](docs/img/elsewhere.png) | **How other councils answered.** Add a neighbouring council's published log and each request shows what they did with the same question: Ashmere released it in part, Fenmoor refused it under s.31. Guidance for a consistent decision, never a draft. |
 | ![Privacy check](docs/img/privacy.png) | **Privacy check before anything goes out.** Before a letter is sent or an answer published, names, phone numbers, emails, addresses and other personal details about anyone other than the requester are found (by pattern, and by the AI check for names), shown crossed out, and replaced with a note on one press. |
 | ![A request's history](docs/img/history.png) | **A record of how each request was handled.** Under the deadline, **History** lists every step and who took it: when it arrived and what it matched, each clock stop, drafts, how many personal details the privacy check removed, the reply and its exemptions, and publishing. It's built from what the app already keeps, so a review or the regulator can see how a request was handled. |
@@ -227,6 +227,10 @@ Then, on the site:
    answers** says how many were sent and whether Rovo's search index has them yet. Indexing is done by Atlassian
    and can take a while; once it says ready, search Rovo for "pothole compensation".
 
+9. **Optional: stop a request being resolved with a part still open.** In the requests project's workflow, edit the
+   **Resolve** transition and add the validator **Parts sent to teams are answered**. Resolve is then refused while a
+   part sent to a team is open.
+
 **Install the published app:** [installation link](https://developer.atlassian.com/console/install/a6042d97-4407-4bbe-9670-d4ad8e6abf1e?signature=AYABeBq8jL1eh33wXbo1mfjZCWkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB0UyTkIzON32efzm5wIzabAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDB44W%2B3PFwvh8hoSdwIBEIA7GApsNhSKTv6r%2FUBoQ42hEORmH61xfMKUmxCbIwbbYFf3ulqSPbU3JgE%2F2Fv%2FnxHM7OmhsO9LwL8n%2BAIAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEv8x6fojW4VF%2B3srx8D3P0AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM54q0mFaGYujjrUD4AgEQgDtYdu5sglNxOtTHJfr%2F7X%2BoyjEgWtQPEcHbJeUZmuewMLgKC0EyF0RU6uxrQZ2DXzgg0YPT6QOR9kQHRQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZp8Aqr4MNqiV0DI5%2FP0BKkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwKBOjlW9a3yfMjdXACARCAO0R9KWcpTiwUAm2zyMgBMFBz8u30v85s%2F1ShH3ig%2BNMPPb%2FhfaEku3oFGgLu3opI6QosnXo%2FA7Jpubn3AgAAAAAMAAAQAAAAAAAAAAAAAAAAACA20%2BQIW%2Fq%2BM7IFvhRNben%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI4zDcC58KXuf1l0GnGZ6UC53VmitBLwgVaJBt5qFPfoImUgtWadWo51k%2BbJipMW%2BTZLFYCFpfIzRd3XYZ58swFHq8%3D&product=confluence&product=jira) (Jira and Confluence). To share your own deploy, open
 the app in the [developer console](https://developer.atlassian.com/console/myapps/), go to **Distribution**, start
 sharing and copy the installation link.
@@ -248,13 +252,15 @@ Then:
 2. **Records desk, Repeat map**: 31 of 82 requests already answered the day they arrived. Press **Replay it**, then a
    lane to see its chain. Below it, **Use a sample log** maps a fictional council's three-year log the same way.
 3. **"All consultant contracts signed in 2025"** (linked from the loader): the right-hand panel says *Asked before*;
-   below the description, the AI check shows "5 of 5 covered". Press **Draft answer from FOI-…**, try **Rewrite in
+   below the description, the AI check shows "All 5 parts answered before". Under **Earlier answers**, **Confirm** or **Not the same** records your word on the match, and the desk counts it. Press **Draft answer from FOI-…**, try **Rewrite in
    plain English**, then **Send to requester**: the privacy check crosses out the staff member's details. Press
    **Remove 3 and continue**, then **Send now**.
-4. **"Cyber attacks on the council 2021-2025"**: one of twelve near-identical requests. The earlier answer covers
-   2020–2024, so the draft marks 2025 as missing. Under it, Ashmere released this round-robin in part and Fenmoor
-   refused it under s.31. Fill it in, tick **Then send the same answer to the other 11
-   requests in this round-robin**, and send.
+4. **"Cyber attacks on the council 2021-2025"**: one of twelve near-identical requests. The AI check says "2 of 4
+   parts answered before · 2 new". Press **Ask the teams for the 2 new parts**: one sub-task goes to IT and digital,
+   one to Finance, each due before the legal date. The draft leaves a gap for each and won't send until they're filled.
+   Under it, Ashmere released this round-robin in part and Fenmoor refused it under s.31. Fill the gaps, tick **Then
+   send the same answer to the other 11 requests in this round-robin**, and send: the request stays open until both
+   sub-tasks are done.
 5. **Desk, Deadlines**: 91.1% on time, Adequate. Two requests this week decide whether it drops to Unsatisfactory, and
    the round-robin of twelve lands after Christmas.
 6. **Desk, Publish next**: pothole compensation, asked three times and never published. Press **Publish to disclosure log**,
