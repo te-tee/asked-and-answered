@@ -34,7 +34,7 @@ test('the city\'s figures on the page are the ones the app shows', () => {
   assert.equal(city.matched, precision.barnet.matched);
   assert.equal(city.requests, precision.barnet.requests);
   assert.ok(page.includes(`**${city.matched.toLocaleString('en-GB')} of ${city.requests.toLocaleString('en-GB')}**`));
-  assert.ok(page.includes(`${Math.round((city.matched / city.requests) * 100)}% suggested at Barnet against ${city.checked.share}% checked by hand`));
+  assert.ok(page.includes(`${Math.round((city.matched / city.requests) * 100)}% suggested at Barnet against ${city.checked.share}% judged on a sample`));
   assert.ok(page.includes(`**${city.checked.share}%** (${city.checked.low}% to ${city.checked.high}%)`));
 });
 

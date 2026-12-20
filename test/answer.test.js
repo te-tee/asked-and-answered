@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { fakeAtlassian } from './fakeAtlassian.js';
 import { runNextStep } from '../src/seed/seed.js';
 import { __pinTodayForTests } from '../src/now.js';
-import { getConfig } from '../src/store.js';
+import { getConfig, setConfig } from '../src/store.js';
 import { desk, askedBefore } from '../src/desk.js';
 import { draftFrom, sendAnswer, answerMember } from '../src/answer.js';
 import { publishPreview, publishAnswer } from '../src/publish.js';
@@ -57,10 +57,16 @@ test('a request asked before gets a draft built from the earlier answer', async 
   assert.equal(draft.release.outcome, 'part-released');
 });
 
-test('an already-published answer drafts a pointer to the disclosure log', async () => {
+test('a published answer is re-sent while the log is private, and pointed to (s.21) once it is public', async () => {
   const a = await askedBefore(hero.parking);
+  const closed = (await draftFrom(hero.parking, a.matches[0].key)).draft;
+  assert.equal(closed.kind, 'reuse', 'a private Confluence page is not "reasonably accessible"');
+  assert.equal(closed.pointerOff, true);
+  assert.doesNotMatch(closed.body, /s\.21/);
+  await setConfig({ logPublic: true });
   const { draft } = await draftFrom(hero.parking, a.matches[0].key);
   assert.equal(draft.kind, 'already-published');
+  assert.equal(draft.pointerOff, false);
   assert.match(draft.body, /FOIA s\.21/);
   assert.match(draft.body, /https:\/\/example\.atlassian\.net\/wiki\//);
 });

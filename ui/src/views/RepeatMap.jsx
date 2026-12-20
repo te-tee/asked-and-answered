@@ -354,7 +354,7 @@ function CityPanel({ m, external, source, barnet, error }) {
           external={external || source === 'barnet'}
           label={source === 'barnet' ? 'Barnet’s real log' : external ? 'Your log' : m.demo ? 'Wrenmouth, the demo council' : 'Your requests'}
           caption={source === 'barnet'
-            ? `${barnet.attribution} Requests from ${formatDate(barnet.from)} to ${formatDate(barnet.to)}, titles only; addresses and other details in titles are removed. Lit parts are the app’s suggestions; the hand-checked share is lower. Districts are grouped by words in each title.`
+            ? `${barnet.attribution} Requests from ${formatDate(barnet.from)} to ${formatDate(barnet.to)}, titles only; addresses and other details in titles are removed. Lit parts are the app’s suggestions; the share judged on a sample is lower. Districts are grouped by words in each title.`
             : 'Each tower is a subject asked more than once, in a district grouped by words in its title. Its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived.'}
         />
       ) : !error && <div className="city-stage skeleton" aria-busy="true" />}
@@ -415,7 +415,7 @@ export function MapView({ m, autoplay = true, external = false }) {
             <>
               <span className="map-hero-n num" aria-live="off">{num(bh.matched)}<span className="map-hero-of"> of {num(bh.requests)}</span></span>
               <span className="map-hero-text">real Barnet requests matched an earlier answer the day they arrived.</span>
-              <span className="map-hero-real small">Checked by hand, about {barnet.checked.share}% had truly been answered before ({barnet.checked.low} to {barnet.checked.high}%).</span>
+              <span className="map-hero-real small">On a judged sample, about {barnet.checked.share}% had been answered before ({barnet.checked.low} to {barnet.checked.high}%).</span>
             </>
           ) : (
             <>
@@ -429,7 +429,7 @@ export function MapView({ m, autoplay = true, external = false }) {
         <div className="map-hero-side">
           <div className="stack-xs">
             <span className="map-stat num">{num(bh ? bh.hours : running ? Math.round(matchedNow * h.hoursPerRequest) : h.hours)} h</span>
-            <span className="small muted">{bh ? `of officer time on requests answered before, at the hand-checked ${barnet.checked.share}%*` : external ? 'of officer time on requests that matched*' : 'of officer time went into questions already answered*'}</span>
+            <span className="small muted">{bh ? `of officer time on requests answered before, at the judged ${barnet.checked.share}%*` : external ? 'of officer time on requests that matched*' : 'of officer time went into questions already answered*'}</span>
           </div>
           <div className="stack-xs">
             {bh ? (

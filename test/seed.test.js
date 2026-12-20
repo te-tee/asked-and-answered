@@ -165,7 +165,8 @@ test('a test request lands in the demo project and is recognised as asked before
     assert.equal(row.received, '2026-12-16');
     assert.ok(['same', 'partial'].includes(row.best?.kind), `${title}: ${row.best?.kind}`);
   }
-  assert.deepEqual(seen.map((x) => x[1]), ['same', 'same', 'same']);
+  // the fly-tipping answer was "Jan–Sep 2025", so a request for 2025 is partly answered, never "answered before"
+  assert.deepEqual(seen.map((x) => x[1]), ['same', 'same', 'partial']);
   // the first is already on the disclosure log, so the desk can point the requester straight to it
   assert.equal(seen[0][2], true);
   // the portal in the sandbox sends what the visitor typed

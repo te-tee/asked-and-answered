@@ -139,6 +139,31 @@ export function refsIn(text) {
   return [...new Set([...String(text ?? '').matchAll(REF)].map((m) => m[0].toLowerCase().replace(/[/-]/g, '')))].sort();
 }
 
+// An answer that covers only part of a period: "to date", "so far", "first half", or a month range shorter than a year
+// ("Jan–Jun 2025"; "April 2024 to March 2025" is a whole financial year and doesn't count). Read in the earlier answer,
+// so "2025" asked again isn't called answered when the figures stopped in June.
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const MONTH_WORD = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+const MONTH_RANGE = new RegExp(`\\b${MONTH_WORD}\\.?(?:\\s+(?:19|20)\\d\\d)?\\s*(?:-|–|—|to|until|through)\\s*${MONTH_WORD}\\b`, 'gi');
+const PART_WORDS = /\b(?:(?:financial )?year to date|ytd|(?<!up )to date|so far(?! as)|up to (?:now|today|the present)|first (?:half|quarter|six months|three months|nine months))\b/i;
+export function partPeriodIn(text) {
+  const s = String(text ?? '');
+  const w = s.match(PART_WORDS);
+  if (w) return w[0];
+  for (const m of s.matchAll(MONTH_RANGE)) {
+    const a = MONTHS.indexOf(m[1].slice(0, 3).toLowerCase());
+    const b = MONTHS.indexOf(m[2].slice(0, 3).toLowerCase());
+    if ((b - a + 12) % 12 !== 11) return m[0];
+  }
+  return null;
+}
+
+// A request for "the latest" figures names no year, so an old answer can look like a full match. Read in the new request.
+export function asksLatest(text) {
+  const m = String(text ?? '').match(/\b(latest|most recent|up[- ]to[- ]date)\b/i);
+  return m ? m[1].toLowerCase() : null;
+}
+
 export function yearsIn(text) {
   let s = fold(String(text ?? '').replace(REF, ' ').replace(LAW_YEAR, '$1'));
   const years = new Set();

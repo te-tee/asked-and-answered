@@ -40,8 +40,12 @@ async function askedTimes(issue, config) {
 async function pagePrivacy(issue, config, { remove = null } = {}) {
   const allow = [config.orgName].filter(Boolean);
   const text = [issue.summary, issue.doc.release?.summary ?? ''].join('\n');
-  const items = remove ?? (await aiPersonal(text, allow))?.items ?? [];
-  return mergeFindings(findPersonal(text, { allow }), acceptFindings(text, items, { allow }));
+  const ai = remove ? null : await aiPersonal(text, allow);
+  const items = remove ?? ai?.items ?? [];
+  const findings = mergeFindings(findPersonal(text, { allow }), acceptFindings(text, items, { allow }));
+  // Names have no fixed pattern: only the AI check finds them. Say so when it didn't run, rather than look clean.
+  findings.namesChecked = !!(remove || ai);
+  return findings;
 }
 
 const withoutPersonal = (issue, findings) =>
@@ -72,7 +76,7 @@ export async function publishPreview(sourceKey) {
   const config = await getConfig();
   const issue = await loadIssue(assertIssueKey(sourceKey), config);
   checkPublishable(issue);
-  const findings = issue.doc.published ? [] : await pagePrivacy(issue, config);
+  const findings = issue.doc.published ? Object.assign([], { namesChecked: true }) : await pagePrivacy(issue, config);
   const page = pageFor(withoutPersonal(issue, findings), config, await askedTimes(issue, config));
   return {
     key: issue.key,
@@ -80,7 +84,7 @@ export async function publishPreview(sourceKey) {
     title: page.title,
     preview: page.preview,
     published: issue.doc.published,
-    privacy: { findings: findings.map(({ kind, label, text, why, by }) => ({ kind, label, text, why, by })), removed: describe(findings) },
+    privacy: { findings: findings.map(({ kind, label, text, why, by }) => ({ kind, label, text, why, by })), removed: describe(findings), namesChecked: findings.namesChecked },
   };
 }
 

@@ -18,6 +18,8 @@ const answered = (r) => !r.open && !!r.release;
 
 /** One line on the years, when they differ: what the earlier answer covers and what is new. */
 export function periodNote(m) {
+  if (m.partPeriod) return `The earlier answer covers only part of the period ("${m.partPeriod}"). Add the rest before sending.`;
+  if (m.stale) return `This asks for the ${m.stale} figures, and the earlier answer gave figures as they were then. Check they are still current.`;
   if (m.period === 'partial') return `Covers ${formatYears(m.yearsCovered)}. ${formatYears(m.yearsMissing)} ${m.yearsMissing.length > 1 ? 'are' : 'is'} new.`;
   if (m.period === 'other') return `Answered for ${formatYears(m.yearsAnswered)}. This asks about ${formatYears(m.yearsAsked)}.`;
   return null;

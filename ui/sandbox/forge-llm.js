@@ -20,21 +20,12 @@ const CANNED = [
     },
   },
   {
-    when: (n, e) => /pothole/i.test(n.title) && /pothole/i.test(e.title) && /to date/i.test(e.answer),
-    out: {
-      asks: ['Pothole damage claims received in 2025', 'How many claims were paid', 'Total paid out'],
-      covered: [0, 1, 2],
-      verdict: 'same',
-      reason: 'All three are in the earlier answer, but its figures run only part way through 2025. Check whether the year-end totals are needed.',
-    },
-  },
-  {
     when: (n, e) => /pothole/i.test(n.title) && /pothole/i.test(e.title),
     out: {
       asks: ['Pothole damage claims received in 2025', 'How many claims were paid', 'Total paid out'],
       covered: [0, 1, 2],
       verdict: 'same',
-      reason: 'The earlier answer gives claims, payouts and the total for January to June 2025 only; the second half of the year is not in it.',
+      reason: 'The earlier answer gives the claims received, the claims paid and the total paid out for the whole of 2025.',
     },
   },
   {

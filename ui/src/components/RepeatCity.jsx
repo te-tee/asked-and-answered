@@ -114,7 +114,7 @@ export default function RepeatCity({ city, external = false, caption, label }) {
             {label && <span className="city-stat-label">{label}</span>}
             <span className="city-stat-n num">{num(city.matched)}<span className="city-stat-of"> of {num(city.requests)}</span></span>
             <span className="small">matched an earlier answer the day they arrived ({share}%)</span>
-            {city.checked && <span className="small city-stat-checked">Checked by hand, about <strong>{city.checked.share}%</strong> were truly reusable. Matches are suggestions: the officer decides.</span>}
+            {city.checked && <span className="small city-stat-checked">On a judged sample, about <strong>{city.checked.share}%</strong> had been answered before. Matches are suggestions: the officer decides.</span>}
           </div>
           {s && <Detail key={s.id} s={s} district={towers[picked].district} external={external} onClose={() => setPicked(null)} />}
         </div>
@@ -129,7 +129,7 @@ export default function RepeatCity({ city, external = false, caption, label }) {
         </div>
       )}
       <p className="sr-only">
-        {`A city of ${num(towers.length)} subjects in ${L.districts.length} districts, ${num(city.requests)} requests in all. ${num(lit)} of the requests in the towers matched an earlier answer the day they arrived.${city.checked ? ` Checked by hand, about ${city.checked.share}% were truly reusable; matches are suggestions and the officer decides.` : ''} The list below holds the tallest towers, and each one opens its requests.`}
+        {`A city of ${num(towers.length)} subjects in ${L.districts.length} districts, ${num(city.requests)} requests in all. ${num(lit)} of the requests in the towers matched an earlier answer the day they arrived.${city.checked ? ` On a judged sample, about ${city.checked.share}% had been answered before; matches are suggestions and the officer decides.` : ''} The list below holds the tallest towers, and each one opens its requests.`}
       </p>
       {caption && <p className="small subtlest">{caption}{L.small ? ` ${num(L.small)} subjects asked twice are counted but have no tower, so the city stays readable.` : ''}</p>}
 

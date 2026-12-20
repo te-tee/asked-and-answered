@@ -41,6 +41,7 @@ export async function draftFrom(issueKey, sourceKey) {
     source: { key: source.key, title: source.summary, received: source.doc.received, release: source.doc.release, published },
     match: match ?? {},
     org: config.orgName,
+    logPublic: config.logPublic === true,
   });
   return {
     draft,
