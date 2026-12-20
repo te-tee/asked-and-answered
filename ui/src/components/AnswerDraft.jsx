@@ -134,7 +134,7 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
     <section className="card card-accent stack draft" aria-label="Draft response">
       <div className="row-between">
         <span className="strong">
-          Draft from <IssueLink issueKey={source.key} />
+          {draft.kind === 'parts' ? 'Draft from earlier answers, question by question' : <>Draft from <IssueLink issueKey={source.key} /></>}
           {draft.kind === 'already-published' && ' · points to the published answer'}
           {draft.kind === 'same-position' && ' · same position as before'}
           {draft.pointerOff && ' · re-sends the answer'}

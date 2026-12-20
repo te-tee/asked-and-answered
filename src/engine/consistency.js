@@ -24,7 +24,7 @@ const SAME = new Set(['same', 'partial']);
  */
 export function consistencyOf(planned, matches = []) {
   if (!planned?.outcome) return null;
-  const same = matches.filter((m) => m?.release && SAME.has(m.kind));
+  const same = matches.filter((m) => m?.release && SAME.has(m.wholeKind ?? m.kind));
   if (!same.length) return null;
   const refusing = planned.outcome === 'refused' || planned.outcome === 'not-held';
   const cost = has(planned.exemptions, COST);
@@ -37,7 +37,7 @@ export function consistencyOf(planned, matches = []) {
       // Only the same question about the same years counts as a contradiction. On Camden's real log, cost refusals
       // matched by subject alone almost always asked for something new (a finer breakdown, other years): see
       // docs/proof/CONSISTENCY-CAMDEN.md. Those get a check, not a verdict.
-      const strong = gave.kind === 'same' && gave.period === 'same';
+      const strong = (gave.wholeKind ?? gave.kind) === 'same' && gave.period === 'same';
       const what = gave.release.outcome === 'part-released' ? 'released most of this' : 'released this';
       if (!strong) {
         return {

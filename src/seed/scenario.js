@@ -245,7 +245,7 @@ export const OPEN = [
   ['O02', 'uk-foia', 25, P('Hannah Ruiz', 'Wrenmouth Echo', 'journalist'), 'Spending on external consultants 2025/26',
     'Please provide the total amount the council has spent on external consultants and consultancy firms in the financial year 2025/26 so far, broken down by supplier and by department.', []],
   ['O03', 'uk-foia', 4, P('Marcus Bell', 'Wrenmouth Motorists Association', 'campaign'), 'Pothole compensation payouts in 2025',
-    'How many compensation claims for pothole damage to vehicles did the council receive in 2025, how many did it pay, and what was the total paid out?', []],
+    '1. How many compensation claims for pothole damage to vehicles did the council receive in 2025, how many did it pay, and what was the total paid out?\n2. How many potholes were reported in 2025?\n3. How many were repaired within the target time?', []],
   ['O04', 'uk-foia', 6, P('Yusuf Karim', null, 'member-of-public'), 'Parking fines in 2025 by street',
     'Can you tell me how many parking fines (PCNs) were issued in 2025 and which streets had the most?', []],
   ['O05', 'uk-foia', 23, P('Kofi Mensah', 'AI in Government Review', 'researcher'), 'Council use of ChatGPT and Copilot',

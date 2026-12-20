@@ -124,3 +124,67 @@ export function draftForGroupMember({ request, lead }) {
     release: { outcome: r.outcome, summary: `Same answer as ${lead.key} (round-robin). ${r.summary ?? ''}`.trim().slice(0, 2000), documents: r.documents ?? [], exemptions: r.exemptions ?? [] },
   };
 }
+
+const GAP = '[add the new information here before sending]';
+
+/**
+ * A letter for a request of several questions: each one answered from its earlier answer where there is one, and a
+ * gap to fill for the rest. The officer fills the gaps (from what the teams send back) before it can be sent.
+ * @param parts    from partsOf: [{ n, text, status, match }]
+ * @param sources  { [key]: { release, published } } the earlier answers the parts use
+ */
+export function draftFromParts({ law, request, parts, sources = {}, org = 'Records team', logPublic = true }) {
+  const L = lawOf(law);
+  const lines = [];
+  lines.push(request.requester?.name ? `Dear ${request.requester.name},` : 'Dear requester,', '');
+  lines.push(`Thank you for your request of ${longDate(request.received)} for: "${request.title}". Our reference is ${request.key}.`, '');
+  const used = parts.filter((p) => p.match);
+  if (used.length) lines.push(`We have answered ${used.length === parts.length ? 'each of your questions' : `${used.length} of your ${parts.length} questions`} before, so ${used.length > 1 ? 'those answers are' : 'that answer is'} below${used.length === parts.length ? '' : ', with the rest'}.`, '');
+  const exemptions = new Set();
+  const documents = [];
+  let pointed = false;
+  for (const p of parts) {
+    lines.push(`${p.n}. ${p.text}`);
+    const s = p.match && sources[p.match.key];
+    const r = s?.release ?? p.match?.release ?? {};
+    if (!p.match) {
+      lines.push(GAP, '');
+      continue;
+    }
+    const pub = logPublic && s?.published?.url && !['refused', 'not-held'].includes(r.outcome) ? s.published : null;
+    if (pub) {
+      pointed = true;
+      lines.push(`This is already published in our disclosure log: ${pub.url}. Because it is available to you, we are not providing it again (${L.alreadyPublished.cite}).`);
+      documents.push({ title: pub.title ?? 'Disclosure log entry', url: pub.url });
+    } else {
+      lines.push(`${r.outcome === 'refused' ? 'We withheld this' : r.outcome === 'not-held' ? 'We did not hold this' : 'We answered this'} on ${longDate(r.answeredAt)} (our reference ${p.match.key})${r.summary ? `: ${r.summary}` : '.'}`);
+      for (const d of r.documents ?? []) if (!documents.some((x) => x.title === d.title)) documents.push(d);
+    }
+    for (const x of r.exemptions ?? []) exemptions.add(x);
+    const m = p.match;
+    if (m.partPeriod) lines.push(`That answer covered only part of the period ("${m.partPeriod}"). For the rest: ${GAP}`);
+    else if (m.stale) lines.push(`Up-to-date figures: ${GAP}`);
+    else if (m.period === 'partial' && m.yearsMissing?.length) lines.push(`For ${formatYears(m.yearsMissing)}: ${GAP}`);
+    lines.push('');
+  }
+  if (pointed) exemptions.add(`${L.alreadyPublished.cite} ${L.alreadyPublished.label}`);
+  if (exemptions.size) lines.push(`Exemptions applied${pointed ? ' or referred to' : ''}: ${[...exemptions].join('; ')}.`, '');
+  lines.push(L.reviewRights, '', 'Yours sincerely,', org);
+  const body = lines.join('\n');
+  const reused = [...new Set(used.map((p) => p.match.key))];
+  return {
+    kind: 'parts',
+    cite: pointed ? L.alreadyPublished.cite : null,
+    pointerOff: false,
+    publicInterest: qualifiedIn([...exemptions]),
+    needsEdit: body.includes(GAP),
+    subject: `Your request ${request.key}: ${request.title}`,
+    body,
+    release: {
+      outcome: 'part-released',
+      summary: `Answered ${used.length} of ${parts.length} questions from earlier answers (${reused.join(', ')}); the rest answered now.`.slice(0, 2000),
+      documents: documents.slice(0, 20),
+      exemptions: [...exemptions].slice(0, 10),
+    },
+  };
+}

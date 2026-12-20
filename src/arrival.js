@@ -28,13 +28,15 @@ export function reusable(asked) {
 }
 
 /** The internal note left on arrival, or null when there's nothing to say beyond the due date. Exported for tests. */
-export function arrivalNote({ clock, best, roundRobin }) {
+export function arrivalNote({ clock, best, roundRobin, parts = null }) {
   const lines = [];
   if (best) {
     const when = best.release.answeredAt ? ` on ${formatDate(best.release.answeredAt, { year: true })}` : '';
     const what = OUTCOME_TEXT[best.release.outcome] ?? 'answered';
     lines.push(best.kind === 'same' ? `Answered before: ${best.key} "${best.title}" was ${what}${when}.` : `Partly answered before: ${best.key} "${best.title}" was ${what}${when}.${best.periodNote ? ` ${best.periodNote}` : ''}`);
     if (best.published?.url) lines.push(`On the disclosure log: ${best.published.url}`);
+    const fresh = (parts ?? []).filter((p) => p.status !== 'answered' && p.team);
+    if (fresh.length) lines.push(`New: ${fresh.map((p) => `question ${p.n} (${p.team})`).join(', ')}. Send each to its team from the panel.`);
   }
   if (roundRobin && roundRobin.size > 1) lines.push(`One of ${roundRobin.size} near-identical requests: one answer can go to all of them.`);
   if (!lines.length) return null;
@@ -83,7 +85,7 @@ export async function matchOnArrival(issueKey, { retryMs = 3000, projectKey, at 
   if (Object.keys(fields).length || labels.length) {
     await jiraApp.put(route`/rest/api/3/issue/${issueKey}`, { ...(Object.keys(fields).length ? { fields } : {}), ...(labels.length ? { update } : {}) }).catch((e) => console.warn('arrival update', issueKey, e.status ?? e.message));
   }
-  const note = arrivalNote({ clock, best, roundRobin: rr });
+  const note = arrivalNote({ clock, best, roundRobin: rr, parts: asked?.parts ?? null });
   if (note) await postInternalNote(issueKey, note);
 
   // Re-read just before writing, so a record written since (the demo's test request, a portal form) is kept.
@@ -100,6 +102,8 @@ export async function onRequestCreated(event) {
   try {
     const key = event?.issue?.key;
     if (!key) return { skipped: 'no issue' };
+    // a question sent to a team (a sub-task of a request) isn't a new request
+    if (event?.issue?.fields?.parent || event?.issue?.fields?.issuetype?.subtask) return { skipped: 'sub-task' };
     // The demo loader creates a year of history at once: that isn't requests arriving.
     if (await seedLoading().catch(() => false)) return { skipped: 'demo loading' };
     return await matchOnArrival(key);

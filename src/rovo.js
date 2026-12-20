@@ -119,6 +119,8 @@ export const findAskedBeforeTool = tool('find-asked-before', async (payload, con
     return {
       issueKey: key,
       matches: a.matches.map(matchOut),
+      // a request of several questions: which were answered before and which are new, and the team that usually holds each
+      ...(a.parts ? { questions: a.parts.map((p) => ({ n: p.n, question: shield(p.text), status: p.status === 'answered' ? 'answered before' : p.status === 'partly' ? 'partly answered before' : 'new', answeredBy: p.match?.key ?? null, team: p.team, sentTo: p.ask ? { team: p.ask.team, dueBack: p.ask.due, back: !!p.ask.back } : null })) } : {}),
       // how other councils answered the same question: guidance on what others released, never this council's answer
       otherCouncils: a.elsewhere.map((e) => ({ council: e.council, title: e.title, answered: e.answeredAt, outcome: e.outcome, inTheirWords: shield(e.said) })),
       askedTimes: a.asked.count,

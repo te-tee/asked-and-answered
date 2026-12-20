@@ -45,6 +45,9 @@ Asked & Answered turns a Jira Service Management project into a records desk.
   number of requests and its lit part the ones that matched an earlier answer. One press shows Barnet's real log as a
   city, with the share judged on a sample (about 36%) beside the app's suggestions (58%): the app suggests, the officer
   decides. Click a tower to fly to it, read its requests and publish its answer once to the disclosure log.
+- **Question by question.** A request of several questions is checked one question at a time: "1 of 3 answered
+  before, 2 new". The draft answers the known ones and leaves a gap for each new one, which goes to the team that holds
+  it (Highways, Finance, Housing) as a Jira sub-task with the question only and an internal due date.
 - **Asked before, on every request.** Each new request is matched against every earlier answer: what was released,
   the exemptions used, the words that matched and the years each answer covers. A label in the request's right-hand
   panel ("Asked before", "Round-robin of 12", "Overdue") says it before anyone opens anything. Matching only suggests;

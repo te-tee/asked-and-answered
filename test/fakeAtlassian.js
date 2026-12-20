@@ -224,11 +224,22 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         created(i.key);
         return res(201, { issueId: i.id, issueKey: i.key });
       }
+      // issue types a project can create: requests, and a sub-task type unless a test turns it off
+      if ((m = path.match(/^\/rest\/api\/3\/issue\/createmeta\/([^/]+)\/issuetypes$/)) && method === 'GET') {
+        return res(200, { issueTypes: [{ id: '10001', name: 'Information request', subtask: false }, ...(db.noSubtasks ? [] : [{ id: '10002', name: 'Sub-task', subtask: true }])] });
+      }
       if (path === '/rest/api/3/issue' && method === 'POST') {
         const pk = body.fields.project.key;
         const n = (db.counters[pk] = (db.counters[pk] ?? 0) + 1);
         const i = addIssue({ key: `${pk}-${n}`, summary: body.fields.summary });
         i.fields.description = body.fields.description ?? null;
+        if (body.fields.parent?.key) {
+          i.fields.parent = { key: body.fields.parent.key };
+          i.fields.issuetype = { id: body.fields.issuetype?.id, name: 'Sub-task', subtask: true };
+          i.fields.duedate = body.fields.duedate ?? null;
+          i.fields.labels = body.fields.labels ?? [];
+          i.asUser = asUser;
+        }
         created(i.key);
         return res(201, { id: i.id, key: i.key });
       }
