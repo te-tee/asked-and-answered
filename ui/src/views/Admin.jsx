@@ -29,8 +29,8 @@ export default function Admin() {
     setMsg(null);
     try {
       const closures = closuresText.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => ({ date: l.slice(0, 10), name: l.slice(10).trim() || 'Office closure' }));
-      const { law, timeZone, orgName, ruleOfThree, roundRobinDays, hoursPerRequest, aiEnabled, logPublic } = settings;
-      setSettings(await call('saveSettings', { settings: { law, timeZone, orgName, ruleOfThree, roundRobinDays, hoursPerRequest, aiEnabled, logPublic, closures } }));
+      const { law, timeZone, orgName, ruleOfThree, roundRobinDays, hoursPerRequest, aiEnabled } = settings;
+      setSettings(await call('saveSettings', { settings: { law, timeZone, orgName, ruleOfThree, roundRobinDays, hoursPerRequest, aiEnabled, closures } }));
       setMsg({ kind: 'ok', text: 'Saved.' });
       call('aiStatus', { fresh: true }).then(setAi, () => {});
     } catch (err) {
@@ -76,15 +76,6 @@ export default function Admin() {
         <p className="small muted">5.35 is the public-sector average (Ipsos MORI for the Ministry of Justice, 2012).</p>
       </section>
       <Neighbours />
-      <section className="card stack settings-group">
-        <h2 className="settings-title">Disclosure log</h2>
-        <label className="check">
-          <input type="checkbox" checked={settings.logPublic === true} onChange={(e) => setSettings({ ...settings, logPublic: e.target.checked })} /> Anyone can read our disclosure log without signing in
-        </label>
-        <p className="small muted">
-          Then letters point people to a published answer (FOIA s.21, EIR reg 6(1)(b), FOISA s.25). Until it is public, a Confluence page isn't reasonably accessible to a requester, so letters re-send the earlier answer instead.
-        </p>
-      </section>
       <section className="card stack settings-group">
         <h2 className="settings-title"><Spark size={15} /> AI checks</h2>
         <label className="check">

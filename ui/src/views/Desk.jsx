@@ -58,11 +58,6 @@ function DeskHero({ stats, ready, rr, hours, batch, onDraftAll, onFilter }) {
             <span className="desk-hero-n"><Count n={covered} /> <span className="desk-hero-of">of {stats.open}</span></span>
             <span className="desk-hero-text">open requests can be answered from an earlier answer.</span>
             {saved > 0 && <span className="small muted">That's about {saved} officer hours if each were answered from scratch.</span>}
-            {stats.officerChecks?.checked > 0 && (
-              <span className="small muted">
-                Officers confirmed {stats.officerChecks.confirmed} of the {stats.officerChecks.checked} suggestions they checked, by answering from them or saying so.
-              </span>
-            )}
           </>
         ) : (
           <>
@@ -180,7 +175,7 @@ function DraftAll({ batch, setBatch, onSaved }) {
           <li key={x.key}>
             <span><IssueLink issueKey={x.key} /> {x.title}</span>
             <span className="small muted">from {x.from}{x.roundRobin ? `, answers all ${x.roundRobin}` : ''}</span>
-            {x.privacy ? <span className="lozenge lz-warn">{x.privacy}</span> : x.needsEdit ? <span className="lozenge lz-info">Gaps to fill in</span> : x.namesChecked === false ? <span className="lozenge lz-warn" title="Names have no fixed pattern and the AI check is off">Names not checked</span> : <span className="lozenge lz-ok">Clean</span>}
+            {x.privacy ? <span className="lozenge lz-warn">{x.privacy}</span> : x.needsEdit ? <span className="lozenge lz-info">New years to fill in</span> : <span className="lozenge lz-ok">Clean</span>}
           </li>
         ))}
       </ul>

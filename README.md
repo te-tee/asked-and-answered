@@ -3,7 +3,7 @@
 A public-records request desk for Jira Service Management. Every Freedom of Information request is checked against
 everything you've already released, and every answer you release stops the next identical request before it's filed.
 
-Built for Atlassian Codegeist 2026, Apps for Specialized Industries. Runs entirely on Atlassian: no data leaves the site unless you connect an MCP client yourself.
+Built for Atlassian Codegeist 2026, Apps for Specialized Industries. Runs entirely on Atlassian: no data leaves the site.
 
 **Try it without a site:** the [browser sandbox](https://te-tee.github.io/asked-and-answered/) runs the real backend and
 UI against an in-memory Jira, with a guided tour that lights up each part and asks you to press the real buttons.
@@ -40,13 +40,6 @@ of 4,347 requests. Reading the judged pairs made the matcher stricter: a strong 
 ready ones listed soonest deadline first, each beside the answer it can reuse. **Draft all 6** drafts them at once.
 A request that arrives this minute shows up here marked *New today*, with its earlier answer ready.
 
-**Question by question.** A request that asks several things is split into its questions, and each is checked on its
-own: "1 of 3 questions answered before (FOI-17), 2 new". The draft answers the known ones from their earlier answers
-and leaves a gap for each new one. **Send to Highways** puts a new question on the team that usually holds it, as a
-Jira sub-task of the request: the question only (never who asked), due back five working days before the legal
-deadline, and marked *back* when the team closes it. On the portal, someone who types numbered questions sees which
-are already published before they send.
-
 ![Repeat map](docs/img/repeat-map.png)
 
 **The repeat map.** The year at a glance: 31 of the demo council's 82 requests had already been answered the day they
@@ -56,8 +49,8 @@ uses the published average cost of a request, and the team can change it in sett
 
 | | |
 |---|---|
-| ![Barnet's real log as a city](docs/img/city.png) | **The Repeat City.** The repeat map's **City** view turns every subject asked more than once into a tower, standing in a district for its topic (Housing, Planning, Roads and parking...). Its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived. One press shows **Barnet's real log**: 9,049 requests, with the share judged on a sample (about 36%; every judged pair is published) beside the app's suggestions (58%). The app suggests and the officer decides. A title of one common word ("Housing") stays grey: too vague to tell. **Watch it build** replays April 2022 to September 2026 month by month, and **Try to stump Barnet** looks up any question you type among the 1,321 subjects Barnet was asked more than once. Click a tower and the camera flies to it, lists its requests and offers to publish its answer once to the disclosure log; zoom, reset and a list of the tallest towers work from the keyboard too. It runs in the sandbox, in light and [dark](docs/img/city-dark.png). |
-| ![Asked before](docs/img/asked-before.png) | **Asked before, on every request.** Earlier answers that look like this request, best first, with what was released, the exemptions used, the words that matched and the years each answer covers. Labelled *Answered before*, *Partly answered* ("covers 2021–2024; 2025 is new"), *Same question, other years* or *Related*. Matching only suggests; the officer decides: **Same question** or **Not the same** on each match. A rejected one is never suggested for that request again and its label comes off the queue, and the desk counts how often officers confirmed the suggestions on their own requests. |
+| ![Barnet's real log as a city](docs/img/city.png) | **The Repeat City.** The repeat map's **City** view turns every subject asked more than once into a tower, standing in a district for its topic (Housing, Planning, Roads and parking...). Its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived. One press shows **Barnet's real log**: 9,049 requests, with the hand-checked share (about 36%) beside the app's suggestions (58%). The app suggests and the officer decides. Click a tower and the camera flies to it, lists its requests and offers to publish its answer once to the disclosure log; zoom, reset and a list of the tallest towers work from the keyboard too. It runs in the sandbox, in light and [dark](docs/img/city-dark.png). |
+| ![Asked before](docs/img/asked-before.png) | **Asked before, on every request.** Earlier answers that look like this request, best first, with what was released, the exemptions used, the words that matched and the years each answer covers. Labelled *Answered before*, *Partly answered* ("covers 2021–2024; 2025 is new"), *Same question, other years* or *Related*. Matching only suggests; the officer decides. |
 | ![AI check](docs/img/ai-check.png) | **Answer first, AI check beside it.** A request opens on its verdict: asked and answered before, by which request, and one button to draft from it. Through Forge LLMs, Claude lists what the new request asks for and ticks what the earlier answer covers ("5 of 5 covered"), so the officer sees at once whether the old answer is enough. **Rewrite in plain English** tidies a draft letter and is accepted only if every date, number and reference survives. The model runs on Atlassian's platform, and the app works the same without it. |
 | ![How other councils answered](docs/img/elsewhere.png) | **How other councils answered.** Add a neighbouring council's published log and each request shows what they did with the same question: Ashmere released it in part, Fenmoor refused it under s.31. Guidance for a consistent decision, never a draft. |
 | ![Privacy check](docs/img/privacy.png) | **Privacy check before anything goes out.** Before a letter is sent or an answer published, names, phone numbers, emails, addresses and other personal details about anyone other than the requester are found (by pattern, and by the AI check for names), shown crossed out, and replaced with a note on one press. |
@@ -66,7 +59,7 @@ uses the published average cost of a request, and the team can change it in sett
 | ![Deadlines](docs/img/deadlines.png) | **Deadlines, rated with the ICO's bands.** The share of requests answered within 20 working days over the last 12 months, rated Good, Adequate or Unsatisfactory with the bands in the ICO's FOI self-assessment toolkit. It names the requests this week that decide the band, what the rate becomes if they go late, and a 20-working-day strip with bank holidays marked, so a round-robin landing after Christmas is seen in time. Below it, any answer from the last year that refused what an earlier answer had released. |
 | ![Likely soon](docs/img/likely-soon.png) | **Likely soon.** Some subjects come back at the same time every year. The desk names up to three asked around this date in each of the last two years and not yet this year, with three years of asks stacked so they line up in one column, when the next is expected, and last year's answer with a button to publish it first. Backtested on both councils' real logs: subjects picked this way came back on time about 2.5 times as often as others ([the write-up](docs/proof/SEASONS.md)). |
 | ![Context panel](docs/img/context.png) | **Known before anyone opens it.** A label in the request's right-hand panel says *Asked before*, *Round-robin of 12*, *Answered* or *Overdue*, worked out on the site without a click. Inside: the legal deadline, the earlier answer and one button that drafts the reply in a large dialog. |
-| ![Draft from the earlier answer](docs/img/draft.png) | **Answer from what's already out there.** One press drafts the response in the law's own terms: a pointer to the disclosure log once it's public (UK FOIA s.21, EIR reg 6(1)(b), FOISA s.25, the US reading room), a re-send of what was released, or the same refusal. Years the earlier answer doesn't cover, figures that stopped part way ("to date", "Jan–Jun") and requests for "the latest" are marked, and the letter can't be sent until they're filled. A round-robin of twelve is answered once and sent to all twelve. |
+| ![Draft from the earlier answer](docs/img/draft.png) | **Answer from what's already out there.** One press drafts the response in the law's own terms: a pointer to the disclosure log (UK FOIA s.21, EIR reg 6(1)(b), FOISA s.25, the US reading room), a re-send of what was released, or the same refusal. Years the earlier answer doesn't cover are marked, and the letter can't be sent until they're filled. A round-robin of twelve is answered once and sent to all twelve. |
 | ![Portal](docs/img/portal.png) | **Before they ask.** On the customer portal's request form, people search what's already published and read it before they send a request; **This answers my question** saves the request and the desk counts it. A year that isn't published yet is named, so nobody takes last year's figures for this year's. Requesters see where their own request is and when it's due. Portal code only ever returns published answers. |
 | ![Rovo](docs/img/rovo.png) | **Records Officer, a Rovo agent.** "Are we on track with our deadlines?" gives the rate, its band and the requests that decide it. "Draft everything that's ready" drafts the ready pile, privacy-checks each letter and saves them as internal notes once you say yes. On a request it finds earlier answers, explains the deadline rule by rule and drafts the reply. It never sends or publishes, and it never sees who asked. Asked "Can we refuse FOI-63 on cost?", it checks the plan against earlier answers. The same twelve tools are an MCP server. |
 | ![Your own log on the repeat map](docs/img/own-log.png) | **Your own log, mapped.** Below the map, any council can drop in a CSV export of its own FOI log and see its own repeat map in seconds, built the same way: each request checked only against answers given before it arrived. Columns are guessed and can be changed; the file is read in the browser and nothing is uploaded or saved. A fictional three-year sample log is one press away. The same replay on Barnet's real log is in [the results](docs/proof/RESULTS.md). |
@@ -80,7 +73,7 @@ And underneath:
   line of the explanation cites the rule it applied. Jira's Due date field is kept in step, so queues, filters and SLAs
   see the legal deadline. Dates are operational deadlines, not legal advice: see [docs/LEGAL_NOTES.md](docs/LEGAL_NOTES.md).
 - **Refusing what was released before** (`src/engine/consistency.js`): as an officer records a refusal, the panel
-  checks it against earlier answers to the same question. Red ("released before") only for the same question about the
+  checks it against earlier answers to the same question. Red ("hard to defend") only for the same question about the
   same years; amber, a check, otherwise. Tested on Camden's real log, where none of 40 flagged cost refusals turned out
   to repeat a released answer, which is why most warnings are amber: [the write-up](docs/proof/CONSISTENCY-CAMDEN.md).
 - **How other councils answered** (`src/engine/neighbours.js`): add a neighbouring council's published disclosure log
@@ -187,7 +180,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 200+ tests, no site needed
+npm test                            # 214 tests, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)

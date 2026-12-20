@@ -7,12 +7,12 @@ import { scenarioRequests } from '../src/seed/scenario.js';
 const COST = 'FOIA s.12 Cost of compliance exceeds the appropriate limit';
 const earlier = (outcome, exemptions = [], kind = 'same', period = 'same') => ({ key: 'FOI-1', kind, period, release: { outcome, exemptions, answeredAt: '2025-06-02' } });
 
-test('a cost refusal of something released before is flagged, with the earlier answer to reuse', () => {
+test('a cost refusal of something released before is flagged as hard to defend', () => {
   const c = consistencyOf({ outcome: 'refused', exemptions: [COST] }, [earlier('released')]);
   assert.equal(c.tone, 'danger');
   assert.equal(c.key, 'FOI-1');
   assert.match(c.title, /^FOI-1 released this on 2 Jun 2025$/);
-  assert.match(c.text, /found and sent then, within the cost limit/);
+  assert.match(c.text, /cost refusal now is hard to defend/);
   assert.match(c.cite, /disclosure to the world/);
 });
 
@@ -27,14 +27,14 @@ test('the same subject without the same years is a check, not a verdict', () => 
     const c = consistencyOf({ outcome: 'refused', exemptions: [COST] }, [earlier('released', [], kind, period)]);
     assert.equal(c.tone, 'warn', `${kind}/${period}`);
     assert.equal(c.title, 'FOI-1 released information on this on 2 Jun 2025');
-    assert.match(c.text, /^Check what this request asks that FOI-1 didn't\. If it is the same information, it was released then, when finding it fitted within the cost limit\.$/);
+    assert.match(c.text, /^Check what this request asks that FOI-1 didn't\. If it is the same information, a cost refusal is hard to defend\.$/);
   }
 });
 
 test('other refusals and "not held" get their own wording', () => {
   const r = consistencyOf({ outcome: 'refused', exemptions: ['FOIA s.43(2) Commercial interests'] }, [earlier('released')]);
   assert.equal(r.tone, 'danger');
-  assert.match(r.text, /Unless something has changed/);
+  assert.match(r.text, /unless something has changed/);
   const n = consistencyOf({ outcome: 'not-held', exemptions: [] }, [earlier('released')]);
   assert.equal(n.tone, 'warn');
   assert.match(n.text, /held it then/);

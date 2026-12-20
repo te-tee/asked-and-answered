@@ -172,7 +172,7 @@ function Labels({ labels }) {
 }
 
 function QueuePage() {
-  const all = [...site.fake.db.issues.values()].filter((i) => i.key.startsWith(`${site.projectKey}-`) && !i.fields.parent);
+  const all = [...site.fake.db.issues.values()].filter((i) => i.key.startsWith(`${site.projectKey}-`));
   const rows = all.filter((i) => i.fields.status.statusCategory.key !== 'done').sort((a, b) => String(a.fields.duedate ?? '9').localeCompare(String(b.fields.duedate ?? '9')));
   return (
     <div className="sb-page">

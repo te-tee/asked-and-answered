@@ -43,11 +43,8 @@ Asked & Answered turns a Jira Service Management project into a records desk.
   others (43% against 17% at Barnet, 29% against 11% at Camden).
 - **The Repeat City.** The same subjects in 3D: one tower per subject in a district for its topic, its height the
   number of requests and its lit part the ones that matched an earlier answer. One press shows Barnet's real log as a
-  city, with the share judged on a sample (about 36%) beside the app's suggestions (58%): the app suggests, the officer
+  city, with the hand-checked share (about 36%) beside the app's suggestions (58%): the app suggests, the officer
   decides. Click a tower to fly to it, read its requests and publish its answer once to the disclosure log.
-- **Question by question.** A request of several questions is checked one question at a time: "1 of 3 answered
-  before, 2 new". The draft answers the known ones and leaves a gap for each new one, which goes to the team that holds
-  it (Highways, Finance, Housing) as a Jira sub-task with the question only and an internal due date.
 - **Asked before, on every request.** Each new request is matched against every earlier answer: what was released,
   the exemptions used, the words that matched and the years each answer covers. A label in the request's right-hand
   panel ("Asked before", "Round-robin of 12", "Overdue") says it before anyone opens anything. Matching only suggests;
@@ -60,9 +57,8 @@ Asked & Answered turns a Jira Service Management project into a records desk.
   so someone has often answered first. On real logs, about one Barnet request in five had already been answered by
   Camden (titles only, 40 pairs judged, 95% interval 16% to 31%). Shown as guidance, never drafted from.
 - **Answer from what's already out there.** One press drafts the response in the law's own terms: a pointer to the
-  published answer once the log is public (UK FOIA s.21, EIR reg 6(1)(b), Scotland's FOISA s.25, the US reading room),
-  a re-send of what was released, or the same refusal. Years the earlier answer doesn't cover, and figures that stopped
-  part way ("to date", "Jan–Jun"), are marked and must be filled before sending.
+  published answer (UK FOIA s.21, EIR reg 6(1)(b), Scotland's FOISA s.25, the US reading room), a re-send of what was
+  released, or the same refusal. Years the earlier answer doesn't cover are marked and must be filled before sending.
 - **Privacy check before anything goes out.** Names, phone numbers, emails and addresses of anyone other than the
   requester are found in a letter or a disclosure-log page, crossed out, and replaced with a note on one press.
 - **Draft all.** Every request an earlier answer covers, drafted at once, each privacy-checked, saved as internal notes
@@ -112,7 +108,7 @@ the portal runs as the app and only returns published answers. Request text is t
 of the quoted block the AI reads, and the requester's name never reaches Rovo. The repository's `docs/SECURITY.md` lists
 where every piece of data lives and why each permission is needed.
 
-We tested against an in-memory Jira, Service Management and Confluence (more than 200 tests), and the same fake runs the real
+We tested against an in-memory Jira, Service Management and Confluence (210 tests), and the same fake runs the real
 backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
 
 ## How it meets the requirements
@@ -152,7 +148,7 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
   estimated 36% (95% interval 29% to 42%) asked for information the council had already sent, about 730 a year.
   Identical titles find 10%. The method was written down before the data was run, and the 100 judged pairs are
   published so anyone can re-judge them.
-- A second council. Camden's log (4,347 requests replayed, from 6,266 published responses), run the same pre-registered way, gave about 20% (16% to 26%).
+- A second council. Camden's 6,266 published responses, run the same pre-registered way, gave about 20% (16% to 26%).
   Lower than Barnet, and reported as measured.
 - Measured, then made stricter. The judged pairs showed most wrong matches shared a single title word, so a strong
   match now needs two. On fresh samples nobody tuned on, 60% of Barnet's and 58% of Camden's strong matches were

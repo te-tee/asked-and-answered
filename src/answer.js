@@ -5,9 +5,7 @@ import { assertIssueKey, loadIssue, clockOf, publicConfig } from './service.js';
 import { loadCorpus } from './corpus.js';
 import { findMatches, whySentence } from './engine/matcher.js';
 import { cleanRelease } from './engine/request.js';
-import { draftFromEarlier, draftForGroupMember, draftFromParts } from './engine/draft.js';
-import { partsOf } from './engine/parts.js';
-import { askedCount } from './engine/groups.js';
+import { draftFromEarlier, draftForGroupMember } from './engine/draft.js';
 import { lawOf } from './engine/laws.js';
 import { resolveIssue } from './workflow.js';
 import { today as todayFor } from './now.js';
@@ -34,29 +32,7 @@ export async function draftFrom(issueKey, sourceKey) {
   const issue = await loadIssue(assertIssueKey(issueKey), config);
   const source = await loadIssue(assertIssueKey(sourceKey), config);
   if (!source.doc.release) throw user(`${source.key} has no recorded answer to draft from.`);
-  const { match, corpus } = await matchBetween(issue, source.key, config);
-  // a request of several questions, some new or answered by different earlier answers: one letter, a gap per new question
-  const q = corpus.index.byKey.get(issue.key);
-  const no = new Set((q?.doc?.verdicts ?? []).filter((v) => v.says === 'not').map((v) => v.key));
-  const parts = q?.open ? partsOf(corpus.index, q, { filter: (d) => !d.open && !!d.release && !no.has(d.key) }) : null;
-  if (parts) {
-    const sources = Object.fromEntries(parts.filter((p) => p.match).map((p) => [p.match.key, corpus.index.byKey.get(p.match.key) ?? {}]));
-    const draft = draftFromParts({
-      law: issue.doc.law,
-      request: { key: issue.key, title: issue.summary, received: issue.doc.received, requester: issue.doc.requester },
-      parts,
-      // an answer asked several times is published once, on the subject's page: use that page for any of its requests
-      sources: Object.fromEntries(Object.entries(sources).map(([k, r]) => [k, { release: r.release, published: r.published ?? askedCount(corpus.clusters, k, { rr: corpus.rr, byKey: corpus.index.byKey }).cluster?.published ?? null }])),
-      org: config.orgName,
-      logPublic: config.logPublic === true,
-    });
-    return {
-      draft,
-      parts,
-      source: { key: source.key, title: source.summary, release: source.doc.release, published: source.doc.published ?? null },
-      match: match && { kind: 'partial', label: 'Partly answered', score: match.score, why: whySentence(match) },
-    };
-  }
+  const { match } = await matchBetween(issue, source.key, config);
   // an earlier answer in a group is published (or not) on its lead
   const published = source.doc.published ?? (source.doc.group?.lead && source.doc.group.lead !== source.key ? (await loadIssue(source.doc.group.lead, config)).doc.published : null);
   const draft = draftFromEarlier({
@@ -65,7 +41,6 @@ export async function draftFrom(issueKey, sourceKey) {
     source: { key: source.key, title: source.summary, received: source.doc.received, release: source.doc.release, published },
     match: match ?? {},
     org: config.orgName,
-    logPublic: config.logPublic === true,
   });
   return {
     draft,

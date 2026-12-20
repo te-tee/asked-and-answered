@@ -19,9 +19,6 @@ export const DEFAULT_CONFIG = {
   hoursPerRequest: 5.35,
   // AI checks and letter polish with Claude through Forge LLMs (runs on Atlassian). Off: the app works without it.
   aiEnabled: true,
-  // s.21 (and its equivalents) only applies if the requester can actually read the log. A Confluence space is private
-  // unless the council opens it, so letters re-send the earlier answer until an admin says the log is public.
-  logPublic: false,
 };
 
 const TZ_RE = /^[A-Za-z_]+(\/[A-Za-z0-9_+-]+){0,2}$|^UTC$/;
@@ -77,6 +74,5 @@ export function cleanConfig(patch = {}) {
     out.hoursPerRequest = Math.round(n * 100) / 100;
   }
   if ('aiEnabled' in patch) out.aiEnabled = patch.aiEnabled === true || patch.aiEnabled === 'true';
-  if ('logPublic' in patch) out.logPublic = patch.logPublic === true || patch.logPublic === 'true';
   return out;
 }

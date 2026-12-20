@@ -73,10 +73,10 @@ export const PAST = [
   // potholes: asked twice in 2025, the third request is open (rule of three)
   ['P16', 'uk-foia', 236, 214, P('Ian Fletcher', 'Wrenmouth Cycling Campaign', 'campaign'), 'Pothole compensation claims paid in 2025',
     'How many compensation claims for damage caused by potholes did the council receive in 2025, how many were paid, and what was the total paid out?',
-    R('released', '803 pothole damage claims received in 2025, 171 paid, £224,950 paid out.', ['Pothole claims 2025.xlsx'])],
+    R('released', '412 pothole damage claims received Jan–Jun 2025, 96 paid, £118,400 paid out. Figures to year end released on request.', ['Pothole claims 2025.xlsx'])],
   ['P17', 'uk-foia', 118, 97, P('Rosa Kim', 'Wrenmouth Echo', 'journalist'), 'Pothole damage claims and payouts 2025',
     'Please provide the number of pothole damage compensation claims made against the council in 2025, how many were successful, and how much was paid.',
-    R('released', '803 pothole claims in 2025, 171 paid, £224,950 paid out (the same figures as sent before).', ['Pothole claims 2025.xlsx'])],
+    R('released', '803 pothole claims in 2025 to date, 171 paid, £224,950 paid out.', ['Pothole claims 2025.xlsx'])],
   // agency staff
   ['P18', 'uk-foia', 500, 478, P('Joel Turner', 'Unison Wrenmouth branch', 'campaign'), 'Agency staff spend 2024',
     'What did the council spend on agency staff in 2024, by directorate, and which agencies were used?',
@@ -245,7 +245,7 @@ export const OPEN = [
   ['O02', 'uk-foia', 25, P('Hannah Ruiz', 'Wrenmouth Echo', 'journalist'), 'Spending on external consultants 2025/26',
     'Please provide the total amount the council has spent on external consultants and consultancy firms in the financial year 2025/26 so far, broken down by supplier and by department.', []],
   ['O03', 'uk-foia', 4, P('Marcus Bell', 'Wrenmouth Motorists Association', 'campaign'), 'Pothole compensation payouts in 2025',
-    '1. How many compensation claims for pothole damage to vehicles did the council receive in 2025, how many did it pay, and what was the total paid out?\n2. How many potholes were reported in 2025?\n3. How many were repaired within the target time?', []],
+    'How many compensation claims for pothole damage to vehicles did the council receive in 2025, how many did it pay, and what was the total paid out?', []],
   ['O04', 'uk-foia', 6, P('Yusuf Karim', null, 'member-of-public'), 'Parking fines in 2025 by street',
     'Can you tell me how many parking fines (PCNs) were issued in 2025 and which streets had the most?', []],
   ['O05', 'uk-foia', 23, P('Kofi Mensah', 'AI in Government Review', 'researcher'), 'Council use of ChatGPT and Copilot',
@@ -267,11 +267,6 @@ export const OPEN = [
 // Earlier round-robin: answered once (P10) and sent to all four.
 export const PAST_GROUPS = { P10: 'P10', P11: 'P10', P12: 'P10', P13: 'P10' };
 
-// The team's own history with the suggestions: answers they reused, and two they turned down (agency social workers
-// are not all agency staff; a 2025 empty-homes list is not the old one). The desk adds these up as "officers confirmed".
-export const PAST_REUSED = { P02: 'P01', P04: 'P03', P07: 'P06', P08: 'P06', P15: 'P14', P17: 'P16', P23: 'P22', P25: 'P24', P29: 'P28', P36: 'P35', P39: 'P38', P42: 'P41', P43: 'P42', P45: 'P44' };
-export const PAST_REJECTED = { P19: 'P18', P40: 'P38' };
-
 /** Calendar date `ago` days before `today` (YYYY-MM-DD). */
 export function daysAgo(today, ago) {
   const t = Date.parse(`${today}T00:00:00Z`) - ago * 864e5;
@@ -286,8 +281,6 @@ export function scenarioRequests(today) {
     answeredAt: daysAgo(today, ans),
     release: { ...release, answeredAt: daysAgo(today, ans) },
     publish: !!publish,
-    ...(PAST_REUSED[id] ? { reusedFrom: PAST_REUSED[id] } : {}),
-    ...(PAST_REJECTED[id] ? { rejected: PAST_REJECTED[id] } : {}),
     ...(PAST_GROUPS[id] ? { group: PAST_GROUPS[id], ...(PAST_GROUPS[id] !== id ? { answeredFrom: PAST_GROUPS[id] } : {}) } : {}),
   }));
   const open = [...OPEN, ...ROUND_ROBIN].map(([id, law, rec, requester, title, text, events]) => ({

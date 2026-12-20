@@ -122,7 +122,7 @@ function ReadyDrafts({ r, ask }) {
             <li key={d.issueKey}>
               <Key k={d.issueKey} /> {d.title}, from <Key k={d.from.key} />{d.roundRobin ? ` (${d.roundRobin})` : ''}.
               {c?.found ? <> <span className="sb-flag">{c.summary}.</span></> : null}
-              {d.needsEdit && <span className="muted"> Gaps to fill in.</span>}
+              {d.needsEdit && <span className="muted"> New years to fill in.</span>}
               {d.hasDraftNote && <span className="muted"> Already has a draft note.</span>}
             </li>
           );

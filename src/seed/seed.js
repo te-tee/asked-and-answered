@@ -268,12 +268,7 @@ const steps = {
         events: r.open ? r.events : [...(r.events ?? []), { type: 'answered', at: r.answeredAt }],
         requester: r.requester,
         release: r.open ? null : { ...cleanRelease(r.release), answeredAt: r.answeredAt },
-        answeredFrom: r.answeredFrom
-          ? { key: k[r.answeredFrom], why: 'Same request from the same network (round-robin)', by: null, at: r.answeredAt }
-          : r.reusedFrom
-            ? { key: k[r.reusedFrom], kind: 'same', why: 'Answered from the earlier answer', by: null, at: r.answeredAt }
-            : null,
-        ...(r.rejected ? { verdicts: [{ key: k[r.rejected], says: 'not', by: null, at: r.answeredAt }] } : {}),
+        answeredFrom: r.answeredFrom ? { key: k[r.answeredFrom], why: 'Same request from the same network (round-robin)', by: null, at: r.answeredAt } : null,
         group: r.group ? { lead: k[r.group] } : null,
         published: null,
         pub: 0,

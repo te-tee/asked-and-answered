@@ -16,8 +16,6 @@ const CLAIMS = [
   { page: ['**5,277 of 9,049**'], file: 'docs/proof/PRECISION.md', has: ['5,277 (58.3%)'] },
   { page: ['**22.9%** (15.7% to 30.7%)'], file: 'docs/proof/NEIGHBOURS.md', has: ['22.9%', '15.7% to 30.7%'] },
   { page: ['**0 of 40**'], file: 'docs/proof/CONSISTENCY-CAMDEN.md', has: ['**0**', 'sample of 40'] },
-  { page: ['**96.7%** in 2022, **91.4%** in 2025'], file: 'docs/proof/TIME.md', has: ['| 2022 (from April) | 1,077 | 96.7% |', '| 2025 | 2,380 | 91.4% |'] },
-  { page: ['**16** against **16**'], file: 'docs/proof/TIME.md', has: ['| 5,272 | 381 (7.2%) | 16 |', '| 3,768 | 239 (6.3%) | 16 |'] },
   { page: ['**43%** against **17%** (Barnet)'], file: 'docs/proof/SEASONS.md', has: ['43% of picked subjects', 'against 17%'] },
 ];
 
@@ -36,7 +34,7 @@ test('the city\'s figures on the page are the ones the app shows', () => {
   assert.equal(city.matched, precision.barnet.matched);
   assert.equal(city.requests, precision.barnet.requests);
   assert.ok(page.includes(`**${city.matched.toLocaleString('en-GB')} of ${city.requests.toLocaleString('en-GB')}**`));
-  assert.ok(page.includes(`${Math.round((city.matched / city.requests) * 100)}% suggested at Barnet against ${city.checked.share}% judged on a sample`));
+  assert.ok(page.includes(`${Math.round((city.matched / city.requests) * 100)}% suggested at Barnet against ${city.checked.share}% checked by hand`));
   assert.ok(page.includes(`**${city.checked.share}%** (${city.checked.low}% to ${city.checked.high}%)`));
 });
 

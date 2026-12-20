@@ -3,7 +3,6 @@ import { call, errorText, announceChange, onChange } from '../api.js';
 import Clock, { clockPill } from '../components/Clock.jsx';
 import ClockActions from '../components/ClockActions.jsx';
 import AskedBefore from '../components/AskedBefore.jsx';
-import Parts from '../components/Parts.jsx';
 import AnswerDraft from '../components/AnswerDraft.jsx';
 import RecordAnswer from '../components/RecordAnswer.jsx';
 import Publish from '../components/Publish.jsx';
@@ -60,18 +59,6 @@ export function verdictOf({ asked, doc, clock }) {
   }
   if (best?.release && best.kind === 'same') {
     return { tone: 'ok', title: 'Answered before', text: `${best.key} answered the same question on ${formatDate(best.release.answeredAt, { year: true })}: ${OUTCOME[best.release.outcome].toLowerCase()}.${rrText}`, kind: best.kind, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
-  }
-  const ps = asked.partsSummary;
-  if (ps && best?.release) {
-    const known = ps.answered + ps.partly;
-    const src = ps.keys.length > 1 ? `${ps.keys.slice(0, -1).join(', ')} and ${ps.keys.at(-1)}` : ps.keys[0];
-    return {
-      tone: 'accent',
-      title: `${known} of ${ps.total} questions answered before`,
-      text: `${src} answered ${known === 1 ? 'one' : known === ps.total ? 'all of them' : 'those'}.${ps.new ? ` ${ps.new === 1 ? 'One is' : `${ps.new} are`} new: send ${ps.new === 1 ? 'it' : 'them'} to the team that holds the information.` : ''}${rrText}`,
-      kind: 'partial',
-      cta: { key: best.key, label: 'Draft the reply' },
-    };
   }
   if (best?.release && best.kind === 'partial') {
     return { tone: 'accent', title: 'Partly answered before', text: `${best.key} answered most of this. ${best.periodNote ?? ''}${rrText}`.trim(), kind: best.kind, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
@@ -176,9 +163,8 @@ export default function Panel() {
       <div className="panel-grid">
         <div className="stack-lg panel-main">
           {answered && <Answered doc={doc} onPublished={() => refresh('Published to the disclosure log.')} />}
-          {asked?.parts && <Parts issueKey={data.issue.key} parts={asked.parts} summary={asked.partsSummary} open={open} onAsked={refresh} />}
           {asked ? (
-            <AskedBefore data={asked} lead={v?.cta?.key} onDraft={open ? setDraftFrom : null} drafting={!!draftFrom} onPublished={() => refresh('Published to the disclosure log.')} onJudged={refresh} />
+            <AskedBefore data={asked} lead={v?.cta?.key} onDraft={open ? setDraftFrom : null} drafting={!!draftFrom} onPublished={() => refresh('Published to the disclosure log.')} />
           ) : (
             !askedError && <div className="stack"><div className="skeleton" style={{ width: '30%' }} /><div className="skeleton" style={{ height: 96 }} /></div>
           )}

@@ -4,8 +4,7 @@ import { buildIndex, findMatches, periodOf, kindOf, whySentence, THRESHOLDS } fr
 import { scenarioRequests } from '../src/seed/scenario.js';
 
 const TODAY = '2026-12-16';
-// as the loader does: rows marked to publish are on the disclosure log
-const all = scenarioRequests(TODAY).map((r) => ({ ...r, key: r.id, published: r.publish ? { url: `log/${r.id}` } : null }));
+const all = scenarioRequests(TODAY).map((r) => ({ ...r, key: r.id }));
 const index = buildIndex(all);
 const earlier = (q) => (d) => d.received < q.received;
 const top = (id, opts = {}) => {
@@ -132,28 +131,4 @@ test('one shared title word is only related; a shared phrase or near-identical t
   assert.equal(kind('Number of parking tickets in 2024')['C'], 'same', '"parking tickets" and "parking fines" are one phrase, two words');
   assert.equal(kind('Potholes')['D'], 'same', 'identical titles');
   assert.equal(kind('objections to planning application 2024/0030P')['F'], 'related', 'one case against a general question');
-});
-
-test('an answer that stopped part way through the period is only partly an answer', async () => {
-  const { partPeriodIn, asksLatest } = await import('../src/engine/text.js');
-  assert.equal(partPeriodIn('412 claims received Jan–Jun 2025'), 'Jan–Jun');
-  assert.equal(partPeriodIn('803 claims in 2025 to date'), 'to date');
-  assert.equal(partPeriodIn('2,960 incidents so far this year'), 'so far');
-  assert.equal(partPeriodIn('Spend from April 2024 to March 2025'), null, 'a whole financial year');
-  assert.equal(partPeriodIn('Please send an up to date list'), null);
-  assert.equal(partPeriodIn('in so far as the council holds it'), null);
-  assert.equal(asksLatest('Please send the latest list'), 'latest');
-  const rows = [
-    { key: 'A', title: 'Pothole compensation claims 2025', text: 'How many pothole claims in 2025?', received: '2025-08-01', release: { outcome: 'released', summary: '412 claims Jan–Jun 2025' } },
-    { key: 'B', title: 'Pothole compensation claims 2025', text: 'How many pothole claims were paid in 2025?', received: '2026-03-01' },
-    { key: 'C', title: 'Business rates credit balances', text: 'Please send the business rates credit balances list.', received: '2024-05-01', release: { outcome: 'released', summary: 'List as at May 2024.' } },
-    { key: 'D', title: 'Business rates credit balances', text: 'Please send the latest business rates credit balances list.', received: '2026-03-01' },
-  ];
-  const ix = buildIndex(rows);
-  const [a] = findMatches(ix, ix.byKey.get('B'), { filter: (x) => x.key === 'A' });
-  assert.equal(a.kind, 'partial');
-  assert.equal(a.partPeriod, 'Jan–Jun');
-  const [c] = findMatches(ix, ix.byKey.get('D'), { filter: (x) => x.key === 'C' });
-  assert.equal(c.kind, 'partial');
-  assert.equal(c.stale, 'latest');
 });
