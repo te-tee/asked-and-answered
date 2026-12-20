@@ -38,6 +38,28 @@ test('the blind judging on the pages is what the person\'s verdicts score to', (
   assert.ok(blind.includes(`All ${off}`));
 });
 
+test('the second person and Claude in the app are quoted as their results say', () => {
+  const a = JSON.parse(read('docs/proof/agreement-results.json'));
+  const c = a.claude;
+  const two = a.secondPerson.precision;
+  assert.ok(page.includes(`**${two.pct}%** (${two.n} of ${two.of})`), 'JUDGES.md should quote the second person');
+  assert.ok(page.includes(`**${c.agreeWithAiJudge.pct}%** (${c.agreeWithAiJudge.n} of ${c.agreeWithAiJudge.of}); unclear on **${c.unclear.pct}%**`));
+  assert.ok(page.includes('](docs/proof/CLAUDE-CHECK.md)'));
+  const doc = read('docs/proof/CLAUDE-CHECK.md');
+  assert.ok(doc.includes(`**${c.unclear.n} of ${c.checked} (${c.unclear.pct}%)**`));
+  assert.ok(doc.includes(`${c.agreeWithAiJudge.n} of ${c.agreeWithAiJudge.of} (${c.agreeWithAiJudge.pct}%`));
+  assert.ok(doc.includes(`${c.aiJudgeUsefulWhenClaudeSaysUseful.n} of ${c.aiJudgeUsefulWhenClaudeSaysUseful.of} (${c.aiJudgeUsefulWhenClaudeSaysUseful.pct}%`));
+  assert.ok(doc.includes(`${c.verdicts.same} / ${c.verdicts.partial} / ${c.verdicts.different}`));
+  assert.ok(doc.includes(`All ${c.claudeUsefulWhereAiJudgeNot} disagreements`));
+  assert.equal(c.claudeDifferentWhereAiJudgeUseful, 0, 'the page says Claude never called an accepted pair different');
+  const blind = read('docs/proof/BLIND.md');
+  assert.ok(blind.includes(`**They called ${two.n} of ${two.of} useful (${two.pct}%`));
+  assert.ok(blind.includes(`the same verdict on ${a.people.sameVerdict} of 100`));
+  assert.ok(blind.includes(`they agree on all ${a.people.bothGaveVerdict.of}`) && a.people.bothGaveVerdict.n === a.people.bothGaveVerdict.of);
+  const summary = read('docs/proof/SUMMARY.md');
+  assert.ok(summary.includes(`**${c.aiJudgeUsefulWhenClaudeSaysUseful.pct}%** (${c.aiJudgeUsefulWhenClaudeSaysUseful.n} of ${c.aiJudgeUsefulWhenClaudeSaysUseful.of})`));
+});
+
 test('every number on the judges\' page stands in its proof file', () => {
   for (const c of CLAIMS) {
     for (const p of c.page) assert.ok(page.includes(p), `JUDGES.md should say ${p}`);

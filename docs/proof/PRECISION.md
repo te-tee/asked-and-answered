@@ -53,6 +53,10 @@ The fresh sample used a new seed (20261218) and left out every request in the ea
   request against a broad earlier title ("CCTV spend" against "CCTV"), which the strict rule turns down. So the
   figures on this page are the strict reading, and probably on the low side. The person is the app's entrant, not an
   outside judge, and took under four minutes for the 100 pairs.
+- **A second person and Claude read them too.** A second person called 75 of 86 of those pairs useful (87%). Claude,
+  in the app, agreed with the AI judge on 132 of the 154 pairs it could judge from the titles (86%), and couldn't tell
+  on 48%. Every reading is looser than the AI judge's, so the figures here stay the strict ones
+  ([BLIND.md](BLIND.md), [CLAUDE-CHECK.md](CLAUDE-CHECK.md)).
 - **Camden's two numbers disagree.** On the pairs the rules were tuned on, Camden's precision only rose from 37% to
   39%; on the fresh pairs it was 58%. Fifty pairs is a small sample, so we report both and use the pooled 46%, not the
   fresh 58%.
