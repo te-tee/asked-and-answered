@@ -230,6 +230,7 @@ export const draftResponseTool = tool('draft-response', async (payload, context)
       draftKind: draft.kind,
       cite: draft.cite ?? null,
       needsEdit: !!draft.needsEdit,
+      ...(draft.notes?.length ? { checkBeforeSending: draft.notes } : {}),
       subject: draft.subject,
       letter,
       note: `Nothing has been sent. ${draft.needsEdit ? 'The part in square brackets needs the new information first. ' : ''}The officer reviews and sends it from the Asked & Answered panel on ${key}.`,
@@ -286,6 +287,7 @@ export const readyDraftsTool = tool('ready-drafts', async (payload, context) => 
         ...(o.roundRobin ? { roundRobin: `answers all ${o.roundRobin.size} requests in the round-robin` } : {}),
         draftKind: draft.kind,
         needsEdit: !!draft.needsEdit,
+        ...(draft.notes?.length ? { checkBeforeSending: draft.notes } : {}),
         hasDraftNote: (issue.doc.log ?? []).some((l) => l.what === 'draft-note'),
         letter,
       });
@@ -349,7 +351,7 @@ export const privacyCheckTool = tool('privacy-check', async (payload, context) =
     const r = await privacyCheckText(text, { issueKey });
     return {
       found: r.findings.length,
-      summary: r.findings.length ? `${describe(r.findings)} about someone other than the requester` : 'No personal details found.',
+      summary: r.findings.length ? `${describe(r.findings)} about someone other than the requester` : r.ai ? 'No personal details found.' : 'No emails, phone numbers or addresses found. Names were not checked: the AI check is off, so read the text for names.',
       findings: r.findings.map((f) => ({ kind: f.label, text: f.text, foundBy: f.by === 'ai' ? 'AI check' : 'pattern', ...(f.why ? { why: f.why } : {}) })),
       withTheseRemoved: r.findings.length ? redact(text, r.findings) : null,
       aiCheck: r.ai ? 'ran' : 'off or unavailable: patterns only',

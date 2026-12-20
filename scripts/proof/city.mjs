@@ -47,7 +47,7 @@ const out = {
   logRequests: records.length,
   requests: m.headline.requests,
   matched: m.headline.matched,
-  // the hand-checked estimate from the pre-registered test (docs/proof/RESULTS.md)
+  // the judged estimate from the pre-registered test (docs/proof/RESULTS.md); an AI model judged the sample
   checked: { share: 36, low: 29, high: 42 },
   once: m.headline.requests - subjects.reduce((a, s) => a + s.n, 0),
   subjects,

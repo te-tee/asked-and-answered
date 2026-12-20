@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { fakeAtlassian } from './fakeAtlassian.js';
 import { runNextStep } from '../src/seed/seed.js';
 import { __pinTodayForTests } from '../src/now.js';
-import { getConfig } from '../src/store.js';
+import { getConfig, setConfig } from '../src/store.js';
 import { desk, askedBefore } from '../src/desk.js';
 import { draftFrom, sendAnswer, answerMember } from '../src/answer.js';
 import { publishPreview, publishAnswer } from '../src/publish.js';
@@ -57,12 +57,21 @@ test('a request asked before gets a draft built from the earlier answer', async 
   assert.equal(draft.release.outcome, 'part-released');
 });
 
-test('an already-published answer drafts a pointer to the disclosure log', async () => {
+test('an already-published answer drafts a pointer to the disclosure log only when the log is public', async () => {
   const a = await askedBefore(hero.parking);
-  const { draft } = await draftFrom(hero.parking, a.matches[0].key);
-  assert.equal(draft.kind, 'already-published');
-  assert.match(draft.body, /FOIA s\.21/);
-  assert.match(draft.body, /https:\/\/example\.atlassian\.net\/wiki\//);
+  const closed = (await draftFrom(hero.parking, a.matches[0].key)).draft;
+  assert.equal(closed.kind, 'reuse', 'by default the log is not public, so the information is sent');
+  assert.doesNotMatch(closed.body, /FOIA s\.21/);
+  assert.match(closed.notes.join(' '), /doesn't say the log is public/);
+  await setConfig({ logPublic: true });
+  try {
+    const { draft } = await draftFrom(hero.parking, a.matches[0].key);
+    assert.equal(draft.kind, 'already-published');
+    assert.match(draft.body, /FOIA s\.21/);
+    assert.match(draft.body, /https:\/\/example\.atlassian\.net\/wiki\//);
+  } finally {
+    await setConfig({ logPublic: false });
+  }
 });
 
 test('sending the answer replies on the portal, records it and closes the request', async () => {
@@ -141,7 +150,9 @@ test('the third ask is published to the disclosure log, and later requests point
   assert.equal(after.publishCandidates.length, 0);
   const a = await askedBefore(hero.potholes);
   assert.equal(a.asked.published.pageId, out.published.pageId);
+  await setConfig({ logPublic: true });
   const { draft } = await draftFrom(hero.potholes, cand.source);
+  await setConfig({ logPublic: false });
   assert.equal(draft.kind, 'already-published');
 });
 

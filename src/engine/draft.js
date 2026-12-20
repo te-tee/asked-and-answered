@@ -15,12 +15,24 @@ const firstName = (r) => (r?.name ? r.name.replace(/^(Dr|Mr|Mrs|Ms|Mx|Prof)\.?\s
  * @param source    { key, title, received, release: { outcome, summary, documents, exemptions, answeredAt }, published }
  * @param match     { period, yearsCovered, yearsMissing } from the matcher (optional)
  * @param org       the team's name, to sign the letter
- * @returns { kind, cite, subject, body, release }  release = what to record on this request if it's sent
+ * @param logPublic whether anyone can open the disclosure log without signing in (Settings). Pointing a requester to
+ *                  it instead of sending the information (FOIA s.21 and the like) only holds if they can reach it.
+ * @returns { kind, cite, subject, body, release, notes }  release = what to record on this request if it's sent;
+ *          notes = things for the officer to check, never part of the letter
  */
-export function draftFromEarlier({ law, request, source, match = {}, org = 'Records team' }) {
+export function draftFromEarlier({ law, request, source, match = {}, org = 'Records team', logPublic = false }) {
   const L = lawOf(law);
   const r = source.release ?? {};
-  const pub = source.published?.url ? source.published : null;
+  const published = source.published?.url ? source.published : null;
+  const pub = logPublic ? published : null;
+  const notes = [];
+  if (published && !logPublic && !(r.outcome === 'refused' || r.outcome === 'not-held')) {
+    notes.push(`Sends the information again rather than pointing to the disclosure log: Settings doesn't say the log is public, and ${L.alreadyPublished.cite} only applies if the requester can open it.`);
+  }
+  const qualified = qualifiedIn(L, r.exemptions);
+  if (qualified.length) {
+    notes.push(`${qualified.join(' and ')} ${qualified.length > 1 ? 'need' : 'needs'} the public interest weighed again today. Last time's balance may not hold now.`);
+  }
   const partial = match.period === 'partial' && match.yearsMissing?.length;
   const refused = r.outcome === 'refused' || r.outcome === 'not-held';
   const lines = [];
@@ -73,7 +85,22 @@ export function draftFromEarlier({ law, request, source, match = {}, org = 'Reco
     subject: `Your request ${request.key}: ${request.title}`,
     body: lines.join('\n'),
     release: { outcome, summary: summary.slice(0, 2000), documents: documents.slice(0, 20), exemptions: exemptions.slice(0, 10) },
+    notes,
   };
+}
+
+// Exemptions that carry a public interest test, so a refusal can't simply be copied forward: FOIA's qualified ones
+// (s.22, s.31, s.36, s.42, s.43 among those the app lists), FOISA's (s.27 onward, bar the absolute ones), and every
+// EIR exception (reg 12(1)(b)).
+const QUALIFIED = {
+  'uk-foia': /^FOIA s\.(22|24|26|27|28|29|31|33|35|36|37|38|39|42|43)\b/,
+  'uk-eir': /^EIR reg 12\((?!4\)\(a\))/, // all but "not held"
+  'scot-foisa': /^FOISA s\.(27|28|29|30|31|32|33|34|35|36|39|40|41)\b/,
+};
+function qualifiedIn(L, exemptions = []) {
+  const re = QUALIFIED[L.id];
+  if (!re) return [];
+  return [...new Set((exemptions ?? []).filter((e) => re.test(e)).map((e) => e.match(/^(?:EIR reg|[A-Z]+ s\.?)\s?\S+/)[0]))];
 }
 
 export { firstName };

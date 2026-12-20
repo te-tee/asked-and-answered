@@ -16,10 +16,10 @@ released, what they refused and on which exemption.
 - Each Barnet request received from 2024-01-03 (a year after Camden's first response) was matched with the product's
   own matcher against Camden responses sent **before** the Barnet request arrived. The reverse was run too.
 - Titles only: Barnet's log has no request text, and Camden's titles are short. That makes topic matches easy and
-  "same information" hard to tell, so a sample was judged by hand.
+  "same information" hard to tell, so a sample was judged pair by pair.
 - Judging rule: **yes** if the two titles plainly ask for the same kind of information on the same subject, so
   Camden's answer would show a Barnet officer what to release or refuse. A named contract against "contracts" in
-  general, or two different services, is **no**. 40 pairs, seeded sample (seed 20261219). One judge, the builder.
+  general, or two different services, is **no**. 40 pairs, seeded sample (seed 20261219). One judge: the AI assistant that built the matcher, not a person.
 
 Script: `scripts/proof/neighbours.mjs`. Sample and judgements: `neighbours-sample.csv`, `neighbours-judged.csv`
 (column `same_information`, with a note on each no). Counts: `neighbours-results.json`.

@@ -43,7 +43,7 @@ Asked & Answered turns a Jira Service Management project into a records desk.
   others (43% against 17% at Barnet, 29% against 11% at Camden).
 - **The Repeat City.** The same subjects in 3D: one tower per subject in a district for its topic, its height the
   number of requests and its lit part the ones that matched an earlier answer. One press shows Barnet's real log as a
-  city, with the hand-checked share (about 36%) beside the app's suggestions (58%): the app suggests, the officer
+  city, with the share a judged sample found (about 36%) beside the app's suggestions (56%): the app suggests, the officer
   decides. Click a tower to fly to it, read its requests and publish its answer once to the disclosure log.
 - **Asked before, on every request.** Each new request is matched against every earlier answer: what was released,
   the exemptions used, the words that matched and the years each answer covers. A label in the request's right-hand
@@ -108,7 +108,7 @@ the portal runs as the app and only returns published answers. Request text is t
 of the quoted block the AI reads, and the requester's name never reaches Rovo. The repository's `docs/SECURITY.md` lists
 where every piece of data lives and why each permission is needed.
 
-We tested against an in-memory Jira, Service Management and Confluence (210 tests), and the same fake runs the real
+We tested against an in-memory Jira, Service Management and Confluence (over 200 tests), and the same fake runs the real
 backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
 
 ## How it meets the requirements
@@ -148,11 +148,13 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
   estimated 36% (95% interval 29% to 42%) asked for information the council had already sent, about 730 a year.
   Identical titles find 10%. The method was written down before the data was run, and the 100 judged pairs are
   published so anyone can re-judge them.
-- A second council. Camden's 6,266 published responses, run the same pre-registered way, gave about 20% (16% to 26%).
+- A second council. Camden publishes 6,266 responses; the 4,347 from March 2024 on, replayed the same pre-registered
+  way, gave about 20% (16% to 26%).
   Lower than Barnet, and reported as measured.
 - Measured, then made stricter. The judged pairs showed most wrong matches shared a single title word, so a strong
-  match now needs two. On fresh samples nobody tuned on, 60% of Barnet's and 58% of Camden's strong matches were
-  right, up from 51% and 37%, at the cost of about 1 useful match in 10 shown as Related instead.
+  match now needs two, and one common word like "Housing" on its own is only Related. On fresh samples nobody tuned
+  on, 62% of Barnet's and 57% of Camden's strong matches were right, up from 51% and 37%, at the cost of about 1
+  useful match in 10 shown as Related instead. An AI model judged the samples; every pair is published.
 - A check judges can run. **Check this site** files a real request and waits for Jira's own trigger to match it, then
   ticks ten parts of the app on the installed site in about a minute, so a judge sees it working before reading on.
 - A feature tested against itself. Before an officer refuses a request, the app checks the refusal against earlier

@@ -29,8 +29,9 @@ the answer.
 requests a year. Matching identical titles finds 10%. The test was [pre-registered](docs/proof/PREREGISTRATION.md)
 before the data was run, and the [results](docs/proof/RESULTS.md) include the two things it showed were wrong, now fixed.
 A second council, Camden, [replicated it](docs/proof/RESULTS-CAMDEN.md) at a lower rate: about **20%** (16% to 26%)
-of 4,347 requests. Reading the judged pairs made the matcher stricter: a strong match was then right
-[6 times in 10](docs/proof/PRECISION.md) on a fresh sample from each council.
+of 4,347 requests. Reading the judged pairs made the matcher stricter: on a fresh sample from each council, about
+[6 in 10](docs/proof/PRECISION.md) of its strong matches were the same question. An AI model judged these samples,
+not a person, and every judged pair is published so anyone can re-judge it.
 
 ## What it does
 
@@ -49,7 +50,7 @@ uses the published average cost of a request, and the team can change it in sett
 
 | | |
 |---|---|
-| ![Barnet's real log as a city](docs/img/city.png) | **The Repeat City.** The repeat map's **City** view turns every subject asked more than once into a tower, standing in a district for its topic (Housing, Planning, Roads and parking...). Its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived. One press shows **Barnet's real log**: 9,049 requests, with the hand-checked share (about 36%) beside the app's suggestions (58%). The app suggests and the officer decides. Click a tower and the camera flies to it, lists its requests and offers to publish its answer once to the disclosure log; zoom, reset and a list of the tallest towers work from the keyboard too. It runs in the sandbox, in light and [dark](docs/img/city-dark.png). |
+| ![Barnet's real log as a city](docs/img/city.png) | **The Repeat City.** The repeat map's **City** view turns every subject asked more than once into a tower, standing in a district for its topic (Housing, Planning, Roads and parking...). Its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived. One press shows **Barnet's real log**: 9,049 requests, with the share a judged sample found (about 36%) beside the app's suggestions (56%). The app suggests and the officer decides. Click a tower and the camera flies to it, lists its requests and offers to publish its answer once to the disclosure log; zoom, reset and a list of the tallest towers work from the keyboard too. It runs in the sandbox, in light and [dark](docs/img/city-dark.png). |
 | ![Asked before](docs/img/asked-before.png) | **Asked before, on every request.** Earlier answers that look like this request, best first, with what was released, the exemptions used, the words that matched and the years each answer covers. Labelled *Answered before*, *Partly answered* ("covers 2021–2024; 2025 is new"), *Same question, other years* or *Related*. Matching only suggests; the officer decides. |
 | ![AI check](docs/img/ai-check.png) | **Answer first, AI check beside it.** A request opens on its verdict: asked and answered before, by which request, and one button to draft from it. Through Forge LLMs, Claude lists what the new request asks for and ticks what the earlier answer covers ("5 of 5 covered"), so the officer sees at once whether the old answer is enough. **Rewrite in plain English** tidies a draft letter and is accepted only if every date, number and reference survives. The model runs on Atlassian's platform, and the app works the same without it. |
 | ![How other councils answered](docs/img/elsewhere.png) | **How other councils answered.** Add a neighbouring council's published log and each request shows what they did with the same question: Ashmere released it in part, Fenmoor refused it under s.31. Guidance for a consistent decision, never a draft. |
@@ -180,7 +181,7 @@ git clone https://github.com/te-tee/asked-and-answered.git
 cd asked-and-answered
 npm install
 npm --prefix ui install
-npm test                            # 214 tests, no site needed
+npm test                            # every test, no site needed
 npm run build                       # builds the Custom UI into ui/dist
 
 forge register                      # once: gives the app your own id (rewrites app.id in manifest.yml)
@@ -288,7 +289,7 @@ npm --prefix ui run build:sandbox   # static build in ui/sandbox-dist (what GitH
 - `src/`: Forge functions (resolver handlers, Rovo actions, portal, publish, demo loader).
 - `test/fakeAtlassian.js`: the in-memory Jira, Service Management and Confluence that the tests and the sandbox use.
 - `docs/proof/`: the pre-registered real-data tests on Barnet's and Camden's logs, the judged pairs and the scripts that run them.
-- `scripts/a11y/`: axe-core WCAG 2.2 AA checks on 14 screens in both themes (0 violations), plus keyboard and
+- `scripts/a11y/`: axe-core WCAG 2.2 AA checks on 16 screens in both themes (0 violations), plus keyboard and
   reduced-motion checks.
 - `docs/video/`: the demo video's intro and outro clips and the script that renders them.
 - `docs/DEMO_SCRIPT.md`, `docs/DEVPOST.md`, `docs/SUBMISSION_CHECKLIST.md`: the video script and the submission.

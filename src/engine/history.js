@@ -27,6 +27,7 @@ function answerLine(l, release) {
 }
 
 function privacyLine(p) {
+  if (p && !(p.found > 0) && p.ai === false) return 'Privacy check: no emails or phone numbers found; names not checked (AI off)';
   if (!p || !(p.found > 0)) return 'Privacy check: nothing personal found';
   if (p.removed >= p.found) return `Privacy check: ${plural(p.found, 'personal detail')} removed`;
   return `Privacy check: ${p.found} found, ${p.removed} removed, ${p.found - p.removed} kept on purpose`;
@@ -57,7 +58,7 @@ export function historyOf(doc) {
   for (const l of log) {
     if (l.what === 'draft-note') add(3, l.at, `Draft saved as an internal note${l.source ? `, from ${l.source}` : ''}`, l.by);
     else if (l.what === 'answered' || l.what === 'recorded') {
-      if (l.privacy) add(4, l.at, privacyLine(l.privacy), l.by, l.privacy.found > l.privacy.removed ? 'warn' : 'ok');
+      if (l.privacy) add(4, l.at, privacyLine(l.privacy), l.by, l.privacy.found > l.privacy.removed ? 'warn' : l.privacy.ai === false && !(l.privacy.found > 0) ? undefined : 'ok');
       add(5, l.at, answerLine(l, doc.release), l.by, 'ok');
     } else if (l.what === 'published') add(6, l.at, 'Published to the disclosure log', l.by, 'ok');
   }

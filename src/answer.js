@@ -41,6 +41,7 @@ export async function draftFrom(issueKey, sourceKey) {
     source: { key: source.key, title: source.summary, received: source.doc.received, release: source.doc.release, published },
     match: match ?? {},
     org: config.orgName,
+    logPublic: config.logPublic === true,
   });
   return {
     draft,
@@ -54,7 +55,8 @@ function privacyNote(p) {
   if (!p || typeof p !== 'object') return {};
   const n = (x) => Math.max(0, Math.min(99, Math.floor(Number(x) || 0)));
   const found = n(p.found);
-  return { privacy: { found, removed: Math.min(found, n(p.removed)) } };
+  // ai: whether the AI check for names ran. Patterns alone find emails, phone numbers and the like, never names.
+  return { privacy: { found, removed: Math.min(found, n(p.removed)), ...(typeof p.ai === 'boolean' ? { ai: p.ai } : {}) } };
 }
 
 function logEntry(what, account, extra = {}) {
