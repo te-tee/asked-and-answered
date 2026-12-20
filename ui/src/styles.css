@@ -735,3 +735,11 @@ html[data-color-mode='dark'] .city-swatch-maybe { background: color-mix(in srgb,
 .stump-form .input { flex: 1 1 auto; min-width: 0; }
 .stump-hits { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .stump-verdict { font-size: 15px; }
+
+/* The questions in a portal request, answered or not */
+.portal-parts { gap: 8px; }
+.portal-parts-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.portal-parts-list li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; background: var(--sunken); }
+.portal-parts-list li.pp-yes { background: var(--ok-bg); }
+.pp-tick { font-weight: 700; width: 16px; flex-shrink: 0; line-height: 1.4; }
+.pp-yes .pp-tick { color: var(--ok); }

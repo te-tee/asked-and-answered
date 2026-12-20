@@ -1,3 +1,4 @@
+import { splitAsks } from './engine/parts.js';
 import { jiraApp, route } from './data/http.js';
 import { getConfig } from './store.js';
 import { loadRecords } from './corpus.js';
@@ -34,8 +35,17 @@ export async function portalSuggest({ query, typeId }) {
   })
     .filter((m) => m.kind !== 'related' || m.score >= MIN_RELATED)
     .slice(0, 3);
+  // a request with questions about different things: say which of them are already published
+  const asks = splitAsks(q);
+  const parts = asks.length > 1
+    ? asks.map((text) => {
+        const [best] = findMatches(index, prepare({ key: '__portal', title: text, text: '' }), { filter: (d) => !!d.published?.url, limit: 3 }).filter((m) => m.kind === 'same' || m.kind === 'partial');
+        return { text: clip(text, 160), answer: best ? { pageId: best.published.pageId, title: best.title, url: best.published.url, answered: best.release?.answeredAt ? longDate(best.release.answeredAt) : null, missing: best.period === 'other' ? best.yearsAsked : best.period === 'partial' ? best.yearsMissing : [] } : null };
+      })
+    : null;
   return {
     enabled: true,
+    ...(parts && parts.some((p) => p.answer) ? { parts } : {}),
     suggestions: matches.map((m) => ({
       pageId: m.published.pageId,
       title: m.title,

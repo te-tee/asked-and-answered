@@ -265,7 +265,9 @@ Then:
    the round-robin of twelve lands after Christmas.
 6. **Desk, Publish next**: pothole compensation, asked three times and never published. Press **Publish to disclosure log**,
    check the preview and publish: a page appears in the Confluence space, without anyone's name.
-7. **Portal, Information request**: type "parking fines 2025". The published answer shows before a request is sent;
+7. **Portal, Information request**: type "parking fines 2025". The published answer shows before a request is sent.
+   Ask two things at once ("Parking fines in 2025 by street. Also, how much was spent on consultants in 2025/26?") and
+   it says which one is already answered and which to keep in the request;
    press **This answers my question**. Then try "parking fines 2027": the portal says 2027 isn't published yet.
 8. **Rovo, Records Officer**: "Are we on track with our deadlines?", then "Draft everything that's ready from earlier
    answers", and on a request "When is this due, and why?"

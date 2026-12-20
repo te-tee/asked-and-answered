@@ -35,7 +35,7 @@ export default function PortalCreate() {
       try {
         const out = await call('portalSuggest', { query: q });
         setRes(out);
-        const ids = out.suggestions.map((s) => s.pageId);
+        const ids = [...new Set([...out.suggestions.map((s) => s.pageId), ...(out.parts ?? []).filter((p) => p.answer).map((p) => p.answer.pageId)])];
         if (ids.some((id) => !seen.current.has(id))) {
           ids.forEach((id) => seen.current.add(id));
           call('portalTrack', { event: 'shown', pageIds: ids }).catch(() => {});
@@ -90,7 +90,38 @@ export default function PortalCreate() {
         </div>
       )}
       {loading && <div className="stack"><div className="skeleton" style={{ height: 72 }} /><div className="skeleton" style={{ height: 72 }} /></div>}
-      {!loading && res?.suggestions?.length > 0 && (
+      {!loading && res?.parts && (
+        <section className="stack portal-parts" aria-live="polite" aria-label="Your questions">
+          <span className="small strong">
+            {(() => {
+              const k = res.parts.filter((p) => p.answer).length;
+              const n = res.parts.length;
+              return k === n ? `All ${n} of your questions are already answered` : `${k} of your ${n} questions ${k === 1 ? 'is' : 'are'} already answered`;
+            })()}
+          </span>
+          <ul className="portal-parts-list">
+            {res.parts.map((p, i) => (
+              <li key={i} className={p.answer ? 'pp-yes' : 'pp-no'}>
+                <span className="pp-tick" aria-hidden="true">{p.answer ? '✓' : '–'}</span>
+                <span className="stack-xs grow" style={{ minWidth: 0 }}>
+                  <span>{p.text.charAt(0).toUpperCase() + p.text.slice(1)}</span>
+                  {p.answer ? (
+                    <span className="small">
+                      <span className="sr-only">Already answered: </span>
+                      <PageLink url={p.answer.url} onOpen={() => open(p.answer)}>{p.answer.title}</PageLink>
+                      {p.answer.missing?.length ? <span className="muted"> (not for {p.answer.missing.join(' and ')})</span> : null}
+                    </span>
+                  ) : (
+                    <span className="small muted">Not published yet. Keep this one in your request.</span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {/* with questions about different things, each answered one links its own page above */}
+      {!loading && !res?.parts && res?.suggestions?.length > 0 && (
         <section className="stack" aria-live="polite">
           <span className="small strong subtle">{res.suggestions.length === 1 ? 'Already answered' : `${res.suggestions.length} answers already published`}</span>
           <ul className="list">
