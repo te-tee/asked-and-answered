@@ -48,6 +48,11 @@ The fresh sample used a new seed (20261218) and left out every request in the ea
   without the score, using the same strict rule as before: a broad shared word ("Recruitment" against
   "Recruitment", "Housing information" against "Housing 2") is not useful; a different case or place is not useful.
   A person can re-judge every row.
+- **A person judged 94 of these pairs blind** ([BLIND.md](BLIND.md)) and called 83 of 94 useful (88%), where the AI
+  judge had called 55 of 94 useful (59%). Every disagreement went the same way: the person accepted a specific
+  request against a broad earlier title ("CCTV spend" against "CCTV"), which the strict rule turns down. So the
+  figures on this page are the strict reading, and probably on the low side. The person is the app's entrant, not an
+  outside judge, and took under four minutes for the 100 pairs.
 - **Camden's two numbers disagree.** On the pairs the rules were tuned on, Camden's precision only rose from 37% to
   39%; on the fresh pairs it was 58%. Fifty pairs is a small sample, so we report both and use the pooled 46%, not the
   fresh 58%.

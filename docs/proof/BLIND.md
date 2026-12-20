@@ -30,3 +30,45 @@ titles don't say enough. Those pairs are left out of the shares and counted.
    when the matcher and Claude both say the match is right, as the person judges it.
 
 If the person's numbers are lower than the AI judge's, the person's numbers replace them wherever we quote precision.
+
+## Results (added 20 Dec 2026, after judging)
+
+The verdicts are in [blind-verdicts.csv](blind-verdicts.csv) and the scores in [blind-results.json](blind-results.json).
+
+**The person called 83 of 94 pairs useful (88%; 80% to 93%). The AI judge had called 55 of the same 94 useful (59%; 48% to 68%).**
+Six pairs were "can't tell" and are left out.
+
+| | Person | AI judge, same pairs |
+|---|---|---|
+| All 94 pairs | **83 of 94 (88%)** | 55 of 94 (59%) |
+| Barnet's pre-registered sample | 27 of 30 (90%) | 17 of 30 (57%) |
+| Camden's pre-registered sample | 25 of 32 (78%) | 14 of 32 (44%) |
+| Fresh precision sample | 31 of 32 (97%) | 24 of 32 (75%) |
+
+**Where they disagree.** They agree on 66 of 94 pairs (70%; Cohen's kappa 0.31, fair agreement). All 28
+disagreements go one way: the person said useful where the AI judge said not. The person never turned down a pair
+the AI judge accepted. Most of the 28 are a specific request against an earlier answer with a broad title:
+
+- "CCTV spend" against "CCTV"
+- "Closure of public libraries" against "Libraries"
+- "Properties exempt from Council Tax" against "council tax"
+- "Parking restrictions on Hadley Green" against "Parking Restrictions Information"
+
+The rule calls a pair that only shares a topic not useful. The AI judge read those pairs that way. The person read
+them as the earlier answer probably covering the new question. From titles alone, nobody can say which reading is
+right for any one pair.
+
+**How far to trust the person's number.**
+
+- **Not independent.** The judge is the person entering this app in the hackathon.
+- **Quick.** The 100 pairs came back less than four minutes after the judge received them.
+- **Blind as planned.** The judge worked from a plain copy of the same titles and dates, with no score, source or
+  earlier verdict.
+
+**What we do with it.** We said that if the person disagreed a lot, we would say so here and on
+[PRECISION.md](PRECISION.md); this section and that page do. The disagreement would make the earlier precision
+figures too low, not too high. So we keep the AI judge's stricter figures wherever we quote precision, and quote the
+person's 88% beside them as the looser reading. The true figure is probably between the two.
+
+**Still to come.** Settings > Check the proof with Claude runs the app's own AI check on these pairs. When it has run,
+its results go here as a third view.
