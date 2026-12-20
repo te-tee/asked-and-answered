@@ -7,6 +7,9 @@ import { runAsUser } from '../src/data/http.js';
 import { askedBefore } from '../src/desk.js';
 import { draftFrom } from '../src/answer.js';
 import { setConfig } from '../src/store.js';
+import { privacyCheck } from '../src/privacy.js';
+import { publishPreview } from '../src/publish.js';
+import { readyPreview } from '../src/batch.js';
 import { __setLlmForTests, aiStatus, checkMatch, polishLetter } from '../src/ai.js';
 import { CHECK_SYSTEM, checkPolish, checkPrompt, facts, firstJson, parseCheck, pickModel } from '../src/engine/ai.js';
 
@@ -95,6 +98,16 @@ test('without Forge LLMs the app says so and carries on', async () => {
   const src = (await askedBefore(hero.consultants)).matches[0].key;
   const c = await checkMatch(hero.consultants, src);
   assert.equal(c.available, false);
+});
+
+test('without Forge LLMs the privacy check never looks clean: names were not checked', async () => {
+  const pv = await privacyCheck(hero.consultants, { letter: 'Dear requester, Priya Shah approved the contracts. Kind regards' });
+  assert.equal(pv.ai, false, 'the UI shows "Names not checked" instead of a green lozenge');
+  assert.deepEqual(pv.findings.letter, [], 'a bare name has no pattern');
+  const src = (await askedBefore(hero.potholes)).matches[0].key;
+  assert.equal((await publishPreview(src)).privacy.namesChecked, false);
+  const { items } = await readyPreview('FOI');
+  assert.ok(items.length && items.every((x) => x.namesChecked === false));
 });
 
 test('a match check lists the asks, ticks what is covered, and is cached on the issue', async () => {

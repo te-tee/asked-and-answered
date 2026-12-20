@@ -47,7 +47,7 @@ has all three. On a free developer site Rovo is off: everything works except the
 | Criterion | Where to look |
 | --- | --- |
 | Technical implementation | One Forge app on Jira Service Management and Confluence: request panel, records desk, portal panels, an arrival trigger, a Rovo agent with 12 actions, an MCP server and a Teamwork Graph connector ([manifest.yml](manifest.yml)). The matching engine is plain JavaScript in [src/engine](src/engine), shared with the UI and the sandbox. `npm test` runs every check with no site. |
-| Design | Atlassian Design System tokens, light and dark, with no automated accessibility issues (axe) on the 16 main screens in either theme. The desk opens on one number and one button. |
+| Design | Atlassian Design System tokens, light and dark, with no automated accessibility issues (axe) on 14 screens in either theme. The desk opens on one number and one button. |
 | Potential impact | Every UK council answers FOI requests under a 20-working-day legal deadline. The numbers below come from real councils' logs, each method written down before it was run. |
 | Innovation | Each request is replayed on the day it arrived, with only the answers given before it, so the app can't learn from the future. "Likely soon" foresees subjects that come back each year. The Repeat City shows a council's whole log at once. |
 | Presentation | The sandbox tour, the [demo script](docs/DEMO_SCRIPT.md) and this page. |
@@ -65,7 +65,7 @@ has all three. On a free developer site Rovo is off: everything works except the
 | "Likely soon" picks that came back on time, against other subjects | **43%** against **17%** (Barnet) | [SEASONS.md](docs/proof/SEASONS.md) |
 
 Every sample and judgement is in [docs/proof](docs/proof), with the script that made it. The app suggests and an
-officer decides: 58% suggested at Barnet against 36% checked by hand is that gap, said openly in the app.
+officer decides: 58% suggested at Barnet against 36% judged on a sample is that gap, said openly in the app.
 [test/judges.test.js](test/judges.test.js) fails if any number here stops matching its proof file.
 
 ## Seen live
@@ -80,6 +80,7 @@ officer decides: 58% suggested at Barnet against 36% checked by hand is that gap
 ## Limits, said plainly
 
 - Matching reads titles and the request text. It suggests; it never sends anything on its own.
-- The AI parts run on Claude through Forge LLMs, on Atlassian. Nothing is sent outside Atlassian.
+- The AI parts run on Claude through Forge LLMs, on Atlassian. Nothing is sent outside Atlassian, unless you connect
+  an MCP client yourself: then earlier answers and drafts go to that client, with pattern-found personal details removed.
 - Wrenmouth City Council and everyone in it are fictional. Barnet's and Camden's figures come from their published
   logs under the Open Government Licence v3.0.

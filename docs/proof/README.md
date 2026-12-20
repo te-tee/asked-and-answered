@@ -8,7 +8,7 @@ Two pieces of evidence, kept apart on purpose.
    it shows how the method works and proves nothing, and the page says so.
 2. **The real-data test**, written down before it was run: [PREREGISTRATION.md](PREREGISTRATION.md). It runs the same
    replay (`src/engine/replay.js`) on five years of a London council's published FOI log (Open Government Licence
-   v3.0) and hand-checks a random sample of the suggestions. Results land in `RESULTS.md` as measured.
+   v3.0) and judges a random sample of the suggestions pair by pair (who judged is stated on each results page). Results land in `RESULTS.md` as measured.
 
 To run it:
 

@@ -137,13 +137,20 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
           Draft from <IssueLink issueKey={source.key} />
           {draft.kind === 'already-published' && ' · points to the published answer'}
           {draft.kind === 'same-position' && ' · same position as before'}
+          {draft.pointerOff && ' · re-sends the answer'}
         </span>
         <button type="button" className="btn btn-subtle btn-sm" onClick={onCancel}>Close</button>
       </div>
       {error && <div className="banner banner-error small">{error}</div>}
+      {draft.publicInterest?.length > 0 && (
+        <div className="banner banner-info small" role="note">
+          {draft.publicInterest.join('; ')} {draft.publicInterest.length > 1 ? 'are qualified exemptions' : 'is a qualified exemption'}: the public interest is weighed again for this request, as things stand now. The earlier balance isn't carried over, and sensitivity can fade with time.
+        </div>
+      )}
+      {draft.pointerOff && <div className="small muted">This answer is on the disclosure log, but the log isn't marked public in Settings, so the letter re-sends it instead of pointing to it (s.21 only applies if the requester can open the page).</div>}
       {hasGap && (
         <div className="banner banner-warn small row-between">
-          <span>The earlier answer doesn't cover every year asked for. {gaps > 1 ? `Fill in the ${gaps} parts` : 'Fill in the part'} in square brackets before sending.</span>
+          <span>The earlier answer doesn't cover everything asked for. {gaps > 1 ? `Fill in the ${gaps} parts` : 'Fill in the part'} in square brackets before sending.</span>
           <button type="button" className="btn btn-sm" onClick={goToGap}>Go to the gap</button>
         </div>
       )}
@@ -206,7 +213,10 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
               <button type="button" className="btn btn-link btn-sm" onClick={() => { setBody(pv.before.body); setSummary(pv.before.summary); setPv(null); setStep('edit'); }}>Undo</button>
             </span>
           )}
-          {pv && !pv.failed && pv.count === 0 && <span className="small row" style={{ gap: 6 }}><span className="lozenge lz-ok">Privacy</span> No personal details about anyone else found{pv.ai ? ', checked by pattern and by AI' : ''}.</span>}
+          {pv && !pv.failed && pv.count === 0 && (pv.ai
+            ? <span className="small row" style={{ gap: 6 }}><span className="lozenge lz-ok">Privacy</span> No personal details about anyone else found, checked by pattern and by AI.</span>
+            : <span className="small row" style={{ gap: 6 }}><span className="lozenge lz-warn">Names not checked</span> No emails, phone numbers or addresses found. Names have no fixed pattern and the AI check is off, so read the letter for names before sending.</span>)}
+          {pv && !pv.failed && pv.count > 0 && !pv.ai && <span className="small muted">Names were not checked: the AI check is off.</span>}
           {pv?.removed === 0 && pv.count > 0 && <span className="small row" style={{ gap: 6 }}><span className="lozenge lz-warn">Privacy</span> You chose to keep {pv.count} personal detail{pv.count > 1 ? 's' : ''}.</span>}
           {pv?.failed && <span className="small muted">The privacy check didn't run: {pv.failed}</span>}
           <span>

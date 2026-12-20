@@ -56,11 +56,11 @@ the requester's own. Notes are in `consistency-judged.csv`.
 
 So on a well-run log, matching on the subject alone finds look-alikes, not contradictions. That changed the product:
 
-- **Red, "hard to defend"**, only when the earlier answer is the same question **about the same years**. On Camden's
+- **Red, "released before"**, only when the earlier answer is the same question **about the same years**. On Camden's
   whole log that fired 3 times in 4,347 requests. We read all three; none was a contradiction either (two matched on
   a year inside a reference code, "SC/2023/09"; one on "2014" in an Act's name).
-- **Amber, a check**, for the rest: "Check what this request asks that FOI-17 didn't. If it is the same information, a
-  cost refusal is hard to defend." It names the earlier answer so the officer can look before refusing.
+- **Amber, a check**, for the rest: "Check what this request asks that FOI-17 didn't. If it is the same information, it
+  was released then, when finding it fitted within the cost limit." It names the earlier answer so the officer can look before refusing.
 
 What this does **not** show: that the check catches real contradictions. Camden's refusals were consistent in this
 sample, so there was nothing to catch. The demo seeds one (FOI-36, interpreter costs) to show what it looks like.
