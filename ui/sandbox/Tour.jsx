@@ -30,50 +30,26 @@ function steps() {
   const h = site.hero;
   return [
     // the desk
-    { chapter: 'The desk', page: { kind: 'desk' }, tab: 'desk', target: { sel: '.desk-hero-main' },
-      title: 'Most requests were answered before', text: '17 of the 22 open requests can reuse an answer the council already gave. That is the whole point: nobody answers the same question twice from scratch.' },
-    { chapter: 'The desk', page: { kind: 'desk' }, tab: 'desk', target: { sel: '.desk-hero-cta button' },
-      title: 'Draft them all at once', text: 'Press "Draft all 6".', act: { until: exists({ sel: '[aria-label="Draft all ready requests"]' }) } },
-    { chapter: 'The desk', page: { kind: 'desk' }, tab: 'desk', target: { sel: '[aria-label="Draft all ready requests"]' }, keep: true,
-      title: 'Every draft from its earlier answer', text: 'Each one reuses what was sent before and is checked for personal details. Nothing reaches a requester until an officer sends it.' },
-    { chapter: 'The desk', page: { kind: 'desk' }, tab: 'desk', target: { sel: 'h2', text: 'Publish next', closest: 'section' },
-      title: 'Asked three times, never published', text: 'Pothole compensation keeps coming back. One press puts the answer on the disclosure log, so the next person finds it before they ask.' },
-    { chapter: 'The desk', page: { kind: 'desk' }, tab: 'desk', target: { sel: '[aria-labelledby="likely-title"]' }, optional: true,
-      title: 'What comes back every winter', text: 'Fly-tipping figures were asked at this time in each of the last two years. Tested on two real councils’ logs, picks like this came back 2.5 times as often as others.' },
+    { chapter: 'The desk', page: { kind: 'desk' }, tab: 'desk', target: { sel: '.desk-hero' },
+      title: 'Most requests were answered before', text: '17 of the 22 open requests can reuse an answer the council already gave. Press "Draft all 6": each draft comes from its earlier answer, and nothing is sent until an officer sends it.', act: { until: exists({ sel: '[aria-label="Draft all ready requests"]' }) } },
     // a request
     { chapter: 'A request', page: { kind: 'issue', key: h.consultants }, target: { sel: '.verdict' },
-      title: 'Known before anyone reads it', text: `${h.consultants} asks what an earlier request already got. The AI check ticks off each thing it asks against the earlier answer.` },
-    { chapter: 'A request', page: { kind: 'issue', key: h.consultants }, target: { sel: '.verdict button', text: 'Draft answer' },
-      title: 'Draft from the earlier answer', text: 'Press "Draft answer from FOI-5".', act: { until: exists({ sel: 'section[aria-label="Draft response"]' }) } },
-    { chapter: 'A request', page: { kind: 'issue', key: h.consultants }, target: { sel: 'section[aria-label="Draft response"]' }, keep: true,
-      title: 'A letter in the law’s own terms', text: 'It points to what was released and cites the rule. Press Send to see the privacy check stop a staff name, phone and email first.' },
+      title: 'Known before anyone reads it', text: `${h.consultants} asks what an earlier request already got: all 5 parts answered before. Press Draft for the letter, and Confirm under Earlier answers to say the match is right.` },
     { chapter: 'A request', page: { kind: 'issue', key: h.cyber }, target: { sel: '.verdict' },
-      title: 'Twelve requests, one answer', text: `${h.cyber} is one of twelve near-identical requests from a campaign. Fill in the new year once and all twelve get the answer.` },
-    { chapter: 'A request', page: { kind: 'issue', key: h.cyber }, target: { sel: '*', text: 'How other councils answered', closest: 'section, .card' }, optional: true,
-      title: 'How the neighbours answered', text: 'The same round-robin reached other councils. Their published answers show what they released or refused, as guidance.' },
-    // the year
-    { chapter: 'The year', page: { kind: 'desk' }, tab: 'map', target: { sel: '.map-hero' },
-      title: 'A year of repeats', text: '31 of 82 requests had already been answered the day they arrived. In Barnet’s real log, about a third; in Camden’s, a fifth.' },
-    { chapter: 'The year', page: { kind: 'desk' }, tab: 'map', target: { sel: '.seg-btn', text: 'City' },
-      title: 'See it as a city', text: 'Press "City".', act: { until: exists({ sel: '.city-frame' }) } },
-    { chapter: 'The year', page: { kind: 'desk' }, tab: 'map', target: { sel: '.seg-btn', text: 'Barnet' }, keep: true,
-      title: 'Now a real council', text: 'Press "Barnet’s real log": 9,049 real requests.', act: { until: exists({ sel: '.city-stat-label', text: 'Barnet' }) } },
-    { chapter: 'The year', page: { kind: 'desk' }, tab: 'map', target: { sel: '.city-frame' }, keep: true,
-      title: 'Every tower is a subject', text: 'Height is how often it was asked; green is how much matched an earlier answer. Click a tower to fly to it. On your own requests, its panel publishes the answer once.' },
-    // deadlines
-    { chapter: 'Deadlines', page: { kind: 'desk' }, tab: 'compliance', target: { sel: '.cmp-rate', closest: 'section, .card, div[class*="cmp-hero"]' },
-      title: 'Rated with the regulator’s bands', text: 'The share answered within 20 working days, rated Good, Adequate or Unsatisfactory as in the ICO’s toolkit.' },
-    { chapter: 'Deadlines', page: { kind: 'desk' }, tab: 'compliance', target: { sel: '*', text: 'This week', closest: '.card, section' }, optional: true,
-      title: 'The two that decide it', text: 'Answer these on time and the council stays Adequate. Bank holidays are on the strip below.' },
+      title: 'Only what’s new is left', text: `${h.cyber} is one of twelve near-identical requests. 2 of its 4 parts were answered before. Press "Ask the teams": each new part goes to its team as a sub-task, due before the legal date.`, act: { until: exists({ sel: '.new-parts-list' }) } },
+    { chapter: 'A request', page: { kind: 'desk' }, tab: 'desk', target: { sel: 'h2', text: 'Publish next', closest: 'section' },
+      title: 'Asked three times, never published', text: 'Pothole compensation keeps coming back. One press puts the answer on the disclosure log, so the next person finds it before they ask.' },
+    // a real council
+    { chapter: 'A real council', page: { kind: 'desk' }, tab: 'map', target: { sel: '.seg-btn', text: 'City' },
+      title: 'A year of repeats, as a city', text: '31 of the demo’s 82 requests were answered the day they arrived. Press "City".', act: { until: exists({ sel: '.city-frame' }) } },
+    { chapter: 'A real council', page: { kind: 'desk' }, tab: 'map', target: { sel: '.seg-btn', text: 'Barnet' }, keep: true,
+      title: 'Now Barnet’s real log', text: 'Press "Barnet’s real log": 9,049 real requests. Then press "Play the years", and below the city, try to stump Barnet with any question.', act: { until: exists({ sel: '.city-stat-label', text: 'Barnet' }) } },
     // the portal
     { chapter: 'The public', page: { kind: 'portal' }, target: { sel: 'input.input-lg' },
-      title: 'Before they even ask', text: 'Type "parking fines 2025". Published answers appear as the requester types, and many never need to send a request.' },
+      title: 'Before they even ask', text: 'Type "parking fines 2025". Published answers appear as the requester types. Ask two things at once and it says which one is already answered.' },
     // rovo
     { chapter: 'Rovo', page: { kind: 'rovo' }, target: { sel: '.sb-starters' },
       title: 'Ask the Records Officer', text: 'The Rovo agent has answered "Are we on track?" above. Press any question here: it reads the same deadlines and earlier answers, and saves nothing until you say yes. The same tools are an MCP server.' },
-    // your log
-    { chapter: 'Your own log', page: { kind: 'desk' }, tab: 'map', target: { sel: 'section[aria-label="Try it on your own log"]' },
-      title: 'Try it on your own log', text: 'Drop in any council’s CSV export, or press "Use a sample log". The file never leaves the page.' },
   ];
 }
 

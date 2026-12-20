@@ -3,7 +3,7 @@
 Copy each section into the matching Devpost field. Fill in the link marked TO FILL once you have it.
 
 - **Project name:** Asked & Answered
-- **Tagline:** Every FOI request checked against everything you've already released, right in Jira Service Management.
+- **Tagline:** About one FOI request in three had already been answered. Asked & Answered spots it the moment it lands.
 - **Cover image:** `docs/img/cover.png` (3:2). Gallery, in order: `desk.png`, `arrival.png`, `ai-check.png`,
   `privacy.png`, `draft-all.png`, `repeat-map.png`, `own-log.png`, `deadlines.png`, `rovo.png`, `portal.png`.
 - **Category:** Apps for Specialized Industries
@@ -27,67 +27,33 @@ there.
 
 ## What it does
 
-Asked & Answered turns a Jira Service Management project into a records desk.
+In a London council's real log, about one FOI request in three had already been answered. Asked & Answered spots it
+question by question the moment it lands, drafts the reply, leaves the officer only what's new, and sends only what's new to the right team.
 
-- **The records desk opens on the point.** "17 of 22 open requests can be answered from an earlier answer", the ready
-  ones listed soonest deadline first, each beside the answer it can reuse.
-- **Matched the moment it arrives.** When a request is filed, the app sets Jira's Due date to the legal deadline,
-  labels it `answered-before`, `partly-answered` or `round-robin`, and leaves one internal note naming the earlier
-  answer. The team sees it in Jira's own queue before anyone opens the app; the requester sees nothing.
-- **The repeat map.** The year at a glance: in the demo council, 31 of 82 requests had already been answered the day
-  they arrived, about 166 hours of officer time. Each arc runs from a request back to the earlier answer it could have
-  reused, using only answers given before it arrived.
-- **Likely soon.** Some subjects come back at the same time every year. The desk names the few asked around this date
-  in each of the last two years and not yet this year, and offers last year's answer to publish first. Backtested on
-  both councils' real logs with a rule fixed beforehand: those subjects came back on time about 2.5 times as often as
-  others (43% against 17% at Barnet, 29% against 11% at Camden).
-- **The Repeat City.** The same subjects in 3D: one tower per subject in a district for its topic, its height the
-  number of requests and its lit part the ones that matched an earlier answer. One press shows Barnet's real log as a
-  city, with the share a judged sample found (about 36%) beside the app's suggestions (56%): the app suggests, the officer
-  decides. Click a tower to fly to it, read its requests and publish its answer once to the disclosure log.
-- **Asked before, on every request.** Each new request is matched against every earlier answer: what was released,
-  the exemptions used, the words that matched and the years each answer covers. A label in the request's right-hand
-  panel ("Asked before", "Round-robin of 12", "Overdue") says it before anyone opens anything. Matching only suggests;
-  the officer decides.
-- **AI check, with Claude on Atlassian.** Through Forge LLMs, the app lists what the new request asks for and ticks
-  what the earlier answer covers. A plain-English rewrite of the letter is accepted only if every date, number and
-  reference survives. The model runs on Atlassian's platform, and the app works the same without it.
-- **How other councils answered.** Add a neighbour's published disclosure log in settings, and each request shows how
-  they answered the same question: Ashmere released it, Fenmoor refused under s.31. Round-robins reach every council,
-  so someone has often answered first. On real logs, about one Barnet request in five had already been answered by
-  Camden (titles only, 40 pairs judged, 95% interval 16% to 31%). Shown as guidance, never drafted from.
-- **Answer from what's already out there.** One press drafts the response in the law's own terms: a pointer to the
-  published answer (UK FOIA s.21, EIR reg 6(1)(b), Scotland's FOISA s.25, the US reading room), a re-send of what was
-  released, or the same refusal. Years the earlier answer doesn't cover are marked and must be filled before sending.
-- **Privacy check before anything goes out.** Names, phone numbers, emails and addresses of anyone other than the
-  requester are found in a letter or a disclosure-log page, crossed out, and replaced with a note on one press.
-- **Draft all.** Every request an earlier answer covers, drafted at once, each privacy-checked, saved as internal notes
-  after one yes.
-- **Round-robins answered once.** Near-identical requests arriving together are grouped; one answer goes to all of
-  them, each to its own requester.
-- **Deadlines, rated with the ICO's bands.** The share answered within 20 working days over 12 months, rated Good,
-  Adequate or Unsatisfactory as in the ICO's FOI self-assessment toolkit, with the requests this week that decide the
-  band and a 20-working-day strip with bank holidays marked.
-- **Rule of three.** Subjects asked three times with nothing published are flagged, and publishing creates a page in a
-  Confluence disclosure log after the officer sees exactly what it says. Who asked is never published.
-- **Before they ask.** On the customer portal, people see published answers while they type their request, and can
-  say "This answers my question" instead of sending one; the desk counts it. A year that isn't published yet is named.
-- **The legal clock.** Deadlines in working days for UK FOIA and EIR, Scotland's FOISA, US FOIA and Germany's IFG, with
-  holidays, clarification, fees and extensions, and every line of the explanation citing its rule. Jira's Due date
-  stays in step so queues and SLAs follow the law. These are operational deadlines, not legal advice.
-- **Records Officer, a Rovo agent.** "Are we on track?" gives the rate, its band and the requests that decide it.
-  "Draft everything that's ready" drafts the pile, privacy-checks each letter and saves them once you say yes. It never
-  sends or publishes, and requester names never reach it.
-- **Other councils' answers, in Rovo.** Once an org admin connects the Teamwork Graph connector, every published
-  answer the team imported from a neighbouring council's disclosure log is a document in Teamwork Graph. Anyone on the
-  site can ask Rovo "how did other councils answer pothole compensation?" and get each council's outcome in its own
-  words. Only published answers go in, readable by everyone, because they are public already.
-- **Your own log, mapped.** Any council can drop a CSV export of its own FOI log under the repeat map and see its own
-  repeats in seconds, each request checked only against answers given before it arrived. The file is read in the
-  browser; nothing is uploaded or saved.
-- **Works on your own requests, not only the demo.** Settings asks three things (where requests arrive, the request
-  type, the Confluence space) and checks each. **Read past replies** reads the last public reply on every closed
-  request, so years of answers sent before the app was installed are matched from day one.
+- **Spotted the moment it lands, question by question.** When a request is filed, it's matched against every earlier
+  answer, labelled in Jira's own queue and given its legal due date before anyone opens it. Claude, on Atlassian
+  through Forge LLMs, splits the request into what it asks and ticks what an earlier answer covers: "2 of 4 parts
+  answered before · 2 new". The officer confirms the match or marks it not the same, and the desk counts how often
+  officers agreed.
+- **The reply drafted, the officer left only what's new.** One press drafts the letter in the law's own terms from
+  the earlier answer, with a gap for each new part that must be filled before it can be sent. A privacy check crosses
+  out anyone else's name, phone or email first. **Draft all** does every ready request at once, and a round-robin of
+  twelve gets one answer.
+- **What's new goes to the right team.** **Ask the teams** makes a Jira sub-task for each new part, routed to the team
+  whose work it names and due five working days before the legal date. A wholly new request goes the same way. A Jira
+  workflow check keeps the request from being resolved while a part is still with a team.
+- **The next request stopped before it's sent.** Subjects asked three times get published to a Confluence disclosure
+  log in one press. On the portal, people see published answers as they type, question by question. Other councils'
+  published answers show beside each request and, through Teamwork Graph, in Rovo search.
+- **Proof on two real councils.** Barnet's 9,049 requests stand as a 3D city: tower height is how often a subject was
+  asked, and two greens show what the app suggested and the share a judged sample found right. **Play the years**
+  grows it month by month, and **Try to stump Barnet** searches the real log for any question. A pre-registered test
+  found 36% (29% to 42%) of Barnet's requests had been answered before, while its on-time rate fell from 96.9% to
+  91.6% as requests nearly doubled.
+
+Also in the box: legal deadlines in working days for five laws, with every rule cited; the share answered on time,
+rated with the ICO's bands; a Records Officer Rovo agent whose tools are also an MCP server; and any council's own
+CSV log mapped in the browser.
 
 ## How we built it
 

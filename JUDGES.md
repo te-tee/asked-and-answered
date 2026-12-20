@@ -1,8 +1,8 @@
 # For judges
 
-**Asked & Answered** finds the freedom of information request a council has already answered, the day a new one
-arrives, and drafts the reply from the earlier answer. An officer checks and sends it. On two London councils' real
-logs, about a third (Barnet) and a fifth (Camden) of requests had been answered before.
+**Asked & Answered** spots a freedom of information request that has been answered before, question by question, the
+moment it lands. It drafts the reply, leaves the officer only what's new, and sends what's new to the right team. On
+two London councils' real logs, about a third (Barnet) and a fifth (Camden) of requests had been answered before.
 
 ## Three minutes, nothing to install
 
@@ -11,11 +11,11 @@ Jira. A guided tour starts by itself and asks you to press the real buttons.
 
 | Time | Chapter | What to look for |
 | --- | --- | --- |
-| 0:00 | The desk | 17 of 22 open requests can reuse an earlier answer. **Draft all 6**, then **Publish next**. |
-| 0:45 | A request | The AI check ticks off each thing asked; the privacy check stops a staff name before sending. |
-| 1:30 | The year | The repeat map, then **City** and **Barnet's real log**: 9,049 real requests as a city. Click a tower. |
-| 2:15 | Deadlines, the public, Rovo | Rated with the regulator's bands; published answers shown as the public types; the agent. |
-| 2:45 | Your own log | Drop in any council's CSV export: the file never leaves the page. |
+| 0:00 | The desk | 17 of 22 open requests can reuse an earlier answer. **Draft all 6**. |
+| 0:30 | A request | All 5 parts answered before; **Confirm** the match. On the cyber round-robin, 2 of 4 parts are new: **Ask the teams**. |
+| 1:15 | Publish next | Pothole compensation, asked three times: one press publishes it. |
+| 1:35 | A real council | **City**, then **Barnet's real log**: 9,049 real requests. **Play the years**, then try to stump Barnet. |
+| 2:20 | The public, Rovo | Published answers shown as the public types, question by question; the Records Officer agent. |
 
 ## On your own site (10 minutes)
 
