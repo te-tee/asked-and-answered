@@ -134,6 +134,16 @@ test('one shared title word is only related; a shared phrase or near-identical t
   assert.equal(kind('objections to planning application 2024/0030P')['F'], 'related', 'one case against a general question');
 });
 
+test('on a big titles-only log, one common topic word is only related; with request text the text decides', () => {
+  const filler = Array.from({ length: 300 }, (_, i) => ({ key: `X${i}`, title: `${i % 7 ? 'Housing repairs' : 'Parking'} case ${i} ${['tree', 'bins', 'school', 'roads', 'staff'][i % 5]} ${i}` }));
+  const idx = buildIndex([...filler, { key: 'H1', title: 'Housing Information' }, { key: 'P1', title: 'Potholes' }]);
+  const kind = (q) => Object.fromEntries(findMatches(idx, q, { limit: 10 }).map((m) => [m.key, m.kind]));
+  assert.equal(kind({ key: 'Q', title: 'Housing data' }).H1, 'related', '"Housing" is in far more than 1 in 100 titles');
+  assert.equal(kind({ key: 'Q', title: 'Potholes' }).P1, 'same', 'a rare topic word still counts when the titles are near identical');
+  const withText = buildIndex([...filler, { key: 'H1', title: 'Housing Information', text: 'How many households were placed in temporary accommodation in 2024, by month?' }]);
+  const k = Object.fromEntries(findMatches(withText, { key: 'Q', title: 'Housing data', text: 'How many households were placed in temporary accommodation in 2024, by month?' }, { limit: 10 }).map((m) => [m.key, m.kind]));
+  assert.equal(k.H1, 'same', 'the request text decides');
+});
 test('an answer that stopped part way through the period is only partly an answer', async () => {
   const { partPeriodIn, asksLatest } = await import('../src/engine/text.js');
   assert.equal(partPeriodIn('412 claims received Jan–Jun 2025'), 'Jan–Jun');

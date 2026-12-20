@@ -3,7 +3,7 @@ import puppeteer from 'puppeteer-core';
 import fs from 'fs';
 const axe = fs.readFileSync(new URL('./node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 const theme = process.argv[2] ?? 'light';
-const b = await puppeteer.launch({ args: chromium.args, executablePath: await chromium.executablePath(), headless: true, defaultViewport: { width: 1280, height: 900 } });
+const b = await puppeteer.launch({ args: [...chromium.args, '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], executablePath: await chromium.executablePath(), headless: true, defaultViewport: { width: 1280, height: 900 } });
 const p = await b.newPage();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const click = (t) => p.evaluate((t) => { const x = [...document.querySelectorAll('button,a,[role=tab]')].find((e) => e.textContent.trim().startsWith(t)); x?.click(); return !!x; }, t);
@@ -19,6 +19,8 @@ const go = async (h) => { await p.goto('' + (process.env.A11Y_URL ?? 'http://loc
 await go(''); await run('desk');
 await click('Repeat map'); await sleep(9000); await run('map');
 await go(''); await click('Deadlines'); await sleep(2500); await run('deadlines');
+await go(''); await click('Repeat map'); await sleep(1500); await click('City'); await sleep(3000); await run('city');
+await click('Barnet'); await sleep(4000); await p.evaluate(() => { const d = document.querySelector('.city details'); if (d) d.open = true; }); await p.evaluate(() => document.querySelector('.city table button')?.click()); await sleep(800); await run('city-barnet');
 await go('#FOI-61'); await run('issue');
 await go('#portal'); await run('portal');
 await go('#rovo'); await run('rovo');

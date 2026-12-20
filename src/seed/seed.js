@@ -5,7 +5,7 @@ import { cleanRelease } from '../engine/request.js';
 import { today as todayFor } from '../now.js';
 import { resolveIssue } from '../workflow.js';
 import { computeClock } from '../engine/clock.js';
-import { ORG, PROJECT, SPACE, REQUEST_TYPE, SYNTH_NOTE, scenarioRequests } from './scenario.js';
+import { ORG, PROJECT, SPACE, REQUEST_TYPE, SYNTH_NOTE, TEAMS, scenarioRequests } from './scenario.js';
 import { spaceIdOf, publishAnswer } from '../publish.js';
 import { matchOnArrival } from '../arrival.js';
 import { saveNeighbour, removeDemoNeighbours } from '../neighbours.js';
@@ -203,6 +203,14 @@ const steps = {
       if (!sd) throw new Error(`No service desk found for project ${state.projectKey}`);
       state.serviceDeskId = String(sd.id);
     });
+    // Teams to send new parts of a request to. Optional: without them the parts wait unassigned.
+    await once(state, 'teams', async () => {
+      const have = await jira.get(route`/rest/api/3/project/${state.projectKey}/components`).catch(() => []);
+      for (const t of TEAMS) {
+        if ((have ?? []).some((c) => c.name === t.name)) continue;
+        await jira.post(route`/rest/api/3/component`, { project: state.projectKey, name: t.name, description: t.description }).catch((e) => console.warn('team not added', t.name, e.status ?? e.message));
+      }
+    });
   },
 
   async 'request-type'(state) {
@@ -268,12 +276,7 @@ const steps = {
         events: r.open ? r.events : [...(r.events ?? []), { type: 'answered', at: r.answeredAt }],
         requester: r.requester,
         release: r.open ? null : { ...cleanRelease(r.release), answeredAt: r.answeredAt },
-        answeredFrom: r.answeredFrom
-          ? { key: k[r.answeredFrom], why: 'Same request from the same network (round-robin)', by: null, at: r.answeredAt }
-          : r.reusedFrom
-            ? { key: k[r.reusedFrom], kind: 'same', why: 'Answered from the earlier answer', by: null, at: r.answeredAt }
-            : null,
-        ...(r.rejected ? { verdicts: [{ key: k[r.rejected], says: 'not', by: null, at: r.answeredAt }] } : {}),
+        answeredFrom: r.answeredFrom ? { key: k[r.answeredFrom], kind: 'round-robin', why: 'Same request from the same network (round-robin)', by: null, at: r.answeredAt } : null,
         group: r.group ? { lead: k[r.group] } : null,
         published: null,
         pub: 0,

@@ -75,7 +75,6 @@ export default function Publish({ sourceKey, label = 'Publish to disclosure log'
               <PrivacyFindings findings={preview.privacy.findings} off={keep} setOff={setKeep} lockPatterns />
             </div>
           )}
-          {preview.privacy?.namesChecked === false && <div className="small row" style={{ gap: 6 }}><span className="lozenge lz-warn">Names not checked</span> The AI check is off, so names were not looked for. Read the page above before publishing.</div>}
           <div className="small muted">Who asked is never published{preview.privacy?.findings?.length ? ', and nor are the personal details above' : ''}.</div>
           <div className="row">
             <button type="button" className="btn btn-primary" onClick={publish} disabled={step === 'publishing'}>

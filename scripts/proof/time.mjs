@@ -1,6 +1,6 @@
 // How long Barnet took, from its own log: the on-time rate each year (by the council's own "date due" column), and
 // whether requests that matched an earlier answer were answered any faster than new ones. Post hoc: written after the
-// pre-registered tests, to describe the workload, not to grade the matcher. Results: docs/proof/TIME.md.
+// pre-registered tests, to describe the workload, not to grade the matcher. Results: the "Repeats aren't faster" section of docs/proof/ONTIME.md.
 //   node scripts/proof/time.mjs "FOI requests received 2021-26.csv"
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';

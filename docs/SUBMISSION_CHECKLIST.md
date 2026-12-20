@@ -3,6 +3,45 @@
 Entries close **Tuesday, December 22, 2026 at 12:00 PT (21:00 Berlin)**. Each step here needs your own accounts, so
 it's yours to do. Steps 1 to 3 take a few minutes; leave the most time for the video.
 
+## Ship check for round 9 (20 to 22 Dec), do this first
+
+The steps below the line are from the first release and still hold. These are the new ones, in order. Each needs your
+own accounts, so they're yours to do.
+
+1. **Merge #75 to #81 in order**, each with **Create a merge commit**, and press **Delete branch** after each one.
+   Each is built on the one before, and deleting the merged branch makes GitHub move the next one onto main. If it
+   doesn't, edit the next pull request and set its base to `main`. #74 (the video script) can merge any time.
+2. **Deploy and upgrade production.** No new scopes, so no new approval is needed. There is one new module, the
+   workflow validator.
+   ```bash
+   git checkout main && git pull
+   npm ci && npm --prefix ui ci && npm test && npm run build
+   forge deploy -e production
+   forge install --upgrade -e production -p Jira
+   forge install --upgrade -e production -p Confluence
+   ```
+3. **On a clean site**, in Jira settings > Apps > Asked & Answered: **Load the demo again**, then **Run the check**
+   under **Check this site**. Expect 10 of 10. The reload also adds the four teams that scene 4 needs.
+4. **Parts and teams.** Open "Cyber attacks on the council 2021-2025": the AI check should read "2 of 4 parts
+   answered before · 2 new". Press **Ask the teams**: two sub-tasks appear, for IT and digital and for Finance. If it
+   says the project has no sub-task type, add one under the project's work types and try again.
+5. **Check the proof with Claude** (Settings, AI checks): press **Run it** and keep the page open. It makes about 300
+   checks, a few at a time, so allow 10 to 20 minutes. Then press **Copy results** and paste them to me.
+6. **Blind judging**: the 100 pairs on the judging page I sent. Copy the results and paste them to me. I'll score
+   both runs, write them into the proof pages and update the judges' page.
+7. **Optional, about 2 minutes:** in the requests project's workflow, open **Resolve**, choose **Validators**, then
+   **Add**, and pick **Parts sent to teams are answered**. A request then can't be resolved while a part is with a
+   team.
+8. **Rovo and MCP on production.** Ask the Records Officer "Are we on track with our deadlines?". Search Rovo for
+   "pothole compensation". Run one MCP call from Claude Code.
+9. **Real-site screenshots**, if you have time: the desk, the cyber request after **Ask the teams**, Barnet's city,
+   the portal with two questions, and Rovo. Send them to me and I'll swap them for the sandbox ones in the README and
+   Devpost.
+10. **Record the video** from #74's script (about 3:30). Upload it to YouTube as public and put the link in Devpost.
+11. **Submit by 22 Dec, 15:00 Berlin**, which leaves six hours before entries close at 21:00 Berlin.
+
+---
+
 ## 1. Merge the pull requests
 
 #1 to #42 are merged. Merge #43 to #54 into main in order, each with **Create a merge commit**. Each one contains the

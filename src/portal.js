@@ -1,8 +1,8 @@
+import { splitAsks } from './engine/parts.js';
 import { jiraApp, route } from './data/http.js';
 import { getConfig } from './store.js';
 import { loadRecords } from './corpus.js';
 import { buildIndex, prepare, findMatches } from './engine/matcher.js';
-import { splitParts } from './engine/parts.js';
 import { computeClock } from './engine/clock.js';
 import { lawOf } from './engine/laws.js';
 import { formatDate } from './engine/dates.js';
@@ -22,42 +22,30 @@ const clip = (s, n) => (s && s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` 
 export async function portalSuggest({ query, typeId }) {
   const config = await getConfig();
   if (!config.projectKey || !config.requestTypeId || String(typeId) !== String(config.requestTypeId)) return { enabled: false, suggestions: [] };
-  const q = String(query ?? '').trim().slice(0, 1500);
+  const q = String(query ?? '').trim().slice(0, 500);
   if (q.length && q.length < 4) return { enabled: true, suggestions: [] };
   // Word weights come from everything the project has been asked (so common words count for little); only published
   // answers can be suggested, and only their published details leave this function.
   const records = await loadRecords(config.projectKey, config, { client: jiraApp });
   const index = buildIndex(records);
   if (!q) return { enabled: true, suggestions: [], popular: popular(index) };
-  const shape = (m) => ({
-    pageId: m.published.pageId,
-    title: m.title,
-    url: m.published.url,
-    answered: m.release?.answeredAt ? longDate(m.release.answeredAt) : null,
-    summary: clip(m.release?.summary, 220),
-    strong: m.kind === 'same' || m.kind === 'partial',
-    years: m.yearsAnswered,
-    missing: m.period === 'other' ? m.yearsAsked : m.period === 'partial' ? m.yearsMissing : [],
-  });
-  // Several questions at once ("1. … 2. …"): each is looked up on its own, so the person sees which are already
-  // published and sends only the rest. Published answers only, as everywhere on the portal.
-  const qs = splitParts(q);
-  if (qs.length) {
-    const parts = qs.map((text, i) => {
-      const [m] = findMatches(index, prepare({ key: `__portal#${i}`, title: text, text: '' }), { filter: (d) => !!d.published?.url, limit: 1 });
-      return { n: i + 1, text, answer: m && (m.kind === 'same' || m.kind === 'partial') ? shape(m) : null };
-    });
-    const suggestions = [...new Map(parts.filter((p) => p.answer).map((p) => [p.answer.pageId, p.answer])).values()];
-    return { enabled: true, suggestions, parts };
-  }
   const matches = findMatches(index, prepare({ key: '__portal', title: q, text: '' }), {
     filter: (d) => !!d.published?.url,
     limit: 5,
   })
     .filter((m) => m.kind !== 'related' || m.score >= MIN_RELATED)
     .slice(0, 3);
+  // a request with questions about different things: say which of them are already published
+  const asks = splitAsks(q);
+  const parts = asks.length > 1
+    ? asks.map((text) => {
+        const [best] = findMatches(index, prepare({ key: '__portal', title: text, text: '' }), { filter: (d) => !!d.published?.url, limit: 3 }).filter((m) => m.kind === 'same' || m.kind === 'partial');
+        return { text: clip(text, 160), answer: best ? { pageId: best.published.pageId, title: best.title, url: best.published.url, answered: best.release?.answeredAt ? longDate(best.release.answeredAt) : null, missing: best.period === 'other' ? best.yearsAsked : best.period === 'partial' ? best.yearsMissing : [] } : null };
+      })
+    : null;
   return {
     enabled: true,
+    ...(parts && parts.some((p) => p.answer) ? { parts } : {}),
     suggestions: matches.map((m) => ({
       pageId: m.published.pageId,
       title: m.title,

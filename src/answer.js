@@ -5,9 +5,10 @@ import { assertIssueKey, loadIssue, clockOf, publicConfig } from './service.js';
 import { loadCorpus } from './corpus.js';
 import { findMatches, whySentence } from './engine/matcher.js';
 import { cleanRelease } from './engine/request.js';
-import { draftFromEarlier, draftForGroupMember, draftFromParts } from './engine/draft.js';
-import { partsOf } from './engine/parts.js';
-import { askedCount } from './engine/groups.js';
+import { draftFromEarlier, draftForGroupMember } from './engine/draft.js';
+import { newPartsOf, withNewParts, partsLine, GAP } from './engine/parts.js';
+import { checkMatch, cachedCheck } from './ai.js';
+import { openParts } from './validator.js';
 import { lawOf } from './engine/laws.js';
 import { resolveIssue } from './workflow.js';
 import { today as todayFor } from './now.js';
@@ -28,35 +29,17 @@ async function matchBetween(issue, sourceKey, config) {
   return { match: m ?? null, corpus };
 }
 
-/** A draft response to `issueKey` from the earlier answer on `sourceKey`. Read-only. */
-export async function draftFrom(issueKey, sourceKey) {
+/**
+ * A draft response to `issueKey` from the earlier answer on `sourceKey`. Read-only.
+ * check: 'run' asks the AI which parts the earlier answer covers (the request panel), 'cached' uses a check already
+ * stored (batches and agents, so they never wait on the model). New parts get a gap each in the letter.
+ */
+export async function draftFrom(issueKey, sourceKey, { check = 'cached' } = {}) {
   const config = await getConfig();
   const issue = await loadIssue(assertIssueKey(issueKey), config);
   const source = await loadIssue(assertIssueKey(sourceKey), config);
   if (!source.doc.release) throw user(`${source.key} has no recorded answer to draft from.`);
-  const { match, corpus } = await matchBetween(issue, source.key, config);
-  // a request of several questions, some new or answered by different earlier answers: one letter, a gap per new question
-  const q = corpus.index.byKey.get(issue.key);
-  const no = new Set((q?.doc?.verdicts ?? []).filter((v) => v.says === 'not').map((v) => v.key));
-  const parts = q?.open ? partsOf(corpus.index, q, { filter: (d) => !d.open && !!d.release && !no.has(d.key) }) : null;
-  if (parts) {
-    const sources = Object.fromEntries(parts.filter((p) => p.match).map((p) => [p.match.key, corpus.index.byKey.get(p.match.key) ?? {}]));
-    const draft = draftFromParts({
-      law: issue.doc.law,
-      request: { key: issue.key, title: issue.summary, received: issue.doc.received, requester: issue.doc.requester },
-      parts,
-      // an answer asked several times is published once, on the subject's page: use that page for any of its requests
-      sources: Object.fromEntries(Object.entries(sources).map(([k, r]) => [k, { release: r.release, published: r.published ?? askedCount(corpus.clusters, k, { rr: corpus.rr, byKey: corpus.index.byKey }).cluster?.published ?? null }])),
-      org: config.orgName,
-      logPublic: config.logPublic === true,
-    });
-    return {
-      draft,
-      parts,
-      source: { key: source.key, title: source.summary, release: source.doc.release, published: source.doc.published ?? null },
-      match: match && { kind: 'partial', label: 'Partly answered', score: match.score, why: whySentence(match) },
-    };
-  }
+  const { match } = await matchBetween(issue, source.key, config);
   // an earlier answer in a group is published (or not) on its lead
   const published = source.doc.published ?? (source.doc.group?.lead && source.doc.group.lead !== source.key ? (await loadIssue(source.doc.group.lead, config)).doc.published : null);
   const draft = draftFromEarlier({
@@ -67,8 +50,12 @@ export async function draftFrom(issueKey, sourceKey) {
     org: config.orgName,
     logPublic: config.logPublic === true,
   });
+  const ai = config.aiEnabled === false ? null : check === 'run' ? await checkMatch(issue.key, source.key).catch(() => null) : await cachedCheck(issue, source);
+  const parts = newPartsOf(ai);
+  const out = withNewParts(draft, parts, lawOf(issue.doc.law).reviewRights);
   return {
-    draft,
+    draft: out,
+    parts: parts.length ? { line: partsLine(ai), new: parts, asked: (issue.doc.parts ?? []).filter((p) => parts.includes(p.text)) } : null,
     source: { key: source.key, title: source.summary, release: source.doc.release, published },
     match: match && { kind: match.kind, label: match.label, score: match.score, why: whySentence(match) },
   };
@@ -79,7 +66,8 @@ function privacyNote(p) {
   if (!p || typeof p !== 'object') return {};
   const n = (x) => Math.max(0, Math.min(99, Math.floor(Number(x) || 0)));
   const found = n(p.found);
-  return { privacy: { found, removed: Math.min(found, n(p.removed)) } };
+  // ai: whether the AI check for names ran. Patterns alone find emails, phone numbers and the like, never names.
+  return { privacy: { found, removed: Math.min(found, n(p.removed)), ...(typeof p.ai === 'boolean' ? { ai: p.ai } : {}) } };
 }
 
 function logEntry(what, account, extra = {}) {
@@ -115,7 +103,7 @@ export async function sendAnswer(issueKey, opts = {}, account) {
   const text = String(body ?? '').trim();
   if (mode !== 'record' && text.length < 20) throw user('The letter is empty.');
   if (text.length > 8000) throw user('The letter is longer than 8,000 characters. Attach the rest as a document.');
-  if (/\[add the new information here before sending\]/.test(text) && mode === 'reply') throw user('Fill in the new years (the part in square brackets) before sending.');
+  if (text.includes(GAP) && mode === 'reply') throw user('Fill in the parts in square brackets before sending.');
 
   const today = todayFor(config.timeZone);
   const doc = { ...issue.doc, log: [...(issue.doc.log ?? [])] };
@@ -148,13 +136,16 @@ export async function sendAnswer(issueKey, opts = {}, account) {
   await writeRequestProp(issue.key, doc);
 
   let resolved = false;
-  if (resolve) resolved = await resolveIssue(issue.key).catch((e) => (console.warn('not resolved', issue.key, e.message), false));
+  // a request whose parts are still with their teams stays open: the workflow check would refuse it anyway
+  const leftOpen = resolve && doc.parts?.length ? await openParts(issue.key).catch(() => []) : [];
+  if (resolve && !leftOpen.length) resolved = await resolveIssue(issue.key).catch((e) => (console.warn('not resolved', issue.key, e.message), false));
   const next = { ...issue, doc };
   return {
     key: issue.key,
     mode,
     posted,
     resolved,
+    ...(leftOpen.length ? { leftOpen } : {}),
     clock: clockOf(next, config, today),
     group: doc.group?.lead === issue.key ? doc.group : null,
     config: publicConfig(config),

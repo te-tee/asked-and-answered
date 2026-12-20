@@ -6,6 +6,7 @@ import PageLink from '../components/PageLink.jsx';
 import Publish from '../components/Publish.jsx';
 import ImportMap from '../components/ImportMap.jsx';
 import RepeatCity, { cityFromMap, cityFromLog } from '../components/RepeatCity.jsx';
+import StumpBarnet from '../components/StumpBarnet.jsx';
 import { ASKED_AGAIN, MATCHES_RIGHT, REAL_DATA } from '../proofResults.js';
 import { formatDate, num, plural } from '../format.js';
 
@@ -354,10 +355,11 @@ function CityPanel({ m, external, source, barnet, error }) {
           external={external || source === 'barnet'}
           label={source === 'barnet' ? 'Barnet’s real log' : external ? 'Your log' : m.demo ? 'Wrenmouth, the demo council' : 'Your requests'}
           caption={source === 'barnet'
-            ? `${barnet.attribution} Requests from ${formatDate(barnet.from)} to ${formatDate(barnet.to)}, titles only; addresses and other details in titles are removed. Lit parts are the app’s suggestions; the share judged on a sample is lower. Districts are grouped by words in each title.`
+            ? `${barnet.attribution} Requests from ${formatDate(barnet.from)} to ${formatDate(barnet.to)}, titles only; addresses and other details in titles are removed. Lit parts are the app’s suggestions; a judged sample puts the true share lower. Districts are grouped by words in each title.`
             : 'Each tower is a subject asked more than once, in a district grouped by words in its title. Its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived.'}
         />
       ) : !error && <div className="city-stage skeleton" aria-busy="true" />}
+      {source === 'barnet' && barnet && <StumpBarnet log={barnet} />}
     </div>
   );
 }
@@ -413,9 +415,9 @@ export function MapView({ m, autoplay = true, external = false }) {
         <div className="map-hero-main">
           {bh ? (
             <>
-              <span className="map-hero-n num" aria-live="off">{barnet.checked.share}%<span className="map-hero-of"> of {num(bh.requests)}</span></span>
-              <span className="map-hero-text">real Barnet requests had already been answered when they arrived.</span>
-              <span className="map-hero-real small">Judged on a random sample: {barnet.checked.low} to {barnet.checked.high}%. The app suggested an earlier answer for {num(bh.matched)} ({Math.round((bh.matched / bh.requests) * 100)}%); the officer decides which are right.</span>
+              <span className="map-hero-n num" aria-live="off">{num(bh.matched)}<span className="map-hero-of"> of {num(bh.requests)}</span></span>
+              <span className="map-hero-text">real Barnet requests matched an earlier answer the day they arrived.</span>
+              <span className="map-hero-real small">In a judged sample, about {barnet.checked.share}% had truly been answered before ({barnet.checked.low} to {barnet.checked.high}%).</span>
             </>
           ) : (
             <>

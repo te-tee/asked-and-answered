@@ -39,6 +39,16 @@ const subjects = m.subjects.map((s) => ({
     return [d.received, t, KIND[d.kind] ?? 'n'];
   }),
 }));
+// requests in no tower (asked once): their dates and kinds for the time-lapse counter, their titles for "Try to stump
+// Barnet", which searches the whole log
+const inTowers = new Set(m.subjects.flatMap((x) => x.keys));
+const others = m.dots.filter((d) => !inTowers.has(d.key)).map((d) => {
+  const t = clean(d.title);
+  if (t !== d.title) cleaned += 1;
+  return [d.received, t, KIND[d.kind] ?? 'n'];
+});
+// how often a suggestion was right on the fresh judged sample (docs/proof/PRECISION.md, the broad-title addendum)
+const broad = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../docs/proof/broad-results.json'), 'utf8'));
 const out = {
   council: 'London Borough of Barnet',
   attribution: 'Contains public sector information licensed under the Open Government Licence v3.0. London Borough of Barnet, FOI requests received 2021-26.',
@@ -47,10 +57,13 @@ const out = {
   logRequests: records.length,
   requests: m.headline.requests,
   matched: m.headline.matched,
-  // the hand-checked estimate from the pre-registered test (docs/proof/RESULTS.md)
+  // the judged estimate from the pre-registered test (docs/proof/RESULTS.md); an AI model judged the sample
   checked: { share: 36, low: 29, high: 42 },
+  // the share of suggestions an AI-judged fresh sample found right; the city shows it as an even estimate per tower
+  precision: { share: broad.barnet.fresh.precision, low: broad.barnet.fresh.low, high: broad.barnet.fresh.high },
   once: m.headline.requests - subjects.reduce((a, s) => a + s.n, 0),
   subjects,
+  others,
 };
 writeFileSync(OUT, JSON.stringify(out));
 console.log(`${subjects.length} subjects, ${out.requests} requests (${out.once} asked once), ${out.matched} matched; ${cleaned} titles cleaned`);

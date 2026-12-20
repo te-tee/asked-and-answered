@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { call, errorText } from '../api.js';
 import Marks from './Marks.jsx';
 import IssueLink from './IssueLink.jsx';
 import { KIND_TONE, OUTCOME, OUTCOME_TONE, lz } from './kinds.js';
@@ -7,34 +6,37 @@ import { formatDate, plural } from '../format.js';
 import Publish from './Publish.jsx';
 import PageLink from './PageLink.jsx';
 
-/** The officer's word on a suggestion. "Not the same" removes it for this request for good (and its label from Jira's queue). */
-function Judge({ m, onJudged }) {
+const strength = (s) => (s >= 0.75 ? 'Strong match' : s >= 0.5 ? 'Good match' : 'Some words in common');
+
+/** The officer's word on a suggestion: the app suggests, the officer decides, and the desk counts what they said. */
+function Judge({ m, onJudge }) {
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
-  const say = async (says) => {
+  if (!onJudge) return m.officer === 'confirmed' ? <span className="lozenge lz-ok">Confirmed by an officer</span> : null;
+  const say = async (same) => {
     setBusy(true);
-    setError(null);
     try {
-      await call('judgeMatch', { matchKey: m.key, says });
-      onJudged?.(says === 'not' ? `${m.key} won't be suggested for this request again.` : `Marked ${m.key} as the same question.`);
-    } catch (e) {
-      setError(errorText(e));
+      await onJudge(m.key, same);
+    } finally {
       setBusy(false);
     }
   };
-  if (m.confirmed) return <span className="lozenge lz-ok">Confirmed by an officer</span>;
+  if (m.officer)
+    return (
+      <span className="judge small">
+        <span className={m.officer === 'confirmed' ? 'lozenge lz-ok' : 'lozenge'}>{m.officer === 'confirmed' ? 'Confirmed: same question' : 'Marked not the same'}</span>
+        <button type="button" className="btn btn-link btn-sm" onClick={() => say(null)} disabled={busy}>Undo</button>
+      </span>
+    );
   return (
-    <span className="row judge">
-      <button type="button" className="btn btn-sm btn-subtle" disabled={busy} onClick={() => say('same')}>Same question</button>
-      <button type="button" className="btn btn-sm btn-subtle" disabled={busy} onClick={() => say('not')}>Not the same</button>
-      {error && <span className="small error">{error}</span>}
+    <span className="judge small" role="group" aria-label={`Is ${m.key} the same question?`}>
+      <span className="subtlest">Same question?</span>
+      <button type="button" className="btn btn-sm" onClick={() => say(true)} disabled={busy}>Confirm</button>
+      <button type="button" className="btn btn-subtle btn-sm" onClick={() => say(false)} disabled={busy}>Not the same</button>
     </span>
   );
 }
 
-const strength = (s) => (s >= 0.75 ? 'Strong match' : s >= 0.5 ? 'Good match' : 'Some words in common');
-
-function Match({ m, first, onDraft, drafting, lead, onJudged }) {
+function Match({ m, first, onDraft, drafting, lead, onJudge }) {
   const r = m.release;
   // Related matches stay on one line: worth a glance, not a read.
   if (m.kind === 'related') {
@@ -47,6 +49,7 @@ function Match({ m, first, onDraft, drafting, lead, onJudged }) {
         <div>
           <IssueLink issueKey={m.key} /> <Marks segs={m.titleMarks} text={m.title} />
         </div>
+        {m.officer === 'not-same' && <Judge m={m} onJudge={onJudge} />}
       </li>
     );
   }
@@ -71,16 +74,14 @@ function Match({ m, first, onDraft, drafting, lead, onJudged }) {
           On the disclosure log: <PageLink url={m.published.url}>{m.published.title ?? 'published answer'}</PageLink>
         </div>
       )}
-      {(onDraft || m.confirmed) && r && (m.kind === 'same' || m.kind === 'partial') && (
-        <div className="row">
-          {onDraft && !lead && (
-            <button type="button" className="btn btn-sm" onClick={() => onDraft(m.key)} disabled={drafting}>
-              {m.published?.url ? 'Draft a reply pointing to it' : 'Draft answer from this'}
-            </button>
-          )}
-          <Judge m={m} onJudged={onJudged} />
-        </div>
-      )}
+      <div className="row match-actions">
+        {onDraft && !lead && r && (m.kind === 'same' || m.kind === 'partial') && (
+          <button type="button" className="btn btn-sm" onClick={() => onDraft(m.key)} disabled={drafting}>
+            {m.published?.url ? 'Draft a reply pointing to it' : 'Draft answer from this'}
+          </button>
+        )}
+        <Judge m={m} onJudge={onJudge} />
+      </div>
       {more && (
         <details className="small">
           <summary>Why it matched{r?.documents?.length ? ', and what was sent' : ''}</summary>
@@ -136,7 +137,7 @@ function Elsewhere({ items }) {
 }
 
 /** "Asked before" on one request: earlier answers, the round-robin it's part of, and how often it's been asked. */
-export default function AskedBefore({ data, lead, onDraft, drafting, onPublished, onJudged }) {
+export default function AskedBefore({ data, lead, onDraft, drafting, onPublished, onJudge }) {
   if (!data) return null;
   const { matches, roundRobin, asked, publish } = data;
   const main = matches.filter((m) => m.kind !== 'related');
@@ -168,7 +169,7 @@ export default function AskedBefore({ data, lead, onDraft, drafting, onPublished
       )}
 
       {main.length ? (
-        <ul className="matches">{main.map((m, i) => <Match key={m.key} m={m} first={i === 0} lead={m.key === lead} onDraft={onDraft} drafting={drafting} onJudged={onJudged} />)}</ul>
+        <ul className="matches">{main.map((m, i) => <Match key={m.key} m={m} first={i === 0} lead={m.key === lead} onDraft={onDraft} drafting={drafting} onJudge={onJudge} />)}</ul>
       ) : (
         <div className="empty small">
           <span className="strong">Nothing answered before covers this.</span>
@@ -178,7 +179,7 @@ export default function AskedBefore({ data, lead, onDraft, drafting, onPublished
       {!!related.length && (
         <details className="small" open={!main.length}>
           <summary>{plural(related.length, 'related request')}</summary>
-          <ul className="matches">{related.map((m) => <Match key={m.key} m={m} onDraft={onDraft} drafting={drafting} />)}</ul>
+          <ul className="matches">{related.map((m) => <Match key={m.key} m={m} onDraft={onDraft} drafting={drafting} onJudge={onJudge} />)}</ul>
         </details>
       )}
       {!!data.elsewhere?.length && <Elsewhere items={data.elsewhere} />}

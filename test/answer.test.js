@@ -57,18 +57,21 @@ test('a request asked before gets a draft built from the earlier answer', async 
   assert.equal(draft.release.outcome, 'part-released');
 });
 
-test('a published answer is re-sent while the log is private, and pointed to (s.21) once it is public', async () => {
+test('an already-published answer drafts a pointer to the disclosure log only when the log is public', async () => {
   const a = await askedBefore(hero.parking);
   const closed = (await draftFrom(hero.parking, a.matches[0].key)).draft;
-  assert.equal(closed.kind, 'reuse', 'a private Confluence page is not "reasonably accessible"');
-  assert.equal(closed.pointerOff, true);
-  assert.doesNotMatch(closed.body, /s\.21/);
+  assert.equal(closed.kind, 'reuse', 'by default the log is not public, so the information is sent');
+  assert.doesNotMatch(closed.body, /FOIA s\.21/);
+  assert.match(closed.notes.join(' '), /doesn't say the log is public/);
   await setConfig({ logPublic: true });
-  const { draft } = await draftFrom(hero.parking, a.matches[0].key);
-  assert.equal(draft.kind, 'already-published');
-  assert.equal(draft.pointerOff, false);
-  assert.match(draft.body, /FOIA s\.21/);
-  assert.match(draft.body, /https:\/\/example\.atlassian\.net\/wiki\//);
+  try {
+    const { draft } = await draftFrom(hero.parking, a.matches[0].key);
+    assert.equal(draft.kind, 'already-published');
+    assert.match(draft.body, /FOIA s\.21/);
+    assert.match(draft.body, /https:\/\/example\.atlassian\.net\/wiki\//);
+  } finally {
+    await setConfig({ logPublic: false });
+  }
 });
 
 test('sending the answer replies on the portal, records it and closes the request', async () => {
@@ -104,7 +107,7 @@ test('a draft with new years left to fill in cannot be sent', async () => {
   const a = await askedBefore(hero.cyber);
   const { draft } = await draftFrom(hero.cyber, a.matches[0].key);
   assert.equal(draft.needsEdit, true);
-  await assert.rejects(sendAnswer(hero.cyber, { body: draft.body, release: draft.release }), /Fill in the new years/);
+  await assert.rejects(sendAnswer(hero.cyber, { body: draft.body, release: draft.release }), /Fill in the parts/);
 });
 
 test('a round-robin is answered once, then the same letter goes to the other eleven', async () => {
@@ -147,13 +150,10 @@ test('the third ask is published to the disclosure log, and later requests point
   assert.equal(after.publishCandidates.length, 0);
   const a = await askedBefore(hero.potholes);
   assert.equal(a.asked.published.pageId, out.published.pageId);
-  // the pothole request asks three questions: the first was answered (and is now published), two are new
-  const { draft, parts } = await draftFrom(hero.potholes, cand.source);
-  assert.equal(draft.kind, 'parts');
-  assert.deepEqual(parts.map((p) => p.status), ['answered', 'new', 'new']);
-  assert.match(draft.body, /1\. How many compensation claims[\s\S]*already published in our disclosure log: https:\/\//);
-  assert.equal(draft.body.split('[add the new information here before sending]').length - 1, 2);
-  assert.equal(draft.needsEdit, true);
+  await setConfig({ logPublic: true });
+  const { draft } = await draftFrom(hero.potholes, cand.source);
+  await setConfig({ logPublic: false });
+  assert.equal(draft.kind, 'already-published');
 });
 
 test('refusals are not published', async () => {
@@ -192,11 +192,14 @@ test('the portal suggests published answers while someone types, and nothing abo
     assert.ok(later.suggestions.length >= 1);
     assert.ok(later.suggestions.every((x) => x.missing.includes(2027) || x.missing.includes('2027')), JSON.stringify(later.suggestions.map((x) => x.missing)));
 
-    // several numbered questions: each looked up on its own, so the person can leave out what's already published
-    const many = await portalSuggest({ query: '1. How many pothole compensation claims did you pay in 2025? 2. How many trees did the council plant in 2025?', typeId: cfg.requestTypeId });
-    assert.deepEqual(many.parts.map((p) => !!p.answer), [true, false]);
-    assert.match(many.parts[0].answer.title, /Pothole/);
-    assert.deepEqual(Object.keys(many.parts[0].answer).sort(), ['answered', 'missing', 'pageId', 'strong', 'summary', 'title', 'url', 'years']);
+    // a request about two things: the one already published is answered there, the other stays in the request
+    const two = await portalSuggest({ query: 'How many pothole compensation claims did you pay in 2025? Also, how many temporary accommodation places does the council fund?', typeId: cfg.requestTypeId });
+    assert.equal(two.parts.length, 2);
+    assert.match(two.parts[0].answer.title, /Pothole/);
+    assert.deepEqual(Object.keys(two.parts[0].answer).sort(), ['answered', 'missing', 'pageId', 'title', 'url']);
+    assert.equal(two.parts[1].answer, null);
+    // one question, or questions nobody published an answer to, get no list
+    assert.equal((await portalSuggest({ query: 'How many pothole compensation claims did you pay in 2025?', typeId: cfg.requestTypeId })).parts, undefined);
 
     const open = await portalStatus({ issueKey: hero.parking });
     assert.match(open.text, /We aim to reply by \d+ \w+ 2027|We aim to reply by \d+ \w+ 2026/);

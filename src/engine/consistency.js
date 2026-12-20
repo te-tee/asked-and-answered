@@ -1,7 +1,7 @@
 // Consistency with earlier answers to the same question.
 //
 // Information released under freedom of information law is released to anyone who asks (ICO: "disclosure to the
-// world"). So when the same information was released before, refusing it now needs a reason, above all on cost:
+// world"). So when the same information was released before, refusing it now is hard to defend, above all on cost:
 // the earlier answer shows it could be found. The other way round, if part of an earlier answer was withheld as
 // personal data, releasing it in full now needs a second look. This only checks and explains; the officer decides.
 
@@ -24,7 +24,7 @@ const SAME = new Set(['same', 'partial']);
  */
 export function consistencyOf(planned, matches = []) {
   if (!planned?.outcome) return null;
-  const same = matches.filter((m) => m?.release && SAME.has(m.wholeKind ?? m.kind));
+  const same = matches.filter((m) => m?.release && SAME.has(m.kind));
   if (!same.length) return null;
   const refusing = planned.outcome === 'refused' || planned.outcome === 'not-held';
   const cost = has(planned.exemptions, COST);
@@ -37,13 +37,13 @@ export function consistencyOf(planned, matches = []) {
       // Only the same question about the same years counts as a contradiction. On Camden's real log, cost refusals
       // matched by subject alone almost always asked for something new (a finer breakdown, other years): see
       // docs/proof/CONSISTENCY-CAMDEN.md. Those get a check, not a verdict.
-      const strong = (gave.wholeKind ?? gave.kind) === 'same' && gave.period === 'same';
+      const strong = gave.kind === 'same' && gave.period === 'same';
       const what = gave.release.outcome === 'part-released' ? 'released most of this' : 'released this';
       if (!strong) {
         return {
           ...base, tone: 'warn',
           title: `${gave.key} released information on this on ${when}`,
-          text: `Check what this request asks that ${gave.key} didn't. If it is the same information, it was released then${cost ? ', when finding it fitted within the cost limit' : ''}.`,
+          text: `Check what this request asks that ${gave.key} didn't. If it is the same information, ${cost ? 'a cost refusal' : 'refusing it'} is hard to defend.`,
           cite: null,
         };
       }
@@ -51,7 +51,7 @@ export function consistencyOf(planned, matches = []) {
         return {
           ...base, tone: 'danger',
           title: `${gave.key} ${what} on ${when}`,
-          text: `Same question, same years. It was found and sent then, within the cost limit. Consider answering from ${gave.key}.`,
+          text: `Same question, same years. It was found and sent then, so a cost refusal now is hard to defend. Consider answering from ${gave.key}.`,
           cite: 'Disclosure under FOI is disclosure to the world (ICO).',
         };
       }
@@ -66,7 +66,7 @@ export function consistencyOf(planned, matches = []) {
       return {
         ...base, tone: 'danger',
         title: `${gave.key} ${what} on ${when}`,
-        text: `Same question, same years. Information released once is released to anyone who asks. Unless something has changed, consider answering from ${gave.key}.`,
+        text: `Same question, same years. Information released once is released to anyone who asks, so refusing it now is hard to defend unless something has changed. Consider answering from ${gave.key}.`,
         cite: 'Disclosure under FOI is disclosure to the world (ICO).',
       };
     }

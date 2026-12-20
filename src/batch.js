@@ -35,8 +35,6 @@ export async function readyPreview(projectKey, { limit = MAX_BATCH } = {}) {
         needsEdit: !!draft.needsEdit,
         drafted: hasDraftNote(issue.doc),
         privacy: found.length ? describe(found) : null,
-        // false when only the patterns ran (no Forge LLMs): names have no pattern, so the draft isn't shown as clean
-        namesChecked: !!pv?.ai,
       };
     }),
   );

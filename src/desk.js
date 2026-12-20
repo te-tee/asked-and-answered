@@ -10,26 +10,8 @@ import { today as todayFor } from './now.js';
 import { portalStats } from './portal.js';
 import { withNeighbours } from './neighbours.js';
 import { elsewhere } from './engine/neighbours.js';
-import { partsOf, partsSummary } from './engine/parts.js';
-import { asksOf } from './parts.js';
-import { rejectedFor, confirmedFor, officerChecks } from './verdict.js';
-
-/**
- * The verdict for a request of several questions: never "answered before" while a question is new, and "partly"
- * when a question was answered before even if the request as a whole matches nothing.
- */
-export function withParts(best, parts) {
-  const sum = partsSummary(parts);
-  if (!sum) return best;
-  const note = `${sum.answered + sum.partly} of ${sum.total} questions answered before${sum.new ? `; ${sum.new} new` : ''}.`;
-  const first = parts.find((p) => p.match)?.match;
-  if (!first) return best;
-  if (best && best.kind === 'partial' && !sum.new) return { ...best, periodNote: note };
-  if (best && (best.kind === 'same' || best.kind === 'partial')) return { ...best, kind: 'partial', label: 'Partly answered', periodNote: note };
-  return { ...first, kind: 'partial', label: 'Partly answered', periodNote: note };
-}
-
 import { likelySoon } from './engine/seasons.js';
+import { officerSaid, officerTally } from './engine/request.js';
 
 // The two read models the officer works from: "Asked before" on one request, and the records desk for the project.
 
@@ -75,39 +57,34 @@ export async function askedBefore(issueKey) {
   const matches = [];
   // the request's own round-robin isn't "asked before": those are the same request, answered together
   const own = q.group ?? null;
-  const rejected = rejectedFor(q.doc);
-  const confirmed = confirmedFor(q.doc);
-  const usable = (d) => answered(d) && !rejected.has(d.key);
-  let parts = q.open ? partsOf(corpus.index, q, { filter: usable }) : null;
-  if (parts) {
-    const asks = await asksOf(issue.doc);
-    parts = parts.map((p) => ({ ...p, ask: asks.find((a) => a.n === p.n) ?? null }));
-  }
-  for (const m of findMatches(corpus.index, q, { filter: (d) => usable(d) && !(own && d.group === own), limit: 15 })) {
+  for (const m of findMatches(corpus.index, q, { filter: (d) => answered(d) && !(own && d.group === own), limit: 15 })) {
     const g = corpus.index.byKey.get(m.key)?.group;
     if (g && seen.has(g)) {
       seen.get(g).answeredWith.push(m.key);
       continue;
     }
-    const out = { ...m, why: whySentence(m), answeredWith: [], periodNote: periodNote(m), confirmed: confirmed.has(m.key) };
+    const said = officerSaid(issue.doc, m.key);
+    const out = {
+      ...m,
+      why: whySentence(m),
+      answeredWith: [],
+      periodNote: periodNote(m),
+      officer: said === true ? 'confirmed' : said === false ? 'not-same' : null,
+      // an officer said it isn't the same question: it stays visible, but only as related, and nothing drafts from it
+      ...(said === false ? { kind: 'related', label: 'Not the same: an officer checked', matchedAs: m.kind } : {}),
+    };
     if (g) seen.set(g, out);
     matches.push(out);
     if (matches.length === 5) break;
   }
-  if (parts) {
-    const lead = withParts(matches[0] ?? null, parts);
-    // wholeKind keeps how the request as a whole matched (the consistency check compares whole answers)
-    if (lead && matches[0]?.key === lead.key) matches[0] = { ...matches[0], ...lead, wholeKind: matches[0].kind };
-    else if (lead) matches.unshift({ ...lead, why: `Answers ${parts.filter((p) => p.match?.key === lead.key).map((p) => `question ${p.n}`).join(' and ')} of this request.`, answeredWith: [], sharedConcepts: [], wordsInMatch: [], wordsInRequest: [], titleMarks: [{ t: lead.title, hit: false }] });
-  }
+  // what an officer turned down goes after everything else
+  matches.sort((a, b) => (a.officer === 'not-same') - (b.officer === 'not-same'));
   const rr = corpus.rr.find((g) => g.members.some((m) => m.key === issue.key)) ?? null;
   const { count, cluster } = askedCount(corpus.clusters, issue.key, { rr: corpus.rr, byKey: corpus.index.byKey });
   const candidate = cluster && publishCandidates([cluster], config.ruleOfThree).length ? cluster : null;
   const nb = await withNeighbours(corpus);
   return {
     matches,
-    parts,
-    partsSummary: partsSummary(parts),
     elsewhere: nb ? elsewhere(nb.index, nb.index.byKey.get(issue.key)) : [],
     neighbours: nb?.councils ?? [],
     roundRobin: rr && { ...rr, isLead: rr.lead === issue.key },
@@ -133,16 +110,11 @@ export async function desk(projectKey) {
     .map((r) => {
       const clock = computeClock({ law: r.law, received: r.received, events: r.events, today, closures: config.closures });
       const q = corpus.index.byKey.get(r.key);
-      const rejected = rejectedFor(r.doc);
-      const usable = (d) => answered(d) && !rejected.has(d.key);
-      const [whole] = findMatches(corpus.index, q, { filter: usable, limit: 1 });
-      const parts = partsOf(corpus.index, q, { filter: usable });
-      const best = withParts(whole ?? null, parts);
+      const [best] = findMatches(corpus.index, q, { filter: (d) => answered(d) && officerSaid(r.doc, d.key) !== false, limit: 1 });
       const g = rrOf.get(r.key);
       return slim(r, {
         clock: { state: clock.state, dueDate: clock.dueDate, daysLeft: clock.daysLeft, badge: clock.badge, lawShort: clock.lawShort },
-        best: best ? { key: best.key, kind: best.kind, label: best.label, score: best.score, title: best.title, published: best.published, answeredAt: best.release?.answeredAt ?? null, outcome: best.release?.outcome ?? null, periodNote: best.periodNote ?? periodNote(best) } : null,
-        parts: partsSummary(parts),
+        best: best ? { key: best.key, kind: best.kind, label: best.label, score: best.score, title: best.title, published: best.published, answeredAt: best.release?.answeredAt ?? null, outcome: best.release?.outcome ?? null, periodNote: periodNote(best) } : null,
         roundRobin: g ? { lead: g.lead, size: g.size, isLead: g.lead === r.key } : null,
         elsewhere: nb ? elsewhere(nb.index, nb.index.byKey.get(r.key)).map(({ council, outcome, answeredAt }) => ({ council, outcome, answeredAt })) : [],
         drafted: (r.doc?.log ?? []).some((l) => l.what === 'draft-note'),
@@ -167,9 +139,9 @@ export async function desk(projectKey) {
     // nothing of our own covers these, but another council has answered the same question
     answeredElsewhere: open.filter((o) => o.elsewhere.length && !(o.best && (o.best.kind === 'same' || o.best.kind === 'partial'))).length,
     answered: corpus.records.filter(answered).length,
-    // suggestions the officers checked, by confirming them, answering from them or saying "not the same"
-    officerChecks: officerChecks(corpus.records),
     answeredToday: corpus.records.filter((r) => r.release?.answeredAt === today).length,
+    // how officers judged the app's suggestions: marked the same, used to answer, or marked not the same
+    officers: officerTally(corpus.records.map((r) => r.doc)),
   };
   const candidates = publishCandidates(corpus.clusters, config.ruleOfThree).map((c) => ({ ...c, sourceTitle: corpus.index.byKey.get(c.source)?.title ?? c.title }));
   const portal = await portalStats().catch(() => ({ shown: 0, opened: 0, helped: 0 }));

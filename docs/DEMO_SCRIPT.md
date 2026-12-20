@@ -1,12 +1,14 @@
 # Demo video script
 
-About 3 minutes 20 seconds. Devpost allows up to 5 minutes; a shorter video keeps judges watching to the end. Upload it to YouTube as
+About 3 minutes 30 seconds. Devpost allows up to 5 minutes; a shorter video keeps judges watching to the end. Upload it to YouTube as
 public and put the link in the submission.
 
 ## Before you record
 
-- Use the demo site with the app installed (README, Deploy). In **Jira settings > Apps > Asked & Answered**, press
-  **Load the demo again** on the day you record, so the dates are fresh and nothing has been sent yet.
+- Use the demo site with the app installed (README, Deploy), deployed from `main` after pull requests #75 to #81 are
+  merged. In **Jira settings > Apps > Asked & Answered**, press **Load the demo again** on the day you record, so the
+  dates are fresh, nothing has been sent yet, and the project has its four teams (IT and digital, Finance, Highways
+  and parking, Housing) for scene 4.
 - Open these tabs in order, signed in as the site admin:
   1. Nothing: the video opens on `docs/video/intro.mp4` and closes on `docs/video/outro.mp4`, added in editing.
   2. Records desk of the Wrenmouth Information Requests project, on the **Open requests** tab.
@@ -16,6 +18,8 @@ public and put the link in the submission.
      customer account, not the admin.
   6. Rovo chat with the Records Officer agent open.
   7. The Confluence space "Wrenmouth FOI Disclosure Log".
+  8. Rovo search (the search box at the top of Jira), with the Teamwork Graph connector connected (JUDGES.md, Bonus
+     parts) and the app's Settings saying "Search index: ready".
 - Browser zoom 110–125% so text reads on a phone. Hide bookmarks and other tabs.
 - Rehearse once with the [sandbox](https://te-tee.github.io/asked-and-answered/) if the site is slow.
 - The real-data result (about a third, Barnet, `docs/proof/RESULTS.md`) is in scenes 1 and 6. Say "about a third",
@@ -30,7 +34,7 @@ public and put the link in the submission.
 
 ## Scenes
 
-Eight scenes plus the intro and outro clips, about 3 minutes 20 seconds. The video says who it's for and what hurts in the first 20 seconds, then
+Eight scenes plus the intro and outro clips, about 3 minutes 30 seconds. The video says who it's for and what hurts in the first 20 seconds, then
 shows one request arriving and being recognised, then one press after another that saves the officer work. Speak over
 what's on screen and let each result land for a beat. If a scene runs long, cut scene 6 first.
 
@@ -45,13 +49,13 @@ On screen: the Records desk, **Open requests**. Point at **17 of 22**.
 
 > If you answer freedom of information requests for a council, a university or a police force, the law gives you
 > twenty working days, and the pile grows every year: 94,526 requests to UK bodies in 2025, up 14%. In one London
-> council's real log, about a third had been answered before. Asked & Answered is a records desk for Jira Service
-> Management that remembers. Seventeen of this council's 22 open requests can be answered from an answer it already
-> gave.
+> council's real log, about a third had been answered before. Asked & Answered spots it, question by question, the
+> moment a request lands in Jira Service Management, drafts the reply, and leaves you only what's new. Seventeen of
+> this council's 22 open requests can be answered from an answer it already gave.
 
 Sources to show as small text: GOV.UK FOI statistics annual 2025; London Borough of Barnet FOI log, replayed.
 
-### 2. A request arrives (0:20–0:55)
+### 2. A request arrives (0:30–0:55)
 
 On screen: the portal in the private window, Information request form. Type "pothole compensation" in **Search our
 published answers first**: nothing is published. Fill the form's own fields: summary "Pothole compensation paid in
@@ -68,28 +72,32 @@ published answer now shows.
 
 ### 3. Checked by AI, cleaned before it goes (0:55–1:35)
 
-On screen: "All consultant contracts signed in 2025". Point at **Asked before** and the **AI check** ticks ("5 of 5
-covered"). Press **Draft answer from FOI-…**, then **Rewrite in plain English**, then **Send to requester**. The
-privacy check opens with the staff member's name, phone and email crossed out. Press **Remove 3 and continue**, then
-**Send now**.
+On screen: "All consultant contracts signed in 2025". Point at **Asked before** and the **AI check** ticks ("All 5
+parts answered before"). Under **Earlier answers**, press **Confirm** on the match. Press **Draft answer from FOI-…**,
+then **Rewrite in plain English**, then **Send to requester**. The privacy check opens with the staff member's name,
+phone and email crossed out. Press **Remove 3 and continue**, then **Send now**.
 
 > A journalist wants every consultant contract signed in 2025. A colleague answered the same thing in March. Claude,
-> running on Atlassian through Forge LLMs, ticks what the earlier answer covers: all five things asked. One press
-> drafts the reply, one more makes it plain English, and the rewrite is thrown away if a single number changes.
+> running on Atlassian through Forge LLMs, ticks what the earlier answer covers: all five parts asked, and the officer
+> confirms the match. One press drafts the reply, one more makes it plain English, and the rewrite is thrown away if a single number changes.
 > Before it goes, the privacy check removes a staff member's name, phone and email. The app suggests; the officer
 > decides.
 
-### 4. Twelve requests, one answer, two neighbours (1:35–2:05)
+### 4. Twelve requests, two new parts, the right teams (1:35–2:12)
 
-On screen: "Cyber attacks on the council 2021-2025". The round-robin note. Scroll to **How other councils answered**
-and hold for a beat on Ashmere (released in part) and Fenmoor (refused, s.31). Draft from the earlier answer; the 2025
-gap is marked. Type a line for 2025. Tick **Then send the same answer to the other 11 requests**. Send.
+On screen: "Cyber attacks on the council 2021-2025". Point at the AI check: "2 of 4 parts answered before · 2 new".
+Press **Ask the teams for the 2 new parts**: two sub-tasks appear, one for IT and digital and one for Finance, each
+with its date. Scroll to **How other councils answered** and hold for a beat on Ashmere (released in part) and Fenmoor
+(refused, s.31). Press **Draft answer from FOI-…**: the letter has a gap for each new part and **Send** is greyed out.
+Type a line in each gap. Tick **Then send the same answer to the other 11 requests**. Send: the notice says the
+request stays open while the parts are with the teams.
 
-> Twelve journalists sent the same request in one week. Next door, Ashmere released part of it and Fenmoor refused it,
-> so the officer can see how others decided. The earlier answer stops at 2024, so the draft marks 2025 and won't send
-> until it's filled. Fill it once, and all twelve get their answer.
+> Twelve journalists sent the same request in one week. Two of its four parts were answered before; two are new. One
+> press sends each new part to the team that holds it, IT and Finance, due a week before the legal deadline. Next
+> door, Ashmere released part of it and Fenmoor refused it, so the officer can see how others decided. The draft
+> answers the old parts and won't send until the new ones are filled. Fill them once, and all twelve get their answer.
 
-### 5. Draft all, and what's coming (2:05–2:22)
+### 5. Draft all, and what's coming (2:12–2:28)
 
 On screen: Records desk, **Open requests**. Press **Draft all**, point at the list, press **Save**. The rows show
 **Draft saved**. Then scroll the right-hand column to **Likely soon** and point at the fly-tipping chart.
@@ -98,7 +106,7 @@ On screen: Records desk, **Open requests**. Press **Draft all**, point at the li
 > reaches a requester until the officer sends it. And it looks ahead: fly-tipping figures are asked every winter,
 > so the desk offers last year's answer to publish before this year's requests arrive.
 
-### 6. The repeat map (2:22–2:40)
+### 6. The repeat map (2:28–2:46)
 
 On screen: the **Repeat map** tab. Press **Replay it** as you start speaking. Point at **31 of 82**.
 
@@ -109,25 +117,30 @@ On screen: the **Repeat map** tab. Press **Replay it** as you start speaking. Po
 On screen while you say that line, show as small text: "Barnet, 9,049 requests: 36% (29% to 42%). Camden, 4,347
 requests: 20% (16% to 26%). Both pre-registered."
 
-As you say "real published logs", press **City**, then **Barnet's real log**. Let the towers rise and the city turn
-for two seconds; that shot also works as the video's opening frame.
+As you say "real published logs", press **City**, then **Barnet's real log**. Let the towers rise for a second, then
+press **Play the years**: the city grows month by month and the count rises to 5,047 of 9,049. That shot also works as
+the video's opening frame. Don't click the tall grey **Housing** tower: its titles are too vague to match, which is why
+it's grey.
 
 
-### 7. Rovo and MCP (2:40–3:05)
+### 7. Rovo, Teamwork Graph and MCP (2:46–3:15)
 
 On screen: Rovo chat, Records Officer. Ask "Are we on track with our deadlines?" Let it answer. Then ask "Draft
-everything that's ready from earlier answers", and answer yes when it asks to save them.
+everything that's ready from earlier answers", and answer yes when it asks to save them. Then, in Rovo search at the
+top of Jira, type "pothole compensation": Ashmere's answer comes up under **Published FOI answers**.
 
 > The Records Officer is a Rovo agent. It rates the deadlines on the regulator's own bands, names the two requests that
 > decide this week, drafts the ready pile and saves nothing until you say yes. It never sees who asked. The same twelve
-> tools are an MCP server.
+> tools are an MCP server. And other councils' published answers are in Teamwork Graph, so anyone on the site can ask
+> Rovo how another council answered.
 
-### 8. Close (3:05–3:20)
+### 8. Close (3:15–3:30)
 
 On screen: the Records desk as you speak, then `docs/video/outro.mp4` (7 seconds, no voice).
 
 > Asked & Answered runs on Atlassian: Forge, Jira Service Management, Confluence, Rovo and Claude on Atlassian's own
-> platform. Every answer you give stops the next identical request. Try it in the sandbox, no site needed.
+> platform. Every answer you give stops the next identical request. Try it in the sandbox, no site needed: a guided
+> tour starts by itself.
 
 Say "runs on Atlassian" only if `forge eligibility` passed (Submission checklist, step 5).
 
@@ -138,4 +151,8 @@ Say "runs on Atlassian" only if `forge eligibility` passed (Submission checklist
 - A step on the site is slow: cut it in editing, or record that scene in the sandbox.
 - Rovo answers differently: that's expected; keep any answer that lists due requests and earlier answers. If it fails,
   show the sandbox's Rovo page instead (it opens on "Are we on track?"; press "Draft everything that's ready") and say it's the agent's actions running.
+- Rovo search doesn't show the councils' answers: check the app's Settings says "Search index: ready" and wait a few
+  minutes, or leave the search out; the agent part of scene 7 stands on its own.
+- **Ask the teams** says the project has no sub-task type: add one under the project's work types, or press **Load
+  the demo again** on a fresh site. It always works in the sandbox.
 - Start over: Settings, **Load the demo again** replaces only what the loader made.

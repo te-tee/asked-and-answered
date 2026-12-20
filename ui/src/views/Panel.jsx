@@ -3,13 +3,13 @@ import { call, errorText, announceChange, onChange } from '../api.js';
 import Clock, { clockPill } from '../components/Clock.jsx';
 import ClockActions from '../components/ClockActions.jsx';
 import AskedBefore from '../components/AskedBefore.jsx';
-import Parts from '../components/Parts.jsx';
 import AnswerDraft from '../components/AnswerDraft.jsx';
 import RecordAnswer from '../components/RecordAnswer.jsx';
 import Publish from '../components/Publish.jsx';
 import IssueLink from '../components/IssueLink.jsx';
 import PageLink from '../components/PageLink.jsx';
 import AiCheck from '../components/AiCheck.jsx';
+import NewParts from '../components/NewParts.jsx';
 import History from '../components/History.jsx';
 import { OUTCOME, OUTCOME_TONE, lz } from '../components/kinds.js';
 import { formatDate } from '../format.js';
@@ -61,18 +61,6 @@ export function verdictOf({ asked, doc, clock }) {
   if (best?.release && best.kind === 'same') {
     return { tone: 'ok', title: 'Answered before', text: `${best.key} answered the same question on ${formatDate(best.release.answeredAt, { year: true })}: ${OUTCOME[best.release.outcome].toLowerCase()}.${rrText}`, kind: best.kind, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
   }
-  const ps = asked.partsSummary;
-  if (ps && best?.release) {
-    const known = ps.answered + ps.partly;
-    const src = ps.keys.length > 1 ? `${ps.keys.slice(0, -1).join(', ')} and ${ps.keys.at(-1)}` : ps.keys[0];
-    return {
-      tone: 'accent',
-      title: `${known} of ${ps.total} questions answered before`,
-      text: `${src} answered ${known === 1 ? 'one' : known === ps.total ? 'all of them' : 'those'}.${ps.new ? ` ${ps.new === 1 ? 'One is' : `${ps.new} are`} new: send ${ps.new === 1 ? 'it' : 'them'} to the team that holds the information.` : ''}${rrText}`,
-      kind: 'partial',
-      cta: { key: best.key, label: 'Draft the reply' },
-    };
-  }
   if (best?.release && best.kind === 'partial') {
     return { tone: 'accent', title: 'Partly answered before', text: `${best.key} answered most of this. ${best.periodNote ?? ''}${rrText}`.trim(), kind: best.kind, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
   }
@@ -89,7 +77,7 @@ const VERDICT_ICON = {
   neutral: <path d="M12 8v5M12 16v.01" />,
 };
 
-export function Verdict({ v, clock, onDraft, drafting, ai = false }) {
+export function Verdict({ v, clock, onDraft, drafting, ai = false, canAsk = false, issueKey = null, sent = [], askWhole = null }) {
   if (!v) return <div className="verdict"><div className="skeleton" style={{ width: 36, height: 36, borderRadius: 18 }} /><div className="stack grow"><div className="skeleton" style={{ width: '45%', height: 18 }} /><div className="skeleton" style={{ width: '80%' }} /></div></div>;
   return (
     <section className={`verdict verdict-${v.tone}`} aria-label="Summary">
@@ -102,7 +90,8 @@ export function Verdict({ v, clock, onDraft, drafting, ai = false }) {
           {clock && <span className={`${clockPill(clock.badge.tone)} verdict-pill`}>{clock.badge.text}</span>}
         </div>
         <p className="verdict-text">{v.text}</p>
-        {ai && v.cta && v.kind && <AiCheck sourceKey={v.cta.key} kind={v.kind} compact />}
+        {ai && v.cta && v.kind && <AiCheck sourceKey={v.cta.key} kind={v.kind} compact issueKey={issueKey} sent={sent} open={canAsk} />}
+        {askWhole && !v.cta && <div className="verdict-ask"><NewParts issueKey={issueKey} parts={[askWhole]} sent={sent.filter((p) => p.whole)} whole /></div>}
         {v.cta && onDraft && (
           <div style={{ marginTop: 8 }}>
             <button type="button" className="btn btn-primary" onClick={() => onDraft(v.cta.key)} disabled={drafting}>{v.cta.label}</button>
@@ -143,6 +132,14 @@ export default function Panel() {
       setBusy(false);
     }
   };
+  const judge = async (sourceKey, same) => {
+    try {
+      setAsked(await call('judgeMatch', { sourceKey, same }));
+      if (data) announceChange(data.issue.key);
+    } catch (e) {
+      setError(errorText(e));
+    }
+  };
   const refresh = (msg) => {
     setDraftFrom(null);
     if (msg) setNotice(msg);
@@ -153,15 +150,33 @@ export default function Panel() {
 
   if (error && !data) return <div className="panel"><div className="banner banner-error">{error}</div></div>;
   if (!data) return <div className="panel"><Verdict v={null} /><div className="skeleton" style={{ height: 120 }} /></div>;
+  if (data.issue.subtask) {
+    // a part sent to a team: the team answers here, and the records team puts it in the letter
+    return (
+      <div className="panel">
+        <section className="verdict verdict-info" aria-label="Summary">
+          <span className="verdict-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">{VERDICT_ICON.info}</svg>
+          </span>
+          <div className="stack grow" style={{ gap: 2 }}>
+            <h2 className="verdict-title">Part of {data.issue.parentKey ? <IssueLink issueKey={data.issue.parentKey} /> : 'a request'}</h2>
+            <p className="verdict-text">Add the information in a comment here. The records team puts it in the letter and sends it before the legal deadline.</p>
+          </div>
+        </section>
+      </div>
+    );
+  }
   const doc = { ...data.issue.doc, key: data.issue.key };
   const answered = !!doc.release;
   const open = data.issue.statusCategory !== 'done' && !answered;
   const v = verdictOf({ asked, doc, clock: data.clock });
+  // a round-robin is answered (and its teams asked) once, at its lead
+  const canAsk = open && !(asked?.roundRobin && !asked.roundRobin.isLead);
   return (
     <div className="panel">
       {error && <div className="banner banner-error">{error}</div>}
       {notice && <div className="banner banner-ok" role="status">{notice}</div>}
-      <Verdict v={askedError && !answered ? { tone: 'neutral', title: 'Earlier answers are unavailable', text: askedError } : v} clock={data.clock} onDraft={open && !draftFrom ? setDraftFrom : null} drafting={!!draftFrom} ai={open} />
+      <Verdict v={askedError && !answered ? { tone: 'neutral', title: 'Earlier answers are unavailable', text: askedError } : v} clock={data.clock} onDraft={open && !draftFrom ? setDraftFrom : null} drafting={!!draftFrom} ai={open} canAsk={canAsk} issueKey={data.issue.key} sent={doc.parts ?? []} askWhole={canAsk && asked && !askedError ? data.issue.summary : null} />
       {draftFrom && (
         <AnswerDraft
           key={draftFrom}
@@ -170,15 +185,14 @@ export default function Panel() {
           requester={doc.requester}
           roundRobin={asked?.roundRobin}
           onCancel={() => setDraftFrom(null)}
-          onDone={(mode) => refresh(mode === 'note' ? 'Saved as an internal note.' : 'Sent and recorded.')}
+          onDone={(mode, out) => refresh(mode === 'note' ? 'Saved as an internal note.' : out?.leftOpen?.length ? `Sent and recorded. Left open while ${out.leftOpen.length === 1 ? 'a part is' : `${out.leftOpen.length} parts are`} still with the teams.` : 'Sent and recorded.')}
         />
       )}
       <div className="panel-grid">
         <div className="stack-lg panel-main">
           {answered && <Answered doc={doc} onPublished={() => refresh('Published to the disclosure log.')} />}
-          {asked?.parts && <Parts issueKey={data.issue.key} parts={asked.parts} summary={asked.partsSummary} open={open} onAsked={refresh} />}
           {asked ? (
-            <AskedBefore data={asked} lead={v?.cta?.key} onDraft={open ? setDraftFrom : null} drafting={!!draftFrom} onPublished={() => refresh('Published to the disclosure log.')} onJudged={refresh} />
+            <AskedBefore data={asked} lead={v?.cta?.key} onDraft={open ? setDraftFrom : null} drafting={!!draftFrom} onPublished={() => refresh('Published to the disclosure log.')} onJudge={judge} />
           ) : (
             !askedError && <div className="stack"><div className="skeleton" style={{ width: '30%' }} /><div className="skeleton" style={{ height: 96 }} /></div>
           )}

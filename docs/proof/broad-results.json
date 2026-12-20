@@ -1,0 +1,34 @@
+{
+ "rule": "broad-title",
+ "date": "2026-12-20",
+ "barnet": {
+  "requests": 9049,
+  "matched": 5047,
+  "matchedShare": 55.8,
+  "matchedBefore": 5277,
+  "fresh": {
+   "judged": 50,
+   "kept": 45,
+   "keptUseful": 28,
+   "precision": 62,
+   "low": 48,
+   "high": 75,
+   "droppedUseful": 2
+  }
+ },
+ "camden": {
+  "requests": 4347,
+  "matched": 2126,
+  "matchedShare": 48.9,
+  "matchedBefore": 2151,
+  "fresh": {
+   "judged": 50,
+   "kept": 49,
+   "keptUseful": 28,
+   "precision": 57,
+   "low": 43,
+   "high": 70,
+   "droppedUseful": 1
+  }
+ }
+}

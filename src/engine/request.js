@@ -47,11 +47,11 @@ export function requestDoc(stored, { defaultLaw, created }) {
     ...(doc.publishPlanned ? { publishPlanned: 1 } : {}),
     ...(doc.termsBy ? { termsBy: doc.termsBy } : {}),
     ...(isIsoDate(doc.termsAt) ? { termsAt: doc.termsAt } : {}),
+    ...(Array.isArray(doc.parts) && doc.parts.length ? { parts: doc.parts.slice(0, 16) } : {}),
+    ...(doc.checked && typeof doc.checked === 'object' ? { checked: doc.checked } : {}), // officers' word on suggested matches: { [key]: { same, by, at } } // new parts sent to teams as sub-tasks
     ...(doc.arrival ? { arrival: doc.arrival } : {}), // matched when it arrived: when, against which earlier answer
     ...(doc.history ? { history: doc.history } : {}), // past reply read on setup: when, and whether one was found
     ...(doc.demo ? { demo: 1 } : {}), // made by the demo loader; only these are removed by a demo reset
-    ...(Array.isArray(doc.asks) && doc.asks.length ? { asks: doc.asks.slice(0, 20) } : {}),
-    ...(Array.isArray(doc.verdicts) && doc.verdicts.length ? { verdicts: doc.verdicts.slice(-30) } : {}), // the officer's word on suggestions: { key, says: 'same'|'not', by, at } // questions sent to a team: { n, team, task, due, at }
   };
 }
 
@@ -85,4 +85,23 @@ export function cleanRelease(r = {}) {
   const summary = String(r.summary ?? '').trim().slice(0, 2000);
   if (r.outcome !== 'not-held' && r.outcome !== 'refused' && !summary && !documents.length) bad('Say what was released, or list a document');
   return { outcome: r.outcome, documents, exemptions, summary };
+}
+
+/** An officer's word on one suggested match: true (the same question), false (not the same) or null (not said). */
+export const officerSaid = (doc, key) => (typeof doc?.checked?.[key]?.same === 'boolean' ? doc.checked[key].same : null);
+
+/**
+ * How officers have judged the app's suggestions across a project: a request counts as confirmed when an officer
+ * marked a match the same question or answered from it, and as not the same when they marked one so.
+ */
+export function officerTally(docs) {
+  let confirmed = 0;
+  let notSame = 0;
+  for (const d of docs) {
+    const said = Object.values(d?.checked ?? {}).map((c) => c?.same);
+    const used = d?.answeredFrom?.key && d.answeredFrom.kind !== 'round-robin';
+    if (said.includes(true) || used) confirmed++;
+    else if (said.includes(false)) notSame++;
+  }
+  return { confirmed, notSame, checked: confirmed + notSame };
 }

@@ -5,6 +5,7 @@ import SiteCheck from '../components/SiteCheck.jsx';
 import Setup from '../components/Setup.jsx';
 import Neighbours from '../components/Neighbours.jsx';
 import { Spark } from '../components/AiCheck.jsx';
+import ProofRecheck from '../components/ProofRecheck.jsx';
 
 export default function Admin() {
   const [settings, setSettings] = useState(null);
@@ -74,17 +75,12 @@ export default function Admin() {
           <label className="field"><span>Officer hours one request takes</span><input className="input" type="number" min="0.25" max="100" step="0.05" value={settings.hoursPerRequest ?? 5.35} onChange={set('hoursPerRequest')} /></label>
         </div>
         <p className="small muted">5.35 is the public-sector average (Ipsos MORI for the Ministry of Justice, 2012).</p>
+        <label className="check">
+          <input type="checkbox" checked={settings.logPublic === true} onChange={(e) => setSettings({ ...settings, logPublic: e.target.checked })} /> Anyone can open our disclosure log without signing in
+        </label>
+        <p className="small muted">Only then do letters point to a published answer instead of sending it again.</p>
       </section>
       <Neighbours />
-      <section className="card stack settings-group">
-        <h2 className="settings-title">Disclosure log</h2>
-        <label className="check">
-          <input type="checkbox" checked={settings.logPublic === true} onChange={(e) => setSettings({ ...settings, logPublic: e.target.checked })} /> Anyone can read our disclosure log without signing in
-        </label>
-        <p className="small muted">
-          Then letters point people to a published answer (FOIA s.21, EIR reg 6(1)(b), FOISA s.25). Until it is public, a Confluence page isn't reasonably accessible to a requester, so letters re-send the earlier answer instead.
-        </p>
-      </section>
       <section className="card stack settings-group">
         <h2 className="settings-title"><Spark size={15} /> AI checks</h2>
         <label className="check">
@@ -98,6 +94,7 @@ export default function Admin() {
             {ai.available ? `On: ${ai.model === 'sandbox-simulated' ? 'simulated in the sandbox' : ai.model}.` : ai.enabled === false ? 'Off.' : `Not available yet: ${ai.reason ?? 'Forge LLMs is not enabled for this app'}. After an app update that adds AI, a site admin approves it under Apps > Manage apps.`}
           </div>
         )}
+        <ProofRecheck />
       </section>
       <div><button className="btn btn-primary" type="submit">Save settings</button></div>
       <DemoLoader />

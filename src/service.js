@@ -13,7 +13,7 @@ export function assertIssueKey(key) {
   return key;
 }
 
-const ISSUE_FIELDS = 'summary,description,created,status,duedate,resolutiondate,reporter,assignee,project';
+const ISSUE_FIELDS = 'summary,description,created,status,duedate,resolutiondate,reporter,assignee,project,issuetype,parent';
 
 /** The issue as Asked & Answered sees it (read as the current user, so access is checked by Jira). */
 export async function loadIssue(issueKey, config) {
@@ -32,6 +32,9 @@ export async function loadIssue(issueKey, config) {
     dueDate: f.duedate ?? null,
     resolved: f.resolutiondate ? todayIn(config.timeZone, new Date(f.resolutiondate)) : null,
     assignee: f.assignee?.displayName ?? null,
+    // a part sent to a team (a sub-task) is not a request of its own
+    subtask: f.issuetype?.subtask === true,
+    parentKey: f.parent?.key ?? null,
     doc: requestDoc(stored, { defaultLaw: config.law, created }),
   };
 }

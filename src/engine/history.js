@@ -27,6 +27,7 @@ function answerLine(l, release) {
 }
 
 function privacyLine(p) {
+  if (p && !(p.found > 0) && p.ai === false) return 'Privacy check: no emails or phone numbers found; names not checked (AI off)';
   if (!p || !(p.found > 0)) return 'Privacy check: nothing personal found';
   if (p.removed >= p.found) return `Privacy check: ${plural(p.found, 'personal detail')} removed`;
   return `Privacy check: ${p.found} found, ${p.removed} removed, ${p.found - p.removed} kept on purpose`;
@@ -55,9 +56,11 @@ export function historyOf(doc) {
   if (doc.termsAt) add(2, doc.termsAt, 'Law or received date corrected', doc.termsBy ?? null);
   const log = doc.log ?? [];
   for (const l of log) {
-    if (l.what === 'draft-note') add(3, l.at, `Draft saved as an internal note${l.source ? `, from ${l.source}` : ''}`, l.by);
+    if (l.what === 'match-checked') add(3, l.at, l.same ? `Confirmed ${l.source} answers the same question` : `Marked ${l.source} not the same question`, l.by);
+    else if (l.what === 'parts-asked') add(3, l.at, `${l.whole ? 'Sent' : plural(l.count ?? 1, 'new part') + ' sent'} to ${l.teams?.length ? l.teams.join(' and ') : 'the teams'}`, l.by);
+    else if (l.what === 'draft-note') add(3, l.at, `Draft saved as an internal note${l.source ? `, from ${l.source}` : ''}`, l.by);
     else if (l.what === 'answered' || l.what === 'recorded') {
-      if (l.privacy) add(4, l.at, privacyLine(l.privacy), l.by, l.privacy.found > l.privacy.removed ? 'warn' : 'ok');
+      if (l.privacy) add(4, l.at, privacyLine(l.privacy), l.by, l.privacy.found > l.privacy.removed ? 'warn' : l.privacy.ai === false && !(l.privacy.found > 0) ? undefined : 'ok');
       add(5, l.at, answerLine(l, doc.release), l.by, 'ok');
     } else if (l.what === 'published') add(6, l.at, 'Published to the disclosure log', l.by, 'ok');
   }

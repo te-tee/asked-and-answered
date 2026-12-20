@@ -107,7 +107,6 @@ function matchOut(m) {
     answer: releaseOut(m.release),
     published: publishedOut(m.published),
     ...(m.answeredWith?.length ? { answeredTogetherWith: m.answeredWith } : {}),
-    ...(m.confirmed ? { confirmedByOfficer: true } : {}),
   };
 }
 
@@ -120,8 +119,6 @@ export const findAskedBeforeTool = tool('find-asked-before', async (payload, con
     return {
       issueKey: key,
       matches: a.matches.map(matchOut),
-      // a request of several questions: which were answered before and which are new, and the team that usually holds each
-      ...(a.parts ? { questions: a.parts.map((p) => ({ n: p.n, question: shield(p.text), status: p.status === 'answered' ? 'answered before' : p.status === 'partly' ? 'partly answered before' : 'new', answeredBy: p.match?.key ?? null, team: p.team, sentTo: p.ask ? { team: p.ask.team, dueBack: p.ask.due, back: !!p.ask.back } : null })) } : {}),
       // how other councils answered the same question: guidance on what others released, never this council's answer
       otherCouncils: a.elsewhere.map((e) => ({ council: e.council, title: e.title, answered: e.answeredAt, outcome: e.outcome, inTheirWords: shield(e.said) })),
       askedTimes: a.asked.count,
@@ -232,9 +229,9 @@ export const draftResponseTool = tool('draft-response', async (payload, context)
       match: match ? { kind: match.label, why: match.why } : null,
       draftKind: draft.kind,
       cite: draft.cite ?? null,
-      ...(draft.publicInterest?.length ? { publicInterest: `${draft.publicInterest.join('; ')}: qualified, so the public interest is weighed again for this request. The earlier balance isn't carried over.` } : {}),
-      ...(draft.pointerOff ? { disclosureLog: 'The answer is on the disclosure log, but the log is not marked public, so the letter re-sends it instead of pointing to it.' } : {}),
       needsEdit: !!draft.needsEdit,
+      ...(draft.notes?.length ? { checkBeforeSending: draft.notes } : {}),
+      ...(draft.newParts?.length ? { newParts: draft.newParts } : {}),
       subject: draft.subject,
       letter,
       note: `Nothing has been sent. ${draft.needsEdit ? 'The part in square brackets needs the new information first. ' : ''}The officer reviews and sends it from the Asked & Answered panel on ${key}.`,
@@ -291,6 +288,8 @@ export const readyDraftsTool = tool('ready-drafts', async (payload, context) => 
         ...(o.roundRobin ? { roundRobin: `answers all ${o.roundRobin.size} requests in the round-robin` } : {}),
         draftKind: draft.kind,
         needsEdit: !!draft.needsEdit,
+        ...(draft.notes?.length ? { checkBeforeSending: draft.notes } : {}),
+      ...(draft.newParts?.length ? { newParts: draft.newParts } : {}),
         hasDraftNote: (issue.doc.log ?? []).some((l) => l.what === 'draft-note'),
         letter,
       });
@@ -354,9 +353,7 @@ export const privacyCheckTool = tool('privacy-check', async (payload, context) =
     const r = await privacyCheckText(text, { issueKey });
     return {
       found: r.findings.length,
-      summary: r.findings.length
-        ? `${describe(r.findings)} about someone other than the requester${r.ai ? '' : '. Names were not checked (the AI check is off)'}`
-        : r.ai ? 'No personal details found.' : 'No personal details found by pattern. Names were not checked (the AI check is off): read the letter for names before sending.',
+      summary: r.findings.length ? `${describe(r.findings)} about someone other than the requester` : r.ai ? 'No personal details found.' : 'No emails, phone numbers or addresses found. Names were not checked: the AI check is off, so read the text for names.',
       findings: r.findings.map((f) => ({ kind: f.label, text: f.text, foundBy: f.by === 'ai' ? 'AI check' : 'pattern', ...(f.why ? { why: f.why } : {}) })),
       withTheseRemoved: r.findings.length ? redact(text, r.findings) : null,
       aiCheck: r.ai ? 'ran' : 'off or unavailable: patterns only',
@@ -380,7 +377,7 @@ export const checkConsistencyTool = tool('check-consistency', async (payload, co
         issueKey: key,
         planned: { outcome, exemptions },
         consistent: !c,
-        ...(c ? { severity: c.tone === 'danger' ? 'released before' : 'check', earlier: c.key, earlierAnsweredAt: c.answeredAt, finding: `${c.title}. ${c.text}`, principle: c.cite } : {}),
+        ...(c ? { severity: c.tone === 'danger' ? 'hard to defend' : 'check', earlier: c.key, earlierAnsweredAt: c.answeredAt, finding: `${c.title}. ${c.text}`, principle: c.cite } : {}),
         comparedWith: a.matches.filter((m) => m.kind === 'same' || m.kind === 'partial').map((m) => ({ key: m.key, match: m.label, answer: releaseOut(m.release) })),
         note: 'A check against earlier answers, not legal advice: the officer decides. Changes nothing.',
       };

@@ -10,16 +10,33 @@ const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const page = read('JUDGES.md');
 
 const CLAIMS = [
+  { page: ['**16** against **16**'], file: 'docs/proof/ONTIME.md', has: ['| 5,272 | 381 (7.2%) | 16 |', '| 3,768 | 239 (6.3%) | 16 |'] },
   { page: ['**36%** (29% to 42%)'], file: 'docs/proof/RESULTS.md', has: ['**36%**', '29% to 42%'] },
   { page: ['**20%** (16% to 26%)'], file: 'docs/proof/RESULTS-CAMDEN.md', has: ['**20%**', '16% to 26%'] },
-  { page: ['**30 of 50** Barnet', '**29 of 50** Camden'], file: 'docs/proof/PRECISION.md', has: ['30 of 50 (60%', '29 of 50 (58%'] },
-  { page: ['**5,277 of 9,049**'], file: 'docs/proof/PRECISION.md', has: ['5,277 (58.3%)'] },
+  { page: ['**28 of 45** Barnet', '**28 of 49** Camden'], file: 'docs/proof/PRECISION.md', has: ['28 of 45 (62%', '28 of 49 (57%'] },
+  { page: ['**5,047 of 9,049**'], file: 'docs/proof/PRECISION.md', has: ['5,047 (55.8%)'] },
   { page: ['**22.9%** (15.7% to 30.7%)'], file: 'docs/proof/NEIGHBOURS.md', has: ['22.9%', '15.7% to 30.7%'] },
   { page: ['**0 of 40**'], file: 'docs/proof/CONSISTENCY-CAMDEN.md', has: ['**0**', 'sample of 40'] },
-  { page: ['**96.7%** in 2022, **91.4%** in 2025'], file: 'docs/proof/TIME.md', has: ['| 2022 (from April) | 1,077 | 96.7% |', '| 2025 | 2,380 | 91.4% |'] },
-  { page: ['**16** against **16**'], file: 'docs/proof/TIME.md', has: ['| 5,272 | 381 (7.2%) | 16 |', '| 3,768 | 239 (6.3%) | 16 |'] },
   { page: ['**43%** against **17%** (Barnet)'], file: 'docs/proof/SEASONS.md', has: ['43% of picked subjects', 'against 17%'] },
+  { page: ['**96.9%** in 2021, **91.6%** in 2025'], file: 'docs/proof/ONTIME.md', has: ['| 2021 | 1,250 | 1,211 | 96.9% |', '| 2025 | 2,395 | 2,195 | 91.6% |'] },
 ];
+
+test('the blind judging on the pages is what the person\'s verdicts score to', () => {
+  const r = JSON.parse(read('docs/proof/blind-results.json'));
+  const person = `**${r.matcher.pct}%** (${r.matcher.n} of ${r.matcher.of})`;
+  const ai = `**${r.aiJudge.pct}%** from the AI model`;
+  assert.ok(page.includes(person) && page.includes(ai), 'JUDGES.md should quote the blind figures');
+  assert.ok(page.includes('](docs/proof/BLIND.md)'));
+  const summary = read('docs/proof/SUMMARY.md');
+  assert.ok(summary.includes(person) && summary.includes(ai), 'SUMMARY.md should quote the blind figures');
+  const blind = read('docs/proof/BLIND.md');
+  assert.ok(blind.includes(`**${r.matcher.n} of ${r.matcher.of} (${r.matcher.pct}%)**`));
+  assert.ok(blind.includes(`${r.aiJudge.n} of ${r.aiJudge.of} (${r.aiJudge.pct}%)`));
+  assert.ok(blind.includes(`kappa ${r.kappa}`));
+  const off = r.agreeWithAiJudge.of - r.agreeWithAiJudge.n;
+  assert.equal(r.disagree.personUsefulAiNot.length + r.disagree.personNotAiUseful.length, off);
+  assert.ok(blind.includes(`All ${off}`));
+});
 
 test('every number on the judges\' page stands in its proof file', () => {
   for (const c of CLAIMS) {
@@ -32,11 +49,11 @@ test('every number on the judges\' page stands in its proof file', () => {
 
 test('the city\'s figures on the page are the ones the app shows', () => {
   const city = JSON.parse(read('ui/src/data/barnet-city.json'));
-  const precision = JSON.parse(read('docs/proof/precision-results.json'));
+  const precision = JSON.parse(read('docs/proof/broad-results.json'));
   assert.equal(city.matched, precision.barnet.matched);
   assert.equal(city.requests, precision.barnet.requests);
   assert.ok(page.includes(`**${city.matched.toLocaleString('en-GB')} of ${city.requests.toLocaleString('en-GB')}**`));
-  assert.ok(page.includes(`${Math.round((city.matched / city.requests) * 100)}% suggested at Barnet against ${city.checked.share}% judged on a sample`));
+  assert.ok(page.includes(`${Math.round((city.matched / city.requests) * 100)}% suggested at Barnet against ${city.checked.share}% in a judged sample`));
   assert.ok(page.includes(`**${city.checked.share}%** (${city.checked.low}% to ${city.checked.high}%)`));
 });
 
@@ -59,4 +76,27 @@ test('the page counts the agent\'s actions as the manifest does', () => {
   const manifest = read('manifest.yml');
   const actions = manifest.split('\n  action:\n')[1].split(/\n  [a-z]/)[0].match(/^ {4}- key: /gm).length;
   assert.ok(page.includes(`a Rovo agent with ${actions} actions`), `JUDGES.md should say ${actions} actions`);
+});
+
+test('no page or screen says a person checked the samples', () => {
+  // Every sample so far was judged by an AI model. "By hand" would claim a person did it.
+  const files = ['JUDGES.md', 'README.md', 'docs/DEVPOST.md', 'docs/DEMO_SCRIPT.md', 'docs/proof/NEIGHBOURS.md', 'docs/proof/README.md', 'docs/proof/SUMMARY.md',
+    'ui/src/components/RepeatCity.jsx', 'ui/src/views/RepeatMap.jsx'];
+  for (const f of files) assert.doesNotMatch(read(f), /checked by hand|hand-checked|judged by hand/i, f);
+});
+
+test('the on-time page matches its counts file', () => {
+  const o = JSON.parse(read('docs/proof/ontime-results.json'));
+  const md = read('docs/proof/ONTIME.md');
+  for (const y of o.years) assert.ok(md.includes(`${y.answered.toLocaleString('en-GB')} | ${y.onTime.toLocaleString('en-GB')} | ${y.share.toFixed(1)}%`), `ONTIME.md should have ${y.year}`);
+  assert.ok(md.includes(`**${o.total.answered.toLocaleString('en-GB')}** | **${o.total.onTime.toLocaleString('en-GB')}** | **${o.total.share}%**`));
+});
+
+test('the city\'s requests, towers and the rest, add up to its headline, so playing the years ends on it', () => {
+  const city = JSON.parse(read('ui/src/data/barnet-city.json'));
+  const all = [...city.subjects.flatMap((s) => s.r), ...city.others];
+  assert.equal(all.length, city.requests);
+  assert.equal(all.filter((r) => r[2] === 's' || r[2] === 'p').length, city.matched);
+  const broad = JSON.parse(read('docs/proof/broad-results.json'));
+  assert.equal(city.precision.share, broad.barnet.fresh.precision);
 });

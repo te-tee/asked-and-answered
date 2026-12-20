@@ -1,0 +1,149 @@
+{
+ "judgedBy": "a person entering the app, not an outside judge; blind to the score, the source and the earlier verdicts; from titles and dates only",
+ "verdicts": 100,
+ "cantTell": 6,
+ "matcher": {
+  "n": 83,
+  "of": 94,
+  "pct": 88,
+  "ci": [
+   80,
+   93
+  ]
+ },
+ "byCouncil": {
+  "barnet": {
+   "n": 43,
+   "of": 46,
+   "pct": 93,
+   "ci": [
+    82,
+    98
+   ]
+  },
+  "camden": {
+   "n": 40,
+   "of": 48,
+   "pct": 83,
+   "ci": [
+    70,
+    91
+   ]
+  }
+ },
+ "aiJudge": {
+  "n": 55,
+  "of": 94,
+  "pct": 59,
+  "ci": [
+   48,
+   68
+  ]
+ },
+ "bySample": {
+  "barnetPreregistered": {
+   "person": {
+    "n": 27,
+    "of": 30,
+    "pct": 90,
+    "ci": [
+     74,
+     97
+    ]
+   },
+   "aiJudge": {
+    "n": 17,
+    "of": 30,
+    "pct": 57,
+    "ci": [
+     39,
+     73
+    ]
+   }
+  },
+  "camdenPreregistered": {
+   "person": {
+    "n": 25,
+    "of": 32,
+    "pct": 78,
+    "ci": [
+     61,
+     89
+    ]
+   },
+   "aiJudge": {
+    "n": 14,
+    "of": 32,
+    "pct": 44,
+    "ci": [
+     28,
+     61
+    ]
+   }
+  },
+  "freshPrecision": {
+   "person": {
+    "n": 31,
+    "of": 32,
+    "pct": 97,
+    "ci": [
+     84,
+     99
+    ]
+   },
+   "aiJudge": {
+    "n": 24,
+    "of": 32,
+    "pct": 75,
+    "ci": [
+     58,
+     87
+    ]
+   }
+  }
+ },
+ "agreeWithAiJudge": {
+  "n": 66,
+  "of": 94,
+  "pct": 70,
+  "ci": [
+   60,
+   79
+  ]
+ },
+ "disagree": {
+  "personUsefulAiNot": [
+   "P001",
+   "P002",
+   "P003",
+   "P008",
+   "P013",
+   "P021",
+   "P025",
+   "P031",
+   "P035",
+   "P036",
+   "P042",
+   "P046",
+   "P050",
+   "P057",
+   "P061",
+   "P065",
+   "P066",
+   "P070",
+   "P076",
+   "P078",
+   "P080",
+   "P082",
+   "P085",
+   "P089",
+   "P093",
+   "P094",
+   "P097",
+   "P100"
+  ],
+  "personNotAiUseful": []
+ },
+ "kappa": 0.31,
+ "matcherAndClaude": null
+}

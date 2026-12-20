@@ -22,10 +22,10 @@ const CANNED = [
   {
     when: (n, e) => /pothole/i.test(n.title) && /pothole/i.test(e.title),
     out: {
-      asks: ['Pothole damage claims received in 2025', 'How many claims were paid', 'Total paid out', 'Potholes reported in 2025', 'Potholes repaired within the target time'],
+      asks: ['Pothole damage claims received in 2025', 'How many claims were paid', 'Total paid out'],
       covered: [0, 1, 2],
-      verdict: 'partial',
-      reason: 'The earlier answer gives the 2025 claims, payouts and total. It says nothing on potholes reported or repaired in time.',
+      verdict: 'same',
+      reason: 'All three are in the earlier answer, for the whole of 2025. It has been released twice and never published.',
     },
   },
   {

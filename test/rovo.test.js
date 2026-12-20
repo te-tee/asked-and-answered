@@ -223,12 +223,21 @@ test('privacy-check finds a staff phone number and email, and offers the text wi
 });
 
 
+test('privacy-check doesn\'t call a text clean when names couldn\'t be checked', async () => {
+  const out = await privacyCheckTool({ text: 'Dear [requester name], the register is attached. Thank you for asking.' }, ctx);
+  assert.equal(out.found, 0);
+  if (out.aiCheck !== 'ran') {
+    assert.doesNotMatch(out.summary, /^No personal details found/);
+    assert.match(out.summary, /Names were not checked/);
+  }
+});
+
 test('check-consistency flags a cost refusal of figures released before, and changes nothing', async () => {
   const before = JSON.stringify(prop(hero.potholes) ?? null);
   const out = await checkConsistencyTool({ issueKey: hero.potholes, outcome: 'refused', exemptions: 'FOIA s.12 Cost of compliance exceeds the appropriate limit' }, ctx);
   assert.equal(out.consistent, false);
-  assert.equal(out.severity, 'released before');
-  assert.match(out.finding, /released this on .*found and sent then, within the cost limit/);
+  assert.equal(out.severity, 'hard to defend');
+  assert.match(out.finding, /released this on .*cost refusal now is hard to defend/);
   assert.ok(out.comparedWith.length >= 1);
   assert.equal(JSON.stringify(prop(hero.potholes) ?? null), before);
   const ok = await checkConsistencyTool({ issueKey: hero.potholes, outcome: 'released' }, ctx);

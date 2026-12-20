@@ -2,16 +2,16 @@
   "from": "2022-04-01",
   "groups": {
     "matched": {
-      "answered": 5272,
-      "late": 381,
-      "latePct": 7.2,
+      "answered": 5042,
+      "late": 375,
+      "latePct": 7.4,
       "medianWorkingDays": 16
     },
     "new": {
-      "answered": 3768,
-      "late": 239,
-      "latePct": 6.3,
-      "medianWorkingDays": 16
+      "answered": 3998,
+      "late": 245,
+      "latePct": 6.1,
+      "medianWorkingDays": 15
     }
   },
   "years": {
@@ -23,7 +23,7 @@
     "2023": {
       "answered": 1778,
       "onTimePct": 94.2,
-      "atMostIfReusedPct": 96
+      "atMostIfReusedPct": 95.9
     },
     "2024": {
       "answered": 1947,
@@ -33,12 +33,12 @@
     "2025": {
       "answered": 2380,
       "onTimePct": 91.4,
-      "atMostIfReusedPct": 94.7
+      "atMostIfReusedPct": 94.6
     },
     "2026": {
       "answered": 1858,
       "onTimePct": 92.3,
-      "atMostIfReusedPct": 95.5
+      "atMostIfReusedPct": 95.4
     }
   }
 }
