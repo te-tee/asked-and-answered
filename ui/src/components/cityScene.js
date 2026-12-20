@@ -133,7 +133,9 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
     hemi.intensity = dark ? 0.9 : 1.5;
     sun.intensity = dark ? 1.6 : 2.4;
     // the ground fades into the frame's own colour, so the city has no edge
-    scene.fog = new THREE.Fog(floor, span * 1.4, span * 3.6);
+    // one fog, recoloured: a new fog object makes every material switch shader on the next frame
+    if (scene.fog) scene.fog.color.copy(floor);
+    else scene.fog = new THREE.Fog(floor, span * 1.4, span * 3.6);
   };
   // a picked or hovered tower keeps its two colours, brightened, and the rest of the city steps back
   const tint = () => {
@@ -150,7 +152,17 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
     for (const m of parts) m.instanceColor.needsUpdate = true;
   };
   paint();
+  // Repaint only when the theme really changes. Inside Jira the host can touch the root element's style and class
+  // for other reasons, and a repaint on each touch would reset every tower's colour while the camera moves.
+  const themeKey = () => {
+    const r = document.documentElement;
+    return [isDark(), r.getAttribute('data-color-mode'), r.getAttribute('data-theme'), cssColor('--surface', '#ffffff').getHexString()].join('|');
+  };
+  let theme = themeKey();
   const themeWatch = new MutationObserver(() => {
+    const next = themeKey();
+    if (next === theme) return;
+    theme = next;
     paint();
     tint();
   });
