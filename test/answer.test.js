@@ -192,6 +192,15 @@ test('the portal suggests published answers while someone types, and nothing abo
     assert.ok(later.suggestions.length >= 1);
     assert.ok(later.suggestions.every((x) => x.missing.includes(2027) || x.missing.includes('2027')), JSON.stringify(later.suggestions.map((x) => x.missing)));
 
+    // a request about two things: the one already published is answered there, the other stays in the request
+    const two = await portalSuggest({ query: 'How many pothole compensation claims did you pay in 2025? Also, how many temporary accommodation places does the council fund?', typeId: cfg.requestTypeId });
+    assert.equal(two.parts.length, 2);
+    assert.match(two.parts[0].answer.title, /Pothole/);
+    assert.deepEqual(Object.keys(two.parts[0].answer).sort(), ['answered', 'missing', 'pageId', 'title', 'url']);
+    assert.equal(two.parts[1].answer, null);
+    // one question, or questions nobody published an answer to, get no list
+    assert.equal((await portalSuggest({ query: 'How many pothole compensation claims did you pay in 2025?', typeId: cfg.requestTypeId })).parts, undefined);
+
     const open = await portalStatus({ issueKey: hero.parking });
     assert.match(open.text, /We aim to reply by \d+ \w+ 2027|We aim to reply by \d+ \w+ 2026/);
     const done = await portalStatus({ issueKey: hero.consultants });

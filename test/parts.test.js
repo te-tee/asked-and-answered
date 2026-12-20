@@ -185,3 +185,12 @@ test('with no AI check there are no parts to send, and the officer is told why',
   const src = (await askedBefore(hero.potholes)).matches[0].key;
   await assert.rejects(askTeams(hero.potholes, src, 'acc-officer'), /AI check is not available/);
 });
+
+test('a typed request splits into the questions about different things, keeping short follow-ups together', async () => {
+  const { splitAsks } = await import('../src/engine/parts.js');
+  assert.deepEqual(splitAsks('Pothole compensation claims in 2025, how many were paid and the total paid out'), ['Pothole compensation claims in 2025, how many were paid and the total paid out']);
+  assert.deepEqual(splitAsks('Parking fines in 2025 by street. Also, how much did the council spend on external consultants in 2025/26?'), ['Parking fines in 2025 by street', 'how much did the council spend on external consultants in 2025/26']);
+  assert.deepEqual(splitAsks('1. Number of Copilot licences held by the council 2. The council policy on generative AI tools'), ['Number of Copilot licences held by the council', 'The council policy on generative AI tools']);
+  assert.deepEqual(splitAsks('How many cyber attacks did the council suffer in 2025? Was any ransom paid?'), ['How many cyber attacks did the council suffer in 2025, Was any ransom paid']);
+  assert.deepEqual(splitAsks(''), []);
+});

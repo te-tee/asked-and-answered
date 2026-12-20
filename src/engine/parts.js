@@ -86,3 +86,22 @@ export function internalDue({ legalDue, today, isWorking, buffer = BUFFER_DAYS }
   }
   return d < tomorrow ? tomorrow : d;
 }
+
+// Splitting what someone types on the portal into the questions in it, without AI: on line breaks, numbered items,
+// sentence ends, semicolons and "and also". A piece too short to name a subject of its own ("how many were paid")
+// stays with the one before it, so only questions about different things are shown apart.
+const LEAD = /^(?:(?:and|also|plus)[,\s]+)*(?:(?:could|can|would) you (?:please )?(?:tell me|send|provide|give)(?: me)?|please (?:provide|send|tell me|give me)|i would like(?: to know)?|i'd like(?: to know)?)\s*/i;
+const SUBJECT_WORDS = 3;
+
+export function splitAsks(text, { max = 6 } = {}) {
+  const raw = String(text ?? '')
+    .split(/\n+|(?<=[?.;!])\s+|\s+(?=\(?\d{1,2}[.)]\s)|,?\s+and also\s+|;\s*/i)
+    .map((s) => s.replace(/^\(?\d{1,2}[.)]\s*/, '').replace(LEAD, '').replace(/^(?:(?:and|also|plus)[,\s]+)+/i, '').replace(/[?.;!,\s]+$/, '').trim())
+    .filter((s) => s.length >= 3);
+  const out = [];
+  for (const s of raw) {
+    if (out.length && wordsOf(s).size < SUBJECT_WORDS) out[out.length - 1] = `${out.at(-1)}, ${s}`;
+    else out.push(s);
+  }
+  return out.slice(0, max);
+}
