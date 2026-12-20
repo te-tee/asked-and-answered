@@ -57,3 +57,25 @@ The fresh sample used a new seed (20261218) and left out every request in the ea
 - **Titles only.** In Jira the app also reads the request's text. Precision there wasn't measured.
 
 Run it with `node scripts/proof/precision.mjs barnet.csv camden.csv --judged`.
+
+## Addendum, 20 Dec 2026: one broad title word is not enough
+
+Barnet's tallest tower in the city was "Housing": 148 requests, and 145 of them were titles like "Housing
+Information" and "Housing data". Those titles share one common word and nothing else, so they were matched to each
+other, which is wrong. A fourth rule now handles it:
+
+4. **One common title word on a big titles-only log is only related.** When two titles share exactly one word, that
+   word is in more than 1% of a log of 200 or more requests, and neither request has any text of its own, the match
+   is shown as *Related*, not strong. In Jira the request's text is read, so there the text decides.
+
+| | Barnet | Camden |
+|---|---|---|
+| Strong match, after rules 1 to 3 | 5,277 (58.3%) | 2,151 (49.5%) |
+| **Strong match, after rule 4** | **5,047 (55.8%)** | **2,126 (48.9%)** |
+| Fresh-sample pairs still strong | 45 of 50 | 49 of 50 |
+| **Precision on those, after rule 4** | **28 of 45 (62%; 48% to 75%)** | **28 of 49 (57%; 43% to 70%)** |
+| Useful fresh pairs the rule dropped | 2 | 1 |
+
+The "Housing" tower now has 4 of its 148 requests lit. The judgements are the same ones as above, made by the same
+AI assistant, so the caveats above still hold. Run it with
+`node scripts/proof/broad.mjs barnet.csv camden.csv`; the numbers are in [broad-results.json](broad-results.json).

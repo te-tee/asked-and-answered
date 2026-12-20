@@ -122,8 +122,9 @@ export function compare(index, q, d) {
   const score = Math.min(1, cos + 0.08 * bi);
   shared.sort((a, b) => b.weight - a.weight);
   let titleShared = 0;
-  if (q.tc && d.tc) for (const [c, n] of q.tc) if (d.tc.has(c)) titleShared += Math.min(n, d.tc.get(c));
-  return { score, shared, titleShared, ...periodOf(q.years, d.years), cases: casesOf(q.refs, d.refs) };
+  const titleConcepts = [];
+  if (q.tc && d.tc) for (const [c, n] of q.tc) if (d.tc.has(c)) { titleShared += Math.min(n, d.tc.get(c)); titleConcepts.push(c); }
+  return { score, shared, titleShared, broad: broadTitles(index, q, d, titleConcepts, titleShared), ...periodOf(q.years, d.years), cases: casesOf(q.refs, d.refs) };
 }
 
 /**
@@ -141,12 +142,30 @@ export function casesOf(qRefs = [], dRefs = []) {
  * Whether two titles share enough to call a match "answered before". When we judged real council logs, most wrong
  * matches shared a single title word ("parking", "housing", "pension fund" asked two different ways). So a strong
  * match needs two shared title words (a folded phrase such as "parking fines" counts as two), or titles that are close to identical ("Potholes" and "Pothole information").
- * Anything weaker is shown as related, for the officer to judge.
+ * Anything weaker is shown as related, for the officer to judge. So is a match on one broad topic word with no text.
  */
-export const STRONG = { minTitleShared: 2, nearIdentical: 0.85 };
-export function isStrong({ score, titleShared }) {
+export const STRONG = { minTitleShared: 2, nearIdentical: 0.85, broadShare: 0.01, minText: 40, minCorpus: 200 };
+export function isStrong({ score, titleShared, broad }) {
+  if (broad) return false;
   if (titleShared === undefined || score >= STRONG.nearIdentical) return true;
   return titleShared >= STRONG.minTitleShared;
+}
+
+/**
+ * Titles that name only a broad topic ("Housing information" and "Housing data") look identical but say nothing about
+ * what was asked: on Barnet's log, one tower of 148 such requests counted as "answered before". When neither request
+ * has its own text to go on, a match on one common title word (in more than 1 in 100 requests of a log of 200 or
+ * more) is only related.
+ * With the request's text, as in Jira, the text decides.
+ */
+function broadTitles(index, q, d, titleConcepts, titleShared) {
+  // a folded phrase ("parking fines") counts as two words and is specific; a small log can't say what is common
+  if (titleConcepts.length !== 1 || titleShared >= STRONG.minTitleShared) return false;
+  if (!index?.N || index.N < STRONG.minCorpus || !index.idf) return false;
+  const hasText = (r) => String(r.text ?? '').trim().length >= STRONG.minText;
+  if (hasText(q) || hasText(d)) return false;
+  const df = (index.N + 1) / Math.exp(index.idf(titleConcepts[0]) - 1) - 1;
+  return df / index.N > STRONG.broadShare;
 }
 
 /** Classify a comparison into what the officer sees. */

@@ -11,6 +11,9 @@ export const DEFAULT_CONFIG = {
   serviceDeskId: null, // that project's service desk id (portal)
   requestTypeId: null, // the portal request type "Information request"
   spaceKey: null, // Confluence space of the disclosure log
+  // anyone can open the disclosure log without signing in. Only then may a letter point to it instead of sending the
+  // information (FOIA s.21 and the like): a page the requester can't open isn't "reasonably accessible" to them.
+  logPublic: false,
   orgName: 'Records team',
   ruleOfThree: 3, // ask to publish once the same records were asked for this many times
   roundRobinDays: 21, // near-identical requests within this window are offered as one group
@@ -73,6 +76,7 @@ export function cleanConfig(patch = {}) {
     if (!Number.isFinite(n) || n < 0.25 || n > 100) bad('Hours per request must be between 0.25 and 100');
     out.hoursPerRequest = Math.round(n * 100) / 100;
   }
+  if ('logPublic' in patch) out.logPublic = patch.logPublic === true || patch.logPublic === 'true';
   if ('aiEnabled' in patch) out.aiEnabled = patch.aiEnabled === true || patch.aiEnabled === 'true';
   return out;
 }

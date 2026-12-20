@@ -12,8 +12,8 @@ const page = read('JUDGES.md');
 const CLAIMS = [
   { page: ['**36%** (29% to 42%)'], file: 'docs/proof/RESULTS.md', has: ['**36%**', '29% to 42%'] },
   { page: ['**20%** (16% to 26%)'], file: 'docs/proof/RESULTS-CAMDEN.md', has: ['**20%**', '16% to 26%'] },
-  { page: ['**30 of 50** Barnet', '**29 of 50** Camden'], file: 'docs/proof/PRECISION.md', has: ['30 of 50 (60%', '29 of 50 (58%'] },
-  { page: ['**5,277 of 9,049**'], file: 'docs/proof/PRECISION.md', has: ['5,277 (58.3%)'] },
+  { page: ['**28 of 45** Barnet', '**28 of 49** Camden'], file: 'docs/proof/PRECISION.md', has: ['28 of 45 (62%', '28 of 49 (57%'] },
+  { page: ['**5,047 of 9,049**'], file: 'docs/proof/PRECISION.md', has: ['5,047 (55.8%)'] },
   { page: ['**22.9%** (15.7% to 30.7%)'], file: 'docs/proof/NEIGHBOURS.md', has: ['22.9%', '15.7% to 30.7%'] },
   { page: ['**0 of 40**'], file: 'docs/proof/CONSISTENCY-CAMDEN.md', has: ['**0**', 'sample of 40'] },
   { page: ['**43%** against **17%** (Barnet)'], file: 'docs/proof/SEASONS.md', has: ['43% of picked subjects', 'against 17%'] },
@@ -30,11 +30,11 @@ test('every number on the judges\' page stands in its proof file', () => {
 
 test('the city\'s figures on the page are the ones the app shows', () => {
   const city = JSON.parse(read('ui/src/data/barnet-city.json'));
-  const precision = JSON.parse(read('docs/proof/precision-results.json'));
+  const precision = JSON.parse(read('docs/proof/broad-results.json'));
   assert.equal(city.matched, precision.barnet.matched);
   assert.equal(city.requests, precision.barnet.requests);
   assert.ok(page.includes(`**${city.matched.toLocaleString('en-GB')} of ${city.requests.toLocaleString('en-GB')}**`));
-  assert.ok(page.includes(`${Math.round((city.matched / city.requests) * 100)}% suggested at Barnet against ${city.checked.share}% checked by hand`));
+  assert.ok(page.includes(`${Math.round((city.matched / city.requests) * 100)}% suggested at Barnet against ${city.checked.share}% in a judged sample`));
   assert.ok(page.includes(`**${city.checked.share}%** (${city.checked.low}% to ${city.checked.high}%)`));
 });
 
@@ -57,4 +57,11 @@ test('the page counts the agent\'s actions as the manifest does', () => {
   const manifest = read('manifest.yml');
   const actions = manifest.split('\n  action:\n')[1].split(/\n  [a-z]/)[0].match(/^ {4}- key: /gm).length;
   assert.ok(page.includes(`a Rovo agent with ${actions} actions`), `JUDGES.md should say ${actions} actions`);
+});
+
+test('no page or screen says a person checked the samples', () => {
+  // Every sample so far was judged by an AI model. "By hand" would claim a person did it.
+  const files = ['JUDGES.md', 'README.md', 'docs/DEVPOST.md', 'docs/DEMO_SCRIPT.md', 'docs/proof/NEIGHBOURS.md',
+    'ui/src/components/RepeatCity.jsx', 'ui/src/views/RepeatMap.jsx'];
+  for (const f of files) assert.doesNotMatch(read(f), /checked by hand|hand-checked|judged by hand/i, f);
 });

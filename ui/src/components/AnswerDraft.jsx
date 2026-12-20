@@ -99,7 +99,7 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
     setStep('sending');
     setError(null);
     try {
-      const out = await call('sendAnswer', { issueKey, sourceKey, body, release: { ...state.draft.release, summary }, mode, resolve, group: mode === 'reply' && toGroup, privacy: pv && !pv.failed ? { found: pv.count ?? 0, removed: pv.removed ?? 0 } : null });
+      const out = await call('sendAnswer', { issueKey, sourceKey, body, release: { ...state.draft.release, summary }, mode, resolve, group: mode === 'reply' && toGroup, privacy: pv && !pv.failed ? { found: pv.count ?? 0, removed: pv.removed ?? 0, ai: !!pv.ai } : null });
       if (mode === 'reply' && out.group?.members?.length) {
         setStep('group');
         const total = out.group.members.length;
@@ -141,6 +141,11 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
         <button type="button" className="btn btn-subtle btn-sm" onClick={onCancel}>Close</button>
       </div>
       {error && <div className="banner banner-error small">{error}</div>}
+      {draft.notes?.length > 0 && (
+        <ul className="draft-notes small" aria-label="Before you send">
+          {draft.notes.map((n) => <li key={n}>{n}</li>)}
+        </ul>
+      )}
       {hasGap && (
         <div className="banner banner-warn small row-between">
           <span>The earlier answer doesn't cover every year asked for. {gaps > 1 ? `Fill in the ${gaps} parts` : 'Fill in the part'} in square brackets before sending.</span>
@@ -206,7 +211,8 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
               <button type="button" className="btn btn-link btn-sm" onClick={() => { setBody(pv.before.body); setSummary(pv.before.summary); setPv(null); setStep('edit'); }}>Undo</button>
             </span>
           )}
-          {pv && !pv.failed && pv.count === 0 && <span className="small row" style={{ gap: 6 }}><span className="lozenge lz-ok">Privacy</span> No personal details about anyone else found{pv.ai ? ', checked by pattern and by AI' : ''}.</span>}
+          {pv && !pv.failed && pv.count === 0 && pv.ai && <span className="small row" style={{ gap: 6 }}><span className="lozenge lz-ok">Privacy</span> No personal details about anyone else found, checked by pattern and by AI.</span>}
+          {pv && !pv.failed && pv.count === 0 && !pv.ai && <span className="small row" style={{ gap: 6 }}><span className="lozenge lz-info">Privacy</span> No emails, phone numbers or addresses found. Names weren't checked, because the AI check is off, so read the letter for them.</span>}
           {pv?.removed === 0 && pv.count > 0 && <span className="small row" style={{ gap: 6 }}><span className="lozenge lz-warn">Privacy</span> You chose to keep {pv.count} personal detail{pv.count > 1 ? 's' : ''}.</span>}
           {pv?.failed && <span className="small muted">The privacy check didn't run: {pv.failed}</span>}
           <span>

@@ -702,3 +702,7 @@ details[open] > summary { margin-bottom: 8px; }
   .city-stat { max-width: 200px; padding: 8px 10px; }
   .city-stat-n { font-size: 20px; }
 }
+
+/* Checks for the officer on a draft (never part of the letter) */
+.draft-notes { margin: 0; padding: 8px 12px 8px 28px; border-radius: 6px; background: var(--info-bg); color: var(--ds-text, inherit); }
+.draft-notes li + li { margin-top: 4px; }

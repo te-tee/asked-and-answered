@@ -59,3 +59,15 @@ test('names come from Jira for the viewer, and odd ids are ignored', async () =>
     fake.restore();
   }
 });
+
+test('a clean privacy check says names weren\'t checked when the AI check was off', () => {
+  const doc = { received: '2026-11-02', log: [
+    { what: 'answered', at: '2026-11-20T15:00:00.000Z', by: 'acc-a', outcome: 'released', privacy: { found: 0, removed: 0, ai: false } },
+    { what: 'answered', at: '2026-11-21T15:00:00.000Z', by: 'acc-a', outcome: 'released', privacy: { found: 0, removed: 0, ai: true } },
+  ] };
+  const lines = historyOf(doc).filter((x) => x.what.startsWith('Privacy'));
+  assert.equal(lines[0].what, 'Privacy check: no emails or phone numbers found; names not checked (AI off)');
+  assert.equal(lines[0].tone, undefined, 'not shown green');
+  assert.equal(lines[1].what, 'Privacy check: nothing personal found');
+  assert.equal(lines[1].tone, 'ok');
+});

@@ -73,10 +73,10 @@ export const PAST = [
   // potholes: asked twice in 2025, the third request is open (rule of three)
   ['P16', 'uk-foia', 236, 214, P('Ian Fletcher', 'Wrenmouth Cycling Campaign', 'campaign'), 'Pothole compensation claims paid in 2025',
     'How many compensation claims for damage caused by potholes did the council receive in 2025, how many were paid, and what was the total paid out?',
-    R('released', '412 pothole damage claims received Jan–Jun 2025, 96 paid, £118,400 paid out. Figures to year end released on request.', ['Pothole claims 2025.xlsx'])],
+    R('released', '803 pothole damage claims received in 2025, 171 paid, £224,950 paid out in total.', ['Pothole claims 2025.xlsx'])],
   ['P17', 'uk-foia', 118, 97, P('Rosa Kim', 'Wrenmouth Echo', 'journalist'), 'Pothole damage claims and payouts 2025',
     'Please provide the number of pothole damage compensation claims made against the council in 2025, how many were successful, and how much was paid.',
-    R('released', '803 pothole claims in 2025 to date, 171 paid, £224,950 paid out.', ['Pothole claims 2025.xlsx'])],
+    R('released', '803 pothole damage claims in 2025, 171 paid, £224,950 paid out.', ['Pothole claims 2025.xlsx'])],
   // agency staff
   ['P18', 'uk-foia', 500, 478, P('Joel Turner', 'Unison Wrenmouth branch', 'campaign'), 'Agency staff spend 2024',
     'What did the council spend on agency staff in 2024, by directorate, and which agencies were used?',

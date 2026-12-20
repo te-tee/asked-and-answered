@@ -29,8 +29,8 @@ export default function Admin() {
     setMsg(null);
     try {
       const closures = closuresText.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => ({ date: l.slice(0, 10), name: l.slice(10).trim() || 'Office closure' }));
-      const { law, timeZone, orgName, ruleOfThree, roundRobinDays, hoursPerRequest, aiEnabled } = settings;
-      setSettings(await call('saveSettings', { settings: { law, timeZone, orgName, ruleOfThree, roundRobinDays, hoursPerRequest, aiEnabled, closures } }));
+      const { law, timeZone, orgName, ruleOfThree, roundRobinDays, hoursPerRequest, aiEnabled, logPublic } = settings;
+      setSettings(await call('saveSettings', { settings: { law, timeZone, orgName, ruleOfThree, roundRobinDays, hoursPerRequest, aiEnabled, logPublic, closures } }));
       setMsg({ kind: 'ok', text: 'Saved.' });
       call('aiStatus', { fresh: true }).then(setAi, () => {});
     } catch (err) {
@@ -74,6 +74,10 @@ export default function Admin() {
           <label className="field"><span>Officer hours one request takes</span><input className="input" type="number" min="0.25" max="100" step="0.05" value={settings.hoursPerRequest ?? 5.35} onChange={set('hoursPerRequest')} /></label>
         </div>
         <p className="small muted">5.35 is the public-sector average (Ipsos MORI for the Ministry of Justice, 2012).</p>
+        <label className="check">
+          <input type="checkbox" checked={settings.logPublic === true} onChange={(e) => setSettings({ ...settings, logPublic: e.target.checked })} /> Anyone can open our disclosure log without signing in
+        </label>
+        <p className="small muted">Only then do letters point to a published answer instead of sending it again.</p>
       </section>
       <Neighbours />
       <section className="card stack settings-group">
