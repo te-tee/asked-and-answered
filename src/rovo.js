@@ -107,6 +107,7 @@ function matchOut(m) {
     answer: releaseOut(m.release),
     published: publishedOut(m.published),
     ...(m.answeredWith?.length ? { answeredTogetherWith: m.answeredWith } : {}),
+    ...(m.confirmed ? { confirmedByOfficer: true } : {}),
   };
 }
 

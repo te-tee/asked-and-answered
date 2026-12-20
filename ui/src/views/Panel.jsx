@@ -178,7 +178,7 @@ export default function Panel() {
           {answered && <Answered doc={doc} onPublished={() => refresh('Published to the disclosure log.')} />}
           {asked?.parts && <Parts issueKey={data.issue.key} parts={asked.parts} summary={asked.partsSummary} open={open} onAsked={refresh} />}
           {asked ? (
-            <AskedBefore data={asked} lead={v?.cta?.key} onDraft={open ? setDraftFrom : null} drafting={!!draftFrom} onPublished={() => refresh('Published to the disclosure log.')} />
+            <AskedBefore data={asked} lead={v?.cta?.key} onDraft={open ? setDraftFrom : null} drafting={!!draftFrom} onPublished={() => refresh('Published to the disclosure log.')} onJudged={refresh} />
           ) : (
             !askedError && <div className="stack"><div className="skeleton" style={{ width: '30%' }} /><div className="skeleton" style={{ height: 96 }} /></div>
           )}
