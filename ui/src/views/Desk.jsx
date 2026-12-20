@@ -58,6 +58,11 @@ function DeskHero({ stats, ready, rr, hours, batch, onDraftAll, onFilter }) {
             <span className="desk-hero-n"><Count n={covered} /> <span className="desk-hero-of">of {stats.open}</span></span>
             <span className="desk-hero-text">open requests can be answered from an earlier answer.</span>
             {saved > 0 && <span className="small muted">That's about {saved} officer hours if each were answered from scratch.</span>}
+            {stats.officerChecks?.checked > 0 && (
+              <span className="small muted">
+                Officers confirmed {stats.officerChecks.confirmed} of the {stats.officerChecks.checked} suggestions they checked, by answering from them or saying so.
+              </span>
+            )}
           </>
         ) : (
           <>

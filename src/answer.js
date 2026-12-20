@@ -37,7 +37,8 @@ export async function draftFrom(issueKey, sourceKey) {
   const { match, corpus } = await matchBetween(issue, source.key, config);
   // a request of several questions, some new or answered by different earlier answers: one letter, a gap per new question
   const q = corpus.index.byKey.get(issue.key);
-  const parts = q?.open ? partsOf(corpus.index, q, { filter: (d) => !d.open && !!d.release }) : null;
+  const no = new Set((q?.doc?.verdicts ?? []).filter((v) => v.says === 'not').map((v) => v.key));
+  const parts = q?.open ? partsOf(corpus.index, q, { filter: (d) => !d.open && !!d.release && !no.has(d.key) }) : null;
   if (parts) {
     const sources = Object.fromEntries(parts.filter((p) => p.match).map((p) => [p.match.key, corpus.index.byKey.get(p.match.key) ?? {}]));
     const draft = draftFromParts({

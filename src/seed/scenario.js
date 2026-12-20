@@ -267,6 +267,11 @@ export const OPEN = [
 // Earlier round-robin: answered once (P10) and sent to all four.
 export const PAST_GROUPS = { P10: 'P10', P11: 'P10', P12: 'P10', P13: 'P10' };
 
+// The team's own history with the suggestions: answers they reused, and two they turned down (agency social workers
+// are not all agency staff; a 2025 empty-homes list is not the old one). The desk adds these up as "officers confirmed".
+export const PAST_REUSED = { P02: 'P01', P04: 'P03', P07: 'P06', P08: 'P06', P15: 'P14', P17: 'P16', P23: 'P22', P25: 'P24', P29: 'P28', P36: 'P35', P39: 'P38', P42: 'P41', P43: 'P42', P45: 'P44' };
+export const PAST_REJECTED = { P19: 'P18', P40: 'P38' };
+
 /** Calendar date `ago` days before `today` (YYYY-MM-DD). */
 export function daysAgo(today, ago) {
   const t = Date.parse(`${today}T00:00:00Z`) - ago * 864e5;
@@ -281,6 +286,8 @@ export function scenarioRequests(today) {
     answeredAt: daysAgo(today, ans),
     release: { ...release, answeredAt: daysAgo(today, ans) },
     publish: !!publish,
+    ...(PAST_REUSED[id] ? { reusedFrom: PAST_REUSED[id] } : {}),
+    ...(PAST_REJECTED[id] ? { rejected: PAST_REJECTED[id] } : {}),
     ...(PAST_GROUPS[id] ? { group: PAST_GROUPS[id], ...(PAST_GROUPS[id] !== id ? { answeredFrom: PAST_GROUPS[id] } : {}) } : {}),
   }));
   const open = [...OPEN, ...ROUND_ROBIN].map(([id, law, rec, requester, title, text, events]) => ({

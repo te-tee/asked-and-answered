@@ -12,6 +12,7 @@ import { withNeighbours } from './neighbours.js';
 import { elsewhere } from './engine/neighbours.js';
 import { partsOf, partsSummary } from './engine/parts.js';
 import { asksOf } from './parts.js';
+import { rejectedFor, confirmedFor, officerChecks } from './verdict.js';
 
 /**
  * The verdict for a request of several questions: never "answered before" while a question is new, and "partly"
@@ -74,18 +75,21 @@ export async function askedBefore(issueKey) {
   const matches = [];
   // the request's own round-robin isn't "asked before": those are the same request, answered together
   const own = q.group ?? null;
-  let parts = q.open ? partsOf(corpus.index, q, { filter: answered }) : null;
+  const rejected = rejectedFor(q.doc);
+  const confirmed = confirmedFor(q.doc);
+  const usable = (d) => answered(d) && !rejected.has(d.key);
+  let parts = q.open ? partsOf(corpus.index, q, { filter: usable }) : null;
   if (parts) {
     const asks = await asksOf(issue.doc);
     parts = parts.map((p) => ({ ...p, ask: asks.find((a) => a.n === p.n) ?? null }));
   }
-  for (const m of findMatches(corpus.index, q, { filter: (d) => answered(d) && !(own && d.group === own), limit: 15 })) {
+  for (const m of findMatches(corpus.index, q, { filter: (d) => usable(d) && !(own && d.group === own), limit: 15 })) {
     const g = corpus.index.byKey.get(m.key)?.group;
     if (g && seen.has(g)) {
       seen.get(g).answeredWith.push(m.key);
       continue;
     }
-    const out = { ...m, why: whySentence(m), answeredWith: [], periodNote: periodNote(m) };
+    const out = { ...m, why: whySentence(m), answeredWith: [], periodNote: periodNote(m), confirmed: confirmed.has(m.key) };
     if (g) seen.set(g, out);
     matches.push(out);
     if (matches.length === 5) break;
@@ -129,8 +133,10 @@ export async function desk(projectKey) {
     .map((r) => {
       const clock = computeClock({ law: r.law, received: r.received, events: r.events, today, closures: config.closures });
       const q = corpus.index.byKey.get(r.key);
-      const [whole] = findMatches(corpus.index, q, { filter: answered, limit: 1 });
-      const parts = partsOf(corpus.index, q, { filter: answered });
+      const rejected = rejectedFor(r.doc);
+      const usable = (d) => answered(d) && !rejected.has(d.key);
+      const [whole] = findMatches(corpus.index, q, { filter: usable, limit: 1 });
+      const parts = partsOf(corpus.index, q, { filter: usable });
       const best = withParts(whole ?? null, parts);
       const g = rrOf.get(r.key);
       return slim(r, {
@@ -161,6 +167,8 @@ export async function desk(projectKey) {
     // nothing of our own covers these, but another council has answered the same question
     answeredElsewhere: open.filter((o) => o.elsewhere.length && !(o.best && (o.best.kind === 'same' || o.best.kind === 'partial'))).length,
     answered: corpus.records.filter(answered).length,
+    // suggestions the officers checked, by confirming them, answering from them or saying "not the same"
+    officerChecks: officerChecks(corpus.records),
     answeredToday: corpus.records.filter((r) => r.release?.answeredAt === today).length,
   };
   const candidates = publishCandidates(corpus.clusters, config.ruleOfThree).map((c) => ({ ...c, sourceTitle: corpus.index.byKey.get(c.source)?.title ?? c.title }));
