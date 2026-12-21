@@ -80,7 +80,7 @@ checked all 300 in the app. Each called more pairs useful, never fewer, so we qu
 | --- | --- |
 | Install link, demo, **Check this site** 10 of 10 | Production install on a clean site, 19 Dec 2026 |
 | Rovo agent and Teamwork Graph in Rovo search | Production install on a Forge demo site, 19 Dec 2026 |
-| MCP server | Claude Code against the production install, 21 Dec 2026: the [12 tools](docs/img/live-mcp-tools.png) and the [desk answer](docs/img/live-mcp-desk.png) ([more](docs/demo/MCP.md#seen-on-production)) |
+| MCP server | Claude Code against the production install, 21 Dec 2026: the [12 tools](docs/img/live-mcp-tools.png) and the [desk answer](docs/img/live-mcp-desk.png), and a staff name [taken out](docs/img/live-mcp-after-fix.png) ([more](docs/demo/MCP.md#seen-on-production)) |
 | Proof of release | Production install, 21 Dec 2026: the [reply](docs/img/live-proof-reply.png) and the [disclosure log page](docs/img/live-proof-page.png) carry the same fingerprint, and the [check page](docs/img/live-proof-check.png) says Matches |
 | Repeat map and city, guided tour, "Likely soon", round-robins | Built and tested; runs in the sandbox |
 

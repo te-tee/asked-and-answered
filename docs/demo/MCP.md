@@ -42,7 +42,10 @@ Claude Code against the production install, 21 Dec 2026.
 
 ![The desk answer: due this week and asked before](../img/live-mcp-desk.png)
 
-The third ask showed a gap: the reused letter kept the contract manager's name, which no pattern finds. The tools now
-run the same AI name check the officer runs before sending, on every letter and earlier answer they return, and say
-what they took out. That run also drafted a request that had been answered that day; the tool now says it's answered
-and when, and drafts nothing.
+The third ask showed a gap: the reused letter kept the contract manager's name, which no pattern finds. That run also
+drafted a request that had been answered that day. Both were fixed the same day, by running the AI name check the
+officer runs before sending on everything the tools return, and by having `draft-response` say when a request is
+already answered. After the redeploy, the same earlier answer comes back with the name, phone number and email taken
+out, and the answered request gets no second letter:
+
+![After the fix: FOI-173's answer with the name removed, and FOI-229 already answered](../img/live-mcp-after-fix.png)
