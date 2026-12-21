@@ -9,6 +9,10 @@ import { draftFrom, sendAnswer, answerMember } from '../src/answer.js';
 import { publishPreview, publishAnswer } from '../src/publish.js';
 import { portalSuggest, portalTrack, portalStats, portalStatus } from '../src/portal.js';
 import { runAsApp, runAsUser } from '../src/data/http.js';
+import { readReleaseLog } from '../src/releaseLog.js';
+import { verifyReceipt, verifyEntry, shownText } from '../src/engine/receipt.js';
+
+const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 // One demo world for the whole file: the tests run in order and build on each other, like the demo does.
 let fake;
@@ -92,6 +96,29 @@ test('sending the answer replies on the portal, records it and closes the reques
   assert.deepEqual(doc.log.at(-1).privacy, { found: 3, removed: 3 }, 'counts only, and never more removed than found');
   assert.equal(doc.note, prop(a.matches[0].key).note, 'demo marks survive a write');
   await assert.rejects(sendAnswer(hero.consultants, { body: draft.body, release: draft.release }), /already answered/);
+});
+
+test('the reply carries the fingerprint of what was released, and publishing shows the same one, checkable by anyone', async () => {
+  const doc = prop(hero.consultants);
+  assert.ok(doc.receipt?.root && doc.receipt.when === 'sent');
+  assert.equal(doc.receipt.leaves.map((l) => l.text).join(''), doc.release.summary);
+  const reply = JSON.stringify(fake.db.issues.get(hero.consultants).comments.at(-1).body);
+  assert.ok(reply.includes(doc.receipt.root) && reply.includes(`release log entry ${doc.receipt.log.n}`), 'the requester holds the fingerprint');
+  const log = await readReleaseLog();
+  assert.ok(log.ok);
+  assert.deepEqual(log.entries.find((e) => e.n === doc.receipt.log.n), { n: doc.receipt.log.n, key: hero.consultants, root: doc.receipt.root, at: '2026-12-16', prev: doc.receipt.log.prev, head: doc.receipt.log.head });
+
+  const pre = await publishPreview(hero.consultants);
+  assert.equal(pre.receipt.root, doc.receipt.root);
+  assert.ok(pre.preview.some((l) => l.startsWith('Proof of release: fingerprint') && l.includes(`release log entry ${doc.receipt.log.n}, logged when the answer was sent`)));
+  const out = await publishAnswer(hero.consultants, 'acc-officer');
+  assert.equal(out.published.receipt.root, doc.receipt.root);
+  const page = fake.db.pages.get(out.published.pageId);
+  const shown = JSON.parse(page.body.match(/<!\[CDATA\[(.*?)\]\]>/s)[1]);
+  const v = verifyReceipt(shown, { root: doc.receipt.root });
+  assert.ok(v.ok, 'the page rebuilds the fingerprint the requester was sent');
+  assert.ok(verifyEntry(shown).ok, 'and its log entry covers it');
+  assert.ok(page.body.includes(`<p>${escHtml(shownText(shown))}</p>`), 'the words on the page are the words the receipt rebuilds');
 });
 
 test('an internal note records nothing as answered', async () => {

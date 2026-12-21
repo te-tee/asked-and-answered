@@ -7,6 +7,7 @@ import '../src/styles.css';
 import './sandbox.css';
 import RovoPage from './RovoPage.jsx';
 import Tour from './Tour.jsx';
+import ReceiptCheck from '../src/components/ReceiptCheck.jsx';
 import { formatDate } from '../src/format.js';
 import { contextStatus } from '../../src/context.js';
 import { sendTestRequest } from '../../src/seed/seed.js';
@@ -198,16 +199,84 @@ function QueuePage() {
   );
 }
 
+// The receipt a disclosure page carries in its code block, if it has one.
+const RECEIPT_BLOCK = /<ac:structured-macro ac:name="code">.*?<!\[CDATA\[(.*?)\]\]><\/ac:plain-text-body><\/ac:structured-macro>/s;
+export function receiptIn(body) {
+  const m = String(body ?? '').match(RECEIPT_BLOCK);
+  if (!m) return null;
+  try {
+    return JSON.parse(m[1].replace(/]]]]><!\[CDATA\[>/g, ']]>'));
+  } catch {
+    return null;
+  }
+}
+
 function WikiPage({ pageId }) {
   const p = site.fake.db.pages.get(pageId);
   if (!p) return <div className="sb-page sb-narrow"><p>This page isn't in the sandbox.</p></div>;
   const space = [...site.fake.db.spaces.values()].find((s) => s.id === p.spaceId);
+  const receipt = receiptIn(p.body);
+  const body = receipt ? p.body.replace(RECEIPT_BLOCK, '') : p.body;
   return (
     <div className="sb-page sb-narrow">
       <Breadcrumbs items={[{ label: 'Confluence' }, { label: space?.name ?? 'Disclosure log' }]} />
       <h1 className="sb-h1">{p.title}</h1>
       <div className="row">{p.labels.map((l) => <span key={l} className="lozenge">{l}</span>)}</div>
-      <div className="sb-wiki-body" dangerouslySetInnerHTML={{ __html: p.body }} />
+      <div className="sb-wiki-body" dangerouslySetInnerHTML={{ __html: body }} onClick={(e) => {
+        if (receipt && e.target.closest?.('a')?.getAttribute('href')?.endsWith('#verify')) {
+          e.preventDefault();
+          nav.set({ kind: 'verify', receipt });
+        }
+      }} />
+      {receipt && (
+        <div className="stack">
+          <ReceiptCheck receipt={receipt} />
+          <div><button type="button" className="btn btn-sm" onClick={() => nav.set({ kind: 'verify', receipt })}>Check it as a member of the public</button></div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Anyone can paste a page's receipt here and rebuild its fingerprint, with nothing sent anywhere. */
+function VerifyPage({ initial }) {
+  const demo = () => [...site.fake.db.pages.values()].map((p) => receiptIn(p.body)).find(Boolean) ?? null;
+  const [text, setText] = useState(() => (initial ? JSON.stringify(initial, null, 1) : ''));
+  const [sent, setSent] = useState('');
+  const [shown, setShown] = useState(initial ?? null);
+  const [error, setError] = useState(null);
+  const check = () => {
+    try {
+      const r = JSON.parse(text);
+      if (!Array.isArray(r?.leaves)) throw new Error('no pieces');
+      setShown(r);
+      setError(null);
+    } catch {
+      setShown(null);
+      setError("That isn't a receipt. Copy the whole block under Receipt on a disclosure log page.");
+    }
+  };
+  return (
+    <div className="sb-page sb-narrow stack-lg">
+      <Breadcrumbs items={[{ label: 'Check a disclosure log page' }]} />
+      <div className="stack">
+        <h1 className="sb-h1">Check a published answer</h1>
+        <p className="muted">Paste the receipt from a disclosure log page. Your browser rebuilds its fingerprint from the words on the page; nothing is sent anywhere.</p>
+      </div>
+      <label className="stack-xs">
+        <span className="small strong">Receipt</span>
+        <textarea className="sb-verify-input" rows={6} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} />
+      </label>
+      <label className="stack-xs">
+        <span className="small strong">Fingerprint in the reply you were sent (optional)</span>
+        <input className="sb-verify-root" value={sent} onChange={(e) => setSent(e.target.value.trim())} placeholder="64 letters and digits" spellCheck={false} />
+      </label>
+      <div className="row">
+        <button type="button" className="btn btn-primary" onClick={check}>Check</button>
+        {!text && <button type="button" className="btn btn-subtle" onClick={() => { const r = demo(); if (r) { setText(JSON.stringify(r, null, 1)); setShown(r); } }}>Use a demo page's receipt</button>}
+      </div>
+      {error && <div className="banner banner-error small">{error}</div>}
+      {shown && <ReceiptCheck key={JSON.stringify(shown) + sent} receipt={shown} root={/^[0-9a-f]{64}$/.test(sent) ? sent : null} />}
     </div>
   );
 }
@@ -362,6 +431,8 @@ function Shell() {
             <QueuePage />
           ) : page.kind === 'wiki' ? (
             <WikiPage pageId={page.pageId} />
+          ) : page.kind === 'verify' ? (
+            <VerifyPage key={page.receipt?.root ?? 'empty'} initial={page.receipt ?? null} />
           ) : page.kind === 'portal' ? (
             <PortalPage />
           ) : page.kind === 'rovo' ? (
@@ -401,6 +472,7 @@ boot().then(
     if (m) nav.page = { kind: 'issue', key: m[1], projectKey: site.projectKey };
     if (location.hash === '#admin') nav.page = { kind: 'admin', projectKey: site.projectKey };
     if (location.hash === '#rovo') nav.page = { kind: 'rovo', projectKey: site.projectKey };
+    if (location.hash === '#verify') nav.page = { kind: 'verify', projectKey: site.projectKey };
     if (location.hash === '#queue') nav.page = { kind: 'queue', projectKey: site.projectKey };
     root.render(<Shell />);
   },

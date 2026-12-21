@@ -12,6 +12,7 @@ import { openParts } from './validator.js';
 import { lawOf } from './engine/laws.js';
 import { resolveIssue } from './workflow.js';
 import { today as todayFor } from './now.js';
+import { receiptFor, receiptLine } from './receipts.js';
 
 // Answering a request: from an earlier answer (draft, officer edits, send), by hand (record what was released), and for
 // a whole round-robin (the same letter to every member). Nothing is sent without the officer pressing Send in the UI or
@@ -117,10 +118,14 @@ export async function sendAnswer(issueKey, opts = {}, account) {
 
   if (!isOpen(issue) && issue.doc.release) throw user(`${issue.key} is already answered.`);
   const clean = { ...cleanRelease(release), answeredAt: today };
+  // the fingerprint of what was released goes into the release log now, and into the reply, before anything is published
+  const receipt = await receiptFor({ key: issue.key, text: clean.summary, answeredAt: today, at: today, config, when: 'sent' });
   let posted = null;
-  if (mode === 'reply') posted = await postComment(issue.key, text, 'reply');
+  if (mode === 'reply') posted = await postComment(issue.key, receipt?.log ? `${text}\n\n${receiptLine(receipt)}` : text, 'reply');
 
   doc.release = clean;
+  if (receipt) doc.receipt = receipt;
+  else delete doc.receipt;
   doc.events = [...doc.events.filter((e) => e.type !== 'answered'), { type: 'answered', at: today, by: account ?? null }];
   if (mode === 'reply') doc.reply = { body: text, at: today, by: account ?? null };
   if (sourceKey) {
