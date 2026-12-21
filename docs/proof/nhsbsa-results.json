@@ -1,0 +1,5941 @@
+{
+ "records": 2194,
+ "receivedGuessed": 997,
+ "notHeld": 585,
+ "from": "2024-03-01",
+ "seconds": 18.798,
+ "requests": 2022,
+ "history": 2194,
+ "matched": 366,
+ "matchedShare": 18.1,
+ "byKind": {
+  "same": 264,
+  "partial": 102,
+  "period": 87,
+  "related": 1067,
+  "none": 502
+ },
+ "pointToPublished": 0,
+ "roundRobins": {
+  "groups": 62,
+  "requests": 129,
+  "largest": 5
+ },
+ "repeats": {
+  "subjects": 67,
+  "afterThird": 170,
+  "top": [
+   {
+    "title": "2026-01-16: Correction identified in Vaccine Damage Payment Scheme data",
+    "count": 16,
+    "thirdAsk": "2024-01-31",
+    "askedAfterThird": 15
+   },
+   {
+    "title": "‘Under the Freedom of Information Act 2000, I was wondering if you",
+    "count": 16,
+    "thirdAsk": "2024-07-23",
+    "askedAfterThird": 13
+   },
+   {
+    "title": "I am writing in relation to a previous Freedom of Information request",
+    "count": 12,
+    "thirdAsk": "2024-05-13",
+    "askedAfterThird": 13
+   },
+   {
+    "title": "Can I request an update to FOI-03609, for the same",
+    "count": 15,
+    "thirdAsk": "2026-04-15",
+    "askedAfterThird": 12
+   },
+   {
+    "title": "The number of COVID vaccinations carried out and payments made for these",
+    "count": 11,
+    "thirdAsk": "2024-04-08",
+    "askedAfterThird": 12
+   },
+   {
+    "title": "A re-run of a previous Freedom of Information request which you have",
+    "count": 9,
+    "thirdAsk": "2026-05-19",
+    "askedAfterThird": 12
+   },
+   {
+    "title": "‘I would be most grateful if you would provide me, under the",
+    "count": 9,
+    "thirdAsk": "2024-09-18",
+    "askedAfterThird": 11
+   },
+   {
+    "title": "A re-run of a previous Freedom of Information request which you have",
+    "count": 12,
+    "thirdAsk": "2025-05-16",
+    "askedAfterThird": 10
+   },
+   {
+    "title": "I am requesting your assistance under the Freedom of Information Act and",
+    "count": 9,
+    "thirdAsk": "2025-09-17",
+    "askedAfterThird": 7
+   },
+   {
+    "title": "Can I request an update to FOI-02837, for the same query but",
+    "count": 8,
+    "thirdAsk": "2025-08-20",
+    "askedAfterThird": 5
+   }
+  ]
+ },
+ "examples": [
+  {
+   "key": "FOI-04351",
+   "title": "I am requesting your assistance under the Freedom of Information Act and",
+   "received": "2026-11-20",
+   "best": {
+    "key": "FOI-04227",
+    "title": "I am requesting your assistance under the Freedom of Information Act and",
+    "kind": "same",
+    "period": "same",
+    "score": 1,
+    "answeredOn": "2026-11-17",
+    "url": null,
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "FOI-04344",
+   "title": "To make the following request under freedom of information.",
+   "received": "2026-11-19",
+   "best": {
+    "key": "FOI-04222",
+    "title": "To make the following request under freedom of information.",
+    "kind": "same",
+    "period": "same",
+    "score": 1,
+    "answeredOn": "2026-11-13",
+    "url": null,
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "FOI-04342",
+   "title": "The following data which covers BNF Chapters 20-23.",
+   "received": "2026-11-19",
+   "best": {
+    "key": "FOI-04053",
+    "title": "The following data which covers BNF Chapters 20-23.",
+    "kind": "partial",
+    "period": "same",
+    "score": 1,
+    "answeredOn": "2026-09-16",
+    "url": null,
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "FOI-04347",
+   "title": "Total items, total quantity and total Net Ingredient cost for each BNF",
+   "received": "2026-11-18",
+   "best": {
+    "key": "FOI-04055",
+    "title": "Total items, total quantity and total Net Ingredient cost for each BNF",
+    "kind": "partial",
+    "period": "same",
+    "score": 1,
+    "answeredOn": "2026-09-16",
+    "url": null,
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "FOI-04343",
+   "title": "A re-run of a previous Freedom of Information request which you have",
+   "received": "2026-11-17",
+   "best": {
+    "key": "FOI-04221",
+    "title": "A re-run of a previous Freedom of Information request which you have",
+    "kind": "same",
+    "period": "same",
+    "score": 1,
+    "answeredOn": "2026-11-12",
+    "url": null,
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "FOI-04303",
+   "title": "Under the Freedom of Information Act 2000, I was wondering if you",
+   "received": "2026-11-06",
+   "best": {
+    "key": "FOI-04107",
+    "title": "Under the Freedom of Information Act 2000, I was wondering if you",
+    "kind": "partial",
+    "period": "same",
+    "score": 1,
+    "answeredOn": "2026-10-02",
+    "url": null,
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "FOI-04298",
+   "title": "I have previously requested data on domiciliary NHS dental care delivered in",
+   "received": "2026-11-05",
+   "best": {
+    "key": "FOI-02615",
+    "title": "I am seeking a breakdown of data held on domiciliary NHS dental",
+    "kind": "partial",
+    "period": "partial",
+    "score": 1,
+    "answeredOn": "2025-03-24",
+    "url": null,
+    "publishedThen": false
+   }
+  },
+  {
+   "key": "FOI-04289",
+   "title": "Detailing the dispenser code(s) and prescriber code(s) with the following restrictions",
+   "received": "2026-11-03",
+   "best": {
+    "key": "FOI-03960",
+    "title": "Detailing the dispenser code(s) and prescriber code(s) with the following restrictions",
+    "kind": "same",
+    "period": "same",
+    "score": 1,
+    "answeredOn": "2026-08-11",
+    "url": null,
+    "publishedThen": false
+   }
+  }
+ ],
+ "clusters": [
+  {
+   "keys": [
+    "FOI-01900",
+    "FOI-02008",
+    "FOI-02108",
+    "FOI-02299",
+    "FOI-02428",
+    "FOI-02530",
+    "FOI-02605",
+    "FOI-02792",
+    "FOI-02996",
+    "FOI-03058",
+    "FOI-03204",
+    "FOI-03474",
+    "FOI-03695",
+    "FOI-03863",
+    "FOI-04107",
+    "FOI-04303"
+   ],
+   "count": 16,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01900",
+    "FOI-02008",
+    "FOI-02108",
+    "FOI-02299",
+    "FOI-02530",
+    "FOI-02605",
+    "FOI-02792",
+    "FOI-02996",
+    "FOI-03058",
+    "FOI-03204",
+    "FOI-03474",
+    "FOI-03695",
+    "FOI-03863",
+    "FOI-04107",
+    "FOI-04303"
+   ],
+   "source": "FOI-01900",
+   "title": "‘Under the Freedom of Information Act 2000, I was wondering if you",
+   "first": "2024-05-01",
+   "latest": "2026-11-06"
+  },
+  {
+   "keys": [
+    "FOI-01559",
+    "FOI-01633",
+    "FOI-01723",
+    "FOI-01745",
+    "FOI-01823",
+    "FOI-01924",
+    "FOI-01925",
+    "FOI-02032",
+    "FOI-02148",
+    "FOI-02252",
+    "FOI-02351",
+    "FOI-02441",
+    "FOI-02559",
+    "FOI-02662",
+    "FOI-02756",
+    "FOI-02784",
+    "FOI-02865",
+    "FOI-03325",
+    "FOI-03339"
+   ],
+   "count": 16,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01559",
+    "FOI-01633",
+    "FOI-01723",
+    "FOI-01745",
+    "FOI-01823",
+    "FOI-01924",
+    "FOI-01925",
+    "FOI-02032",
+    "FOI-02148",
+    "FOI-02252",
+    "FOI-02351",
+    "FOI-02441",
+    "FOI-02559",
+    "FOI-02662",
+    "FOI-02756",
+    "FOI-02784",
+    "FOI-02865",
+    "FOI-03325",
+    "FOI-03339"
+   ],
+   "source": "FOI-01559",
+   "title": "2026-01-16: Correction identified in Vaccine Damage Payment Scheme data",
+   "first": "2023-11-27",
+   "latest": "2025-11-02"
+  },
+  {
+   "keys": [
+    "FOI-03697",
+    "FOI-03681",
+    "FOI-03691",
+    "FOI-03760",
+    "FOI-03770",
+    "FOI-03834",
+    "FOI-03836",
+    "FOI-03913",
+    "FOI-03974",
+    "FOI-03975",
+    "FOI-04057",
+    "FOI-04151",
+    "FOI-04150",
+    "FOI-04227",
+    "FOI-04350",
+    "FOI-04351"
+   ],
+   "count": 15,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03697",
+    "FOI-03691",
+    "FOI-03760",
+    "FOI-03770",
+    "FOI-03834",
+    "FOI-03836",
+    "FOI-03913",
+    "FOI-03974",
+    "FOI-03975",
+    "FOI-04057",
+    "FOI-04151",
+    "FOI-04150",
+    "FOI-04227",
+    "FOI-04350",
+    "FOI-04351"
+   ],
+   "source": "FOI-03697",
+   "title": "Can I request an update to FOI-03609, for the same",
+   "first": "2026-03-11",
+   "latest": "2026-11-20"
+  },
+  {
+   "keys": [
+    "FOI-02671",
+    "FOI-02759",
+    "FOI-02831",
+    "FOI-02846",
+    "FOI-02931",
+    "FOI-03015",
+    "FOI-03093",
+    "FOI-03190",
+    "FOI-03282",
+    "FOI-03377",
+    "FOI-03464",
+    "FOI-03536",
+    "FOI-03611"
+   ],
+   "count": 12,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02671",
+    "FOI-02759",
+    "FOI-02831",
+    "FOI-02846",
+    "FOI-02931",
+    "FOI-03015",
+    "FOI-03093",
+    "FOI-03190",
+    "FOI-03282",
+    "FOI-03377",
+    "FOI-03464",
+    "FOI-03536",
+    "FOI-03611"
+   ],
+   "source": "FOI-02671",
+   "title": "A re-run of a previous Freedom of Information request which you have",
+   "first": "2025-03-18",
+   "latest": "2026-02-16"
+  },
+  {
+   "keys": [
+    "FOI-01809",
+    "FOI-01871",
+    "FOI-01937",
+    "FOI-01953",
+    "FOI-02014",
+    "FOI-02090",
+    "FOI-02145",
+    "FOI-02146",
+    "FOI-02225",
+    "FOI-02303",
+    "FOI-02322",
+    "FOI-02399",
+    "FOI-02448",
+    "FOI-02526",
+    "FOI-02594",
+    "FOI-02595"
+   ],
+   "count": 12,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01809",
+    "FOI-01871",
+    "FOI-01937",
+    "FOI-01953",
+    "FOI-02014",
+    "FOI-02090",
+    "FOI-02145",
+    "FOI-02146",
+    "FOI-02225",
+    "FOI-02322",
+    "FOI-02399",
+    "FOI-02448",
+    "FOI-02526",
+    "FOI-02594",
+    "FOI-02595"
+   ],
+   "source": "FOI-01809",
+   "title": "I am writing in relation to a previous Freedom of Information request",
+   "first": "2024-03-18",
+   "latest": "2025-02-17"
+  },
+  {
+   "keys": [
+    "FOI-01727",
+    "FOI-01788",
+    "FOI-01854",
+    "FOI-01933",
+    "FOI-02011",
+    "FOI-02069",
+    "FOI-02151",
+    "FOI-02211",
+    "FOI-02283",
+    "FOI-02363",
+    "FOI-02382",
+    "FOI-02433",
+    "FOI-02461",
+    "FOI-02513",
+    "FOI-02525"
+   ],
+   "count": 11,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01727",
+    "FOI-01788",
+    "FOI-01854",
+    "FOI-01933",
+    "FOI-02011",
+    "FOI-02069",
+    "FOI-02151",
+    "FOI-02211",
+    "FOI-02283",
+    "FOI-02363",
+    "FOI-02382",
+    "FOI-02433",
+    "FOI-02461",
+    "FOI-02513",
+    "FOI-02525"
+   ],
+   "source": "FOI-01727",
+   "title": "The number of COVID vaccinations carried out and payments made for these",
+   "first": "2024-01-30",
+   "latest": "2025-01-20"
+  },
+  {
+   "keys": [
+    "FOI-03680",
+    "FOI-03696",
+    "FOI-03759",
+    "FOI-03837",
+    "FOI-03905",
+    "FOI-03912",
+    "FOI-03973",
+    "FOI-04013",
+    "FOI-04054",
+    "FOI-04060",
+    "FOI-04073",
+    "FOI-04146",
+    "FOI-04148",
+    "FOI-04221",
+    "FOI-04230",
+    "FOI-04343"
+   ],
+   "count": 9,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03696",
+    "FOI-03759",
+    "FOI-03837",
+    "FOI-03905",
+    "FOI-03912",
+    "FOI-03973",
+    "FOI-04013",
+    "FOI-04054",
+    "FOI-04060",
+    "FOI-04073",
+    "FOI-04146",
+    "FOI-04148",
+    "FOI-04221",
+    "FOI-04230",
+    "FOI-04343"
+   ],
+   "source": "FOI-03696",
+   "title": "A re-run of a previous Freedom of Information request which you have",
+   "first": "2026-03-16",
+   "latest": "2026-11-17"
+  },
+  {
+   "keys": [
+    "FOI-03022",
+    "FOI-03107",
+    "FOI-03191",
+    "FOI-03284",
+    "FOI-03381",
+    "FOI-03465",
+    "FOI-03537",
+    "FOI-03614",
+    "FOI-03682",
+    "FOI-03911"
+   ],
+   "count": 9,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03022",
+    "FOI-03107",
+    "FOI-03191",
+    "FOI-03284",
+    "FOI-03381",
+    "FOI-03465",
+    "FOI-03537",
+    "FOI-03614",
+    "FOI-03911"
+   ],
+   "source": "FOI-03022",
+   "title": "I am requesting your assistance under the Freedom of Information Act and",
+   "first": "2025-07-18",
+   "latest": "2026-06-19"
+  },
+  {
+   "keys": [
+    "FOI-01899",
+    "FOI-02049",
+    "FOI-02240",
+    "FOI-02241",
+    "FOI-02242",
+    "FOI-02249",
+    "FOI-02269",
+    "FOI-02423",
+    "FOI-02694",
+    "FOI-02774",
+    "FOI-03246",
+    "FOI-03344",
+    "FOI-03448",
+    "FOI-03457"
+   ],
+   "count": 9,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01899",
+    "FOI-02049",
+    "FOI-02240",
+    "FOI-02241",
+    "FOI-02242",
+    "FOI-03246"
+   ],
+   "source": "FOI-01899",
+   "title": "‘I would be most grateful if you would provide me, under the",
+   "first": "2024-05-01",
+   "latest": "2025-12-12"
+  },
+  {
+   "keys": [
+    "FOI-02932",
+    "FOI-03016",
+    "FOI-03099",
+    "FOI-03189",
+    "FOI-03283",
+    "FOI-03380",
+    "FOI-03535",
+    "FOI-03609"
+   ],
+   "count": 8,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02932",
+    "FOI-03016",
+    "FOI-03099",
+    "FOI-03189",
+    "FOI-03283",
+    "FOI-03380",
+    "FOI-03535",
+    "FOI-03609"
+   ],
+   "source": "FOI-02932",
+   "title": "Can I request an update to FOI-02837, for the same query but",
+   "first": "2025-06-18",
+   "latest": "2026-02-10"
+  },
+  {
+   "keys": [
+    "FOI-03220",
+    "FOI-03256",
+    "FOI-03317",
+    "FOI-03384",
+    "FOI-03472",
+    "FOI-03572",
+    "FOI-03634",
+    "FOI-03842"
+   ],
+   "count": 7,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03220",
+    "FOI-03256",
+    "FOI-03317",
+    "FOI-03384",
+    "FOI-03472",
+    "FOI-03572",
+    "FOI-03634",
+    "FOI-03842"
+   ],
+   "source": "FOI-03220",
+   "title": "Let me know how many RSS have been issued for the four",
+   "first": "2025-09-27",
+   "latest": "2026-04-21"
+  },
+  {
+   "keys": [
+    "FOI-01808",
+    "FOI-02015",
+    "FOI-02226",
+    "FOI-02425",
+    "FOI-02449",
+    "FOI-02623",
+    "FOI-02688"
+   ],
+   "count": 7,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01808",
+    "FOI-02015",
+    "FOI-02226",
+    "FOI-02425",
+    "FOI-02449",
+    "FOI-02623",
+    "FOI-02688"
+   ],
+   "source": "FOI-01808",
+   "title": "To make a new request under Freedom of Information with the same",
+   "first": "2024-03-17",
+   "latest": "2025-03-24"
+  },
+  {
+   "keys": [
+    "FOI-02172",
+    "FOI-02218",
+    "FOI-02339",
+    "FOI-02410",
+    "FOI-02458",
+    "FOI-02527",
+    "FOI-02596"
+   ],
+   "count": 7,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02172",
+    "FOI-02218",
+    "FOI-02339",
+    "FOI-02410",
+    "FOI-02458",
+    "FOI-02527",
+    "FOI-02596"
+   ],
+   "source": "FOI-02172",
+   "title": "I am requesting an update to FOI-02037, for the same query but",
+   "first": "2024-08-10",
+   "latest": "2025-02-17"
+  },
+  {
+   "keys": [
+    "FOI-03763",
+    "FOI-03914",
+    "FOI-04015",
+    "FOI-04058",
+    "FOI-04149",
+    "FOI-04222",
+    "FOI-04344"
+   ],
+   "count": 6,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03763",
+    "FOI-03914",
+    "FOI-04015",
+    "FOI-04058",
+    "FOI-04149",
+    "FOI-04222",
+    "FOI-04344"
+   ],
+   "source": "FOI-03763",
+   "title": "To make the following request under freedom of information.",
+   "first": "2026-04-21",
+   "latest": "2026-11-19"
+  },
+  {
+   "keys": [
+    "FOI-03717",
+    "FOI-03886",
+    "FOI-03960",
+    "FOI-04043",
+    "FOI-04140",
+    "FOI-04289"
+   ],
+   "count": 6,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03717",
+    "FOI-03886",
+    "FOI-03960",
+    "FOI-04043",
+    "FOI-04140",
+    "FOI-04289"
+   ],
+   "source": "FOI-03717",
+   "title": "Detailing the dispenser code(s) and prescriber code(s) with the following restrictions",
+   "first": "2026-04-01",
+   "latest": "2026-11-03"
+  },
+  {
+   "keys": [
+    "FOI-02284",
+    "FOI-02349",
+    "FOI-02890",
+    "FOI-02952",
+    "FOI-03719",
+    "FOI-04245"
+   ],
+   "count": 6,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02284",
+    "FOI-02349",
+    "FOI-02890",
+    "FOI-02952",
+    "FOI-03719",
+    "FOI-04245"
+   ],
+   "source": "FOI-02284",
+   "title": "We would like to request the details of all vacancies/positions that have",
+   "first": "2024-09-23",
+   "latest": "2026-10-23"
+  },
+  {
+   "keys": [
+    "FOI-02808",
+    "FOI-02914",
+    "FOI-03178",
+    "FOI-03316",
+    "FOI-03548",
+    "FOI-03746"
+   ],
+   "count": 6,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02808",
+    "FOI-02914",
+    "FOI-03178",
+    "FOI-03316",
+    "FOI-03548",
+    "FOI-03746"
+   ],
+   "source": "FOI-02808",
+   "title": "Could I put in a FOI request for Islington’s Healthy Start ward",
+   "first": "2025-05-11",
+   "latest": "2026-04-15"
+  },
+  {
+   "keys": [
+    "FOI-02502",
+    "FOI-02621",
+    "FOI-02704",
+    "FOI-02936",
+    "FOI-03294",
+    "FOI-03633"
+   ],
+   "count": 6,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02502",
+    "FOI-02621",
+    "FOI-02704",
+    "FOI-02936"
+   ],
+   "source": "FOI-02502",
+   "title": "The medical qualifications of the assessors?",
+   "first": "2025-01-06",
+   "latest": "2026-02-23"
+  },
+  {
+   "keys": [
+    "FOI-01644",
+    "FOI-01858",
+    "FOI-01859",
+    "FOI-01944",
+    "FOI-02078",
+    "FOI-02079",
+    "FOI-02305",
+    "FOI-02306",
+    "FOI-02827"
+   ],
+   "count": 6,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01644",
+    "FOI-01858",
+    "FOI-01859",
+    "FOI-01944",
+    "FOI-02078",
+    "FOI-02079",
+    "FOI-02305",
+    "FOI-02306",
+    "FOI-02827"
+   ],
+   "source": "FOI-01644",
+   "title": "Could I please request an updated list of Pharmacy Contractors that are",
+   "first": "2024-01-03",
+   "latest": "2025-04-29"
+  },
+  {
+   "keys": [
+    "FOI-03129",
+    "FOI-03115",
+    "FOI-03425",
+    "FOI-03503",
+    "FOI-03639"
+   ],
+   "count": 5,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03129",
+    "FOI-03115",
+    "FOI-03425",
+    "FOI-03503",
+    "FOI-03639"
+   ],
+   "source": "FOI-03129",
+   "title": "‘Can you please provide the following data for Chapters 20, 21, 22",
+   "first": "2025-08-29",
+   "latest": "2026-02-26"
+  },
+  {
+   "keys": [
+    "FOI-03035",
+    "FOI-03336",
+    "FOI-03312",
+    "FOI-03402",
+    "FOI-03552",
+    "FOI-03624"
+   ],
+   "count": 5,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03035",
+    "FOI-03336",
+    "FOI-03312",
+    "FOI-03402",
+    "FOI-03552"
+   ],
+   "source": "FOI-03035",
+   "title": "Can I request the information previously supplied under FOI Request FOI-01897 but",
+   "first": "2025-09-07",
+   "latest": "2026-02-18"
+  },
+  {
+   "keys": [
+    "FOI-02583",
+    "FOI-02641",
+    "FOI-02729",
+    "FOI-02819",
+    "FOI-02834",
+    "FOI-03048"
+   ],
+   "count": 5,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02583",
+    "FOI-02641",
+    "FOI-02729",
+    "FOI-02819",
+    "FOI-02834",
+    "FOI-03048"
+   ],
+   "source": "FOI-02583",
+   "title": "The number of COVID vaccinations carried out and payments made for these",
+   "first": "2025-02-11",
+   "latest": "2025-07-31"
+  },
+  {
+   "keys": [
+    "FOI-01732",
+    "FOI-01733",
+    "FOI-01844",
+    "FOI-02122",
+    "FOI-02158",
+    "FOI-02235"
+   ],
+   "count": 5,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01732",
+    "FOI-01733",
+    "FOI-02122",
+    "FOI-02158",
+    "FOI-02235"
+   ],
+   "source": "FOI-01732",
+   "title": "To obtain a list of vacancies from 5 January 2023 to date",
+   "first": "2024-02-06",
+   "latest": "2024-08-21"
+  },
+  {
+   "keys": [
+    "FOI-03838",
+    "FOI-04053",
+    "FOI-04130",
+    "FOI-04342"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03838",
+    "FOI-04053",
+    "FOI-04130",
+    "FOI-04342"
+   ],
+   "source": "FOI-03838",
+   "title": "The following data which covers BNF Chapters 20-23.",
+   "first": "2026-05-19",
+   "latest": "2026-11-19"
+  },
+  {
+   "keys": [
+    "FOI-03835",
+    "FOI-04055",
+    "FOI-04070",
+    "FOI-04347"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03835",
+    "FOI-04055",
+    "FOI-04070",
+    "FOI-04347"
+   ],
+   "source": "FOI-03835",
+   "title": "Total items, total quantity and total Net Ingredient cost for each BNF",
+   "first": "2026-05-19",
+   "latest": "2026-11-18"
+  },
+  {
+   "keys": [
+    "FOI-02515",
+    "FOI-03165",
+    "FOI-03488",
+    "FOI-03888"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02515",
+    "FOI-03165"
+   ],
+   "source": "FOI-02515",
+   "title": "I am doing a research project investigating call-off contracts in the public",
+   "first": "2025-01-12",
+   "latest": "2026-06-07"
+  },
+  {
+   "keys": [
+    "FOI-02239",
+    "FOI-02429",
+    "FOI-02889",
+    "FOI-03787",
+    "FOI-03788"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02429",
+    "FOI-02889",
+    "FOI-03787",
+    "FOI-03788"
+   ],
+   "source": "FOI-02429",
+   "title": "I want a complete updated list of all Pharmacies in United Kingdom",
+   "first": "2024-09-23",
+   "latest": "2026-05-04"
+  },
+  {
+   "keys": [
+    "FOI-02035",
+    "FOI-02311",
+    "FOI-02426",
+    "FOI-03739"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02035",
+    "FOI-03739"
+   ],
+   "source": "FOI-02035",
+   "title": "‘I am seeking information collection via the BSA's Community Dental Services (CDS)",
+   "first": "2024-06-24",
+   "latest": "2026-04-13"
+  },
+  {
+   "keys": [
+    "FOI-02749",
+    "FOI-02835",
+    "FOI-02951",
+    "FOI-03007",
+    "FOI-03417",
+    "FOI-03522"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [],
+   "source": null,
+   "title": "The NHSBSA makes payments for Covid-19 vaccinations to Primary Care Network (PCN)",
+   "first": "2025-04-14",
+   "latest": "2026-01-12"
+  },
+  {
+   "keys": [
+    "FOI-02720",
+    "FOI-02971",
+    "FOI-03237",
+    "03500"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02720",
+    "FOI-02971",
+    "FOI-03237",
+    "03500"
+   ],
+   "source": "FOI-02720",
+   "title": "The following for the Employer Helpline, the Scheme Member Helpline and the",
+   "first": "2025-04-01",
+   "latest": "2026-01-05"
+  },
+  {
+   "keys": [
+    "FOI-01934",
+    "FOI-02002",
+    "FOI-03003",
+    "FOI-03342"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01934",
+    "FOI-02002",
+    "FOI-03003",
+    "FOI-03342"
+   ],
+   "source": "FOI-01934",
+   "title": "Ward level sign up figures for the Healthy Start scheme for the",
+   "first": "2024-05-11",
+   "latest": "2025-11-05"
+  },
+  {
+   "keys": [
+    "FOI-01914",
+    "FOI-02073",
+    "FOI-02616",
+    "FOI-03223"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01914",
+    "FOI-02073",
+    "FOI-02616",
+    "FOI-03223"
+   ],
+   "source": "FOI-01914",
+   "title": "The number:",
+   "first": "2024-04-23",
+   "latest": "2025-09-30"
+  },
+  {
+   "keys": [
+    "FOI-01558",
+    "FOI-01804",
+    "FOI-02089",
+    "FOI-03045"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01558",
+    "FOI-01804",
+    "FOI-02089",
+    "FOI-03045"
+   ],
+   "source": "FOI-01558",
+   "title": "1) Please can you provide a break down of the ages of",
+   "first": "2023-11-19",
+   "latest": "2025-07-28"
+  },
+  {
+   "keys": [
+    "FOI-02117",
+    "FOI-02360",
+    "FOI-02548",
+    "FOI-02691"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02117",
+    "FOI-02360",
+    "FOI-02548",
+    "FOI-02691"
+   ],
+   "source": "FOI-02117",
+   "title": "Hello, thank you for fulfilling my previous request at https://opendata.nhsbsa.net/dataset/foi-01916",
+   "first": "2024-07-29",
+   "latest": "2025-03-25"
+  },
+  {
+   "keys": [
+    "FOI-01978",
+    "FOI-01979",
+    "FOI-02142",
+    "FOI-02143",
+    "FOI-02405",
+    "FOI-02624"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01978",
+    "FOI-01979",
+    "FOI-02142",
+    "FOI-02143",
+    "FOI-02405",
+    "FOI-02624"
+   ],
+   "source": "FOI-01978",
+   "title": "Following receipt of my FOI request 01793 received in April 2024, can",
+   "first": "2024-05-28",
+   "latest": "2025-02-12"
+  },
+  {
+   "keys": [
+    "FOI-02200",
+    "FOI-02383",
+    "FOI-02462",
+    "FOI-02524"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02383"
+   ],
+   "source": "FOI-02383",
+   "title": "‘The NHSBSA makes payments for Covid-19 vaccinations to Primary Care Network (PCN)",
+   "first": "2024-08-24",
+   "latest": "2025-01-08"
+  },
+  {
+   "keys": [
+    "FOI-01846",
+    "FOI-02123",
+    "FOI-02271",
+    "FOI-02473"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02123",
+    "FOI-02271",
+    "FOI-02473"
+   ],
+   "source": "FOI-02123",
+   "title": "The following for the Employer Helpline, the Scheme Member Helpline and the",
+   "first": "2024-04-02",
+   "latest": "2024-12-30"
+  },
+  {
+   "keys": [
+    "FOI-01645",
+    "FOI-01860",
+    "FOI-02077",
+    "FOI-02307"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01645",
+    "FOI-01860",
+    "FOI-02077",
+    "FOI-02307"
+   ],
+   "source": "FOI-01645",
+   "title": "Could I please get the most current list of Pharmacy F Codes",
+   "first": "2024-01-03",
+   "latest": "2024-10-16"
+  },
+  {
+   "keys": [
+    "FOI-02052",
+    "FOI-02047",
+    "FOI-02130",
+    "FOI-02179"
+   ],
+   "count": 4,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02130",
+    "FOI-02179"
+   ],
+   "source": "FOI-02130",
+   "title": "‘Would it be possible to request for the prescription month October 2023",
+   "first": "2024-06-26",
+   "latest": "2024-08-18"
+  },
+  {
+   "keys": [
+    "FOI-03379",
+    "FOI-03612",
+    "FOI-04367"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03379",
+    "FOI-03612",
+    "FOI-04367"
+   ],
+   "source": "FOI-03379",
+   "title": "The following data which covers BNF Chapters 20-23.",
+   "first": "2025-11-18",
+   "latest": "2026-11-23"
+  },
+  {
+   "keys": [
+    "FOI-03896",
+    "FOI-04103",
+    "FOI-04363"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03896",
+    "FOI-04103",
+    "FOI-04363"
+   ],
+   "source": "FOI-03896",
+   "title": "Under the Freedom of Information Act 2000, I would like to request",
+   "first": "2026-06-10",
+   "latest": "2026-11-22"
+  },
+  {
+   "keys": [
+    "FOI-02615",
+    "FOI-03718",
+    "FOI-04298"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02615",
+    "FOI-03718",
+    "FOI-04298"
+   ],
+   "source": "FOI-02615",
+   "title": "I am seeking a breakdown of data held on domiciliary NHS dental",
+   "first": "2025-02-24",
+   "latest": "2026-11-05"
+  },
+  {
+   "keys": [
+    "FOI-03720",
+    "FOI-03942",
+    "FOI-04180"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03720",
+    "FOI-03942",
+    "FOI-04180"
+   ],
+   "source": "FOI-03720",
+   "title": "The following for the Employer Helpline, the Scheme Member Helpline and the",
+   "first": "2026-05-02",
+   "latest": "2026-10-05"
+  },
+  {
+   "keys": [
+    "FOI-03574",
+    "FOI-03699",
+    "FOI-04171"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03574",
+    "FOI-03699",
+    "FOI-04171"
+   ],
+   "source": "FOI-03574",
+   "title": "Total dispensed prescribing spend as per the English Prescribing Dataset",
+   "first": "2026-01-21",
+   "latest": "2026-09-29"
+  },
+  {
+   "keys": [
+    "FOI-02258",
+    "FOI-02972",
+    "FOI-04086"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02258",
+    "FOI-02972",
+    "FOI-04086"
+   ],
+   "source": "FOI-02258",
+   "title": "The name of the medical assessor for VDPS claim.",
+   "first": "2024-09-21",
+   "latest": "2026-08-25"
+  },
+  {
+   "keys": [
+    "FOI-03775",
+    "FOI-03868",
+    "FOI-03869",
+    "FOI-03991"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03775",
+    "FOI-03868",
+    "FOI-03991"
+   ],
+   "source": "FOI-03775",
+   "title": "Can I request the following data set:",
+   "first": "2026-04-23",
+   "latest": "2026-07-22"
+  },
+  {
+   "keys": [
+    "FOI-01593",
+    "FOI-01677",
+    "FOI-03933"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01593",
+    "FOI-01677",
+    "FOI-03933"
+   ],
+   "source": "FOI-01593",
+   "title": "Could I please request the prescribing data for unlicensed cannabis based medicinal",
+   "first": "2023-11-28",
+   "latest": "2026-06-21"
+  },
+  {
+   "keys": [
+    "FOI-03458",
+    "FOI-03579",
+    "FOI-03777"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03458",
+    "FOI-03579",
+    "FOI-03777"
+   ],
+   "source": "FOI-03458",
+   "title": "That I have now completed my search for the information which you",
+   "first": "2025-12-13",
+   "latest": "2026-04-24"
+  },
+  {
+   "keys": [
+    "FOI-03473",
+    "FOI-03561",
+    "FOI-03562",
+    "FOI-03757"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03473",
+    "FOI-03561",
+    "FOI-03562",
+    "FOI-03757"
+   ],
+   "source": "FOI-03473",
+   "title": "Ward level sign up figures for the Healthy Start scheme for the",
+   "first": "2025-12-17",
+   "latest": "2026-04-20"
+  },
+  {
+   "keys": [
+    "FOI-01877",
+    "FOI-01950",
+    "FOI-03707"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01877",
+    "FOI-01950",
+    "FOI-03707"
+   ],
+   "source": "FOI-01877",
+   "title": "The UDA value for MyDentist Ramsgate for 1013700009, Petrie Tucker & Partners",
+   "first": "2024-04-20",
+   "latest": "2026-03-26"
+  },
+  {
+   "keys": [
+    "FOI-03127",
+    "FOI-03424",
+    "FOI-03641"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03127",
+    "FOI-03424",
+    "FOI-03641"
+   ],
+   "source": "FOI-03127",
+   "title": "Following a previously published FOI request, 02874 for March 25, Can you",
+   "first": "2025-08-29",
+   "latest": "2026-02-26"
+  },
+  {
+   "keys": [
+    "FOI-03128",
+    "FOI-03426",
+    "FOI-03640"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03128",
+    "FOI-03426",
+    "FOI-03640"
+   ],
+   "source": "FOI-03128",
+   "title": "Following publication of FOI 02780 I would like to request a re-run",
+   "first": "2025-09-16",
+   "latest": "2026-02-23"
+  },
+  {
+   "keys": [
+    "FOI-03088",
+    "FOI-03378",
+    "FOI-03604"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03088",
+    "FOI-03378",
+    "FOI-03604"
+   ],
+   "source": "FOI-03088",
+   "title": "That I have now completed my search for the information which you",
+   "first": "2025-08-14",
+   "latest": "2026-02-16"
+  },
+  {
+   "keys": [
+    "FOI-01675",
+    "FOI-03000",
+    "FOI-03490"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03000",
+    "FOI-03490"
+   ],
+   "source": "FOI-03000",
+   "title": "‘‘How many claims for the vaccine damage payment scheme have been 1)",
+   "first": "2024-01-10",
+   "latest": "2025-12-31"
+  },
+  {
+   "keys": [
+    "FOI-02672",
+    "FOI-02760",
+    "FOI-02837",
+    "FOI-03466"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02672",
+    "FOI-02760",
+    "FOI-02837",
+    "FOI-03466"
+   ],
+   "source": "FOI-02672",
+   "title": "Can I request an update to FOI-02527, for the same query but",
+   "first": "2025-03-18",
+   "latest": "2025-12-16"
+  },
+  {
+   "keys": [
+    "FOI-02788",
+    "FOI-03041",
+    "FOI-03386"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02788",
+    "FOI-03041",
+    "FOI-03386"
+   ],
+   "source": "FOI-02788",
+   "title": "Previously you provided me with a response to a Freedom of Information",
+   "first": "2025-04-25",
+   "latest": "2025-11-19"
+  },
+  {
+   "keys": [
+    "FOI-02829",
+    "FOI-02826",
+    "FOI-03230"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02829",
+    "FOI-02826",
+    "FOI-03230"
+   ],
+   "source": "FOI-02829",
+   "title": "‘Please provide the number of patients in England who had prescriptions dispensed",
+   "first": "2025-05-16",
+   "latest": "2025-09-30"
+  },
+  {
+   "keys": [
+    "FOI-01596",
+    "FOI-01901",
+    "FOI-03139"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01596",
+    "FOI-03139"
+   ],
+   "source": "FOI-01596",
+   "title": "The number of antibacterial drug items that were prescribed by NHS general",
+   "first": "2023-11-20",
+   "latest": "2025-09-01"
+  },
+  {
+   "keys": [
+    "FOI-02603",
+    "FOI-02630",
+    "FOI-03198"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02603",
+    "FOI-02630",
+    "FOI-03198"
+   ],
+   "source": "FOI-02603",
+   "title": "‘while I acknowledge your statement that independent medical assessors are GMC-registered doctors",
+   "first": "2025-02-17",
+   "latest": "2025-08-27"
+  },
+  {
+   "keys": [
+    "FOI-02777",
+    "FOI-02842",
+    "FOI-02937"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02777",
+    "FOI-02842",
+    "FOI-02937"
+   ],
+   "source": "FOI-02777",
+   "title": "I am requesting your assistance under the Freedom of Information Act and",
+   "first": "2025-04-22",
+   "latest": "2025-06-15"
+  },
+  {
+   "keys": [
+    "FOI-02368",
+    "FOI-02695",
+    "FOI-02743"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02368",
+    "FOI-02695",
+    "FOI-02743"
+   ],
+   "source": "FOI-02368",
+   "title": "Can I request the information previously supplied under FOI Request 27650 but",
+   "first": "2024-10-27",
+   "latest": "2025-04-11"
+  },
+  {
+   "keys": [
+    "FOI-01731",
+    "FOI-01867",
+    "FOI-02670"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01731",
+    "FOI-01867",
+    "FOI-02670"
+   ],
+   "source": "FOI-01731",
+   "title": "Number of claims for Covid 19 vaccine damage payment received by NHSBSA",
+   "first": "2024-01-30",
+   "latest": "2025-03-17"
+  },
+  {
+   "keys": [
+    "FOI-01870",
+    "FOI-02100",
+    "FOI-02632"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01870",
+    "FOI-02100",
+    "FOI-02632"
+   ],
+   "source": "FOI-01870",
+   "title": "Previous you have issued a Freedom of Information response [Ref: 24438] in",
+   "first": "2024-04-09",
+   "latest": "2025-03-03"
+  },
+  {
+   "keys": [
+    "FOI-02178",
+    "FOI-02418",
+    "FOI-02619"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02178",
+    "FOI-02418",
+    "FOI-02619"
+   ],
+   "source": "FOI-02178",
+   "title": "The same information as you provided in FOI 25464 when you supplied",
+   "first": "2024-08-12",
+   "latest": "2025-02-23"
+  },
+  {
+   "keys": [
+    "FOI-01941",
+    "FOI-02230",
+    "FOI-02573"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01941",
+    "FOI-02230",
+    "FOI-02573"
+   ],
+   "source": "FOI-01941",
+   "title": "‘Please can you send me a list of open and closed vacancies",
+   "first": "2024-05-13",
+   "latest": "2025-02-06"
+  },
+  {
+   "keys": [
+    "FOI-01922",
+    "FOI-02272",
+    "FOI-02402"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02272",
+    "FOI-02402"
+   ],
+   "source": "FOI-02272",
+   "title": "That I have now completed my search for the information which you",
+   "first": "2024-05-10",
+   "latest": "2024-11-18"
+  },
+  {
+   "keys": [
+    "FOI-01958",
+    "FOI-02188",
+    "FOI-02374"
+   ],
+   "count": 3,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01958"
+   ],
+   "source": "FOI-01958",
+   "title": "The contact details for all currently registered/trading community pharmacies in England.",
+   "first": "2024-05-21",
+   "latest": "2024-11-08"
+  },
+  {
+   "keys": [
+    "FOI-02492",
+    "FOI-04295"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02492",
+    "FOI-04295"
+   ],
+   "source": "FOI-02492",
+   "title": "By pharmacy listing the Name, Address, Postcode and ODS code for each",
+   "first": "2025-01-14",
+   "latest": "2026-11-04"
+  },
+  {
+   "keys": [
+    "FOI-03877",
+    "FOI-04261"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03877",
+    "FOI-04261"
+   ],
+   "source": "FOI-03877",
+   "title": "A continuation of the monthly Management Information System (MIS) data logs detailing",
+   "first": "2026-06-01",
+   "latest": "2026-10-27"
+  },
+  {
+   "keys": [
+    "FOI-04042",
+    "FOI-04080",
+    "FOI-04242"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-04042",
+    "FOI-04080",
+    "FOI-04242"
+   ],
+   "source": "FOI-04042",
+   "title": "I would be grateful if you could provide the following information in",
+   "first": "2026-08-11",
+   "latest": "2026-10-23"
+  },
+  {
+   "keys": [
+    "FOI-03884",
+    "FOI-04274"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03884",
+    "FOI-04274"
+   ],
+   "source": "FOI-03884",
+   "title": "The total number of active dental EDI/WebEDI provider accounts registered with the",
+   "first": "2026-06-03",
+   "latest": "2026-10-22"
+  },
+  {
+   "keys": [
+    "FOI-04166",
+    "FOI-04232"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-04166",
+    "FOI-04232"
+   ],
+   "source": "FOI-04166",
+   "title": "Can I request information pertaining to the use of electronic prescribing for",
+   "first": "2026-09-23",
+   "latest": "2026-10-20"
+  },
+  {
+   "keys": [
+    "FOI-04137",
+    "FOI-04229"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-04137",
+    "FOI-04229"
+   ],
+   "source": "FOI-04137",
+   "title": "Under the Freedom of Information Act 2000, I'm requesting the following data.",
+   "first": "2026-09-09",
+   "latest": "2026-10-20"
+  },
+  {
+   "keys": [
+    "FOI-04056",
+    "FOI-04226"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-04056",
+    "FOI-04226"
+   ],
+   "source": "FOI-04056",
+   "title": "Can I request an update to FOI-03974, for the same query but",
+   "first": "2026-08-11",
+   "latest": "2026-10-20"
+  },
+  {
+   "keys": [
+    "FOI-03870",
+    "FOI-04235"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03870",
+    "FOI-04235"
+   ],
+   "source": "FOI-03870",
+   "title": "Could I request the following dataset:",
+   "first": "2026-06-01",
+   "latest": "2026-10-19"
+  },
+  {
+   "keys": [
+    "FOI-03560",
+    "FOI-04181"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03560",
+    "FOI-04181"
+   ],
+   "source": "FOI-03560",
+   "title": "For the Pharmacy First Service",
+   "first": "2026-01-27",
+   "latest": "2026-10-12"
+  },
+  {
+   "keys": [
+    "FOI-02133",
+    "FOI-04168"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02133",
+    "FOI-04168"
+   ],
+   "source": "FOI-02133",
+   "title": "An itemised list of Part IX Appliances dispensed by all dispensing contractors,",
+   "first": "2024-08-05",
+   "latest": "2026-09-25"
+  },
+  {
+   "keys": [
+    "FOI-04003",
+    "FOI-04097"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-04003",
+    "FOI-04097"
+   ],
+   "source": "FOI-04003",
+   "title": "Could I request the following information",
+   "first": "2026-07-27",
+   "latest": "2026-09-22"
+  },
+  {
+   "keys": [
+    "FOI-03648",
+    "FOI-04076"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03648",
+    "FOI-04076"
+   ],
+   "source": "FOI-03648",
+   "title": "The following Information on the number of unique patients prescribed one or",
+   "first": "2026-03-03",
+   "latest": "2026-08-26"
+  },
+  {
+   "keys": [
+    "FOI-03857",
+    "FOI-04071"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03857",
+    "FOI-04071"
+   ],
+   "source": "FOI-03857",
+   "title": "On the NHSBSA website you provide Prescription Cost Analysis (PCA) Monthly Administrative",
+   "first": "2026-05-28",
+   "latest": "2026-08-25"
+  },
+  {
+   "keys": [
+    "FOI-03851",
+    "FOI-04067"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03851",
+    "FOI-04067"
+   ],
+   "source": "FOI-03851",
+   "title": "The following data for Chapters 20, 21, 22 and 23 for English",
+   "first": "2026-06-01",
+   "latest": "2026-08-24"
+  },
+  {
+   "keys": [
+    "FOI-03850",
+    "FOI-04068"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03850",
+    "FOI-04068"
+   ],
+   "source": "FOI-03850",
+   "title": "‘Following the previously published FOI 03641 received in March 2026, can you",
+   "first": "2026-05-21",
+   "latest": "2026-08-24"
+  },
+  {
+   "keys": [
+    "FOI-01537",
+    "FOI-04050"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01537",
+    "FOI-04050"
+   ],
+   "source": "FOI-01537",
+   "title": "Appliances data",
+   "first": "2023-11-05",
+   "latest": "2026-08-18"
+  },
+  {
+   "keys": [
+    "FOI-03916",
+    "FOI-04002"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-04002"
+   ],
+   "source": "FOI-04002",
+   "title": "‘To the extent that any relevant documentation does not strictly constitute my",
+   "first": "2026-06-21",
+   "latest": "2026-07-27"
+  },
+  {
+   "keys": [
+    "FOI-03616",
+    "FOI-04012"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03616",
+    "FOI-04012"
+   ],
+   "source": "FOI-03616",
+   "title": "You previously provided me with age-group specific data (1-5 year olds, 6-11",
+   "first": "2026-02-18",
+   "latest": "2026-07-26"
+  },
+  {
+   "keys": [
+    "FOI-03708",
+    "FOI-03988"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03708",
+    "FOI-03988"
+   ],
+   "source": "FOI-03708",
+   "title": "Important: Updated datasets available",
+   "first": "2026-03-29",
+   "latest": "2026-07-22"
+  },
+  {
+   "keys": [
+    "FOI-03036",
+    "FOI-03981"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03036",
+    "FOI-03981"
+   ],
+   "source": "FOI-03036",
+   "title": "More details with regard this FOI [FOI-02738]..",
+   "first": "2025-07-23",
+   "latest": "2026-07-20"
+  },
+  {
+   "keys": [
+    "FOI-03920",
+    "FOI-03972"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03920",
+    "FOI-03972"
+   ],
+   "source": "FOI-03920",
+   "title": "Make a request",
+   "first": "2026-06-17",
+   "latest": "2026-07-17"
+  },
+  {
+   "keys": [
+    "FOI-03864",
+    "FOI-03971"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03864",
+    "FOI-03971"
+   ],
+   "source": "FOI-03864",
+   "title": "Last year you provided me with a response to a Freedom of",
+   "first": "2026-05-29",
+   "latest": "2026-07-17"
+  },
+  {
+   "keys": [
+    "FOI-03046",
+    "FOI-03964"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03046"
+   ],
+   "source": "FOI-03046",
+   "title": "‘How many fines for have been issued to patients claiming free prescriptions",
+   "first": "2025-07-30",
+   "latest": "2026-07-14"
+  },
+  {
+   "keys": [
+    "FOI-03401",
+    "FOI-03941"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03401",
+    "FOI-03941"
+   ],
+   "source": "FOI-03401",
+   "title": "In 2023 the NHS Business Services Authority (NHSBSA) provided data on the",
+   "first": "2025-11-25",
+   "latest": "2026-07-02"
+  },
+  {
+   "keys": [
+    "FOI-02908",
+    "FOI-03899"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02908",
+    "FOI-03899"
+   ],
+   "source": "FOI-02908",
+   "title": "The individual amounts paid to primary care contractors for the provision of",
+   "first": "2025-06-09",
+   "latest": "2026-06-11"
+  },
+  {
+   "keys": [
+    "FOI-02933",
+    "FOI-03895"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02933",
+    "FOI-03895"
+   ],
+   "source": "FOI-02933",
+   "title": "Note the below data set was re-uploaded on 1 December 2025 due",
+   "first": "2025-06-09",
+   "latest": "2026-06-10"
+  },
+  {
+   "keys": [
+    "FOI-03814",
+    "FOI-03898"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03898"
+   ],
+   "source": "FOI-03898",
+   "title": "I would be grateful if you could carry out the same search",
+   "first": "2026-05-09",
+   "latest": "2026-06-07"
+  },
+  {
+   "keys": [
+    "FOI-03196",
+    "FOI-03876"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03196",
+    "FOI-03876"
+   ],
+   "source": "FOI-03196",
+   "title": "A summary of the responses received incorporating all of the questions posed.",
+   "first": "2025-09-20",
+   "latest": "2026-06-03"
+  },
+  {
+   "keys": [
+    "FOI-03156",
+    "FOI-03840"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03156",
+    "FOI-03840"
+   ],
+   "source": "FOI-03156",
+   "title": "Can FOI 27622 repeated to include 2022 to 2024 figures - BNF",
+   "first": "2025-09-04",
+   "latest": "2026-06-01"
+  },
+  {
+   "keys": [
+    "FOI-03623",
+    "FOI-03860"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03623",
+    "FOI-03860"
+   ],
+   "source": "FOI-03623",
+   "title": "An update on the number of times that each named unlicensed cannabis",
+   "first": "2026-02-23",
+   "latest": "2026-05-27"
+  },
+  {
+   "keys": [
+    "FOI-03706",
+    "FOI-03844"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03706",
+    "FOI-03844"
+   ],
+   "source": "FOI-03706",
+   "title": "For the most recent financial year available, please provide the total net",
+   "first": "2026-03-26",
+   "latest": "2026-05-20"
+  },
+  {
+   "keys": [
+    "FOI-03138",
+    "FOI-03832"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03138",
+    "FOI-03832"
+   ],
+   "source": "FOI-03138",
+   "title": "‘May I request updated data following on from FoI request 01635.",
+   "first": "2025-09-01",
+   "latest": "2026-05-17"
+  },
+  {
+   "keys": [
+    "FOI-02620",
+    "FOI-03818"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02620",
+    "FOI-03818"
+   ],
+   "source": "FOI-02620",
+   "title": "Received 17 February 2025:",
+   "first": "2025-02-15",
+   "latest": "2026-05-05"
+  },
+  {
+   "keys": [
+    "FOI-03543",
+    "FOI-03743"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03543",
+    "FOI-03743"
+   ],
+   "source": "FOI-03543",
+   "title": "Under the Freedom of Information Act 2000, I was wondering if you",
+   "first": "2026-01-17",
+   "latest": "2026-04-14"
+  },
+  {
+   "keys": [
+    "FOI-03293",
+    "FOI-03732"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03293",
+    "FOI-03732"
+   ],
+   "source": "FOI-03293",
+   "title": "I wish you to supply the following information regarding the McCloud remedy.",
+   "first": "2025-10-21",
+   "latest": "2026-04-09"
+  },
+  {
+   "keys": [
+    "FOI-02498",
+    "FOI-03728"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02498",
+    "FOI-03728"
+   ],
+   "source": "FOI-02498",
+   "title": "To make a request of the NHS Pension Scheme",
+   "first": "2025-01-14",
+   "latest": "2026-04-07"
+  },
+  {
+   "keys": [
+    "FOI-02664",
+    "FOI-03685"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02664",
+    "FOI-03685"
+   ],
+   "source": "FOI-02664",
+   "title": "In May 2023 you provided me with a response to the following",
+   "first": "2025-03-15",
+   "latest": "2026-03-16"
+  },
+  {
+   "keys": [
+    "FOI-03578",
+    "FOI-03643"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03578",
+    "FOI-03643"
+   ],
+   "source": "FOI-03578",
+   "title": "Thank you for your response under FoI-03139.",
+   "first": "2026-02-02",
+   "latest": "2026-02-24"
+  },
+  {
+   "keys": [
+    "FOI-03504",
+    "FOI-03638"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03504",
+    "FOI-03638"
+   ],
+   "source": "FOI-03504",
+   "title": "Time period requested: August-October 2025",
+   "first": "2026-01-05",
+   "latest": "2026-02-24"
+  },
+  {
+   "keys": [
+    "FOI-03403",
+    "FOI-03630"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03403",
+    "FOI-03630"
+   ],
+   "source": "FOI-03403",
+   "title": "On the NHSBSA website you provide Prescription Cost Analysis (PCA) Monthly Administrative",
+   "first": "2025-11-25",
+   "latest": "2026-02-24"
+  },
+  {
+   "keys": [
+    "FOI-03322",
+    "FOI-03627"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03322",
+    "FOI-03627"
+   ],
+   "source": "FOI-03322",
+   "title": "With Regards to the Mcleod Remedy statements (RSS) out of the first",
+   "first": "2025-10-28",
+   "latest": "2026-02-23"
+  },
+  {
+   "keys": [
+    "FOI-03323",
+    "FOI-03606"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03323",
+    "FOI-03606"
+   ],
+   "source": "FOI-03323",
+   "title": "Could I request the following information",
+   "first": "2025-10-19",
+   "latest": "2026-02-13"
+  },
+  {
+   "keys": [
+    "FOI-03428",
+    "FOI-03471",
+    "FOI-03603"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03428",
+    "FOI-03603"
+   ],
+   "source": "FOI-03428",
+   "title": "‘We would like to request the details of all vacancies/positions that have",
+   "first": "2025-12-03",
+   "latest": "2026-02-09"
+  },
+  {
+   "keys": [
+    "FOI-02057",
+    "FOI-03565"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02057",
+    "FOI-03565"
+   ],
+   "source": "FOI-02057",
+   "title": "The current UDA contract value for contract number 1000890000.",
+   "first": "2024-07-02",
+   "latest": "2026-01-28"
+  },
+  {
+   "keys": [
+    "FOI-03335",
+    "FOI-03582"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03335"
+   ],
+   "source": "FOI-03335",
+   "title": "‘I want to request Information under the Freedom of Information Act, regarding",
+   "first": "2025-11-01",
+   "latest": "2026-01-26"
+  },
+  {
+   "keys": [
+    "FOI-03201",
+    "FOI-03671"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03671"
+   ],
+   "source": "FOI-03671",
+   "title": "‘Could you please pass the following freedom of information request to the",
+   "first": "2025-09-23",
+   "latest": "2026-01-22"
+  },
+  {
+   "keys": [
+    "FOI-03375",
+    "FOI-03529"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03375",
+    "FOI-03529"
+   ],
+   "source": "FOI-03375",
+   "title": "Under the Freedom of Information Act, please can you provide the Pharmacy",
+   "first": "2025-10-27",
+   "latest": "2026-01-19"
+  },
+  {
+   "keys": [
+    "FOI-03159",
+    "FOI-03514"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03159",
+    "FOI-03514"
+   ],
+   "source": "FOI-03159",
+   "title": "That I have now completed my search for the information which you",
+   "first": "2025-09-04",
+   "latest": "2026-01-09"
+  },
+  {
+   "keys": [
+    "FOI-03053",
+    "FOI-03512"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03053",
+    "FOI-03512"
+   ],
+   "source": "FOI-03053",
+   "title": "‘Under the 2000 Freedom of Information Act, please tell me the number",
+   "first": "2025-08-05",
+   "latest": "2026-01-08"
+  },
+  {
+   "keys": [
+    "FOI-02668",
+    "GFD"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02668",
+    "GFD"
+   ],
+   "source": "FOI-02668",
+   "title": "I should like to request the total number of retired NHS staff",
+   "first": "2025-03-16",
+   "latest": "2025-12-03"
+  },
+  {
+   "keys": [
+    "FOI-02675",
+    "FOI-03359"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02675",
+    "FOI-03359"
+   ],
+   "source": "FOI-02675",
+   "title": "1) all dental contracts (GDS and PDS) in England",
+   "first": "2025-03-15",
+   "latest": "2025-11-12"
+  },
+  {
+   "keys": [
+    "FOI-03148",
+    "FOI-03341"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03148",
+    "FOI-03341"
+   ],
+   "source": "FOI-03148",
+   "title": "To obtain a list of job vacancies between 16 February 2023 to",
+   "first": "2025-08-17",
+   "latest": "2025-11-04"
+  },
+  {
+   "keys": [
+    "FOI-02555",
+    "FOI-03332"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02555",
+    "FOI-03332"
+   ],
+   "source": "FOI-02555",
+   "title": "‘I would like to make an FoI request regarding the delays relating",
+   "first": "2025-01-29",
+   "latest": "2025-10-31"
+  },
+  {
+   "keys": [
+    "FOI-03209",
+    "FOI-03330"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03209"
+   ],
+   "source": "FOI-03209",
+   "title": "The number of prescriptions issued for Wegovy (Semaglutide) and Mounjaro (Tirzepatide) broken",
+   "first": "2025-09-23",
+   "latest": "2025-10-30"
+  },
+  {
+   "keys": [
+    "FOI-02943",
+    "FOI-03320"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03320"
+   ],
+   "source": "FOI-03320",
+   "title": "I am interested in researching reasons why pensions overpayments of lump sums",
+   "first": "2025-06-20",
+   "latest": "2025-10-27"
+  },
+  {
+   "keys": [
+    "FOI-02016",
+    "FOI-03298"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02016",
+    "FOI-03298"
+   ],
+   "source": "FOI-02016",
+   "title": "‘The number of Pharmacy first completed by clincial pathway for each individual",
+   "first": "2024-06-14",
+   "latest": "2025-10-23"
+  },
+  {
+   "keys": [
+    "FOI-02853",
+    "FOI-03326"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02853",
+    "FOI-03326"
+   ],
+   "source": "FOI-02853",
+   "title": "Under the Freedom of Information Act 2000 Im requesting the following information",
+   "first": "2025-05-21",
+   "latest": "2025-10-20"
+  },
+  {
+   "keys": [
+    "FOI-02362",
+    "FOI-03313"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02362",
+    "FOI-03313"
+   ],
+   "source": "FOI-02362",
+   "title": "The number of NHS England nicotine prescriptions (BNF section code: 4.10.2) by",
+   "first": "2024-10-21",
+   "latest": "2025-10-18"
+  },
+  {
+   "keys": [
+    "FOI-02988",
+    "FOI-03272"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02988",
+    "FOI-03272"
+   ],
+   "source": "FOI-02988",
+   "title": "‘Please can you answer a query I have related to where the",
+   "first": "2025-07-08",
+   "latest": "2025-10-13"
+  },
+  {
+   "keys": [
+    "FOI-03130",
+    "FOI-03241"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03241"
+   ],
+   "source": "FOI-03241",
+   "title": "I am requesting exactly the same data as FOI-03130, but including data",
+   "first": "2025-08-29",
+   "latest": "2025-10-12"
+  },
+  {
+   "keys": [
+    "FOI-03175",
+    "FOI-03265"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03265"
+   ],
+   "source": "FOI-03265",
+   "title": "Thank you for your request for information.",
+   "first": "2025-09-10",
+   "latest": "2025-10-11"
+  },
+  {
+   "keys": [
+    "FOI-01849",
+    "FOI-03161"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03161"
+   ],
+   "source": "FOI-03161",
+   "title": "‘please send updated details for the following re covid vaccines",
+   "first": "2024-04-05",
+   "latest": "2025-09-05"
+  },
+  {
+   "keys": [
+    "FOI-02910",
+    "FOI-03116"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03116"
+   ],
+   "source": "FOI-03116",
+   "title": "‘Please could you confirm (as of 1st September), how many Remediable Pension",
+   "first": "2025-06-09",
+   "latest": "2025-08-27"
+  },
+  {
+   "keys": [
+    "FOI-02976",
+    "FOI-03081"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [],
+   "source": null,
+   "title": "The following information under the Freedom of Information Act 2000 regarding podiatry",
+   "first": "2025-07-03",
+   "latest": "2025-08-11"
+  },
+  {
+   "keys": [
+    "FOI-02949",
+    "FOI-03080"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02949",
+    "FOI-03080"
+   ],
+   "source": "FOI-02949",
+   "title": "I am now formally requesting, under the Freedom of Information Act 2000:",
+   "first": "2025-06-24",
+   "latest": "2025-08-09"
+  },
+  {
+   "keys": [
+    "FOI-02531",
+    "FOI-03052"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02531",
+    "FOI-03052"
+   ],
+   "source": "FOI-02531",
+   "title": "‘Please update FOI-01695 with figures for financial year 2023/2024",
+   "first": "2025-01-21",
+   "latest": "2025-08-05"
+  },
+  {
+   "keys": [
+    "FOI-02347",
+    "FOI-03008"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02347",
+    "FOI-03008"
+   ],
+   "source": "FOI-02347",
+   "title": "Be so kind as to advise the following Regarding PCN's issued by",
+   "first": "2024-10-30",
+   "latest": "2025-07-16"
+  },
+  {
+   "keys": [
+    "FOI-01896",
+    "FOI-03020"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01896",
+    "FOI-03020"
+   ],
+   "source": "FOI-01896",
+   "title": "Advise on the number of claims submitted in respect of Covid vaccine",
+   "first": "2024-04-29",
+   "latest": "2025-07-12"
+  },
+  {
+   "keys": [
+    "FOI-02702",
+    "FOI-02989"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02702",
+    "FOI-02989"
+   ],
+   "source": "FOI-02702",
+   "title": "We are aiming to evaluate whether the introduction of the Wessex Asthma",
+   "first": "2025-04-23",
+   "latest": "2025-07-08"
+  },
+  {
+   "keys": [
+    "FOI-02027",
+    "FOI-02986"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02027",
+    "FOI-02986"
+   ],
+   "source": "FOI-02027",
+   "title": "To make a request for information",
+   "first": "2024-06-19",
+   "latest": "2025-07-07"
+  },
+  {
+   "keys": [
+    "FOI-02378",
+    "FOI-03025"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03025"
+   ],
+   "source": "FOI-03025",
+   "title": "Also I would like to know how many other registrants have been",
+   "first": "2024-10-30",
+   "latest": "2025-07-04"
+  },
+  {
+   "keys": [
+    "FOI-02710",
+    "FOI-02973"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02710",
+    "FOI-02973"
+   ],
+   "source": "FOI-02710",
+   "title": "‘1) How many currently retired pensioner doctors are affected by the Public",
+   "first": "2025-03-30",
+   "latest": "2025-07-01"
+  },
+  {
+   "keys": [
+    "FOI-02798",
+    "FOI-02963"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02798",
+    "FOI-02963"
+   ],
+   "source": "FOI-02798",
+   "title": "‘Can I request the information previously supplied under FOI Request FOI-01897 but",
+   "first": "2025-04-30",
+   "latest": "2025-06-30"
+  },
+  {
+   "keys": [
+    "FOI-02851",
+    "FOI-02945"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02851",
+    "FOI-02945"
+   ],
+   "source": "FOI-02851",
+   "title": "The same information as you provided in FOI 25464 when you supplied",
+   "first": "2025-05-11",
+   "latest": "2025-06-23"
+  },
+  {
+   "keys": [
+    "FOI-02082",
+    "FOI-02847"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02082"
+   ],
+   "source": "FOI-02082",
+   "title": "‘I would like to make a Freedom of Information request for FP34PCD",
+   "first": "2024-07-10",
+   "latest": "2025-06-11"
+  },
+  {
+   "keys": [
+    "FOI-02061",
+    "FOI-02906"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02061",
+    "FOI-02906"
+   ],
+   "source": "FOI-02061",
+   "title": "A breakdown of the number of 100-hour pharmacy contracts that have reduced",
+   "first": "2024-07-02",
+   "latest": "2025-06-06"
+  },
+  {
+   "keys": [
+    "FOI-02751",
+    "FOI-02886"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02751",
+    "FOI-02886"
+   ],
+   "source": "FOI-02751",
+   "title": "‘Can you please provide the following information:",
+   "first": "2025-04-14",
+   "latest": "2025-05-30"
+  },
+  {
+   "keys": [
+    "FOI-02844",
+    "FOI-02871",
+    "FOI-02874"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02844",
+    "FOI-02871",
+    "FOI-02874"
+   ],
+   "source": "FOI-02844",
+   "title": "Following the receipt of my FOI 02171 can you please send me",
+   "first": "2025-05-18",
+   "latest": "2025-05-27"
+  },
+  {
+   "keys": [
+    "FOI-02437",
+    "FOI-02836"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02437",
+    "FOI-02836"
+   ],
+   "source": "FOI-02437",
+   "title": "That I have now completed my search for the information which you",
+   "first": "2024-11-11",
+   "latest": "2025-05-13"
+  },
+  {
+   "keys": [
+    "FOI-02705",
+    "FOI-02775"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02705"
+   ],
+   "source": "FOI-02705",
+   "title": "I’m writing to submit a request",
+   "first": "2025-03-28",
+   "latest": "2025-04-23"
+  },
+  {
+   "keys": [
+    "FOI-01607",
+    "FOI-02780"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01607",
+    "FOI-02780"
+   ],
+   "source": "FOI-01607",
+   "title": "You have previously published some information which I would like to use",
+   "first": "2023-12-13",
+   "latest": "2025-04-22"
+  },
+  {
+   "keys": [
+    "FOI-02552",
+    "FOI-02758"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02552",
+    "FOI-02758"
+   ],
+   "source": "FOI-02552",
+   "title": "Hello, this is a Freedom of information request about EHIC and GHIC",
+   "first": "2025-01-28",
+   "latest": "2025-04-16"
+  },
+  {
+   "keys": [
+    "FOI-02318",
+    "FOI-02712",
+    "FOI-02748"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02318",
+    "FOI-02712",
+    "FOI-02748"
+   ],
+   "source": "FOI-02318",
+   "title": "1) Could you let us know how many requests to NHS England",
+   "first": "2024-10-19",
+   "latest": "2025-04-15"
+  },
+  {
+   "keys": [
+    "FOI-02563",
+    "FOI-02769",
+    "FOI-02765"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02563",
+    "FOI-02765"
+   ],
+   "source": "FOI-02563",
+   "title": "For the period July to December 2024 inclusive, for prescriptions prescribed in",
+   "first": "2025-02-11",
+   "latest": "2025-04-13"
+  },
+  {
+   "keys": [
+    "FOI-02375",
+    "FOI-02728"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02728"
+   ],
+   "source": "FOI-02728",
+   "title": "‘Please provide the total number of Remedial Service Statements sent to NHS",
+   "first": "2024-11-09",
+   "latest": "2025-04-07"
+  },
+  {
+   "keys": [
+    "FOI-02358",
+    "FOI-02721"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02358",
+    "FOI-02721"
+   ],
+   "source": "FOI-02358",
+   "title": "Question 1 refers to Officers and Practitioners only but not to GP",
+   "first": "2024-10-23",
+   "latest": "2025-03-31"
+  },
+  {
+   "keys": [
+    "FOI-01887",
+    "FOI-02667"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01887",
+    "FOI-02667"
+   ],
+   "source": "FOI-01887",
+   "title": "By month how many women are currently being prescribed testosterone in the",
+   "first": "2024-04-29",
+   "latest": "2025-03-15"
+  },
+  {
+   "keys": [
+    "FOI-02522",
+    "FOI-02629"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02522",
+    "FOI-02629"
+   ],
+   "source": "FOI-02522",
+   "title": "The following information from NHSBSA under Section 1 of the Freedom of",
+   "first": "2025-01-15",
+   "latest": "2025-03-01"
+  },
+  {
+   "keys": [
+    "FOI-01872",
+    "FOI-02635"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02635"
+   ],
+   "source": "FOI-02635",
+   "title": "Can I have the details of your independent assessor?",
+   "first": "2024-04-15",
+   "latest": "2025-02-18"
+  },
+  {
+   "keys": [
+    "FOI-02487",
+    "FOI-02550",
+    "FOI-02597"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02487",
+    "FOI-02550",
+    "FOI-02597"
+   ],
+   "source": "FOI-02487",
+   "title": "That I have now completed my search for the information which you",
+   "first": "2025-01-06",
+   "latest": "2025-02-10"
+  },
+  {
+   "keys": [
+    "FOI-02080",
+    "FOI-02519"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02519"
+   ],
+   "source": "FOI-02519",
+   "title": "The name and email address of the Chief Executive",
+   "first": "2024-07-11",
+   "latest": "2025-01-13"
+  },
+  {
+   "keys": [
+    "FOI-02030",
+    "FOI-02499"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02030",
+    "FOI-02499"
+   ],
+   "source": "FOI-02030",
+   "title": "‘I am requesting an update of the data pertaining to prescriptions of",
+   "first": "2024-06-24",
+   "latest": "2025-01-08"
+  },
+  {
+   "keys": [
+    "FOI-02086",
+    "FOI-02463"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02086",
+    "FOI-02463"
+   ],
+   "source": "FOI-02086",
+   "title": "In a previous FoI response [Ref: FOI 01343] you provided an excel",
+   "first": "2024-07-07",
+   "latest": "2024-12-28"
+  },
+  {
+   "keys": [
+    "FOI-02336",
+    "FOI-02455"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02336",
+    "FOI-02455"
+   ],
+   "source": "FOI-02336",
+   "title": "Q.1) From 2007-2024, how many Permanent Injury Benefit (PIB) Applications, exceeded the",
+   "first": "2024-11-17",
+   "latest": "2024-12-23"
+  },
+  {
+   "keys": [
+    "FOI-01594",
+    "FOI-02452"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01594",
+    "FOI-02452"
+   ],
+   "source": "FOI-01594",
+   "title": "The number of COVID vaccinations carried out and payments made for these",
+   "first": "2023-11-27",
+   "latest": "2024-12-17"
+  },
+  {
+   "keys": [
+    "FOI-02129",
+    "FOI-02387"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02129",
+    "FOI-02387"
+   ],
+   "source": "FOI-02129",
+   "title": "‘Records of all non-clinical roles (Band 4) advertised by NHS Jobs between",
+   "first": "2024-07-31",
+   "latest": "2024-11-11"
+  },
+  {
+   "keys": [
+    "FOI-01866",
+    "FOI-02372"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01866",
+    "FOI-02372"
+   ],
+   "source": "FOI-01866",
+   "title": "In follow up to FOI 01666, under the Freedom of Information Act,",
+   "first": "2024-03-30",
+   "latest": "2024-11-06"
+  },
+  {
+   "keys": [
+    "FOI-02060",
+    "FOI-02381"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02060",
+    "FOI-02381"
+   ],
+   "source": "FOI-02060",
+   "title": "‘Thank you so much for your support and assistance with providing the",
+   "first": "2024-07-03",
+   "latest": "2024-10-29"
+  },
+  {
+   "keys": [
+    "FOI-02024",
+    "FOI-02319"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02024",
+    "FOI-02319"
+   ],
+   "source": "FOI-02024",
+   "title": "Employer Survey 2024",
+   "first": "2024-06-19",
+   "latest": "2024-10-28"
+  },
+  {
+   "keys": [
+    "FOI-02264",
+    "FOI-02335"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [],
+   "source": null,
+   "title": "With details for all payments made to GP practices and PCNs in",
+   "first": "2024-09-29",
+   "latest": "2024-10-22"
+  },
+  {
+   "keys": [
+    "FOI-02190",
+    "FOI-02287"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02190",
+    "FOI-02287"
+   ],
+   "source": "FOI-02190",
+   "title": "On 18 March 2022, the government said in response to a question",
+   "first": "2024-08-27",
+   "latest": "2024-10-04"
+  },
+  {
+   "keys": [
+    "FOI-02102",
+    "FOI-02268"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02102",
+    "FOI-02268"
+   ],
+   "source": "FOI-02102",
+   "title": "I writing to request the following information from NHS BSA under Section",
+   "first": "2024-07-22",
+   "latest": "2024-09-30"
+  },
+  {
+   "keys": [
+    "FOI-02297",
+    "FOI-02298"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [],
+   "source": null,
+   "title": "Can I please request under FOI, breakdown of Core Hours held for",
+   "first": "2024-09-23",
+   "latest": "2024-09-23"
+  },
+  {
+   "keys": [
+    "FOI-02163",
+    "FOI-02245"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02163",
+    "FOI-02245"
+   ],
+   "source": "FOI-02163",
+   "title": "Submit a request",
+   "first": "2024-08-17",
+   "latest": "2024-09-18"
+  },
+  {
+   "keys": [
+    "FOI-01797",
+    "FOI-02155"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01797"
+   ],
+   "source": "FOI-01797",
+   "title": "Under the Freedom of Information Act, I would like to request the",
+   "first": "2024-03-12",
+   "latest": "2024-09-11"
+  },
+  {
+   "keys": [
+    "FOI-01580",
+    "FOI-02220"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01580"
+   ],
+   "source": "FOI-01580",
+   "title": "The following information for each claim made for administering COVID-19 vaccinations and",
+   "first": "2023-11-19",
+   "latest": "2024-09-07"
+  },
+  {
+   "keys": [
+    "FOI-02058",
+    "FOI-02251"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02058",
+    "FOI-02251"
+   ],
+   "source": "FOI-02058",
+   "title": "‘I would like the name and GMC number of the independent medical",
+   "first": "2024-07-03",
+   "latest": "2024-08-28"
+  },
+  {
+   "keys": [
+    "FOI-01612",
+    "FOI-02120"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01612",
+    "FOI-02120"
+   ],
+   "source": "FOI-01612",
+   "title": "How many NHS pension members have applied for Partial Retirement since 1",
+   "first": "2023-12-24",
+   "latest": "2024-07-26"
+  },
+  {
+   "keys": [
+    "FOI-01585",
+    "FOI-02113"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02113"
+   ],
+   "source": "FOI-02113",
+   "title": "1) Do you use a tool for Surveys?",
+   "first": "2023-12-26",
+   "latest": "2024-07-22"
+  },
+  {
+   "keys": [
+    "FOI-01568",
+    "FOI-02026"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01568"
+   ],
+   "source": "FOI-01568",
+   "title": "To obtain a list of administration jobs and driver job vacancies from",
+   "first": "2023-11-12",
+   "latest": "2024-06-18"
+  },
+  {
+   "keys": [
+    "FOI-01760",
+    "FOI-01976"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01976"
+   ],
+   "source": "FOI-01976",
+   "title": "Email correspondence sent to or by DHSC, relating to compensation for infected",
+   "first": "2024-02-14",
+   "latest": "2024-05-30"
+  },
+  {
+   "keys": [
+    "FOI-01605",
+    "FOI-02007"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01605",
+    "FOI-02007"
+   ],
+   "source": "FOI-01605",
+   "title": "To obtain a list of vacancies between 1 December 2021 to date",
+   "first": "2023-12-19",
+   "latest": "2024-05-27"
+  },
+  {
+   "keys": [
+    "FOI-01701",
+    "FOI-01956"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [],
+   "source": null,
+   "title": "My wife has been issued a penalty charge due to her pre",
+   "first": "2024-01-14",
+   "latest": "2024-05-08"
+  },
+  {
+   "keys": [
+    "FOI-01609",
+    "FOI-01673",
+    "FOI-01916"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01609",
+    "FOI-01673",
+    "FOI-01916"
+   ],
+   "source": "FOI-01609",
+   "title": "Hello, thank you for fulfilling my previous request at https://opendata.nhsbsa.net/dataset/foi-01426 Could I",
+   "first": "2023-12-20",
+   "latest": "2024-05-06"
+  },
+  {
+   "keys": [
+    "FOI-01681",
+    "FOI-01841"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01681",
+    "FOI-01841"
+   ],
+   "source": "FOI-01681",
+   "title": "Under the Freedom of Information Act 2000, I was wondering if you",
+   "first": "2024-01-10",
+   "latest": "2024-04-01"
+  },
+  {
+   "keys": [
+    "FOI-01546",
+    "FOI-01817"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01546",
+    "FOI-01817"
+   ],
+   "source": "FOI-01546",
+   "title": "Since the inception of EIBSS on 1 November 2017 up to 1",
+   "first": "2023-11-11",
+   "latest": "2024-03-17"
+  },
+  {
+   "keys": [
+    "FOI-01776",
+    "FOI-01777"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01776",
+    "FOI-01777"
+   ],
+   "source": "FOI-01776",
+   "title": "How many people aged 16 and under were prescribed antidepressant drug items",
+   "first": "2024-02-25",
+   "latest": "2024-03-10"
+  },
+  {
+   "keys": [
+    "FOI-01587",
+    "FOI-01793"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01587",
+    "FOI-01793"
+   ],
+   "source": "FOI-01587",
+   "title": "Following receipt of my FOI request 9996 received in October 2023, can",
+   "first": "2023-12-03",
+   "latest": "2024-03-09"
+  },
+  {
+   "keys": [
+    "FOI-01668",
+    "FOI-01669",
+    "FOI-01756",
+    "FOI-01757"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01668",
+    "FOI-01669",
+    "FOI-01756",
+    "FOI-01757"
+   ],
+   "source": "FOI-01668",
+   "title": "I am writing in relation to a previous Freedom of Information request",
+   "first": "2023-12-31",
+   "latest": "2024-02-14"
+  },
+  {
+   "keys": [
+    "FOI-01717",
+    "FOI-01718"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [],
+   "source": null,
+   "title": "I refer to your request under the Freedom of Information Act, which",
+   "first": "2024-01-16",
+   "latest": "2024-01-16"
+  },
+  {
+   "keys": [
+    "FOI-01635",
+    "FOI-01643"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01635",
+    "FOI-01643"
+   ],
+   "source": "FOI-01635",
+   "title": "May I request updated data following on from FoI request 31001.",
+   "first": "2024-01-02",
+   "latest": "2024-01-03"
+  },
+  {
+   "keys": [
+    "FOI-01569",
+    "FOI-01619"
+   ],
+   "count": 2,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01569",
+    "FOI-01619"
+   ],
+   "source": "FOI-01569",
+   "title": "Obtain information regarding General Practitioners who reported pensionable pay of £100,000 or",
+   "first": "2023-11-21",
+   "latest": "2023-12-24"
+  },
+  {
+   "keys": [
+    "FOI-04345",
+    "FOI-04346"
+   ],
+   "count": 1,
+   "published": null,
+   "answeredKeys": [
+    "FOI-04345",
+    "FOI-04346"
+   ],
+   "source": "FOI-04345",
+   "title": "Information under the Freedom of Information Act 2000 regarding NHS melatonin prescribing",
+   "first": "2026-11-18",
+   "latest": "2026-11-19"
+  },
+  {
+   "keys": [
+    "FOI-04286",
+    "FOI-04309"
+   ],
+   "count": 1,
+   "published": null,
+   "answeredKeys": [
+    "FOI-04309"
+   ],
+   "source": "FOI-04309",
+   "title": "‘I would like to obtain a list of vacancies from 23 January",
+   "first": "2026-11-02",
+   "latest": "2026-11-10"
+  },
+  {
+   "keys": [
+    "FOI-04220",
+    "FOI-04304"
+   ],
+   "count": 1,
+   "published": null,
+   "answeredKeys": [
+    "FOI-04304"
+   ],
+   "source": "FOI-04304",
+   "title": "‘Under the Freedom of Information Act 2000, I’m writing to make a",
+   "first": "2026-10-18",
+   "latest": "2026-11-06"
+  },
+  {
+   "keys": [
+    "FOI-04007",
+    "FOI-04034"
+   ],
+   "count": 1,
+   "published": null,
+   "answeredKeys": [
+    "FOI-04007",
+    "FOI-04034"
+   ],
+   "source": "FOI-04007",
+   "title": "The following information: The number of unique patients dispensed clopidogrel (all formulations",
+   "first": "2026-07-29",
+   "latest": "2026-08-15"
+  },
+  {
+   "keys": [
+    "FOI-03644",
+    "FOI-03661"
+   ],
+   "count": 1,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03661"
+   ],
+   "source": "FOI-03661",
+   "title": "The number of Flu/Influenza vaccinations delivered each day by each of the",
+   "first": "2026-03-02",
+   "latest": "2026-03-06"
+  },
+  {
+   "keys": [
+    "FOI-03625",
+    "FOI-03632"
+   ],
+   "count": 1,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03632"
+   ],
+   "source": "FOI-03632",
+   "title": "Can I request the following data:",
+   "first": "2026-02-23",
+   "latest": "2026-02-24"
+  },
+  {
+   "keys": [
+    "FOI-03585",
+    "FOI-03602"
+   ],
+   "count": 1,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03585",
+    "FOI-03602"
+   ],
+   "source": "FOI-03585",
+   "title": "I am writing in connection with your request for information under the",
+   "first": "2026-02-02",
+   "latest": "2026-02-09"
+  },
+  {
+   "keys": [
+    "FOI-03362",
+    "FOI-03422"
+   ],
+   "count": 1,
+   "published": null,
+   "answeredKeys": [
+    "FOI-03362",
+    "FOI-03422"
+   ],
+   "source": "FOI-03362",
+   "title": "‘1) How many jobs have been advertised on the NHS Jobs website",
+   "first": "2025-11-12",
+   "latest": "2025-11-16"
+  },
+  {
+   "keys": [
+    "FOI-02762",
+    "FOI-02778",
+    "FOI-02797"
+   ],
+   "count": 1,
+   "published": null,
+   "answeredKeys": [
+    "FOI-02762",
+    "FOI-02778",
+    "FOI-02797"
+   ],
+   "source": "FOI-02762",
+   "title": "‘Please could you help with answering the following questions.",
+   "first": "2025-04-12",
+   "latest": "2025-04-29"
+  },
+  {
+   "keys": [
+    "FOI-01959",
+    "FOI-01960"
+   ],
+   "count": 1,
+   "published": null,
+   "answeredKeys": [
+    "FOI-01960"
+   ],
+   "source": "FOI-01960",
+   "title": "I would like to know:",
+   "first": "2024-05-05",
+   "latest": "2024-05-21"
+  },
+  {
+   "keys": [
+    "FOI-01629",
+    "FOI-01630"
+   ],
+   "count": 1,
+   "published": null,
+   "answeredKeys": [],
+   "source": null,
+   "title": "The following for the Employer Helpline, the Scheme Member Helpline and the",
+   "first": "2023-12-31",
+   "latest": "2023-12-31"
+  },
+  {
+   "keys": [
+    "FOI-015939",
+    "FOI-18005"
+   ],
+   "count": 1,
+   "published": null,
+   "answeredKeys": [
+    "FOI-015939",
+    "FOI-18005"
+   ],
+   "source": "FOI-015939",
+   "title": "Hello, thank you for fulfilling my previous request at https://applications.nhsbsa.nhs.uk/FOI/foiRequestDetail.do?bo id=11719.",
+   "first": "2023-11-21",
+   "latest": "2023-11-21"
+  }
+ ],
+ "rrGroups": [
+  {
+   "lead": "FOI-02240",
+   "title": "‘I would be most grateful if you would provide me, under the",
+   "size": 5,
+   "requesters": 5,
+   "firstReceived": "2024-09-18",
+   "lastReceived": "2024-10-01",
+   "members": [
+    {
+     "key": "FOI-02240",
+     "title": "‘I would be most grateful if you would provide me, under the",
+     "received": "2024-09-18",
+     "requester": null,
+     "score": 0.93
+    },
+    {
+     "key": "FOI-02241",
+     "title": "‘I would be most grateful if you would provide me, under the",
+     "received": "2024-09-18",
+     "requester": null,
+     "score": 0.93
+    },
+    {
+     "key": "FOI-02242",
+     "title": "‘I would be most grateful if you would provide me, under the",
+     "received": "2024-09-18",
+     "requester": null,
+     "score": 0.91
+    },
+    {
+     "key": "FOI-02249",
+     "title": "‘I would be most grateful if you would provide me, under the",
+     "received": "2024-09-23",
+     "requester": null,
+     "score": 0.84
+    },
+    {
+     "key": "FOI-02269",
+     "title": "Instrument Decontamination and Accessories:",
+     "received": "2024-10-01",
+     "requester": null,
+     "score": 0.72
+    }
+   ]
+  },
+  {
+   "lead": "FOI-04054",
+   "title": "A re-run of a previous Freedom of Information request which you have",
+   "size": 3,
+   "requesters": 3,
+   "firstReceived": "2026-08-19",
+   "lastReceived": "2026-08-25",
+   "members": [
+    {
+     "key": "FOI-04054",
+     "title": "A re-run of a previous Freedom of Information request which you have",
+     "received": "2026-08-19",
+     "requester": null,
+     "score": 0.88
+    },
+    {
+     "key": "FOI-04060",
+     "title": "The reference number for the previous requests is 03837 and 04013.",
+     "received": "2026-08-20",
+     "requester": null,
+     "score": 0.88
+    },
+    {
+     "key": "FOI-04073",
+     "title": "The reference number for the previous requests is FOI 0413.",
+     "received": "2026-08-25",
+     "requester": null,
+     "score": 0.88
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02762",
+   "title": "‘Please could you help with answering the following questions.",
+   "size": 3,
+   "requesters": 3,
+   "firstReceived": "2025-04-12",
+   "lastReceived": "2025-04-29",
+   "members": [
+    {
+     "key": "FOI-02762",
+     "title": "‘Please could you help with answering the following questions.",
+     "received": "2025-04-12",
+     "requester": null,
+     "score": 0.83
+    },
+    {
+     "key": "FOI-02778",
+     "title": "Help with answering the following questions.",
+     "received": "2025-04-19",
+     "requester": null,
+     "score": 0.83
+    },
+    {
+     "key": "FOI-02797",
+     "title": "Help with answering the following questions.",
+     "received": "2025-04-29",
+     "requester": null,
+     "score": 0.76
+    }
+   ]
+  },
+  {
+   "lead": "FOI-04345",
+   "title": "Information under the Freedom of Information Act 2000 regarding NHS melatonin prescribing",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-11-18",
+   "lastReceived": "2026-11-19",
+   "members": [
+    {
+     "key": "FOI-04345",
+     "title": "Information under the Freedom of Information Act 2000 regarding NHS melatonin prescribing",
+     "received": "2026-11-18",
+     "requester": null,
+     "score": 0.77
+    },
+    {
+     "key": "FOI-04346",
+     "title": "Information under the Freedom of Information Act 2000 regarding NHS melatonin prescriptions",
+     "received": "2026-11-19",
+     "requester": null,
+     "score": 0.77
+    }
+   ]
+  },
+  {
+   "lead": "FOI-04303",
+   "title": "Under the Freedom of Information Act 2000, I was wondering if you",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-11-06",
+   "lastReceived": "2026-11-23",
+   "members": [
+    {
+     "key": "FOI-04303",
+     "title": "Under the Freedom of Information Act 2000, I was wondering if you",
+     "received": "2026-11-06",
+     "requester": null,
+     "score": 0.63
+    },
+    {
+     "key": "FOI-04367",
+     "title": "Under the Freedom of Information Act 2000, I would like to request",
+     "received": "2026-11-23",
+     "requester": null,
+     "score": 0.63
+    }
+   ]
+  },
+  {
+   "lead": "FOI-04286",
+   "title": "To obtain a list of job vacancies between 7 May 2026 to",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-11-02",
+   "lastReceived": "2026-11-10",
+   "members": [
+    {
+     "key": "FOI-04286",
+     "title": "To obtain a list of job vacancies between 7 May 2026 to",
+     "received": "2026-11-02",
+     "requester": null,
+     "score": 0.73
+    },
+    {
+     "key": "FOI-04309",
+     "title": "‘I would like to obtain a list of vacancies from 23 January",
+     "received": "2026-11-10",
+     "requester": null,
+     "score": 0.73
+    }
+   ]
+  },
+  {
+   "lead": "FOI-04220",
+   "title": "Under the Freedom of Information Act 2000, I would like to request",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-10-18",
+   "lastReceived": "2026-11-06",
+   "members": [
+    {
+     "key": "FOI-04220",
+     "title": "Under the Freedom of Information Act 2000, I would like to request",
+     "received": "2026-10-18",
+     "requester": null,
+     "score": 0.64
+    },
+    {
+     "key": "FOI-04304",
+     "title": "‘Under the Freedom of Information Act 2000, I’m writing to make a",
+     "received": "2026-11-06",
+     "requester": null,
+     "score": 0.64
+    }
+   ]
+  },
+  {
+   "lead": "FOI-04221",
+   "title": "A re-run of a previous Freedom of Information request which you have",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-10-13",
+   "lastReceived": "2026-10-18",
+   "members": [
+    {
+     "key": "FOI-04221",
+     "title": "A re-run of a previous Freedom of Information request which you have",
+     "received": "2026-10-13",
+     "requester": null,
+     "score": 0.79
+    },
+    {
+     "key": "FOI-04230",
+     "title": "May I please request information for August 2026.",
+     "received": "2026-10-18",
+     "requester": null,
+     "score": 0.79
+    }
+   ]
+  },
+  {
+   "lead": "FOI-04146",
+   "title": "The reference number for the previous requests is FOI 0460.",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-09-15",
+   "lastReceived": "2026-09-21",
+   "members": [
+    {
+     "key": "FOI-04146",
+     "title": "The reference number for the previous requests is FOI 0460.",
+     "received": "2026-09-15",
+     "requester": null,
+     "score": 0.83
+    },
+    {
+     "key": "FOI-04148",
+     "title": "A re-run of a previous Freedom of Information request which you have",
+     "received": "2026-09-21",
+     "requester": null,
+     "score": 0.83
+    }
+   ]
+  },
+  {
+   "lead": "FOI-04075",
+   "title": "In regard to a previous published FOI-03373, I would like to request",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-08-25",
+   "lastReceived": "2026-08-26",
+   "members": [
+    {
+     "key": "FOI-04075",
+     "title": "In regard to a previous published FOI-03373, I would like to request",
+     "received": "2026-08-25",
+     "requester": null,
+     "score": 0.65
+    },
+    {
+     "key": "FOI-04076",
+     "title": "In relation to the previously published FOI-03638, I would like to request",
+     "received": "2026-08-26",
+     "requester": null,
+     "score": 0.65
+    }
+   ]
+  },
+  {
+   "lead": "FOI-04042",
+   "title": "I would be grateful if you could provide the following information in",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-08-11",
+   "lastReceived": "2026-08-26",
+   "members": [
+    {
+     "key": "FOI-04042",
+     "title": "I would be grateful if you could provide the following information in",
+     "received": "2026-08-11",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-04080",
+     "title": "I would be grateful if you could provide the following information in",
+     "received": "2026-08-26",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-04015",
+   "title": "To make the following request under freedom of information.",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-08-02",
+   "lastReceived": "2026-08-19",
+   "members": [
+    {
+     "key": "FOI-04015",
+     "title": "To make the following request under freedom of information.",
+     "received": "2026-08-02",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-04058",
+     "title": "To make the following request under freedom of information.",
+     "received": "2026-08-19",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-04007",
+   "title": "The following information: The number of unique patients dispensed clopidogrel (all formulations",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-07-29",
+   "lastReceived": "2026-08-15",
+   "members": [
+    {
+     "key": "FOI-04007",
+     "title": "The following information: The number of unique patients dispensed clopidogrel (all formulations",
+     "received": "2026-07-29",
+     "requester": null,
+     "score": 0.67
+    },
+    {
+     "key": "FOI-04034",
+     "title": "The following information: The number of unique patients dispensed each drug listed",
+     "received": "2026-08-15",
+     "requester": null,
+     "score": 0.67
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03973",
+   "title": "‘I would like to request a re-run of a previous Freedom of",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-07-20",
+   "lastReceived": "2026-07-26",
+   "members": [
+    {
+     "key": "FOI-03973",
+     "title": "‘I would like to request a re-run of a previous Freedom of",
+     "received": "2026-07-20",
+     "requester": null,
+     "score": 0.82
+    },
+    {
+     "key": "FOI-04013",
+     "title": "Under the Freedom of Information Act, for the calendar month May 2026,",
+     "received": "2026-07-26",
+     "requester": null,
+     "score": 0.82
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03883",
+   "title": "How many Penalty Charge Notices (PCNs) were issued to patients who incorrectly",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-06-04",
+   "lastReceived": "2026-06-20",
+   "members": [
+    {
+     "key": "FOI-03883",
+     "title": "How many Penalty Charge Notices (PCNs) were issued to patients who incorrectly",
+     "received": "2026-06-04",
+     "requester": null,
+     "score": 0.7
+    },
+    {
+     "key": "FOI-03936",
+     "title": "I’m submitting a freedom of information request.",
+     "received": "2026-06-20",
+     "requester": null,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03868",
+   "title": "For prescription items not dispensed on prescriptions submitted to the NHS BSA.",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-05-30",
+   "lastReceived": "2026-06-01",
+   "members": [
+    {
+     "key": "FOI-03868",
+     "title": "For prescription items not dispensed on prescriptions submitted to the NHS BSA.",
+     "received": "2026-05-30",
+     "requester": null,
+     "score": 0.75
+    },
+    {
+     "key": "FOI-03869",
+     "title": "For prescription items not dispensed that have become out of date on",
+     "received": "2026-06-01",
+     "requester": null,
+     "score": 0.75
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03837",
+   "title": "The reference number for the previous request is 03759 and I would",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-05-19",
+   "lastReceived": "2026-06-09",
+   "members": [
+    {
+     "key": "FOI-03837",
+     "title": "The reference number for the previous request is 03759 and I would",
+     "received": "2026-05-19",
+     "requester": null,
+     "score": 0.88
+    },
+    {
+     "key": "FOI-03905",
+     "title": "A re-run of a previous Freedom of Information request which you have",
+     "received": "2026-06-09",
+     "requester": null,
+     "score": 0.88
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03787",
+   "title": "Special Order Products, Drug Tariff Special Order Products (Part VIIIB) and Part",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-05-04",
+   "lastReceived": "2026-05-04",
+   "members": [
+    {
+     "key": "FOI-03787",
+     "title": "Special Order Products, Drug Tariff Special Order Products (Part VIIIB) and Part",
+     "received": "2026-05-04",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-03788",
+     "title": "Special Order Products, Drug Tariff Special Order Products (Part VIIIB) and Part",
+     "received": "2026-05-04",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03757",
+   "title": "Ward level sign up figures for the Healthy Start scheme for the",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-04-20",
+   "lastReceived": "2026-05-09",
+   "members": [
+    {
+     "key": "FOI-03757",
+     "title": "Ward level sign up figures for the Healthy Start scheme for the",
+     "received": "2026-04-20",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-03828",
+     "title": "Ward level sign up figures for the Healthy Start scheme for the",
+     "received": "2026-05-09",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03649",
+   "title": "Under the Freedom of Information Act 2000, I request the following recorded",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-03-30",
+   "lastReceived": "2026-03-30",
+   "members": [
+    {
+     "key": "FOI-03649",
+     "title": "Under the Freedom of Information Act 2000, I request the following recorded",
+     "received": "2026-03-30",
+     "requester": null,
+     "score": 0.78
+    },
+    {
+     "key": "FOI-03660",
+     "title": "Under the Freedom of Information Act 2000, please provide the following recorded",
+     "received": "2026-03-30",
+     "requester": null,
+     "score": 0.78
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03680",
+   "title": "A re-run of a previous Freedom of Information request which you have",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-03-16",
+   "lastReceived": "2026-03-23",
+   "members": [
+    {
+     "key": "FOI-03680",
+     "title": "A re-run of a previous Freedom of Information request which you have",
+     "received": "2026-03-16",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-03696",
+     "title": "A re-run of a previous Freedom of Information request which you have",
+     "received": "2026-03-23",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03697",
+   "title": "Can I request an update to FOI-03609, for the same",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-03-11",
+   "lastReceived": "2026-03-16",
+   "members": [
+    {
+     "key": "FOI-03697",
+     "title": "Can I request an update to FOI-03609, for the same",
+     "received": "2026-03-11",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-03681",
+     "title": "‘Please can I request an update to FOI-03609, for the same query",
+     "received": "2026-03-16",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03644",
+   "title": "The dates on which the following Pharmacies signed up to offer Flu/Influenza",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-03-02",
+   "lastReceived": "2026-03-06",
+   "members": [
+    {
+     "key": "FOI-03644",
+     "title": "The dates on which the following Pharmacies signed up to offer Flu/Influenza",
+     "received": "2026-03-02",
+     "requester": null,
+     "score": 0.93
+    },
+    {
+     "key": "FOI-03661",
+     "title": "The number of Flu/Influenza vaccinations delivered each day by each of the",
+     "received": "2026-03-06",
+     "requester": null,
+     "score": 0.93
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03625",
+   "title": "‘Dear team please can I have the following data,",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-02-23",
+   "lastReceived": "2026-02-24",
+   "members": [
+    {
+     "key": "FOI-03625",
+     "title": "‘Dear team please can I have the following data,",
+     "received": "2026-02-23",
+     "requester": null,
+     "score": 0.78
+    },
+    {
+     "key": "FOI-03632",
+     "title": "Can I request the following data:",
+     "received": "2026-02-24",
+     "requester": null,
+     "score": 0.78
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03614",
+   "title": "The same query as in FOI Request reference FOI-03465, however I would",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-02-16",
+   "lastReceived": "2026-02-17",
+   "members": [
+    {
+     "key": "FOI-03614",
+     "title": "The same query as in FOI Request reference FOI-03465, however I would",
+     "received": "2026-02-16",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-03682",
+     "title": "For the most recent month (January 26), per A medicine (see list",
+     "received": "2026-02-17",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03585",
+   "title": "I am writing in connection with your request for information under the",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-02-02",
+   "lastReceived": "2026-02-09",
+   "members": [
+    {
+     "key": "FOI-03585",
+     "title": "I am writing in connection with your request for information under the",
+     "received": "2026-02-02",
+     "requester": null,
+     "score": 0.63
+    },
+    {
+     "key": "FOI-03602",
+     "title": "I am writing in connection with your request for information under the",
+     "received": "2026-02-09",
+     "requester": null,
+     "score": 0.63
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03561",
+   "title": "Ward level sign up figures for the Healthy Start scheme for the",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2026-01-21",
+   "lastReceived": "2026-01-21",
+   "members": [
+    {
+     "key": "FOI-03561",
+     "title": "Ward level sign up figures for the Healthy Start scheme for the",
+     "received": "2026-01-21",
+     "requester": null,
+     "score": 0.98
+    },
+    {
+     "key": "FOI-03562",
+     "title": "Ward level eligibility figures for the Healthy Start scheme for the Borough",
+     "received": "2026-01-21",
+     "requester": null,
+     "score": 0.98
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03448",
+   "title": "I would be most grateful if you would provide me, under the",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-12-09",
+   "lastReceived": "2025-12-12",
+   "members": [
+    {
+     "key": "FOI-03448",
+     "title": "I would be most grateful if you would provide me, under the",
+     "received": "2025-12-09",
+     "requester": null,
+     "score": 0.88
+    },
+    {
+     "key": "FOI-03457",
+     "title": "I would be most grateful if you would provide me, under the",
+     "received": "2025-12-12",
+     "requester": null,
+     "score": 0.88
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03428",
+   "title": "‘We would like to request the details of all vacancies/positions that have",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-12-03",
+   "lastReceived": "2025-12-21",
+   "members": [
+    {
+     "key": "FOI-03428",
+     "title": "‘We would like to request the details of all vacancies/positions that have",
+     "received": "2025-12-03",
+     "requester": null,
+     "score": 0.74
+    },
+    {
+     "key": "FOI-03471",
+     "title": "I am writing in connection with your request for information under the",
+     "received": "2025-12-21",
+     "requester": null,
+     "score": 0.74
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03362",
+   "title": "‘1) How many jobs have been advertised on the NHS Jobs website",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-11-12",
+   "lastReceived": "2025-11-16",
+   "members": [
+    {
+     "key": "FOI-03362",
+     "title": "‘1) How many jobs have been advertised on the NHS Jobs website",
+     "received": "2025-11-12",
+     "requester": null,
+     "score": 0.99
+    },
+    {
+     "key": "FOI-03422",
+     "title": "1) How many jobs have been advertised on NHS Jobs website from",
+     "received": "2025-11-16",
+     "requester": null,
+     "score": 0.99
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03312",
+   "title": "What we are looking for in essence is a variation of the",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-10-27",
+   "lastReceived": "2025-11-16",
+   "members": [
+    {
+     "key": "FOI-03312",
+     "title": "What we are looking for in essence is a variation of the",
+     "received": "2025-10-27",
+     "requester": null,
+     "score": 0.72
+    },
+    {
+     "key": "FOI-03402",
+     "title": "Detailing the dispenser code(s) and prescriber code(s) with the following restrictions",
+     "received": "2025-11-16",
+     "requester": null,
+     "score": 0.72
+    }
+   ]
+  },
+  {
+   "lead": "FOI-03220",
+   "title": "Let me know how many RSS have been issued for the four",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-09-27",
+   "lastReceived": "2025-10-12",
+   "members": [
+    {
+     "key": "FOI-03220",
+     "title": "Let me know how many RSS have been issued for the four",
+     "received": "2025-09-27",
+     "requester": null,
+     "score": 0.7
+    },
+    {
+     "key": "FOI-03256",
+     "title": "That I have now completed my search for the information which you",
+     "received": "2025-10-12",
+     "requester": null,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02951",
+   "title": "‘The NHSBSA makes payments for Covid-19 vaccinations to Primary Care Network (PCN)",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-06-25",
+   "lastReceived": "2025-07-16",
+   "members": [
+    {
+     "key": "FOI-02951",
+     "title": "‘The NHSBSA makes payments for Covid-19 vaccinations to Primary Care Network (PCN)",
+     "received": "2025-06-25",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-03007",
+     "title": "The NHSBSA makes payments for Covid-19 vaccinations to Primary Care Network (PCN)",
+     "received": "2025-07-16",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02844",
+   "title": "Following the receipt of my FOI 02171 can you please send me",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-05-18",
+   "lastReceived": "2025-05-27",
+   "members": [
+    {
+     "key": "FOI-02844",
+     "title": "Following the receipt of my FOI 02171 can you please send me",
+     "received": "2025-05-18",
+     "requester": null,
+     "score": 0.66
+    },
+    {
+     "key": "FOI-02874",
+     "title": "Following receipt of my FOI request 02624 received in March 2025, can",
+     "received": "2025-05-27",
+     "requester": null,
+     "score": 0.66
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02831",
+   "title": "‘I would like to request a re-run of a previous Freedom of",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-05-16",
+   "lastReceived": "2025-05-21",
+   "members": [
+    {
+     "key": "FOI-02831",
+     "title": "‘I would like to request a re-run of a previous Freedom of",
+     "received": "2025-05-16",
+     "requester": null,
+     "score": 0.7
+    },
+    {
+     "key": "FOI-02846",
+     "title": "A re-run of a previous Freedom of Information request which you have",
+     "received": "2025-05-21",
+     "requester": null,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02819",
+   "title": "The number of COVID vaccinations carried out and payments made for these",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-05-12",
+   "lastReceived": "2025-05-13",
+   "members": [
+    {
+     "key": "FOI-02819",
+     "title": "The number of COVID vaccinations carried out and payments made for these",
+     "received": "2025-05-12",
+     "requester": null,
+     "score": 0.96
+    },
+    {
+     "key": "FOI-02834",
+     "title": "May I request the following:",
+     "received": "2025-05-13",
+     "requester": null,
+     "score": 0.96
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02756",
+   "title": "2026-01-16: Correction identified in Vaccine Damage Payment Scheme data",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-04-21",
+   "lastReceived": "2025-04-23",
+   "members": [
+    {
+     "key": "FOI-02756",
+     "title": "2026-01-16: Correction identified in Vaccine Damage Payment Scheme data",
+     "received": "2025-04-21",
+     "requester": null,
+     "score": 0.68
+    },
+    {
+     "key": "FOI-02784",
+     "title": "2026-01-16: Correction identified in Vaccine Damage Payment Scheme data",
+     "received": "2025-04-23",
+     "requester": null,
+     "score": 0.68
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02760",
+   "title": "Can I request an update to FOI-02672, for the same query but",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-04-15",
+   "lastReceived": "2025-04-30",
+   "members": [
+    {
+     "key": "FOI-02760",
+     "title": "Can I request an update to FOI-02672, for the same query but",
+     "received": "2025-04-15",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-02837",
+     "title": "Can I request an update to FOI-02760, for the same query but",
+     "received": "2025-04-30",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02749",
+   "title": "The NHSBSA makes payments for Covid-19 vaccinations to Primary Care Network (PCN)",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-04-14",
+   "lastReceived": "2025-04-30",
+   "members": [
+    {
+     "key": "FOI-02749",
+     "title": "The NHSBSA makes payments for Covid-19 vaccinations to Primary Care Network (PCN)",
+     "received": "2025-04-14",
+     "requester": null,
+     "score": 0.95
+    },
+    {
+     "key": "FOI-02835",
+     "title": "The NHSBSA makes payments for Covid-19 vaccinations to Primary Care Network (PCN)",
+     "received": "2025-04-30",
+     "requester": null,
+     "score": 0.95
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02769",
+   "title": "For the period July to December 2024 inclusive, for prescriptions dispensed by",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-04-06",
+   "lastReceived": "2025-04-13",
+   "members": [
+    {
+     "key": "FOI-02769",
+     "title": "For the period July to December 2024 inclusive, for prescriptions dispensed by",
+     "received": "2025-04-06",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-02765",
+     "title": "For the period July to December 2024 inclusive, for prescriptions dispensed by",
+     "received": "2025-04-13",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02712",
+   "title": "1) How many Transitional Tax Free Amount Certificate (TTFAC) applications have been",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-03-31",
+   "lastReceived": "2025-04-15",
+   "members": [
+    {
+     "key": "FOI-02712",
+     "title": "1) How many Transitional Tax Free Amount Certificate (TTFAC) applications have been",
+     "received": "2025-03-31",
+     "requester": null,
+     "score": 0.74
+    },
+    {
+     "key": "FOI-02748",
+     "title": "Issuing and requests for Transitional Tax Free Amount Certificates (TTFAC) over a",
+     "received": "2025-04-15",
+     "requester": null,
+     "score": 0.74
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02635",
+   "title": "Can I have the details of your independent assessor?",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-02-18",
+   "lastReceived": "2025-02-23",
+   "members": [
+    {
+     "key": "FOI-02635",
+     "title": "Can I have the details of your independent assessor?",
+     "received": "2025-02-18",
+     "requester": null,
+     "score": 0.67
+    },
+    {
+     "key": "FOI-02621",
+     "title": "‘information about the assessor’",
+     "received": "2025-02-23",
+     "requester": null,
+     "score": 0.67
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02594",
+   "title": "A re-run of a previous Freedom of Information request which you have",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-02-17",
+   "lastReceived": "2025-02-17",
+   "members": [
+    {
+     "key": "FOI-02594",
+     "title": "A re-run of a previous Freedom of Information request which you have",
+     "received": "2025-02-17",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-02595",
+     "title": "‘I would like to request a re-run of a previous Freedom of",
+     "received": "2025-02-17",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02564",
+   "title": "For the period July to December 2024 inclusive, for prescriptions prescribed in",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-02-05",
+   "lastReceived": "2025-02-11",
+   "members": [
+    {
+     "key": "FOI-02564",
+     "title": "For the period July to December 2024 inclusive, for prescriptions prescribed in",
+     "received": "2025-02-05",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-02563",
+     "title": "For the period July to December 2024 inclusive, for prescriptions prescribed in",
+     "received": "2025-02-11",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02550",
+   "title": "I am requesting your assistance under the Freedom of Information Act and",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-01-28",
+   "lastReceived": "2025-02-10",
+   "members": [
+    {
+     "key": "FOI-02550",
+     "title": "I am requesting your assistance under the Freedom of Information Act and",
+     "received": "2025-01-28",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-02597",
+     "title": "I am requesting your assistance under the Freedom of Information Act and",
+     "received": "2025-02-10",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02548",
+   "title": "Can I request the information previously supplied under FOI Request [FOI-01897](https://opendata.nhsbsa.net/dataset/foi-01897) but",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2025-01-27",
+   "lastReceived": "2025-02-17",
+   "members": [
+    {
+     "key": "FOI-02548",
+     "title": "Can I request the information previously supplied under FOI Request [FOI-01897](https://opendata.nhsbsa.net/dataset/foi-01897) but",
+     "received": "2025-01-27",
+     "requester": null,
+     "score": 0.63
+    },
+    {
+     "key": "FOI-02596",
+     "title": "Can I request an update to [FOI-02527](https://opendata.nhsbsa.net/dataset/foi-02527), for the same query but",
+     "received": "2025-02-17",
+     "requester": null,
+     "score": 0.63
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02461",
+   "title": "That I have now completed my search for the information which you",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-12-23",
+   "lastReceived": "2025-01-12",
+   "members": [
+    {
+     "key": "FOI-02461",
+     "title": "That I have now completed my search for the information which you",
+     "received": "2024-12-23",
+     "requester": null,
+     "score": 0.89
+    },
+    {
+     "key": "FOI-02513",
+     "title": "The number of COVID vaccinations carried out and payments made for these",
+     "received": "2025-01-12",
+     "requester": null,
+     "score": 0.89
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02433",
+   "title": "The number of COVID vaccinations carried out and payments made for these",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-11-30",
+   "lastReceived": "2024-12-17",
+   "members": [
+    {
+     "key": "FOI-02433",
+     "title": "The number of COVID vaccinations carried out and payments made for these",
+     "received": "2024-11-30",
+     "requester": null,
+     "score": 0.94
+    },
+    {
+     "key": "FOI-02452",
+     "title": "‘The number of COVID vaccinations carried out and payments made for these",
+     "received": "2024-12-17",
+     "requester": null,
+     "score": 0.94
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02363",
+   "title": "The number of COVID vaccinations carried out and payments made for these",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-10-28",
+   "lastReceived": "2024-11-12",
+   "members": [
+    {
+     "key": "FOI-02363",
+     "title": "The number of COVID vaccinations carried out and payments made for these",
+     "received": "2024-10-28",
+     "requester": null,
+     "score": 0.95
+    },
+    {
+     "key": "FOI-02382",
+     "title": "‘May I request the following:",
+     "received": "2024-11-12",
+     "requester": null,
+     "score": 0.95
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02305",
+   "title": "‘Could I please request an updated list of Pharmacy Contractors that are",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-10-16",
+   "lastReceived": "2024-10-16",
+   "members": [
+    {
+     "key": "FOI-02305",
+     "title": "‘Could I please request an updated list of Pharmacy Contractors that are",
+     "received": "2024-10-16",
+     "requester": null,
+     "score": 0.89
+    },
+    {
+     "key": "FOI-02306",
+     "title": "‘Could I please request an updated list of Pharmacy Contractors that are",
+     "received": "2024-10-16",
+     "requester": null,
+     "score": 0.89
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02211",
+   "title": "‘The number of COVID vaccinations carried out and payments made for these",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-09-09",
+   "lastReceived": "2024-09-23",
+   "members": [
+    {
+     "key": "FOI-02211",
+     "title": "‘The number of COVID vaccinations carried out and payments made for these",
+     "received": "2024-09-09",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-02283",
+     "title": "The number of COVID vaccinations carried out and payments made for these",
+     "received": "2024-09-23",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02225",
+   "title": "A re-run of a previous Freedom of Information request which you have",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-09-04",
+   "lastReceived": "2024-09-18",
+   "members": [
+    {
+     "key": "FOI-02225",
+     "title": "A re-run of a previous Freedom of Information request which you have",
+     "received": "2024-09-04",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-02303",
+     "title": "A re-run of a previous Freedom of Information request which you have",
+     "received": "2024-09-18",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02145",
+   "title": "I am writing in relation to a previous Freedom of Information request",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-08-06",
+   "lastReceived": "2024-08-09",
+   "members": [
+    {
+     "key": "FOI-02145",
+     "title": "I am writing in relation to a previous Freedom of Information request",
+     "received": "2024-08-06",
+     "requester": null,
+     "score": 0.84
+    },
+    {
+     "key": "FOI-02146",
+     "title": "A re-run of a previous Freedom of Information request which you have",
+     "received": "2024-08-09",
+     "requester": null,
+     "score": 0.84
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02142",
+   "title": "Following receipt of my FOI request 01978 received in June 2024, can",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-07-31",
+   "lastReceived": "2024-08-09",
+   "members": [
+    {
+     "key": "FOI-02142",
+     "title": "Following receipt of my FOI request 01978 received in June 2024, can",
+     "received": "2024-07-31",
+     "requester": null,
+     "score": 0.74
+    },
+    {
+     "key": "FOI-02143",
+     "title": "Following receipt of my FOI request 01979 received in June 2024 I",
+     "received": "2024-08-09",
+     "requester": null,
+     "score": 0.74
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02078",
+   "title": "'Could I please request an updated list of Pharmacy Contractors that are",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-07-11",
+   "lastReceived": "2024-07-11",
+   "members": [
+    {
+     "key": "FOI-02078",
+     "title": "'Could I please request an updated list of Pharmacy Contractors that are",
+     "received": "2024-07-11",
+     "requester": null,
+     "score": 0.89
+    },
+    {
+     "key": "FOI-02079",
+     "title": "'Could I please request an updated list of Pharmacy Contractors that are",
+     "received": "2024-07-11",
+     "requester": null,
+     "score": 0.89
+    }
+   ]
+  },
+  {
+   "lead": "FOI-02069",
+   "title": "The number of COVID vaccinations carried out and payments made for these",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-07-10",
+   "lastReceived": "2024-07-23",
+   "members": [
+    {
+     "key": "FOI-02069",
+     "title": "The number of COVID vaccinations carried out and payments made for these",
+     "received": "2024-07-10",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-02151",
+     "title": "The number of COVID vaccinations carried out and payments made for these",
+     "received": "2024-07-23",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01978",
+   "title": "Following receipt of my FOI request 01793 received in April 2024, can",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-05-28",
+   "lastReceived": "2024-05-28",
+   "members": [
+    {
+     "key": "FOI-01978",
+     "title": "Following receipt of my FOI request 01793 received in April 2024, can",
+     "received": "2024-05-28",
+     "requester": null,
+     "score": 0.76
+    },
+    {
+     "key": "FOI-01979",
+     "title": "Following receipt of my FOI request 01795 received in April 2024 I",
+     "received": "2024-05-28",
+     "requester": null,
+     "score": 0.76
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01937",
+   "title": "I am writing in relation to a previous Freedom of Information request",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-05-13",
+   "lastReceived": "2024-05-21",
+   "members": [
+    {
+     "key": "FOI-01937",
+     "title": "I am writing in relation to a previous Freedom of Information request",
+     "received": "2024-05-13",
+     "requester": null,
+     "score": 0.74
+    },
+    {
+     "key": "FOI-01953",
+     "title": "That I have now completed my search for the information which you",
+     "received": "2024-05-21",
+     "requester": null,
+     "score": 0.74
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01924",
+   "title": "2026-01-16: Correction identified in Vaccine Damage Payment Scheme data",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-05-11",
+   "lastReceived": "2024-05-11",
+   "members": [
+    {
+     "key": "FOI-01924",
+     "title": "2026-01-16: Correction identified in Vaccine Damage Payment Scheme data",
+     "received": "2024-05-11",
+     "requester": null,
+     "score": 0.79
+    },
+    {
+     "key": "FOI-01925",
+     "title": "2026-01-16: Correction identified in Vaccine Damage Payment Scheme data",
+     "received": "2024-05-11",
+     "requester": null,
+     "score": 0.79
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01959",
+   "title": "I refer to your request under the Freedom of Information Act, which",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-05-05",
+   "lastReceived": "2024-05-21",
+   "members": [
+    {
+     "key": "FOI-01959",
+     "title": "I refer to your request under the Freedom of Information Act, which",
+     "received": "2024-05-05",
+     "requester": null,
+     "score": 0.93
+    },
+    {
+     "key": "FOI-01960",
+     "title": "I would like to know:",
+     "received": "2024-05-21",
+     "requester": null,
+     "score": 0.93
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01858",
+   "title": "Could I please request an updated list of Pharmacy Contractors that are",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-04-08",
+   "lastReceived": "2024-04-08",
+   "members": [
+    {
+     "key": "FOI-01858",
+     "title": "Could I please request an updated list of Pharmacy Contractors that are",
+     "received": "2024-04-08",
+     "requester": null,
+     "score": 0.87
+    },
+    {
+     "key": "FOI-01859",
+     "title": "Could I please request an updated list of Pharmacy Contractors that are",
+     "received": "2024-04-08",
+     "requester": null,
+     "score": 0.87
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01793",
+   "title": "Following receipt of my FOI request 01587 received in January 2024, can",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-03-09",
+   "lastReceived": "2024-03-09",
+   "members": [
+    {
+     "key": "FOI-01793",
+     "title": "Following receipt of my FOI request 01587 received in January 2024, can",
+     "received": "2024-03-09",
+     "requester": null,
+     "score": 0.69
+    },
+    {
+     "key": "FOI-01795",
+     "title": "Following receipt of my FOI request 01586 received in January 2024 I",
+     "received": "2024-03-09",
+     "requester": null,
+     "score": 0.69
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01756",
+   "title": "I am writing in relation to a previous Freedom of Information request",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-02-14",
+   "lastReceived": "2024-02-14",
+   "members": [
+    {
+     "key": "FOI-01756",
+     "title": "I am writing in relation to a previous Freedom of Information request",
+     "received": "2024-02-14",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-01757",
+     "title": "I am writing in relation to a previous Freedom of Information request",
+     "received": "2024-02-14",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01732",
+   "title": "To obtain a list of vacancies from 5 January 2023 to date",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-02-06",
+   "lastReceived": "2024-02-06",
+   "members": [
+    {
+     "key": "FOI-01732",
+     "title": "To obtain a list of vacancies from 5 January 2023 to date",
+     "received": "2024-02-06",
+     "requester": null,
+     "score": 0.92
+    },
+    {
+     "key": "FOI-01733",
+     "title": "To obtain a list of vacancies from 5 January 2023 to date",
+     "received": "2024-02-06",
+     "requester": null,
+     "score": 0.92
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01723",
+   "title": "2026-01-16: Correction identified in Vaccine Damage Payment Scheme data",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-01-31",
+   "lastReceived": "2024-02-11",
+   "members": [
+    {
+     "key": "FOI-01723",
+     "title": "2026-01-16: Correction identified in Vaccine Damage Payment Scheme data",
+     "received": "2024-01-31",
+     "requester": null,
+     "score": 0.78
+    },
+    {
+     "key": "FOI-01745",
+     "title": "2026-01-16: Correction identified in Vaccine Damage Payment Scheme data",
+     "received": "2024-02-11",
+     "requester": null,
+     "score": 0.78
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01643",
+   "title": "Could I please request an updated list of Pharmacy Contractors that are",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2024-01-03",
+   "lastReceived": "2024-01-03",
+   "members": [
+    {
+     "key": "FOI-01643",
+     "title": "Could I please request an updated list of Pharmacy Contractors that are",
+     "received": "2024-01-03",
+     "requester": null,
+     "score": 0.87
+    },
+    {
+     "key": "FOI-01644",
+     "title": "Could I please request an updated list of Pharmacy Contractors that are",
+     "received": "2024-01-03",
+     "requester": null,
+     "score": 0.87
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01668",
+   "title": "I am writing in relation to a previous Freedom of Information request",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2023-12-31",
+   "lastReceived": "2024-01-07",
+   "members": [
+    {
+     "key": "FOI-01668",
+     "title": "I am writing in relation to a previous Freedom of Information request",
+     "received": "2023-12-31",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-01669",
+     "title": "I am writing in relation to a previous Freedom of Information request",
+     "received": "2024-01-07",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01629",
+   "title": "The following for the Employer Helpline, the Scheme Member Helpline and the",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2023-12-31",
+   "lastReceived": "2023-12-31",
+   "members": [
+    {
+     "key": "FOI-01629",
+     "title": "The following for the Employer Helpline, the Scheme Member Helpline and the",
+     "received": "2023-12-31",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-01630",
+     "title": "The following for the Employer Helpline, the Scheme Member Helpline and the",
+     "received": "2023-12-31",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  },
+  {
+   "lead": "FOI-01609",
+   "title": "Hello, thank you for fulfilling my previous request at https://opendata.nhsbsa.net/dataset/foi-01426 Could I",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2023-12-20",
+   "lastReceived": "2024-01-09",
+   "members": [
+    {
+     "key": "FOI-01609",
+     "title": "Hello, thank you for fulfilling my previous request at https://opendata.nhsbsa.net/dataset/foi-01426 Could I",
+     "received": "2023-12-20",
+     "requester": null,
+     "score": 0.98
+    },
+    {
+     "key": "FOI-01673",
+     "title": "Hello, thank you for fulfilling my previous request at https://opendata.nhsbsa.net/dataset/foi-01426 Could I",
+     "received": "2024-01-09",
+     "requester": null,
+     "score": 0.98
+    }
+   ]
+  },
+  {
+   "lead": "FOI-015939",
+   "title": "Hello, thank you for fulfilling my previous request at https://applications.nhsbsa.nhs.uk/FOI/foiRequestDetail.do?bo id=11719.",
+   "size": 2,
+   "requesters": 2,
+   "firstReceived": "2023-11-21",
+   "lastReceived": "2023-11-21",
+   "members": [
+    {
+     "key": "FOI-015939",
+     "title": "Hello, thank you for fulfilling my previous request at https://applications.nhsbsa.nhs.uk/FOI/foiRequestDetail.do?bo id=11719.",
+     "received": "2023-11-21",
+     "requester": null,
+     "score": 1
+    },
+    {
+     "key": "FOI-18005",
+     "title": "‘‘‘Hello, thank you for fulfilling my previous request at https://applications.nhsbsa.nhs.uk/FOI/foiRequestDetail.do?bo id=10442 Could",
+     "received": "2023-11-21",
+     "requester": null,
+     "score": 1
+    }
+   ]
+  }
+ ],
+ "sample": [
+  {
+   "key": "FOI-02623",
+   "source": "FOI-02449",
+   "kind": "same",
+   "score": 0.92
+  },
+  {
+   "key": "FOI-03361",
+   "source": "FOI-02889",
+   "kind": "partial",
+   "score": 1
+  },
+  {
+   "key": "FOI-02583",
+   "source": "FOI-01933",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-02458",
+   "source": "FOI-02410",
+   "kind": "same",
+   "score": 0.99
+  },
+  {
+   "key": "FOI-04226",
+   "source": "FOI-04056",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-03914",
+   "source": "FOI-03763",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-04350",
+   "source": "FOI-04150",
+   "kind": "same",
+   "score": 0.82
+  },
+  {
+   "key": "FOI-03905",
+   "source": "FOI-03696",
+   "kind": "same",
+   "score": 0.99
+  },
+  {
+   "key": "FOI-02382",
+   "source": "FOI-02011",
+   "kind": "same",
+   "score": 0.96
+  },
+  {
+   "key": "FOI-04058",
+   "source": "FOI-03763",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-03565",
+   "source": "FOI-02057",
+   "kind": "partial",
+   "score": 0.52
+  },
+  {
+   "key": "FOI-01979",
+   "source": "FOI-01793",
+   "kind": "same",
+   "score": 0.58
+  },
+  {
+   "key": "FOI-03964",
+   "source": "FOI-03046",
+   "kind": "same",
+   "score": 0.52
+  },
+  {
+   "key": "FOI-02351",
+   "source": "FOI-01925",
+   "kind": "same",
+   "score": 0.77
+  },
+  {
+   "key": "FOI-03093",
+   "source": "FOI-03015",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-02463",
+   "source": "FOI-02086",
+   "kind": "same",
+   "score": 0.53
+  },
+  {
+   "key": "FOI-02283",
+   "source": "FOI-02151",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-02011",
+   "source": "FOI-01933",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-03851",
+   "source": "FOI-03639",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-02218",
+   "source": "FOI-02172",
+   "kind": "same",
+   "score": 0.94
+  },
+  {
+   "key": "FOI-04107",
+   "source": "FOI-03863",
+   "kind": "partial",
+   "score": 1
+  },
+  {
+   "key": "FOI-03875",
+   "source": "FOI-03703",
+   "kind": "partial",
+   "score": 0.94
+  },
+  {
+   "key": "FOI-02936",
+   "source": "FOI-02502",
+   "kind": "same",
+   "score": 0.53
+  },
+  {
+   "key": "FOI-03770",
+   "source": "FOI-03697",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-03230",
+   "source": "FOI-02826",
+   "kind": "same",
+   "score": 0.67
+  },
+  {
+   "key": "FOI-02890",
+   "source": "FOI-02349",
+   "kind": "partial",
+   "score": 0.68
+  },
+  {
+   "key": "FOI-02089",
+   "source": "FOI-01804",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-03973",
+   "source": "FOI-03905",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-03707",
+   "source": "FOI-01950",
+   "kind": "same",
+   "score": 0.85
+  },
+  {
+   "key": "FOI-03294",
+   "source": "FOI-02502",
+   "kind": "same",
+   "score": 0.58
+  },
+  {
+   "key": "FOI-02225",
+   "source": "FOI-02146",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-04171",
+   "source": "FOI-03574",
+   "kind": "partial",
+   "score": 1
+  },
+  {
+   "key": "FOI-02597",
+   "source": "FOI-02550",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-03380",
+   "source": "FOI-03283",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-03204",
+   "source": "FOI-03058",
+   "kind": "partial",
+   "score": 1
+  },
+  {
+   "key": "FOI-02142",
+   "source": "FOI-01978",
+   "kind": "same",
+   "score": 0.92
+  },
+  {
+   "key": "FOI-02526",
+   "source": "FOI-02399",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-02662",
+   "source": "FOI-01925",
+   "kind": "same",
+   "score": 0.76
+  },
+  {
+   "key": "FOI-02986",
+   "source": "FOI-02027",
+   "kind": "partial",
+   "score": 1
+  },
+  {
+   "key": "FOI-02524",
+   "source": "FOI-02383",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-03048",
+   "source": "FOI-02819",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-01933",
+   "source": "FOI-01854",
+   "kind": "partial",
+   "score": 1
+  },
+  {
+   "key": "FOI-02461",
+   "source": "FOI-02382",
+   "kind": "same",
+   "score": 0.95
+  },
+  {
+   "key": "FOI-02784",
+   "source": "FOI-01925",
+   "kind": "same",
+   "score": 0.75
+  },
+  {
+   "key": "FOI-02619",
+   "source": "FOI-02178",
+   "kind": "partial",
+   "score": 0.98
+  },
+  {
+   "key": "FOI-02078",
+   "source": "FOI-01859",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-03165",
+   "source": "FOI-02515",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-02148",
+   "source": "FOI-01925",
+   "kind": "same",
+   "score": 0.78
+  },
+  {
+   "key": "FOI-02765",
+   "source": "FOI-02563",
+   "kind": "partial",
+   "score": 0.75
+  },
+  {
+   "key": "FOI-02235",
+   "source": "FOI-02122",
+   "kind": "partial",
+   "score": 0.71
+  },
+  {
+   "key": "FOI-02914",
+   "source": "FOI-02546",
+   "kind": "partial",
+   "score": 0.85
+  },
+  {
+   "key": "FOI-03888",
+   "source": "FOI-03165",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-02756",
+   "source": "FOI-01925",
+   "kind": "partial",
+   "score": 0.77
+  },
+  {
+   "key": "FOI-02759",
+   "source": "FOI-02671",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-01925",
+   "source": "FOI-01723",
+   "kind": "same",
+   "score": 0.89
+  },
+  {
+   "key": "FOI-03741",
+   "source": "FOI-03270",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-01844",
+   "source": "FOI-01750",
+   "kind": "partial",
+   "score": 0.58
+  },
+  {
+   "key": "FOI-03604",
+   "source": "FOI-03378",
+   "kind": "partial",
+   "score": 0.8
+  },
+  {
+   "key": "FOI-04286",
+   "source": "FOI-03798",
+   "kind": "same",
+   "score": 1
+  },
+  {
+   "key": "FOI-02973",
+   "source": "FOI-02710",
+   "kind": "partial",
+   "score": 1
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+n,new_request,earlier_request,useful,reason
+1,FOI-02623,FOI-02449,yes,"Same query; the earlier covers October 2024, which the new October to December 2024 period includes"
+2,FOI-03361,FOI-02889,no,"Same latest pharmacy specials list, but for a later month; no overlap shown"
+3,FOI-02583,FOI-01933,no,Same monthly vaccination payments query for January 2025; earlier was April 2024
+4,FOI-02458,FOI-02410,no,Monthly update for October 2024; earlier covered September 2024
+5,FOI-04226,FOI-04056,no,Monthly update for August 2026; earlier covered June 2026
+6,FOI-03914,FOI-03763,no,Northern Ireland prescriptions for a later run of months than the earlier extract
+7,FOI-04350,FOI-04150,no,Monthly update for September 2026; earlier covered July 2026
+8,FOI-03905,FOI-03696,no,Re-run of a monthly request for the next month
+9,FOI-02382,FOI-02011,no,Monthly vaccination payments for a later month than May 2024
+10,FOI-04058,FOI-03763,no,Northern Ireland prescriptions for June onwards; earlier ended before
+11,FOI-03565,FOI-02057,no,UDA values for all sedation practices; earlier was one named practice
+12,FOI-01979,FOI-01793,no,January to March 2024 by month; earlier covered October to December 2023
+13,FOI-03964,FOI-03046,no,Penalty notices for Universal Credit claimants in the last 12 months; earlier counted all fines by year to 2025
+14,FOI-02351,FOI-01925,no,Asks overall VDPS claim volumes; earlier answered only awards involving a death
+15,FOI-03093,FOI-03015,no,Re-run of a monthly request for the next month
+16,FOI-02463,FOI-02086,yes,"Antidepressant prescriptions by age for 2023, which the earlier tables also cover"
+17,FOI-02283,FOI-02151,no,Vaccination payments for September 2024; earlier was July 2024
+18,FOI-02011,FOI-01933,no,Vaccination payments for May 2024; earlier was April 2024
+19,FOI-03851,FOI-03639,no,Same appliance chapters query for a later period than the earlier one
+20,FOI-02218,FOI-02172,no,Asks July and August 2024; earlier gave May and June 2024 (July was not yet available)
+21,FOI-04107,FOI-03863,no,Rolling request for April to July 2026; earlier covered January to March 2026
+22,FOI-03875,FOI-03703,yes,Navigo prescriptions at the same pharmacies; January 2026 is in both periods
+23,FOI-02936,FOI-02502,no,Asks for the named assessor on a personal claim; earlier gave general qualifications for another scheme
+24,FOI-03770,FOI-03697,no,Monthly update for February 2026; earlier covered January 2026
+25,FOI-03230,FOI-02826,yes,Same items and patients by year of birth for calendar 2024
+26,FOI-02890,FOI-02349,no,Different roles and area (consultants near WA14; earlier Band 3 administrators in London)
+27,FOI-02089,FOI-01804,yes,Same VDPS claimant age breakdown; the earlier cumulative figures are part of the new
+28,FOI-03973,FOI-03905,no,Re-run of a monthly request for the next month
+29,FOI-03707,FOI-01950,no,Current UDA value for the same contract; earlier gave an older year's value
+30,FOI-03294,FOI-02502,no,Asks about assessors on a personal case; earlier listed assessor qualifications for another scheme
+31,FOI-02225,FOI-02146,no,Re-run of a monthly request for the next month
+32,FOI-04171,FOI-03574,no,Spend from February 2026 onwards; the earlier extract ended before then
+33,FOI-02597,FOI-02550,no,Same query for a later period; earlier was refused on cost
+34,FOI-03380,FOI-03283,no,Monthly update for September 2025; earlier covered August 2025
+35,FOI-03204,FOI-03058,no,"Rolling request for May to June 2025; earlier covered a different, earlier period"
+36,FOI-02142,FOI-01978,no,April to June 2024 by month; earlier covered January to March 2024
+37,FOI-02526,FOI-02399,no,Re-run of a monthly request for the next month
+38,FOI-02662,FOI-01925,no,Asks overall VDPS claim volumes; earlier answered only awards involving a death
+39,FOI-02986,FOI-02027,yes,UDA contracts for 2021-22 to 2024-25; the earlier years overlap
+40,FOI-02524,FOI-02383,no,PCN vaccination payments for December 2024; earlier covered September and October 2024
+41,FOI-03048,FOI-02819,no,Vaccination payments for May 2025; earlier was April 2025
+42,FOI-01933,FOI-01854,no,Vaccination payments for April 2024; earlier was March 2024
+43,FOI-02461,FOI-02382,no,Vaccination payments for a later month than the earlier request
+44,FOI-02784,FOI-01925,no,Asks overall VDPS claim volumes; earlier answered only awards involving a death
+45,FOI-02619,FOI-02178,no,Appliance contractor items from October 2024; earlier covered April to September 2024
+46,FOI-02078,FOI-01859,yes,Same 100-hour pharmacy list; the earlier list is a recent copy of the same information
+47,FOI-03165,FOI-02515,no,Framework details for different contracts; the overlap cannot be shown
+48,FOI-02148,FOI-01925,no,Asks overall VDPS claim volumes; earlier answered only awards involving a death
+49,FOI-02765,FOI-02563,yes,Same quantity breakdown for July to December 2024; earlier limited to England-prescribed items
+50,FOI-02235,FOI-02122,no,Band 6 and 7 nurse vacancies; earlier was Band 3 ward clerk vacancies
+51,FOI-02914,FOI-02546,yes,Islington Healthy Start ward data; June to December 2024 is inside the new period
+52,FOI-03888,FOI-03165,no,Framework details for different contracts; the overlap cannot be shown
+53,FOI-02756,FOI-01925,yes,One of the three totals (awards on behalf of someone who died) is in the earlier answer as an older cumulative figure
+54,FOI-02759,FOI-02671,no,Re-run for February 2025; earlier covered January 2025
+55,FOI-01925,FOI-01723,yes,"Earlier answer gives awards on behalf of someone who died, as an older cumulative figure"
+56,FOI-03741,FOI-03270,yes,Same practice contract data for 2025/26; earlier covered 2025/26 to date
+57,FOI-01844,FOI-01750,no,Different trusts and roles
+58,FOI-03604,FOI-03378,no,October to December 2025; earlier gave July to September 2025
+59,FOI-04286,FOI-03798,no,Same trusts and roles from 7 May 2026; earlier ended on 6 May 2026
+60,FOI-02973,FOI-02710,yes,"Same McCloud remedy questions, combined into two"
