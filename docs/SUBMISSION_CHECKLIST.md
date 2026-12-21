@@ -33,7 +33,12 @@ own accounts, so they're yours to do.
    **Add**, and pick **Parts sent to teams are answered**. A request then can't be resolved while a part is with a
    team.
 8. **Rovo and MCP on production.** Ask the Records Officer "Are we on track with our deadlines?". Search Rovo for
-   "pothole compensation". Run one MCP call from Claude Code.
+   "pothole compensation". For MCP, follow [docs/demo/MCP.md](demo/MCP.md): turn on Tools for both app rows,
+   connect Claude Code, and ask its three questions. Screenshot `/mcp` showing 12 tools, and one answer, and paste me
+   the three answers.
+8b. **Proof of release on production.** Follow "End to end on a site" in [docs/PROOF-OF-RELEASE.md](PROOF-OF-RELEASE.md)
+   after **Load the demo again**. Screenshot the reply with its fingerprint, the page's Proof of release section, and
+   the check page saying Matches, and paste me the receipt.
 9. **Real-site screenshots**, if you have time: the desk, the cyber request after **Ask the teams**, Barnet's city,
    the portal with two questions, and Rovo. Send them to me and I'll swap them for the sandbox ones in the README and
    Devpost.

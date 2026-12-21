@@ -40,3 +40,26 @@ Plain SHA-256 hashes, no zero-knowledge circuits: anyone can recompute them with
 In the [sandbox](https://te-tee.github.io/asked-and-answered/), open FOI-5, **Publish to disclosure log**, then open
 the page: the check shows 6 pieces kept and 3 removed (a name, a phone number and an email), the tree they fold into,
 and the log entry. **Check it as a member of the public** opens the paste page with that receipt.
+
+## Check it without our code
+
+[scripts/verify-receipt.mjs](../scripts/verify-receipt.mjs) rebuilds the fingerprint with Node's built-in SHA-256 and
+none of the app's code, so you don't have to trust the app to check the app. The rules it follows are written at its
+top. A receipt from the sandbox's FOI-5 page is in [docs/demo/sample-receipt.json](demo/sample-receipt.json):
+
+```
+node scripts/verify-receipt.mjs docs/demo/sample-receipt.json
+node scripts/verify-receipt.mjs receipt.json --root <the fingerprint in your reply>
+```
+
+Change one word of a kept piece in the file and it prints NOT OK.
+
+## End to end on a site
+
+1. **Send.** Open "All consultant contracts signed in 2025", press **Draft answer**, then **Send to requester**. The
+   reply on the request ends with "Fingerprint of what we released: …", followed by its release log entry.
+2. **Publish.** Press **Publish to disclosure log**. The preview's last line is the proof of release; press
+   **Publish** and open the page. Its last section is **Proof of release**, with the receipt in a code block.
+3. **Check.** Copy the receipt into the [check page](https://te-tee.github.io/asked-and-answered/#verify), with the
+   fingerprint from the reply in the second box. It says **Matches** and shows the pieces and the tree. Or save the
+   receipt as a file and run the script above.

@@ -34,6 +34,8 @@ await go(''); await click('Repeat map'); await sleep(9000); await p.evaluate(() 
 await go(''); await click('Draft all'); await sleep(5000); await run('draft-all');
 await go('#rovo'); await sleep(1500); await click('Draft everything'); await sleep(6000); await run('rovo-drafts');
 await go('#queue'); await run('queue');
+await go('#verify'); await click("Use a demo page's receipt"); await sleep(1500); await run('verify');
+await go('#FOI-5'); await click('Publish to disclosure log'); await sleep(2500); await click('Publish'); await sleep(2500); await p.evaluate(() => document.querySelector('.page-link')?.click()); await sleep(2000); await run('published-page');
 await b.close();
 console.log(total ? `${total} rule(s) failed` : 'No violations');
 process.exit(total ? 1 : 0);

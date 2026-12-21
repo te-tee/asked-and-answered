@@ -1,0 +1,55 @@
+{
+ "v": 1,
+ "key": "FOI-5",
+ "answeredAt": "2026-03-28",
+ "pieces": 9,
+ "root": "0f6381f567d2486e893f80124b20281eb137c96fddca1e558115fae3d62cb934",
+ "leaves": [
+  {
+   "text": "14 consultancy contracts signed in 2025, with supplier, purpose, dates and value. ",
+   "salt": "5a8a2a18dede594a069866efc7433619"
+  },
+  {
+   "text": "Day rates in two contracts withheld as commercially sensitive. ",
+   "salt": "37141828d01325ff6941693af5ca0387"
+  },
+  {
+   "text": "Queries about the register went to the contract manager, ",
+   "salt": "aaf1d724d1cedc084bb295c305546e23"
+  },
+  {
+   "removed": true,
+   "label": "name",
+   "hash": "3433fd0618332ce3c2c0b535f1c8fdac6b97bb95b6584cb8dd57c08016c959be"
+  },
+  {
+   "text": ", on ",
+   "salt": "d7e67f799b36d9dd3fb66fe32e7066e1"
+  },
+  {
+   "removed": true,
+   "label": "phone number",
+   "hash": "50f57a416c02b54c6ac8ee4b5ac5f9a29b9eb3c113e8d6be2688ceb84314a276"
+  },
+  {
+   "text": " or ",
+   "salt": "09171c2f3449267cb06b84f68e5debfa"
+  },
+  {
+   "removed": true,
+   "label": "email address",
+   "hash": "d6d7cac0c4e7eaf7724fab841a0e2acd71b39b20041054b3cee3577f09b16887"
+  },
+  {
+   "text": ".",
+   "salt": "f8299e10a113631ef4788711a53aa8d0"
+  }
+ ],
+ "when": "published",
+ "log": {
+  "n": 7,
+  "at": "2026-12-21",
+  "prev": "d9b1f8d9d36ee26eb741c504fdc8bd3f7471f4781664efd538672ccdcc3d5554",
+  "head": "8881a58e894c5daa72d2ddc80fd94e532360e0bb493c1f72d0f899f79fa0489b"
+ }
+}

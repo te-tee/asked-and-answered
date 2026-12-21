@@ -112,11 +112,21 @@ On screen: Records desk, **Open requests**. Press **Draft all**, point at the li
 > The rest of the pile: one press drafts them all, privacy-checks each one and saves them as internal notes. Nothing
 > reaches a requester until the officer sends it.
 
+### 5b. Proof of release (optional, about 15 seconds)
+
+On screen: the disclosure page for "All consultant contracts signed in 2025", published after sending it. Scroll to
+**Proof of release**, copy the receipt, paste it at the check page and press **Check**: **Matches**, with the tree.
+
+> Every reply carries a fingerprint of what was released. The published page rebuilds the same fingerprint from its own
+> words, with personal details removed in plain sight, so anyone can check nothing else was changed.
+
 ### 6. Rovo, Teamwork Graph and MCP (2:35–3:05)
 
 On screen: Rovo chat, Records Officer. Ask "Are we on track with our deadlines?" Let it answer. Then ask "Draft
 everything that's ready from earlier answers", and answer yes when it asks to save them. Then, in Rovo search at the
-top of Jira, type "pothole compensation": Ashmere's answer comes up under **Published FOI answers**.
+top of Jira, type "pothole compensation": Ashmere's answer comes up under **Published FOI answers**. Optional, about
+5 seconds: cut to Claude Code answering "What's due this week in FOI?" with `asked-answered - desk-summary (MCP)` on
+screen, as you say "The same twelve tools are an MCP server".
 
 > The Records Officer is a Rovo agent. It rates the deadlines on the regulator's own bands, names the two requests that
 > decide this week, drafts the ready pile and saves nothing until you say yes. It never sees who asked. The same twelve

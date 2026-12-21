@@ -17,7 +17,9 @@ const tour = async (hash, n) => {
 await tour('', 60); await tour('#FOI-63', 40); await tour('#portal', 20); await tour('#rovo', 25);
 // map: keyboard opens a lane
 await p.goto('' + (process.env.A11Y_URL ?? 'http://localhost:8765/') + '?notour=1&theme=light', { waitUntil: 'networkidle0' }); await sleep(2500);
-await p.evaluate(() => [...document.querySelectorAll('[role=tab]')].find((e) => e.textContent.startsWith('Repeat map'))?.click()); await sleep(9000);
+await p.evaluate(() => [...document.querySelectorAll('[role=tab]')].find((e) => e.textContent.startsWith('Repeat map'))?.click()); await sleep(3000);
+// the map opens on the city; the lanes are on Timeline
+await p.evaluate(() => [...document.querySelectorAll('button')].find((e) => e.textContent.trim() === 'Timeline')?.click()); await sleep(6000);
 await p.evaluate(() => document.querySelector('.map-lane').focus()); await p.keyboard.press('Enter'); await sleep(800);
 console.log('map Enter opens detail:', await p.evaluate(() => !!document.querySelector('.map-detail')));
 // reduced motion
