@@ -426,9 +426,9 @@ export function MapView({ m, autoplay = true, external = false }) {
         <div className="map-hero-main">
           {bh ? (
             <>
-              <span className="map-hero-n num" aria-live="off">{num(bh.matched)}<span className="map-hero-of"> of {num(bh.requests)}</span></span>
-              <span className="map-hero-text">real Barnet requests matched an earlier answer the day they arrived.</span>
-              <span className="map-hero-real small">In a judged sample, about {barnet.checked.share}% had truly been answered before ({barnet.checked.low} to {barnet.checked.high}%).</span>
+              <span className="map-hero-n num" aria-live="off">{barnet.checked.share}%</span>
+              <span className="map-hero-text">of Barnet’s real requests had already been answered before.</span>
+              <span className="map-hero-real small">From a judged sample ({barnet.checked.low}% to {barnet.checked.high}%). The app suggested an earlier answer for {num(bh.matched)} of {num(bh.requests)}.</span>
             </>
           ) : (
             <>
