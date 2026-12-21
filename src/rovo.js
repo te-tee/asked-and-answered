@@ -7,7 +7,9 @@ import { EVENT_TYPES } from './engine/clock.js';
 import { complianceFor } from './compliance.js';
 import { privacyCheckText } from './privacy.js';
 import { readyRequests, saveReadyDrafts, MAX_BATCH } from './batch.js';
-import { describe, findPersonal, redact } from './engine/privacy.js';
+import { acceptFindings, describe, findPersonal, mergeFindings, redact } from './engine/privacy.js';
+import { aiPersonal } from './ai.js';
+import { getConfig } from './store.js';
 import { consistencyOf } from './engine/consistency.js';
 import { OUTCOMES } from './engine/request.js';
 
@@ -90,11 +92,39 @@ export const shield = (text) => {
   return found.length ? redact(text, found) : text;
 };
 
+// Patterns can't find a name. When AI is on, one check over all the texts a tool returns finds the people named in them
+// (a contract manager, a caseworker) and every text has them taken out. Long batches go in parts, checked side by side.
+// ai is true only if every part was checked. Without AI this is shield().
+const AI_CHUNK = 12000;
+const PLACEHOLDER = /^\[[^\]]*\]$/;
+async function personalCheck(texts) {
+  const uniq = [...new Set(texts.filter(Boolean))];
+  const allow = uniq.length ? [(await getConfig()).orgName].filter(Boolean) : [];
+  const parts = [];
+  for (const t of uniq) {
+    const piece = t.slice(0, AI_CHUNK);
+    if (parts.length && parts.at(-1).length + piece.length + 2 <= AI_CHUNK) parts[parts.length - 1] += `\n\n${piece}`;
+    else parts.push(piece);
+  }
+  const results = await Promise.all(parts.map((x) => aiPersonal(x, allow).catch(() => null)));
+  const ai = results.length > 0 && results.every(Boolean);
+  const items = results.flatMap((r) => r?.items ?? []);
+  const find = (text) => (text ? mergeFindings(findPersonal(text, { allow }), acceptFindings(text, items, { allow })).filter((f) => !PLACEHOLDER.test(f.text)) : []);
+  const sh = (text) => {
+    if (!text) return text ?? null;
+    const f = find(text);
+    return f.length ? redact(text, f) : text;
+  };
+  return { ai, find, sh };
+}
+const shieldAll = async (texts) => (await personalCheck(texts)).sh;
+const summariesOf = (matches) => matches.map((m) => m.release?.summary);
+
 // Requester names stay out of what the agent sees: it has no need for them and they are personal data.
-const releaseOut = (r) => (r ? { outcome: r.outcome, summary: shield(r.summary), answeredAt: r.answeredAt ?? null, documents: (r.documents ?? []).map((d) => d.title) } : null);
+const releaseOut = (r, sh = shield) => (r ? { outcome: r.outcome, summary: sh(r.summary), answeredAt: r.answeredAt ?? null, documents: (r.documents ?? []).map((d) => d.title) } : null);
 const publishedOut = (p) => (p?.url ? { url: p.url, title: p.title ?? null } : null);
 
-function matchOut(m) {
+function matchOut(m, sh = shield) {
   return {
     key: m.key,
     title: m.title,
@@ -104,7 +134,7 @@ function matchOut(m) {
     why: m.why,
     years: m.periodNote ?? null,
     received: m.received,
-    answer: releaseOut(m.release),
+    answer: releaseOut(m.release, sh),
     published: publishedOut(m.published),
     ...(m.answeredWith?.length ? { answeredTogetherWith: m.answeredWith } : {}),
   };
@@ -116,11 +146,12 @@ export const findAskedBeforeTool = tool('find-asked-before', async (payload, con
   const key = issueKeyOf(payload);
   return withAccess(payload, context, key, async () => {
     const a = await askedBefore(key);
+    const sh = await shieldAll([...summariesOf(a.matches), ...a.elsewhere.map((e) => e.said)]);
     return {
       issueKey: key,
-      matches: a.matches.map(matchOut),
+      matches: a.matches.map((m) => matchOut(m, sh)),
       // how other councils answered the same question: guidance on what others released, never this council's answer
-      otherCouncils: a.elsewhere.map((e) => ({ council: e.council, title: e.title, answered: e.answeredAt, outcome: e.outcome, inTheirWords: shield(e.said) })),
+      otherCouncils: a.elsewhere.map((e) => ({ council: e.council, title: e.title, answered: e.answeredAt, outcome: e.outcome, inTheirWords: sh(e.said) })),
       askedTimes: a.asked.count,
       roundRobin: a.roundRobin ? { lead: a.roundRobin.lead, size: a.roundRobin.size, thisIsTheLead: a.roundRobin.isLead } : null,
       publishSuggested: a.publish ? { reason: `Asked ${a.publish.count} times (rule of ${a.publish.threshold})`, answerToPublish: a.publish.source } : null,
@@ -136,10 +167,11 @@ export const searchAnswersTool = tool('search-answers', async (payload, context)
     const r = await searchAnswers(projectKeyOf(payload), query);
     // a few words score lower than a whole request does, so say how strong each hit is in plain words instead
     const strength = (x) => (x >= 0.5 ? 'Strong match' : x >= 0.3 ? 'Likely match' : 'Possible match');
+    const sh = await shieldAll(summariesOf(r.matches));
     return {
       projectKey: r.projectKey,
       query: r.query,
-      matches: r.matches.map((m) => ({ ...matchOut(m), match: strength(m.score) })),
+      matches: r.matches.map((m) => ({ ...matchOut(m, sh), match: strength(m.score) })),
       searched: r.corpusSize,
       note: r.matches.length ? SUGGEST_ONLY : 'No answered request looks like this. Try other words or fewer of them.',
     };
@@ -210,6 +242,10 @@ export const requestClockTool = tool('request-clock', async (payload, context) =
 export const draftResponseTool = tool('draft-response', async (payload, context) => {
   const key = issueKeyOf(payload);
   return withAccess(payload, context, key, async () => {
+    // a request that already has its answer gets the answer, not a second letter
+    const { issue: target } = await getRequest(key);
+    const done = answeredOut(target);
+    if (done) return done;
     let sourceKey = payload.sourceKey ? issueKeyOf(payload, 'sourceKey') : null;
     let picked = null;
     if (!sourceKey) {
@@ -218,11 +254,8 @@ export const draftResponseTool = tool('draft-response', async (payload, context)
       if (!picked) return { issueKey: key, draft: null, note: 'No earlier answer is close enough to draft from. Name one with sourceKey if you know it.' };
       sourceKey = picked.key;
     }
-    const { draft, source, match } = await draftFrom(key, sourceKey);
-    // the letter greets the requester by name; the agent gets a placeholder (the panel's own draft keeps the name)
-    const { issue } = await getRequest(key);
-    const name = String(issue.doc.requester?.name ?? '').trim();
-    const letter = shield(name.length > 1 ? draft.body.split(name).join('[requester name]') : draft.body);
+    const { draft, source, match, text } = await draftForAgent(key, sourceKey);
+    const { letter, privacy } = screened(await personalCheck([text]), text);
     return {
       issueKey: key,
       from: { key: source.key, title: source.title, published: publishedOut(source.published) },
@@ -230,10 +263,11 @@ export const draftResponseTool = tool('draft-response', async (payload, context)
       draftKind: draft.kind,
       cite: draft.cite ?? null,
       needsEdit: !!draft.needsEdit,
-      ...(draft.notes?.length ? { checkBeforeSending: draft.notes } : {}),
+      ...checksOut(draft, privacy),
       ...(draft.newParts?.length ? { newParts: draft.newParts } : {}),
       subject: draft.subject,
       letter,
+      ...privacyOut(privacy),
       note: `Nothing has been sent. ${draft.needsEdit ? 'The part in square brackets needs the new information first. ' : ''}The officer reviews and sends it from the Asked & Answered panel on ${key}.`,
     };
   });
@@ -264,22 +298,63 @@ export const deadlineForecastTool = tool('deadline-forecast', async (payload, co
   });
 });
 
-/** The letter for the agent: the requester's name swapped for a placeholder (the panel keeps the name). */
+/** A request that is already answered: when, how, and where it's published, so the agent doesn't draft it again. */
+function answeredOut(issue) {
+  const r = issue.doc.release;
+  if (!r) return null;
+  const when = r.answeredAt ? ` on ${r.answeredAt}` : '';
+  const page = publishedOut(issue.doc.published);
+  return {
+    issueKey: issue.key,
+    alreadyAnswered: true,
+    answeredAt: r.answeredAt ?? null,
+    outcome: OUTCOMES[r.outcome] ?? r.outcome ?? null,
+    published: page,
+    draft: null,
+    note: `${issue.key} was already answered${when}, so nothing was drafted.${page ? ` The answer is on the disclosure log: ${page.url}` : ''}`,
+  };
+}
+
+/** The letter for the agent: the requester's name becomes a placeholder (the panel keeps it). */
 async function draftForAgent(key, sourceKey) {
   const { draft, source, match } = await draftFrom(key, sourceKey);
   const { issue } = await getRequest(key);
   const name = String(issue.doc.requester?.name ?? '').trim();
-  return { draft, source, match, issue, letter: shield(name.length > 1 ? draft.body.split(name).join('[requester name]') : draft.body) };
+  return { draft, source, match, issue, text: name.length > 1 ? draft.body.split(name).join('[requester name]') : draft.body };
+}
+
+/**
+ * Tool output can leave Atlassian, so a letter gets the same personal-details check the officer runs before sending:
+ * patterns for contact details and, when AI is on, names. An earlier answer can name a member of staff.
+ */
+function screened(check, text) {
+  const findings = check.find(text);
+  return { letter: findings.length ? redact(text, findings) : text, privacy: { findings, ai: check.ai } };
+}
+
+const privacyOut = (p) => ({
+  personalDetailsRemoved: p.findings.length ? describe(p.findings) : 'none found',
+  privacyCheck: p.ai ? 'patterns and AI' : 'patterns only: names were not checked',
+});
+
+// what the officer checks before sending, plus a line when this copy differs from the panel's or names weren't checked
+function checksOut(draft, p) {
+  const lines = [...(draft.notes ?? [])];
+  if (p.findings.length) lines.push(`This copy has ${describe(p.findings)} taken out. The draft in the panel still has them: its privacy check offers to remove them before sending.`);
+  if (!p.ai) lines.push('Names were not checked here because the AI check is off. Read the letter for staff or other people named before sending.');
+  return lines.length ? { checkBeforeSending: lines } : {};
 }
 
 export const readyDraftsTool = tool('ready-drafts', async (payload, context) => {
   const limit = Math.min(Math.max(parseInt(payload.limit ?? 6, 10) || 6, 1), MAX_BATCH);
   return withAccess(payload, context, null, async () => {
     const ready = await readyRequests(projectKeyOf(payload));
-    const drafts = [];
-    for (const o of ready.slice(0, limit)) {
-      const { draft, source, match, issue, letter } = await draftForAgent(o.key, o.best.key);
-      drafts.push({
+    const built = [];
+    for (const o of ready.slice(0, limit)) built.push({ o, ...(await draftForAgent(o.key, o.best.key)) });
+    const check = await personalCheck(built.map((x) => x.text));
+    const drafts = built.map(({ o, draft, source, match, issue, text }) => {
+      const { letter, privacy } = screened(check, text);
+      return {
         issueKey: o.key,
         title: o.title,
         deadline: o.clock.badge.text,
@@ -288,12 +363,13 @@ export const readyDraftsTool = tool('ready-drafts', async (payload, context) => 
         ...(o.roundRobin ? { roundRobin: `answers all ${o.roundRobin.size} requests in the round-robin` } : {}),
         draftKind: draft.kind,
         needsEdit: !!draft.needsEdit,
-        ...(draft.notes?.length ? { checkBeforeSending: draft.notes } : {}),
-      ...(draft.newParts?.length ? { newParts: draft.newParts } : {}),
+        ...checksOut(draft, privacy),
+        ...(draft.newParts?.length ? { newParts: draft.newParts } : {}),
         hasDraftNote: (issue.doc.log ?? []).some((l) => l.what === 'draft-note'),
         letter,
-      });
-    }
+        ...privacyOut(privacy),
+      };
+    });
     return {
       ready: ready.length,
       shown: drafts.length,
@@ -373,12 +449,14 @@ export const checkConsistencyTool = tool('check-consistency', async (payload, co
     return withAccess(payload, context, key, async () => {
       const a = await askedBefore(key);
       const c = consistencyOf({ outcome, exemptions }, a.matches);
+      const compared = a.matches.filter((m) => m.kind === 'same' || m.kind === 'partial');
+      const sh = await shieldAll(summariesOf(compared));
       return {
         issueKey: key,
         planned: { outcome, exemptions },
         consistent: !c,
         ...(c ? { severity: c.tone === 'danger' ? 'hard to defend' : 'check', earlier: c.key, earlierAnsweredAt: c.answeredAt, finding: `${c.title}. ${c.text}`, principle: c.cite } : {}),
-        comparedWith: a.matches.filter((m) => m.kind === 'same' || m.kind === 'partial').map((m) => ({ key: m.key, match: m.label, answer: releaseOut(m.release) })),
+        comparedWith: compared.map((m) => ({ key: m.key, match: m.label, answer: releaseOut(m.release, sh) })),
         note: 'A check against earlier answers, not legal advice: the officer decides. Changes nothing.',
       };
     });

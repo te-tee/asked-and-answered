@@ -216,9 +216,9 @@ modules:
       function: rovo-draft-response
       actionVerb: GET
       description: >
-        Drafts a reply letter for a request from an earlier answer: a pointer to the published page, the same position
-        as before, or the earlier release with a gap marked for new years. Picks the best earlier answer unless one is
-        named. Sends and saves nothing.
+        Drafts a reply from an earlier answer: a pointer to the published page, the same position, or the earlier
+        release with a gap for new years. Personal details are taken out. If already answered, says when and drafts
+        nothing. Sends and saves nothing.
       inputs:
         issueKey:
           title: Request key

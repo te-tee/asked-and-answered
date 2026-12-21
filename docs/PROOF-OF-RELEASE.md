@@ -63,3 +63,11 @@ Change one word of a kept piece in the file and it prints NOT OK.
 3. **Check.** Copy the receipt into the [check page](https://te-tee.github.io/asked-and-answered/#verify), with the
    fingerprint from the reply in the second box. It says **Matches** and shows the pieces and the tree. Or save the
    receipt as a file and run the script above.
+
+Done on the production install on 21 Dec 2026, on FOI-229:
+
+| Step | What it showed |
+| --- | --- |
+| Send | ![The reply ends with its fingerprint and release log entry 7](img/live-proof-reply.png) |
+| Publish | ![The page's Proof of release section, with the same fingerprint and the receipt](img/live-proof-page.png) |
+| Check | ![The check page: Matches, 3 pieces, entry 7, logged when it was sent](img/live-proof-check.png) |
