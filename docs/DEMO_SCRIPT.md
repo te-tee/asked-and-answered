@@ -1,161 +1,164 @@
 # Demo video script
 
-**About 3 minutes 11 seconds.** The rules allow anything under 5 minutes, and judges don't have to watch past 5. Many
-judges decide in the first 30 seconds, so by 0:30 they have heard the problem and what the app does about it.
+**3 minutes 56 seconds,** outro included. The limit is 5 minutes. The words take about 3:02 to say, so there is close
+to a minute of quiet for clicks to land. Don't rush it.
 
-**One story, told once:** the problem → Asked and Answered solves it, inside Jira → it's real, on two councils' logs →
-one request worked end to end → the next person finds the answer before they ask. Every feature on screen is there
-because the story needs it.
+**One story:** the same questions keep coming back → the app finds the earlier answer, inside Jira → it's a real problem,
+on real data → one request worked from start to finish → the next one is safe to send → the next person finds the answer
+themselves. A judge who stops at 0:14 knows what it is. One who stops at 1:14 has seen it in Jira and seen the proof.
 
 ## The words, in order
 
-These are the only words you say. Short sentences, a breath at each full stop. Read them aloud once with a timer
-before recording.
+These are the only words you say. Say each full stop. Read them aloud once with a timer before recording.
 
 | # | Time | Scene | You say |
 | --- | --- | --- | --- |
-| 1 | 0:00–0:21 | The problem | In the UK, anyone can send their council a freedom of information request: a question it must answer, by law, within twenty working days. Each answer takes an officer about five hours. Often, the same question was answered before. Nobody finds it, so the hours are spent again. |
-| 2 | 0:21–0:35 | We solve it | Asked and Answered solves this, inside Jira. The moment a request lands, it finds the earlier answer, question by question. On our demo council, seventeen of twenty-two open requests can reuse one. |
-| 3 | 0:35–1:01 | It's real | And it's real. This is the real log of Barnet, a London council. Every tower is a question asked again. In a test we wrote down before running it, thirty-six percent of Barnet's requests had been answered before. At Camden, twenty percent. We estimate that's four and a half thousand officer hours a year, at Barnet alone. |
-| 4 | 1:01–1:41 | One request, end to end | Take cyber attacks: twelve journalists sent the same request in one week. Claude, running on Atlassian, reads it part by part. Two of the four parts were answered before. Two are new. One press sends just the new parts to the teams that hold them, due before the legal deadline. The draft answers the old parts and leaves a gap for each new one. It can't be sent until they're filled. Then one send answers all twelve. |
-| 5 | 1:41–2:16 | Safe to send, and provable | Every part of this one was answered last March. One press drafts the reply. Before it goes, the privacy check finds a staff member's name, phone and email, and takes them out. The reply ends with a fingerprint of exactly what was released. Publish it, and the public page carries the same fingerprint. Anyone can check the page is what was sent. |
-| 6 | 2:16–2:28 | The next person finds it first | Published answers reach the next person too. A resident starts typing parking fines 2025, and the answer appears before they send anything. |
-| 7 | 2:28–2:54 | Rovo, Teamwork Graph and MCP | The Records Officer is a Rovo agent. Ask what's due this week, and it answers with the deadlines and what was asked before. It drafts, but saves nothing until you say yes. Other councils' published answers are in Teamwork Graph, so Rovo search finds them too. And the same twelve tools work from Claude Code, over MCP. |
-| 8 | 2:54–3:04 | Close | Asked and Answered. Every answer you give is ready for the next person who asks. Try it in your browser: the link is below. |
+| 1 | 0:00–0:14 | The hook | Councils get the same questions again and again, and each answer takes about five hours. Asked and Answered finds the answer they already gave, inside Jira. |
+| 2 | 0:14–0:40 | The desk | In the UK, anyone can ask their council for information, and by law it has twenty working days to answer. This is a records team's desk, in Jira Service Management. Twenty-two requests are open. For seventeen of them, the team has already answered some or all of it. The app only suggests. The officer decides. |
+| 3 | 0:40–1:14 | It's real | Does this really happen? This is the real log of Barnet, a London council. Nine thousand requests. Every tower is a subject people keep asking about. No known next of kin: sixty-nine times. We wrote our test down before we ran it. Thirty-six percent of Barnet's requests had been answered before. At Camden, twenty percent. For Barnet alone, we estimate four and a half thousand officer hours a year. |
+| 4 | 1:14–2:06 | One request, start to finish | Here is one request, start to finish. Twelve journalists asked about cyber attacks in the same week. Claude, running on Atlassian, reads the request part by part. Two of the four parts were answered before. Two are new. One press sends only the new parts to the teams that hold them, due before the legal deadline. Then the app drafts the reply. The old parts are filled in, and each new part has a gap. It can't be sent until the gaps are filled. And when it's ready, one send answers all twelve. |
+| 5 | 2:06–2:42 | Safe to send | This one asks for consultant contracts, and every part was answered last March. One press drafts the reply. Before it goes out, the privacy check finds a staff member's name, phone and email. One press takes them out. Then the officer sends it, and publishes the answer for everyone. The page carries a fingerprint, so anyone can check it matches what was sent. |
+| 6 | 2:42–3:02 | The next person | Now the next person can find it. People don't use council words. They ask how many drivers got tickets. The app knows councils call that parking fines, and shows the published answer, before anyone sends a request. |
+| 7 | 3:02–3:32 | Rovo, Teamwork Graph and MCP | The Records Officer is a Rovo agent. Ask what's due this week, and it lists the deadlines and what was asked before. It can draft a reply, but it saves nothing until you say yes. Answers published by other councils are in Teamwork Graph, so Rovo search finds them too. And the same twelve tools work outside Jira, here in Claude Code, over MCP. |
+| 8 | 3:32–3:56 | Close | If reuse saves half the time on a repeat question, Barnet alone would get back about fifty-seven thousand pounds a year. Asked and Answered. Answer it once, and the next person finds it. |
 
 Then the outro clip, 7 seconds, no voice.
 
-About 380 spoken words: 2:37 at 145 words a minute, which leaves about 27 seconds across the scenes for clicks to land
-in silence, plus the 7-second outro. Scenes 4 and 5 have the most clicks, so each of their lines is matched to its
-click under **Scene by scene**, with the silent seconds it has left. If a scene runs long, cut in this order: the
-Teamwork Graph sentence in scene 7, then the MCP sentence, then the Camden sentence in scene 3.
+**What each scene is for:** 1 and 2 say what it is. 3 is impact. 4 is the technical work and the design. 5 is trust. 6 is
+the new idea: the request that never gets sent. 7 is Rovo, Teamwork Graph and MCP, for the bonus prizes. 8 is impact again.
+
+**If you need to cut,** in this order: the Camden sentence in scene 3, then the fingerprint sentence in scene 5. Keep all
+of scene 7.
 
 ## Before you record
 
-1. **Deploy.** Everything up to pull request #104 is on `main`. Run `forge deploy -e production`: it carries the fix
-   from #103 that makes a sent reply show in the comments at once.
-2. **Reset the demo,** on the day you record: Jira **Settings > Apps > Asked & Answered > Load the demo again**. Fresh
-   dates, nothing sent, an empty release log, and the four teams for scene 4.
-3. **Check the AI is on.** Open "Cyber attacks on the council 2021-2025". The **AI check** box must say "2 of 4 parts
-   answered before · 2 new". If it doesn't, Forge LLMs aren't on for the site: record scene 4 in the
-   [sandbox](https://te-tee.github.io/asked-and-answered/?notour=1#FOI-71) and keep the same words.
-4. **Check Teamwork Graph.** The app's Settings should say "Search index: ready" (connect it first: JUDGES.md, Bonus
-   parts). If not, drop that sentence.
-5. **Open these tabs, in order,** signed in as the site admin, browser zoom 125%, bookmarks bar hidden:
-   1. Records desk, **Open requests** tab.
-   2. Records desk, **Repeat map** tab, **City** (it opens on the demo council).
+1. **Get the new code on the site.** Scene 3 needs the new Barnet headline and labels, and scene 6 needs the second look.
+   Both must be on `main` and deployed: `forge deploy -e production`.
+2. **Reset the demo** on the day you record: Jira **Settings > Apps > Asked & Answered > Load the demo again**.
+3. **Check the AI is on.** Open "Cyber attacks on the council 2021-2025". The **AI check** must say "2 of 4 parts answered
+   before · 2 new".
+4. **Check scene 6.** On the portal, type "how many drivers got tickets in 2025". The first result must be **Parking fines
+   issued in 2025 by street**, with "Councils call this parking fines." under it.
+5. **Check Teamwork Graph.** The app's Settings should say "Search index: ready". If not, drop that sentence.
+6. **Open these tabs, in order,** signed in as the site admin, browser zoom 125%, bookmarks bar hidden, notifications off:
+   1. Records desk, **Open requests**.
+   2. Records desk, **Repeat map**, **City**.
    3. "Cyber attacks on the council 2021-2025".
    4. "All consultant contracts signed in 2025".
    5. The customer portal's **Information request** form, in a private window, signed in as a customer.
    6. Rovo chat with **Records Officer** open.
    7. Rovo search: the box at the top of Jira.
    8. A terminal with Claude Code connected to the app ([MCP.md](demo/MCP.md)), the question typed but not sent.
-6. **Record at 1920×1080.** Voice live or separately, whichever is more relaxed. No music.
+7. **Record the screen first, at 1920×1080, one file per scene.** Move the mouse slowly. Stop for one second before and
+   after every click: that second is where the zoom goes. Record the voice afterwards, over the finished picture.
 
 ## Scene by scene
 
-Start each line as its click happens. When a click takes longer than its line, cut the wait in the edit. When a line
-is longer than its click, let the picture hold.
+Captions are the text on screen, 3 to 8 words each, so the story also works with the sound off.
 
-### 1. The problem (0:00–0:21)
+### 1. The hook (0:00–0:14)
 
-**On screen:** `docs/video/intro.mp4` (12 seconds): one request arriving, the same one again twice, "About 1 in 3"
-from Barnet's real log, then the name. Start speaking at 0:00, over it. Freeze the last frame, the name, until the
-scene ends.
+**On screen:** `docs/video/intro.mp4` (12 seconds), then hold its last frame. Start speaking at once. Pause after "five
+hours", so that "Asked and Answered" lands when the name appears, at about 9 seconds. The clip has its own text.
 
-### 2. We solve it (0:21–0:35)
+### 2. The desk (0:14–0:40)
 
-**On screen:** the name stays up for "Asked and Answered solves this, inside Jira." Cut to tab 1, **Open requests**,
-on "On our demo council": the big "17 of 22" heads the page. Hold on it.
-
-**On-screen text:** "Wrenmouth City Council: a fictional demo council".
-
-### 3. It's real (0:35–1:01)
-
-**On screen:** tab 2. Press **Barnet's real log** (top right of the map) on "And it's real". Let the towers rise, then
-press **Play the years** on "In a test": the city grows from 2022 to 2026 while you give the two shares. Don't click a
-tower.
-
-**On-screen text,** lower third, one line at a time:
-- On "thirty-six percent": "Barnet: 36% answered before · 9,049 requests · 95% interval 29% to 42%"
-- On "At Camden": "Camden: 20% answered before · 4,347 requests · 16% to 26%"
-- When the years finish playing, shown but not said: "Barnet: 1,615 requests (2022) → 2,395 (2025) · on time 95.9% →
-  91.6%"
-- On "four and a half thousand": "≈ 4,550 officer hours, ≈ £114,000 a year · estimate from published time and pay
-  rates"
-
-Small, all through the scene: "Barnet's and Camden's published FOI logs (Open Government Licence v3.0). Test written
-down before it was run."
-
-### 4. One request, end to end (1:01–1:41)
-
-**On screen:** tab 2, still on the map.
-
-| You say | You do | Seconds to say it |
+| You say | You do | Caption |
 | --- | --- | --- |
-| Take cyber attacks: twelve journalists sent the same request in one week. | Press **Demo council** (top right of the map), click the label of the tallest tower, **Cyber attacks on the council 2020…**, then press **Answer FOI-…** in the panel. Cut the camera flight and the page load. The request opens on **Partly answered before**. | 5 |
-| Claude, running on Atlassian, reads it part by part. Two of the four parts were answered before. Two are new. | Zoom on the **AI check**: two green ticks, two grey, "2 of 4 parts answered before · 2 new". | 8 |
-| One press sends just the new parts to the teams that hold them, due before the legal deadline. | Press **Ask the teams for the 2 new parts**. Hold until both rows show: "Sub-task FOI-… · IT and digital" and "Sub-task FOI-… · Finance", each with its date. | 7.5 |
-| The draft answers the old parts and leaves a gap for each new one. It can't be sent until they're filled. | Press **Draft answer from FOI-…**, then **Go to the gap**: the "[add the new information here before sending]" lines are highlighted. | 9 |
-| Then one send answers all twelve. | Hold on the tick box **Then send the same answer to the other 11 requests in this round-robin**. Don't send. | 2.5 |
+| In the UK, anyone can ask… twenty working days to answer. | Cut straight to tab 1, the whole Jira window. Hold still. | By law: 20 working days to answer |
+| This is a records team's desk… Twenty-two requests are open. | Slow zoom toward the headline. | |
+| For seventeen of them… | Rest on the big **17 of 22**. | 17 of 22 already answered, in full or part |
+| The app only suggests. The officer decides. | Zoom back out. | It suggests. The officer decides. |
 
-The lines take 32 seconds, which leaves 8 seconds of silence for the clicks. Spend most of it after "Two are new" and
-on the gap.
+Small, bottom left, through scenes 2 and 4 to 7: **"Live on a Jira site · Wrenmouth is a fictional council"**. Only over
+footage from the real site, never over the sandbox.
 
-### 5. Safe to send, and provable (1:41–2:16)
+### 3. It's real (0:40–1:14)
 
-**On screen:** tab 4. Its verdict says **Answered before**, with "All 5 parts answered before".
-
-| You say | You do | Seconds to say it |
+| You say | You do | Caption |
 | --- | --- | --- |
-| Every part of this one was answered last March. One press drafts the reply. | Point at the verdict, then press **Draft answer from FOI-…**. | 6 |
-| Before it goes, the privacy check finds a staff member's name, phone and email, and takes them out. | Press **Send to requester**. The privacy check lists "1 name, 1 phone number and 1 email address". Press **Remove 3 and continue**. | 7.5 |
-| The reply ends with a fingerprint of exactly what was released. | Press **Send now**. Cut the reload. Scroll to the reply's last line, "Fingerprint of what we released: …", and zoom on it. | 4.5 |
-| Publish it, and the public page carries the same fingerprint. | In the panel, press **Publish to disclosure log**, then **Publish**. | 4 |
-| Anyone can check the page is what was sent. | Hold on **Proof of release: what the public can check**, with the fingerprint and its tree. | 4 |
+| Does this really happen? This is the real log… Nine thousand requests. | Tab 2. Press **Barnet's real log**. The towers rise. | Barnet Council's real log · 9,049 requests |
+| Every tower is a subject people keep asking about. | Let the city settle. | |
+| No known next of kin: sixty-nine times. | Click the label **69 No Known Next of Kin**. The list of requests opens. Hold for two seconds, then **Close**. | Asked 69 times since 2022 |
+| We wrote our test down before we ran it. | Press **Play the years**. It runs for 12 seconds. | Test written down before it was run |
+| Thirty-six percent… | The big number turns to **36%** when the years finish. Trim the clip so it lands on this line. | Barnet: 36% answered before (29% to 42%) |
+| At Camden, twenty percent. | Hold. | Camden: 20% (16% to 26%) |
+| For Barnet alone, we estimate… | Hold. | ≈ 4,550 officer hours, ≈ £114,000 a year (estimate) |
 
-The lines take 26 seconds, which leaves 9 seconds of silence. Spend it on the privacy list and the fingerprint.
+Small, all through: "Barnet's and Camden's published FOI logs, Open Government Licence v3.0. Sample judged by an AI model."
 
-Optional, +10 seconds: press **check it independently**, paste the receipt from the published page, press **Check**:
-**Matches**.
+### 4. One request, start to finish (1:14–2:06)
 
-### 6. The next person finds it first (2:16–2:28)
+The scene that matters most. Give it the most room.
 
-**On screen:** tab 5. In **Search our published answers first**, type "parking fines 2025" as you say it. Two published
-answers appear, and the second says it doesn't cover 2025. Point at **This answers my question**. Don't press Send.
+| You say | You do | Caption |
+| --- | --- | --- |
+| Here is one request… in the same week. | Tab 3. It opens on **Partly answered before**. | 12 journalists, one question |
+| Claude, running on Atlassian, reads… | Zoom to the **AI check**. | Claude reads it part by part |
+| Two of the four parts were answered before. Two are new. | Point at the two green ticks, then the two grey ones. Quiet for a second. | 2 answered before · 2 new |
+| One press sends only the new parts… | Press **Ask the teams for the 2 new parts**. Hold until both sub-tasks show, with team and date. | Only the new parts go to the teams |
+| Then the app drafts the reply. The old parts are filled in… | Press **Draft answer from FOI-…**, then **Go to the gap**. | Drafted from the earlier answer |
+| It can't be sent until the gaps are filled. | Rest on the highlighted "[add the new information here…]". | No gaps can slip out |
+| And when it's ready, one send answers all twelve. | Rest on **Then send the same answer to the other 11 requests in this round-robin**. Don't send. | One send answers all 12 |
 
-### 7. Rovo, Teamwork Graph and MCP (2:28–2:54)
+### 5. Safe to send (2:06–2:42)
 
-**On screen,** two seconds or so on each:
-1. Tab 6, Records Officer: ask "What's due this week, and what's been asked before?" and let it answer.
-2. Tab 7: type "pothole compensation" in Rovo search. Ashmere's answer comes up under **Published FOI answers**.
-3. Tab 8: send the question in Claude Code. The line `asked-answered - desk-summary (MCP)` appears with the answer.
+| You say | You do | Caption |
+| --- | --- | --- |
+| This one asks for consultant contracts… One press drafts the reply. | Tab 4, **Answered before**. Press **Draft answer from FOI-…**. | Every part answered before |
+| Before it goes out, the privacy check finds… | Press **Send to requester**. The list opens: 1 name, 1 phone number, 1 email address. | Personal details, caught before sending |
+| One press takes them out. | Press **Remove 3 and continue**. | |
+| Then the officer sends it, and publishes the answer for everyone. | Press **Send now** and cut the reload. Press **Publish to disclosure log**, then **Publish**. | The officer sends and publishes |
+| The page carries a fingerprint… | Zoom to **Proof of release: what the public can check**. | Anyone can check it |
 
-### 8. Close (2:54–3:11)
+### 6. The next person (2:42–3:02)
 
-**On screen:** the Records desk for the line, then `docs/video/outro.mp4` (7 seconds, no voice).
+| You say | You do | Caption |
+| --- | --- | --- |
+| Now the next person can find it. | Tab 5, the empty search box. | The public sees this |
+| People don't use council words. They ask how many drivers got tickets. | Type "how many drivers got tickets in 2025", at a normal speed. | In their own words |
+| The app knows councils call that parking fines… | Zoom to the first result and its line **Councils call this parking fines.** | "Drivers got tickets" → parking fines |
+| …before anyone sends a request. | Point at **This answers my question**. Don't press **Send**. | Answered before it's sent |
+
+### 7. Rovo, Teamwork Graph and MCP (3:02–3:32)
+
+Full screen, one after the other, with the product's name as the caption. Cut every wait.
+
+| You say | You do | Caption |
+| --- | --- | --- |
+| The Records Officer is a Rovo agent… until you say yes. | Tab 6. Ask "What's due this week, and what's been asked before?" Show the answer. | Rovo agent: Records Officer |
+| Answers published by other councils… | Tab 7. Search "pothole compensation". Ashmere's answer is under **Published FOI answers**. | Teamwork Graph: other councils' answers |
+| And the same twelve tools… over MCP. | Tab 8. Send the question. Zoom to `asked-answered - desk-summary (MCP)`. | MCP: the same 12 tools |
+
+### 8. Close (3:32–3:56)
+
+**On screen:** the city from tab 2, still, on Barnet, for the money line. Caption: "≈ £57,000 a year back, if reuse saves
+half the time". Cut to the desk on "Asked and Answered". Then `docs/video/outro.mp4`, 7 seconds, no voice.
 
 ## Editing
 
-1. `intro.mp4` first, `outro.mp4` last.
-2. Cut every wait: page loads, Rovo thinking, the camera flying. Nobody should watch a spinner.
-3. Zoom in (1.3× to 1.5×) on what you point at in scenes 4 and 5: the AI check, the sub-task rows, the gap, the privacy
-   check, the fingerprint. Judges watch on laptops.
-4. Add the on-screen text for scenes 2 and 3: white on a dark band at the bottom, one line at a time.
-5. Captions: YouTube Studio > Subtitles, upload `docs/video/transcript.txt`, choose **Auto-sync**. Many judges watch
-   muted.
-6. Thumbnail `docs/img/thumbnail.png`. Title: "Asked & Answered: FOI requests answered from the answers you already
-   gave". Upload as **Public** and put the link in Devpost.
+1. **Zoom on clicks,** 1.3× to 1.6×, easing in over half a second and out over half a second. One zoom at a time. Any
+   editor does this; only build it in Remotion if everything else is finished.
+2. **Cut every wait:** page loads, Rovo thinking, the camera flying. Hard cuts between scenes, no transitions.
+3. **Captions:** white on a dark band at the bottom, one at a time, on screen for at least two seconds.
+4. **Sound:** voice only. No music, so there's nothing to license.
+5. **Subtitles:** YouTube Studio > Subtitles, upload `docs/video/transcript.txt`, choose **Auto-sync**.
+6. **Watch it once with the sound off, and once on a phone.** If you can't follow it, a caption is missing or a zoom is
+   too far out.
+7. Thumbnail `docs/img/thumbnail.png`. Title: "Asked & Answered: FOI requests answered from the answers you already gave".
+   Upload as **Public** and put the link in Devpost.
 
 ## If something goes wrong
 
-- **No AI check on the site:** record scene 4 in the sandbox (`?notour=1#FOI-71`). Same code, simulated AI, same words.
+- **No AI check on the site:** record scene 4 in the [sandbox](https://te-tee.github.io/asked-and-answered/?notour=1#FOI-71)
+  and take the "Live on a Jira site" line off. Its AI is simulated and says so, so leave that label in the picture.
 - **Ask the teams says there's no sub-task type:** press **Load the demo again**, or record scene 4 in the sandbox.
-- **The reply doesn't show in the comments after Send now:** production isn't on #103 yet. Deploy, or reload the page
-  and cut the reload.
+- **The portal doesn't find parking fines from "drivers got tickets":** the new code isn't deployed. Deploy, or type
+  "parking fines 2025" and say: "A resident starts typing parking fines, and the published answer appears, before anyone
+  sends a request."
 - **The privacy check finds something different:** keep it if it removes the staff member's details.
 - **Rovo answers differently:** keep any answer that lists due requests and earlier answers. If Rovo fails, record the
-  sandbox's Rovo page (`?notour=1#rovo`) and press **What's due this week, and what's been asked before?**
+  sandbox's Rovo page (`?notour=1#rovo`).
 - **Rovo search doesn't find the councils' answers:** drop that sentence.
 - **Claude Code shows "1 failed":** ask again, or show `docs/img/live-mcp-desk.png` for those two seconds.
 - **A take goes wrong after Send:** **Load the demo again** and redo that scene. It replaces only what the loader made.
@@ -170,5 +173,7 @@ answers appear, and the second says it doesn't cover 2025. Point at **This answe
 | Camden 20% (16% to 26%), 4,347 requests | [RESULTS-CAMDEN.md](proof/RESULTS-CAMDEN.md) |
 | Barnet 1,615 (2022) → 2,395 (2025) requests; on time 95.9% → 91.6% | [ONTIME.md](proof/ONTIME.md). 2021's count starts in February, so it isn't used. |
 | ≈ 4,550 officer hours, ≈ £114,000 a year | [SAVINGS.md](proof/SAVINGS.md): an estimate from 2025's volume, the measured share, 5 h 21 min a request and £25 an hour |
-| 17 of 22; 12 journalists; 2 of 4 parts; 5 parts | The demo council after **Load the demo again** |
+| Barnet: ≈ £57,000 a year back | [SAVINGS.md](proof/SAVINGS.md): **only if** reuse saves half the time a repeat takes, which nobody has measured. Keep the "if". |
+| No Known Next of Kin, 69 times | The tower of that name in the city: 69 requests from April 2022 to August 2026 (`ui/src/data/barnet-city.json`). The log has titles only, so don't say the answers were the same. |
+| 17 of 22; 12 journalists; 2 of 4 parts; every part of the contracts request | The demo council after **Load the demo again** |
 | Answered last March | The earlier consultancy answer closes 268 days before **Load the demo again**, so it falls in March for a demo loaded from 25 November to 24 December. Loaded later, say "last spring". |
