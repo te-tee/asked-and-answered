@@ -1,0 +1,42 @@
+# Proof of release
+
+A disclosure log is only worth something if people can trust it says what was sent. Proof of release lets anyone check
+that a published answer is word for word what the council released, with personal details removed in plain sight and
+nothing else changed.
+
+## How it works
+
+1. **At Send.** What was released is cut into pieces: each sentence, and each personal detail on its own. Each piece is
+   hashed with its own random salt, and the hashes are folded into one fingerprint (a Merkle root). The fingerprint goes
+   into the **release log** and at the end of the reply, so the requester holds it too.
+2. **The release log.** Every fingerprint, in order, each entry chained to the one before by a hash, as Certificate
+   Transparency does for web certificates. Nothing edits or removes an entry, so a quiet rewrite breaks the chain.
+3. **At Publish.** The disclosure page shows each kept piece with its salt, and only the hash of each removed one,
+   marked "name removed" and so on. Its receipt is on the page.
+4. **Anyone checks.** Paste the receipt at the [check page](https://te-tee.github.io/asked-and-answered/#verify). The
+   browser rebuilds the fingerprint from the page's own words and compares it with the log entry and, for the
+   requester, with the one in their reply. Nothing is sent anywhere.
+
+## What it proves, and what it doesn't
+
+- **Proves:** the page's words are the released words, in the same order, except the pieces marked removed. Changing
+  one word, one salt, the order, or removing a piece quietly gives a different fingerprint.
+- **Keeps private:** a removed piece shows only its hash. Its salt stays with the council, so a short detail such as a
+  name can't be found by hashing guesses.
+- **Doesn't prove:** that what was released was right, or complete. It binds the page to the release, not the release
+  to the truth.
+- **Answers sent before this existed** get their fingerprint when published, and the page says so ("hasn't changed
+  since it was published") instead of claiming it matches what was sent.
+- **A detail found only at publishing** removes its whole sentence, since a piece can't be split after its fingerprint
+  is logged. The page marks the sentence as removed.
+
+Plain SHA-256 hashes, no zero-knowledge circuits: anyone can recompute them with any SHA-256 tool. The code is
+[src/engine/receipt.js](../src/engine/receipt.js) and [src/releaseLog.js](../src/releaseLog.js); the tests are
+[test/receipt.test.js](../test/receipt.test.js) and the send-and-publish test in
+[test/answer.test.js](../test/answer.test.js).
+
+## Try it
+
+In the [sandbox](https://te-tee.github.io/asked-and-answered/), open FOI-5, **Publish to disclosure log**, then open
+the page: the check shows 6 pieces kept and 3 removed (a name, a phone number and an email), the tree they fold into,
+and the log entry. **Check it as a member of the public** opens the paste page with that receipt.

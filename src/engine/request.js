@@ -11,6 +11,7 @@ import { EVENT_TYPES } from './clock.js';
 //   group                round-robin group: the lead request and the others
 //   published            disclosure log page for this answer
 //   log, reply           what the officer decided and sent
+//   receipt              fingerprint of what was released, with every piece and salt, and its release log entry
 //   arrival              matched the moment it arrived: when, which earlier answer, which kind
 //   demo                 1 when the demo loader made the request
 export const REQUEST_PROP = 'aa.request';
@@ -51,6 +52,7 @@ export function requestDoc(stored, { defaultLaw, created }) {
     ...(doc.checked && typeof doc.checked === 'object' ? { checked: doc.checked } : {}), // officers' word on suggested matches: { [key]: { same, by, at } } // new parts sent to teams as sub-tasks
     ...(doc.arrival ? { arrival: doc.arrival } : {}), // matched when it arrived: when, against which earlier answer
     ...(doc.history ? { history: doc.history } : {}), // past reply read on setup: when, and whether one was found
+    ...(doc.receipt?.root && Array.isArray(doc.receipt.leaves) ? { receipt: doc.receipt } : {}), // proof of release: see engine/receipt.js
     ...(doc.demo ? { demo: 1 } : {}), // made by the demo loader; only these are removed by a demo reset
   };
 }

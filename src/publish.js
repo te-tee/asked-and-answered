@@ -5,6 +5,8 @@ import { loadCorpus } from './corpus.js';
 import { disclosurePage } from './engine/disclosure.js';
 import { acceptFindings, describe, findPersonal, mergeFindings, redact } from './engine/privacy.js';
 import { aiPersonal } from './ai.js';
+import { reveal, shownText } from './engine/receipt.js';
+import { receiptFor } from './receipts.js';
 
 // Publishing an answer to the disclosure log: one Confluence page per answer in the team's disclosure log space. Once a
 // request's answer is published, "Asked before" points later requests at the page, and the portal shows it to people
@@ -49,7 +51,21 @@ const withoutPersonal = (issue, findings) =>
     ? { ...issue, summary: redact(issue.summary, findings), doc: { ...issue.doc, release: issue.doc.release && { ...issue.doc.release, summary: issue.doc.release.summary && redact(issue.doc.release.summary, findings) } } }
     : issue;
 
-function pageFor(issue, config, asked) {
+/**
+ * The receipt the page shows, and the page's "what we released" read back from it, so the words on the page are
+ * exactly what anyone rebuilding the fingerprint sees. Only a receipt for the summary as it stands now counts.
+ */
+function pageReceipt(issue, findings) {
+  const full = issue.doc.receipt;
+  const summary = issue.doc.release?.summary ?? '';
+  if (!full?.leaves || full.leaves.map((l) => l.text).join('') !== summary) return null;
+  const shown = reveal(full, findings.filter((f) => summary.includes(f.text)));
+  return { ...shown, when: full.when ?? 'sent', ...(full.log ? { log: full.log } : {}) };
+}
+
+const withReceipt = (issue, receipt) => (receipt ? { ...issue, doc: { ...issue.doc, release: { ...issue.doc.release, summary: shownText(receipt) } } } : issue);
+
+function pageFor(issue, config, asked, receipt = null) {
   return disclosurePage({
     key: issue.key,
     title: issue.summary,
@@ -59,6 +75,7 @@ function pageFor(issue, config, asked) {
     asked,
     orgName: config.orgName,
     note: issue.doc.demo ? issue.doc.note : null,
+    receipt,
   });
 }
 
@@ -73,7 +90,9 @@ export async function publishPreview(sourceKey) {
   const issue = await loadIssue(assertIssueKey(sourceKey), config);
   checkPublishable(issue);
   const findings = issue.doc.published ? [] : await pagePrivacy(issue, config);
-  const page = pageFor(withoutPersonal(issue, findings), config, await askedTimes(issue, config));
+  const receipt = pageReceipt(issue, findings);
+  const page = pageFor(withReceipt(withoutPersonal(issue, findings), receipt), config, await askedTimes(issue, config), receipt);
+  if (!receipt && issue.doc.release?.summary && !issue.doc.published) page.preview.push('Proof of release: this answer was sent before replies were fingerprinted, so its fingerprint goes into the release log when you publish.');
   return {
     key: issue.key,
     spaceKey: config.spaceKey,
@@ -81,6 +100,7 @@ export async function publishPreview(sourceKey) {
     preview: page.preview,
     published: issue.doc.published,
     privacy: { findings: findings.map(({ kind, label, text, why, by }) => ({ kind, label, text, why, by })), removed: describe(findings) },
+    receipt: receipt ? { root: receipt.root, pieces: receipt.pieces, removed: receipt.leaves.filter((l) => l.removed).length, log: receipt.log?.n ?? null, when: receipt.when } : issue.doc.release?.summary ? { pending: true } : null,
   };
 }
 
@@ -98,7 +118,12 @@ export async function publishAnswer(sourceKey, account, opts = {}) {
   if (!spaceKey) throw user('No disclosure log space is set. Add its key on the Asked & Answered settings page.');
   const spaceId = opts.spaceId ?? (await spaceIdOf(spaceKey));
   const findings = await pagePrivacy(issue, config, { remove: Array.isArray(opts.remove) ? opts.remove : [] });
-  const page = pageFor(withoutPersonal(issue, findings), config, opts.asked ?? (await askedTimes(issue, config)));
+  // an answer sent before receipts existed (or loaded by the demo) gets its fingerprint logged now, and says so
+  let full = issue.doc.receipt ?? null;
+  if (!full && issue.doc.release?.summary) full = await receiptFor({ key: issue.key, text: issue.doc.release.summary, answeredAt: issue.doc.release.answeredAt ?? null, at: opts.at ?? new Date().toISOString().slice(0, 10), config, when: 'published', findings });
+  const withFull = full ? { ...issue, doc: { ...issue.doc, receipt: full } } : issue;
+  const receipt = pageReceipt(withFull, findings);
+  const page = pageFor(withReceipt(withoutPersonal(withFull, findings), receipt), config, opts.asked ?? (await askedTimes(issue, config)), receipt);
   const body = { representation: 'storage', value: page.storage };
   let created;
   try {
@@ -109,8 +134,8 @@ export async function publishAnswer(sourceKey, account, opts = {}) {
   }
   await confluence.post(route`/wiki/rest/api/content/${created.id}/label`, page.labels.map((name) => ({ prefix: 'global', name }))).catch((e) => console.warn('labels not added', e.message));
   const url = created._links?.base && created._links?.webui ? `${created._links.base}${created._links.webui}` : created._links?.webui ?? null;
-  const published = { url, pageId: String(created.id), title: created.title ?? page.title, spaceKey, at: opts.at ?? new Date().toISOString().slice(0, 10), by: account ?? null, ...(findings.length ? { removed: findings.length } : {}) };
-  const doc = { ...issue.doc, published, pub: 1, log: [...(issue.doc.log ?? []), { what: 'published', at: opts.at ?? new Date().toISOString(), by: account ?? null, pageId: published.pageId }] };
+  const published = { url, pageId: String(created.id), title: created.title ?? page.title, spaceKey, at: opts.at ?? new Date().toISOString().slice(0, 10), by: account ?? null, ...(findings.length ? { removed: findings.length } : {}), ...(receipt ? { receipt: { root: receipt.root, log: receipt.log?.n ?? null } } : {}) };
+  const doc = { ...withFull.doc, published, pub: 1, log: [...(issue.doc.log ?? []), { what: 'published', at: opts.at ?? new Date().toISOString(), by: account ?? null, pageId: published.pageId }] };
   await writeRequestProp(issue.key, doc);
   return { key: issue.key, published };
 }

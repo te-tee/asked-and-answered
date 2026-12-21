@@ -104,6 +104,10 @@ And underneath:
   subjects likely to come back soon because they come back at this time every year.
 - **Disclosure log**: publishing creates a page in a Confluence space after the officer has seen exactly what it will
   say. Who asked is never published.
+- **Proof of release** (`src/engine/receipt.js`): every reply carries a fingerprint of what was released, logged in an
+  append-only release log. The published page shows each kept sentence with its salt and only a hash for each removed
+  personal detail, so anyone can rebuild the fingerprint and see the page is word for word what was sent, with nothing
+  changed but what's marked removed: [how it works](docs/PROOF-OF-RELEASE.md).
 - **Demo loader** (Settings page): creates the fictional Wrenmouth City Council's service project, request type,
   82 requests with their dates and answers, a disclosure log space with six published answers, and two fictional
   neighbouring councils' published answers.
@@ -283,7 +287,8 @@ Then:
 5. **Desk, Deadlines**: 91.1% on time, Adequate. Two requests this week decide whether it drops to Unsatisfactory, and
    the round-robin of twelve lands after Christmas.
 6. **Desk, Publish next**: pothole compensation, asked three times and never published. Press **Publish to disclosure log**,
-   check the preview and publish: a page appears in the Confluence space, without anyone's name.
+   check the preview and publish: a page appears in the Confluence space, without anyone's name. Open it: the proof of
+   release shows the page rebuilds the fingerprint in the release log.
 7. **Portal, Information request**: type "parking fines 2025". The published answer shows before a request is sent;
    press **This answers my question**. Then try "parking fines 2027": the portal says 2027 isn't published yet. Ask
    two things at once ("Parking fines in 2025 by street. Also, how much was spent on consultants in 2025/26?") and it

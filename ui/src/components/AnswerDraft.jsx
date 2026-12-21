@@ -222,6 +222,7 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
           <span>
             {requester?.name ?? 'The requester'} will see this letter on the portal and by email{toGroup && roundRobin?.isLead ? `, and so will the ${roundRobin.size - 1} other requesters` : ''}. It can't be unsent.
           </span>
+          {summary.trim() && <span className="small muted">It ends with a fingerprint of what you released, so if you publish it, anyone can check the page against what was sent.</span>}
           <div className="row">
             <button type="button" className="btn btn-primary" onClick={() => send('reply')}>Send now</button>
             <button type="button" className="btn btn-subtle" onClick={() => setStep('edit')}>Back to the letter</button>
