@@ -167,3 +167,20 @@ test('an answer that stopped part way through the period is only partly an answe
   assert.equal(c.kind, 'partial');
   assert.equal(c.stale, 'latest');
 });
+
+test('the same query for another month is the same question for another period, not answered before', async () => {
+  const { prepare, periodBetween } = await import('../src/engine/matcher.js');
+  const ask = (key, month, received) => ({ key, title: 'Prescription items re-run', text: `Please re-run the previous request for prescription items, cost and quantity, for the month of ${month}.`, received, release: { answeredAt: received, outcome: 'released' } });
+  const index = buildIndex([ask('A', 'September 2024', '2024-10-20'), ask('B', 'October 2024', '2024-11-20')]);
+  const [m] = findMatches(index, prepare(ask('Q', 'November 2024', '2024-12-20')));
+  assert.equal(m.kind, 'period');
+  assert.equal(m.label, 'Same question, other months');
+  assert.match(whySentence(m), /It covered (Sep|Oct) 2024; this asks about Nov 2024\./);
+  // the same month asked again is still answered before; an overlap is partly answered
+  assert.equal(findMatches(index, prepare(ask('R', 'October 2024', '2024-12-21')))[0].kind, 'same');
+  const p = periodBetween({ years: ['2024'], months: ['2024-10', '2024-11'] }, { years: ['2024'], months: ['2024-10'] });
+  assert.equal(p.period, 'partial');
+  assert.deepEqual(p.missing, ['2024-11']);
+  // without months on both sides the years decide, as before
+  assert.equal(periodBetween({ years: ['2024'], months: ['2024-11'] }, { years: ['2024'], months: [] }).period, 'same');
+});

@@ -34,7 +34,9 @@ of 4,347 requests. Reading the judged pairs made the matcher stricter: on a fres
 [6 in 10](docs/proof/PRECISION.md) of its strong matches were the same question. An AI model judged these samples, and
 every judged pair is published. Two people then judged 100 of them [blind](docs/proof/BLIND.md) and called 88% and 87% useful
 where the AI model called 59%, and [Claude in the app](docs/proof/CLAUDE-CHECK.md) agreed with the AI model on 86% of
-the pairs it could judge. We quote the strictest figures.
+the pairs it could judge. We quote the strictest figures. On a national body's log, the NHS BSA, judged on full text,
+[only 22%](docs/proof/RESULTS-NHSBSA.md) of strong matches were useful: most were the same data query for the next
+month. The matcher now reads months, and labels those *Same question, other months*.
 
 ## What it does
 

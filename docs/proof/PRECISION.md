@@ -88,3 +88,10 @@ other, which is wrong. A fourth rule now handles it:
 The "Housing" tower now has 4 of its 148 requests lit. The judgements are the same ones as above, made by the same
 AI assistant, so the caveats above still hold. Run it with
 `node scripts/proof/broad.mjs barnet.csv camden.csv`; the numbers are in [broad-results.json](broad-results.json).
+
+5. **Months decide when both requests name them.** Found on the NHS BSA's log ([RESULTS-NHSBSA.md](RESULTS-NHSBSA.md)),
+   where most wrong matches were the same data query for the next month. None in common is *Same question, other
+   months*; some in common is *Partly answered*. On these two logs it changes two strong matches, both now *Same
+   question, other months*: Barnet's March 2025 list of new business rates accounts against August 2021's (5,046),
+   and a Camden vehicle list once matched to housing reviews (2,125). No judged pair changes, so the figures above
+   and the city keep the rule-4 counts.

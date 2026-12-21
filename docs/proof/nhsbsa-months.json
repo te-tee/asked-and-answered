@@ -1,0 +1,455 @@
+{
+ "note": "post-hoc: not pre-registered; measured on the 60 pairs that showed the problem",
+ "coverage": {
+  "n": 198,
+  "of": 2022,
+  "pct": 9.8
+ },
+ "byKind": {
+  "same": 118,
+  "partial": 80,
+  "period": 259,
+  "related": 1063,
+  "none": 502
+ },
+ "judged": 60,
+ "nowOtherMonths": {
+  "n": 19,
+  "useful": 0
+ },
+ "nowSomethingElse": {
+  "n": 7,
+  "useful": 0
+ },
+ "kept": {
+  "n": 34,
+  "useful": 13,
+  "pct": 38,
+  "ci": [
+   24,
+   55
+  ]
+ },
+ "pairs": [
+  {
+   "n": 1,
+   "key": "FOI-02623",
+   "source": "FOI-02449",
+   "useful": true,
+   "now": "same"
+  },
+  {
+   "n": 2,
+   "key": "FOI-03361",
+   "source": "FOI-02889",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 3,
+   "key": "FOI-02583",
+   "source": "FOI-01933",
+   "useful": false,
+   "now": "other period"
+  },
+  {
+   "n": 4,
+   "key": "FOI-02458",
+   "source": "FOI-02410",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 5,
+   "key": "FOI-04226",
+   "source": "FOI-04056",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 6,
+   "key": "FOI-03914",
+   "source": "FOI-03763",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 7,
+   "key": "FOI-04350",
+   "source": "FOI-04150",
+   "useful": false,
+   "now": "other period"
+  },
+  {
+   "n": 8,
+   "key": "FOI-03905",
+   "source": "FOI-03696",
+   "useful": false,
+   "now": "other period"
+  },
+  {
+   "n": 9,
+   "key": "FOI-02382",
+   "source": "FOI-02011",
+   "useful": false,
+   "now": "other partial"
+  },
+  {
+   "n": 10,
+   "key": "FOI-04058",
+   "source": "FOI-03763",
+   "useful": false,
+   "now": "other period"
+  },
+  {
+   "n": 11,
+   "key": "FOI-03565",
+   "source": "FOI-02057",
+   "useful": false,
+   "now": "partial"
+  },
+  {
+   "n": 12,
+   "key": "FOI-01979",
+   "source": "FOI-01793",
+   "useful": false,
+   "now": "other period"
+  },
+  {
+   "n": 13,
+   "key": "FOI-03964",
+   "source": "FOI-03046",
+   "useful": false,
+   "now": "same"
+  },
+  {
+   "n": 14,
+   "key": "FOI-02351",
+   "source": "FOI-01925",
+   "useful": false,
+   "now": "same"
+  },
+  {
+   "n": 15,
+   "key": "FOI-03093",
+   "source": "FOI-03015",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 16,
+   "key": "FOI-02463",
+   "source": "FOI-02086",
+   "useful": true,
+   "now": "same"
+  },
+  {
+   "n": 17,
+   "key": "FOI-02283",
+   "source": "FOI-02151",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 18,
+   "key": "FOI-02011",
+   "source": "FOI-01933",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 19,
+   "key": "FOI-03851",
+   "source": "FOI-03639",
+   "useful": false,
+   "now": "partial"
+  },
+  {
+   "n": 20,
+   "key": "FOI-02218",
+   "source": "FOI-02172",
+   "useful": false,
+   "now": "partial"
+  },
+  {
+   "n": 21,
+   "key": "FOI-04107",
+   "source": "FOI-03863",
+   "useful": false,
+   "now": "partial"
+  },
+  {
+   "n": 22,
+   "key": "FOI-03875",
+   "source": "FOI-03703",
+   "useful": true,
+   "now": "partial"
+  },
+  {
+   "n": 23,
+   "key": "FOI-02936",
+   "source": "FOI-02502",
+   "useful": false,
+   "now": "same"
+  },
+  {
+   "n": 24,
+   "key": "FOI-03770",
+   "source": "FOI-03697",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 25,
+   "key": "FOI-03230",
+   "source": "FOI-02826",
+   "useful": true,
+   "now": "same"
+  },
+  {
+   "n": 26,
+   "key": "FOI-02890",
+   "source": "FOI-02349",
+   "useful": false,
+   "now": "partial"
+  },
+  {
+   "n": 27,
+   "key": "FOI-02089",
+   "source": "FOI-01804",
+   "useful": true,
+   "now": "same"
+  },
+  {
+   "n": 28,
+   "key": "FOI-03973",
+   "source": "FOI-03905",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 29,
+   "key": "FOI-03707",
+   "source": "FOI-01950",
+   "useful": false,
+   "now": "same"
+  },
+  {
+   "n": 30,
+   "key": "FOI-03294",
+   "source": "FOI-02502",
+   "useful": false,
+   "now": "same"
+  },
+  {
+   "n": 31,
+   "key": "FOI-02225",
+   "source": "FOI-02146",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 32,
+   "key": "FOI-04171",
+   "source": "FOI-03574",
+   "useful": false,
+   "now": "partial"
+  },
+  {
+   "n": 33,
+   "key": "FOI-02597",
+   "source": "FOI-02550",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 34,
+   "key": "FOI-03380",
+   "source": "FOI-03283",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 35,
+   "key": "FOI-03204",
+   "source": "FOI-03058",
+   "useful": false,
+   "now": "partial"
+  },
+  {
+   "n": 36,
+   "key": "FOI-02142",
+   "source": "FOI-01978",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 37,
+   "key": "FOI-02526",
+   "source": "FOI-02399",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 38,
+   "key": "FOI-02662",
+   "source": "FOI-01925",
+   "useful": false,
+   "now": "same"
+  },
+  {
+   "n": 39,
+   "key": "FOI-02986",
+   "source": "FOI-02027",
+   "useful": true,
+   "now": "partial"
+  },
+  {
+   "n": 40,
+   "key": "FOI-02524",
+   "source": "FOI-02383",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 41,
+   "key": "FOI-03048",
+   "source": "FOI-02819",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 42,
+   "key": "FOI-01933",
+   "source": "FOI-01854",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 43,
+   "key": "FOI-02461",
+   "source": "FOI-02382",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 44,
+   "key": "FOI-02784",
+   "source": "FOI-01925",
+   "useful": false,
+   "now": "same"
+  },
+  {
+   "n": 45,
+   "key": "FOI-02619",
+   "source": "FOI-02178",
+   "useful": false,
+   "now": "partial"
+  },
+  {
+   "n": 46,
+   "key": "FOI-02078",
+   "source": "FOI-01859",
+   "useful": true,
+   "now": "same"
+  },
+  {
+   "n": 47,
+   "key": "FOI-03165",
+   "source": "FOI-02515",
+   "useful": false,
+   "now": "same"
+  },
+  {
+   "n": 48,
+   "key": "FOI-02148",
+   "source": "FOI-01925",
+   "useful": false,
+   "now": "same"
+  },
+  {
+   "n": 49,
+   "key": "FOI-02765",
+   "source": "FOI-02563",
+   "useful": true,
+   "now": "partial"
+  },
+  {
+   "n": 50,
+   "key": "FOI-02235",
+   "source": "FOI-02122",
+   "useful": false,
+   "now": "partial"
+  },
+  {
+   "n": 51,
+   "key": "FOI-02914",
+   "source": "FOI-02546",
+   "useful": true,
+   "now": "partial"
+  },
+  {
+   "n": 52,
+   "key": "FOI-03888",
+   "source": "FOI-03165",
+   "useful": false,
+   "now": "same"
+  },
+  {
+   "n": 53,
+   "key": "FOI-02756",
+   "source": "FOI-01925",
+   "useful": true,
+   "now": "partial"
+  },
+  {
+   "n": 54,
+   "key": "FOI-02759",
+   "source": "FOI-02671",
+   "useful": false,
+   "now": "period"
+  },
+  {
+   "n": 55,
+   "key": "FOI-01925",
+   "source": "FOI-01723",
+   "useful": true,
+   "now": "same"
+  },
+  {
+   "n": 56,
+   "key": "FOI-03741",
+   "source": "FOI-03270",
+   "useful": true,
+   "now": "same"
+  },
+  {
+   "n": 57,
+   "key": "FOI-01844",
+   "source": "FOI-01750",
+   "useful": false,
+   "now": "other period"
+  },
+  {
+   "n": 58,
+   "key": "FOI-03604",
+   "source": "FOI-03378",
+   "useful": false,
+   "now": "partial"
+  },
+  {
+   "n": 59,
+   "key": "FOI-04286",
+   "source": "FOI-03798",
+   "useful": false,
+   "now": "partial"
+  },
+  {
+   "n": 60,
+   "key": "FOI-02973",
+   "source": "FOI-02710",
+   "useful": true,
+   "now": "partial"
+  }
+ ]
+}

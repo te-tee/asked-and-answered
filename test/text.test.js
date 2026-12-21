@@ -75,3 +75,18 @@ test('lettered case numbers and the years in Act names are not periods', async (
   assert.deepEqual(yearsIn('Children Act 1989 section 17 spend 2024/25'), ['2024/25']);
   assert.deepEqual(yearsIn('Licensing Regulations 2018'), []);
 });
+
+test('months are read from the ways recurring data requests name them', async () => {
+  const { monthsIn, formatYears } = await import('../src/engine/text.js');
+  assert.deepEqual(monthsIn('the data to cover the period from October 24 to December 24'), ['2024-10', '2024-11', '2024-12']);
+  assert.equal(formatYears(monthsIn('For the period July to December 2024 inclusive')), 'Jul–Dec 2024');
+  assert.equal(formatYears(monthsIn('vacancies between 1 August 2024 and 6 May 2026 inclusive')), 'Aug 2024–May 2026');
+  assert.equal(formatYears(monthsIn('Date range: 01/03/24 to 31/03/24')), 'Mar 2024');
+  assert.equal(formatYears(monthsIn('for the month of October2024.')), 'Oct 2024');
+  assert.equal(formatYears(monthsIn('November 2023 to February 2024')), 'Nov 2023–Feb 2024');
+  // dates that only say when a request arrived are not the period asked about
+  assert.deepEqual(monthsIn('my request received in April 2024: the same for January 2024 to March 2024'), ['2024-01', '2024-02', '2024-03']);
+  assert.deepEqual(monthsIn('[On 19 June 2025 you clarified your request] for the calendar month April 2025'), ['2025-04']);
+  assert.deepEqual(monthsIn('Parking fines 2024'), []);
+  assert.equal(formatYears(['2024', '2025']), '2024 and 2025');
+});

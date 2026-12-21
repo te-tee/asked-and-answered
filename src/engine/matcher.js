@@ -1,4 +1,4 @@
-import { concepts, bigrams, yearsIn, refsIn, MONEY_CONCEPTS, highlight, formatYears, partPeriodIn, asksLatest } from './text.js';
+import { concepts, bigrams, yearsIn, monthsIn, refsIn, MONEY_CONCEPTS, highlight, formatYears, partPeriodIn, asksLatest } from './text.js';
 
 // "Asked before" matching. Each request becomes a weighted bag of concepts (title counts double); two requests are
 // compared by cosine similarity of their TF-IDF vectors, plus a small bonus when they share word pairs. Years are
@@ -46,7 +46,7 @@ export function prepare(r) {
   };
   add(tc, TITLE_WEIGHT);
   add(bc, 1);
-  return { ...r, title, text, tf, surface, tc: titleMass(tc), bi: new Set([...bigrams(tc), ...bigrams(bc)]), years: yearsIn(`${title} ${text}`), refs: refsIn(title) };
+  return { ...r, title, text, tf, surface, tc: titleMass(tc), bi: new Set([...bigrams(tc), ...bigrams(bc)]), years: yearsIn(`${title} ${text}`), months: monthsIn(`${title} ${text}`), refs: refsIn(title) };
 }
 
 /** Index a corpus of prepared (or raw) requests. */
@@ -98,6 +98,19 @@ export function periodOf(qYears, dYears) {
   return { period: missing.length ? 'partial' : 'same', covered, missing };
 }
 
+/**
+ * Period relation, by month when both requests name months. Monthly data requests ("the same query for October
+ * 2024", then November) share every word and every year; on the NHS Business Services Authority's log they were most
+ * of the matches an officer would not reuse. When both name months, the months decide: none in common is the same
+ * question for another period, some in common is partly answered. Otherwise the years decide.
+ */
+export function periodBetween(q, d) {
+  const byYear = periodOf(q.years ?? [], d.years ?? []);
+  if (byYear.period === 'other' || !q.months?.length || !d.months?.length) return byYear;
+  const byMonth = periodOf(q.months, d.months);
+  return byMonth.period === 'same' ? byYear : { ...byMonth, byMonth: true };
+}
+
 /** Similarity of two prepared requests (query vector built with the index's idf). */
 export function compare(index, q, d) {
   const qv = q.vec ?? vectorOf(q, index.idf);
@@ -124,7 +137,7 @@ export function compare(index, q, d) {
   let titleShared = 0;
   const titleConcepts = [];
   if (q.tc && d.tc) for (const [c, n] of q.tc) if (d.tc.has(c)) { titleShared += Math.min(n, d.tc.get(c)); titleConcepts.push(c); }
-  return { score, shared, titleShared, broad: broadTitles(index, q, d, titleConcepts, titleShared), ...periodOf(q.years, d.years), cases: casesOf(q.refs, d.refs) };
+  return { score, shared, titleShared, broad: broadTitles(index, q, d, titleConcepts, titleShared), ...periodBetween(q, d), cases: casesOf(q.refs, d.refs) };
 }
 
 /**
@@ -217,11 +230,11 @@ export function explain(q, m) {
   return {
     key: m.item.key,
     kind: m.kind,
-    label: KIND_LABEL[m.kind],
+    label: m.kind === 'period' && m.byMonth ? 'Same question, other months' : KIND_LABEL[m.kind],
     score: Math.round(m.score * 100) / 100,
     period: m.period,
-    yearsAsked: q.years,
-    yearsAnswered: m.item.years,
+    yearsAsked: m.byMonth ? q.months : q.years,
+    yearsAnswered: m.byMonth ? m.item.months : m.item.years,
     yearsCovered: m.covered,
     yearsMissing: m.missing,
     partPeriod: m.partPeriod ?? null,

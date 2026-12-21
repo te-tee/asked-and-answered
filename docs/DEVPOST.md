@@ -117,6 +117,10 @@ backend and UI in a browser sandbox on GitHub Pages so anyone can try it without
 - A second council. Camden publishes 6,266 responses; the 4,347 from March 2024 on, replayed the same pre-registered
   way, gave about 20% (16% to 26%).
   Lower than Barnet, and reported as measured.
+- A national body, on full text. On the NHS Business Services Authority's log, judged on whole requests and answers
+  as pre-registered, only 22% of strong matches were useful (13 of 60). Most were the same data query re-run for the
+  next month, which the matcher read as the same year. It now reads months and labels those Same question, other
+  months: 13 of 34 (38%) on the same pairs, post hoc, with no useful pair lost.
 - Measured, then made stricter. The judged pairs showed most wrong matches shared a single title word, so a strong
   match now needs two, and one common word like "Housing" on its own is only Related. On fresh samples nobody tuned
   on, 62% of Barnet's and 57% of Camden's strong matches were right, up from 51% and 37%, at the cost of about 1

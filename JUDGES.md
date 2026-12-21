@@ -61,6 +61,7 @@ has all three. On a free developer site Rovo is off: everything works except the
 | The same kind of pairs, judged blind by a person | **88%** (83 of 94), against **59%** from the AI model | [BLIND.md](docs/proof/BLIND.md) |
 | The same pairs, a second person | **87%** (75 of 86) | [BLIND.md](docs/proof/BLIND.md) |
 | Claude in the app agrees with the AI model, where it can tell from titles | **86%** (132 of 154); unclear on **48%** | [CLAUDE-CHECK.md](docs/proof/CLAUDE-CHECK.md) |
+| A national body on full text, the NHS BSA (pre-registered): most misses were the same query for the next month | **13 of 60** (22%) useful; **13 of 34** (38%) with the month check, post hoc | [RESULTS-NHSBSA.md](docs/proof/RESULTS-NHSBSA.md) |
 | Barnet requests the app suggests an earlier answer for (the city) | **5,047 of 9,049** | [PRECISION.md](docs/proof/PRECISION.md) |
 | Barnet requests a neighbouring council had answered | **22.9%** (15.7% to 30.7%) | [NEIGHBOURS.md](docs/proof/NEIGHBOURS.md) |
 | Refusals that contradicted an earlier release | **0 of 40** | [CONSISTENCY-CAMDEN.md](docs/proof/CONSISTENCY-CAMDEN.md) |

@@ -1,6 +1,6 @@
 # Every number, in one table
 
-All from two councils' published FOI logs (Open Government Licence v3.0). Each row links the page with its method,
+All from two councils' and one national body's published FOI logs (Open Government Licence v3.0). Each row links the page with its method,
 its script and its caveats.
 
 | What | Number | Who judged | Page |
@@ -13,6 +13,7 @@ its script and its caveats.
 | The same 100 pairs, a second person | **87%** (75 of 86) | A person | [BLIND.md](BLIND.md) |
 | Published pairs where Claude, in the app, agrees with the AI model | **86%** (132 of 154), unclear on **48%** | AI model | [CLAUDE-CHECK.md](CLAUDE-CHECK.md) |
 | Matches Claude also backs that the AI model judged right | **82%** (99 of 121) | AI model | [CLAUDE-CHECK.md](CLAUDE-CHECK.md) |
+| NHS BSA strong matches useful, judged on full text (pre-registered) | **22%** (13 of 60; 13% to 34%); **38%** (13 of 34) with the month check, post hoc | AI model | [RESULTS-NHSBSA.md](RESULTS-NHSBSA.md) |
 | Barnet requests the app suggests an earlier answer for | **5,047 of 9,049** (56%) | No judging | [PRECISION.md](PRECISION.md) |
 | Barnet requests a neighbouring council had answered | **22.9%** (15.7% to 30.7%) | AI model | [NEIGHBOURS.md](NEIGHBOURS.md) |
 | Refusals that contradicted an earlier release | **0 of 40** | AI model | [CONSISTENCY-CAMDEN.md](CONSISTENCY-CAMDEN.md) |

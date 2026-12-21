@@ -122,3 +122,26 @@ test('the city\'s requests, towers and the rest, add up to its headline, so play
   const broad = JSON.parse(read('docs/proof/broad-results.json'));
   assert.equal(city.precision.share, broad.barnet.fresh.precision);
 });
+
+test('the NHS BSA result is quoted as it scored, beside the post-hoc month check', () => {
+  const s = JSON.parse(read('docs/proof/nhsbsa-scored.json'));
+  const m = JSON.parse(read('docs/proof/nhsbsa-months.json'));
+  const pre = `**${s.precision.n} of ${s.precision.of}** (${s.precision.pct}%)`;
+  const post = `**${m.kept.useful} of ${m.kept.n}** (${m.kept.pct}%)`;
+  assert.ok(page.includes(pre) && page.includes(post), 'JUDGES.md should quote both NHS BSA figures');
+  assert.ok(page.includes('](docs/proof/RESULTS-NHSBSA.md)'));
+  const doc = read('docs/proof/RESULTS-NHSBSA.md');
+  assert.ok(doc.includes(`**${s.precision.n} of ${s.precision.of} (${s.precision.pct}%; ${s.precision.ci[0]}% to ${s.precision.ci[1]}%)**`));
+  assert.ok(doc.includes(`${s.coverage.n} (${s.coverage.pct}%)`) && doc.includes(`${s.estimate.pct}% (${s.estimate.ci[0]}% to ${s.estimate.ci[1]}%)`));
+  assert.ok(doc.includes(`**${m.kept.useful} of ${m.kept.n} (${m.kept.pct}%; ${m.kept.ci[0]}% to ${m.kept.ci[1]}%)**`));
+  assert.ok(doc.includes(`${m.coverage.n} (${m.coverage.pct}%)`));
+  assert.ok(doc.includes(`${m.nowOtherMonths.n} judged pairs now read *Same question, other months*`));
+  assert.ok(doc.includes(`${m.nowSomethingElse.n} now point to a different earlier request`));
+  assert.equal(m.nowOtherMonths.useful + m.nowSomethingElse.useful, 0, 'the page says no useful pair was lost');
+  // the verdicts on the page add up
+  const verdicts = read('docs/proof/nhsbsa-judged.csv').trim().split('\n').slice(1);
+  assert.equal(verdicts.length, s.precision.of);
+  assert.equal(verdicts.filter((l) => l.split(',')[3] === 'yes').length, s.precision.n);
+  const summary = read('docs/proof/SUMMARY.md');
+  assert.ok(summary.includes(`**${s.precision.pct}%** (${s.precision.n} of ${s.precision.of}; ${s.precision.ci[0]}% to ${s.precision.ci[1]}%)`));
+});

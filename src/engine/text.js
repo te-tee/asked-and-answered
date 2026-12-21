@@ -264,8 +264,78 @@ export function highlight(text, hit) {
 }
 
 /** "2021–2025", "2023/24 and 2024/25", "2019, 2021 and 2023": a list of period labels as a reader would say it. */
+// Months a request names ("October 2024", "July to December 2024", "October 24 to December 24", "18 March 2023 to
+// 18 March 2024"), as "2024-10" tokens. Recurring data requests ask for the same query month after month, so two
+// requests can share every word and every year and still ask for different months. Dates that only say when an
+// earlier request was received or a figure was taken ("received in April 2024", "data as of 17 May 2024") are left out.
+const MONTH_DATE = `(?:\\d{1,2}(?:st|nd|rd|th)?\\s+)?${MONTH_WORD}\\.?`;
+const MONTH_SPAN = new RegExp(`\\b${MONTH_DATE}(?:\\s+((?:19|20)\\d\\d|'?\\d\\d)(?!\\d))?,?\\s*(?:-|–|—|to|until|through|through to)\\s*${MONTH_DATE}\\s+((?:19|20)\\d\\d|'?\\d\\d)(?!\\d)`, 'gi');
+const MONTH_ONE = new RegExp(`\\b${MONTH_DATE}\\s*((?:19|20)\\d\\d)\\b`, 'gi');
+// "01/03/24 to 31/03/24": day/month/year, as UK requests write them
+const DMY_SPAN = /\b\d{1,2}[/.](\d{1,2})[/.]((?:19|20)?\d\d)\s*(?:-|–|—|to|until)\s*\d{1,2}[/.](\d{1,2})[/.]((?:19|20)?\d\d)\b/g;
+const NOT_ASKED = new RegExp(`\\b(?:(?:received|dated|sent|submitted|responded to|as (?:at|of))\\s+(?:in|on)?\\s*(?:the\\s+)?${MONTH_DATE}\\s+(?:19|20)\\d\\d\\b|on\\s+${MONTH_DATE}\\s+(?:19|20)\\d\\d,?\\s+you\\b)`, 'gi');
+const BETWEEN = new RegExp(`\\bbetween\\s+(${MONTH_DATE}(?:\\s+(?:19|20)\\d\\d)?)\\s+and\\s+`, 'gi');
+const MAX_SPAN = 60;
+function fullYear(y) {
+  const n = Number(String(y).replace("'", ''));
+  return n < 100 ? 2000 + n : n;
+}
+export function monthsIn(text) {
+  let s = String(text ?? '').replace(NOT_ASKED, ' ').replace(BETWEEN, (all, from) => `${from} to `);
+  const out = new Set();
+  const key = (y, m) => `${y}-${String(m + 1).padStart(2, '0')}`;
+  s = s.replace(MONTH_SPAN, (all, m1, y1, m2, y2) => {
+    const a = MONTHS.indexOf(m1.slice(0, 3).toLowerCase());
+    const b = MONTHS.indexOf(m2.slice(0, 3).toLowerCase());
+    const yb = fullYear(y2);
+    const ya = y1 ? fullYear(y1) : a <= b ? yb : yb - 1;
+    const n = (yb - ya) * 12 + (b - a);
+    if (n < 0 || n > MAX_SPAN) return all;
+    for (let i = 0; i <= n; i++) out.add(key(ya + Math.floor((a + i) / 12), (a + i) % 12));
+    return ' ';
+  });
+  s = s.replace(DMY_SPAN, (all, m1, y1, m2, y2) => {
+    const a = Number(m1) - 1;
+    const b = Number(m2) - 1;
+    const ya = fullYear(y1);
+    const yb = fullYear(y2);
+    const n = (yb - ya) * 12 + (b - a);
+    if (a < 0 || a > 11 || b < 0 || b > 11 || n < 0 || n > MAX_SPAN) return all;
+    for (let i = 0; i <= n; i++) out.add(key(ya + Math.floor((a + i) / 12), (a + i) % 12));
+    return ' ';
+  });
+  for (const m of s.matchAll(MONTH_ONE)) out.add(key(Number(m[2]), MONTHS.indexOf(m[1].slice(0, 3).toLowerCase())));
+  return [...out].sort();
+}
+
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function formatMonths(ms) {
+  const parts = [];
+  const at = (t) => t.split('-').map(Number);
+  const next = (t) => {
+    const [y, m] = at(t);
+    return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
+  };
+  const name = (t, withYear = true) => {
+    const [y, m] = at(t);
+    return withYear ? `${MONTH_NAMES[m - 1]} ${y}` : MONTH_NAMES[m - 1];
+  };
+  for (let i = 0; i < ms.length; ) {
+    let j = i;
+    while (j + 1 < ms.length && ms[j + 1] === next(ms[j])) j++;
+    if (j === i) parts.push(name(ms[i]));
+    else parts.push(`${name(ms[i], at(ms[i])[0] !== at(ms[j])[0])}–${name(ms[j])}`);
+    i = j + 1;
+  }
+  return parts;
+}
+
 export function formatYears(list) {
   const ys = [...new Set(list.map(String))].sort();
+  if (ys.length && ys.every((y) => /^\d{4}-\d{2}$/.test(y))) {
+    const flat = formatMonths(ys);
+    return flat.length > 1 ? `${flat.slice(0, -1).join(', ')} and ${flat.at(-1)}` : flat[0];
+  }
   const parts = [];
   for (let i = 0; i < ys.length; ) {
     let j = i;
