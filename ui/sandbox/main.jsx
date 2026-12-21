@@ -172,9 +172,23 @@ function Labels({ labels }) {
   return <span className="sb-labels">{labels.map((l) => <span key={l} className="sb-label">{l}</span>)}</span>;
 }
 
+// Jira lists a sub-task in the queue like any work item; here each sits under its request, as the request's own work
+// item view shows it, so a team's part never reads as another FOI.
 function QueuePage() {
   const all = [...site.fake.db.issues.values()].filter((i) => i.key.startsWith(`${site.projectKey}-`));
-  const rows = all.filter((i) => i.fields.status.statusCategory.key !== 'done').sort((a, b) => String(a.fields.duedate ?? '9').localeCompare(String(b.fields.duedate ?? '9')));
+  const open = all.filter((i) => i.fields.status.statusCategory.key !== 'done');
+  const parts = new Map();
+  for (const i of open) if (i.fields.parent?.key) parts.set(i.fields.parent.key, [...(parts.get(i.fields.parent.key) ?? []), i]);
+  const rows = open.filter((i) => !i.fields.parent?.key).sort((a, b) => String(a.fields.duedate ?? '9').localeCompare(String(b.fields.duedate ?? '9')));
+  const row = (i, sub = false) => (
+    <tr key={i.key} className={sub ? 'sb-subtask' : undefined}>
+      <td className="nowrap">{sub && <span className="sb-subtask-mark" aria-hidden="true">↳</span>}<button type="button" className="btn btn-link" onClick={() => nav.set({ kind: 'issue', key: i.key })}>{i.key}</button></td>
+      <td>{sub && <span className="lozenge sb-subtask-type">Sub-task</span>} {i.fields.summary}</td>
+      <td><Labels labels={i.fields.labels} /></td>
+      <td><span className="lozenge">{i.fields.status.name}</span></td>
+      <td className="nowrap">{i.fields.duedate ? formatDate(i.fields.duedate) : ''}</td>
+    </tr>
+  );
   return (
     <div className="sb-page">
       <Breadcrumbs items={projectCrumbs([{ label: 'Queues' }])} />
@@ -183,15 +197,7 @@ function QueuePage() {
         <table className="table">
           <thead><tr><th>Key</th><th>Summary</th><th>Labels</th><th>Status</th><th>Due</th></tr></thead>
           <tbody>
-            {rows.map((i) => (
-              <tr key={i.key}>
-                <td><button type="button" className="btn btn-link" onClick={() => nav.set({ kind: 'issue', key: i.key })}>{i.key}</button></td>
-                <td>{i.fields.summary}</td>
-                <td><Labels labels={i.fields.labels} /></td>
-                <td><span className="lozenge">{i.fields.status.name}</span></td>
-                <td className="nowrap">{i.fields.duedate ? formatDate(i.fields.duedate) : ''}</td>
-              </tr>
-            ))}
+            {rows.map((i) => [row(i), ...(parts.get(i.key) ?? []).map((p) => row(p, true))])}
           </tbody>
         </table>
       </div>

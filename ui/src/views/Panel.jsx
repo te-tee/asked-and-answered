@@ -90,8 +90,8 @@ export function Verdict({ v, clock, onDraft, drafting, ai = false, canAsk = fals
           {clock && <span className={`${clockPill(clock.badge.tone)} verdict-pill`}>{clock.badge.text}</span>}
         </div>
         <p className="verdict-text">{v.text}</p>
-        {ai && v.cta && v.kind && <AiCheck sourceKey={v.cta.key} kind={v.kind} compact issueKey={issueKey} sent={sent} open={canAsk} />}
-        {askWhole && !v.cta && <div className="verdict-ask"><NewParts issueKey={issueKey} parts={[askWhole]} sent={sent.filter((p) => p.whole)} whole /></div>}
+        {ai && v.cta && v.kind && <AiCheck sourceKey={v.cta.key} kind={v.kind} compact issueKey={issueKey} sent={sent} open={canAsk} overdue={clock?.state === 'overdue'} />}
+        {askWhole && !v.cta && <div className="verdict-ask"><NewParts issueKey={issueKey} parts={[askWhole]} sent={sent.filter((p) => p.whole)} whole overdue={clock?.state === 'overdue'} /></div>}
         {v.cta && onDraft && (
           <div style={{ marginTop: 8 }}>
             <button type="button" className="btn btn-primary" onClick={() => onDraft(v.cta.key)} disabled={drafting}>{v.cta.label}</button>

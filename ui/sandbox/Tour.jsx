@@ -3,7 +3,8 @@ import { site } from './site.js';
 import { nav } from './nav.js';
 
 // The judge tour: each step opens its page, brings the part it talks about into view, lights it and dims the rest.
-// The card stays in one corner so Next is always in the same place. Some steps ask the judge to press the real button and move on by themselves when it works. The
+// The card stays in one corner so Next is always in the same place. Some steps ask the judge to press the real button,
+// then light what it did and wait for Next. The
 // dimming never blocks a click: the whole app stays usable while the tour is open.
 
 const PAD = 8;
@@ -26,26 +27,33 @@ function find(t) {
 }
 const exists = (t) => () => !!find(t);
 
+// A step that asks for a press waits until it works, then shows what it did: `after` lights the result and says what
+// happened, and the judge moves on with Next. Without `after`, the press itself is the way on (it opens a page).
 function steps() {
   const h = site.hero;
   return [
     // a real council's log, as a city: the picture of the problem
     { chapter: 'A real council', page: { kind: 'desk' }, tab: 'map', target: { sel: '.seg-btn', text: 'Barnet' },
-      title: 'A real council, as a city', text: 'Each tower is a subject Barnet was asked about more than once: 9,049 real requests. Press "Barnet’s real log", then "Play the years". Green floors matched an earlier answer the day they arrived.', act: { until: exists({ sel: '.city-stat-label', text: 'Barnet' }) } },
+      title: 'A real council, as a city', text: 'This is how a council’s own log looks to the app. Press "Barnet’s real log" to load 9,049 real requests from the London Borough of Barnet.', act: { until: exists({ sel: '.city-stat-label', text: 'Barnet' }) },
+      after: { target: { sel: '.city-stage' }, title: 'Barnet’s real log', text: 'Each tower is a subject Barnet was asked about more than once. A floor is green when that request matched an earlier answer the day it arrived. Press "Play the years" to watch them arrive, then Next.' } },
     // from a tower into the work
     { chapter: 'Into the work', page: { kind: 'desk' }, tab: 'map', source: 'project', target: { sel: '.city-label', text: 'Cyber' },
-      title: 'Our council: start from a tower', text: 'Back on the demo council. Its tallest tower is cyber attacks: 16 requests, 12 answered before. Click its label.', act: { until: exists({ sel: '.city-next' }) } },
+      title: 'Our council: start from a tower', text: 'Now the demo council, Wrenmouth, where you can do the work. Its tallest tower is cyber attacks: 16 requests, 12 answered before. Click its label.', act: { until: exists({ sel: '.city-next' }) } },
     { chapter: 'Into the work', page: { kind: 'desk' }, tab: 'map', keep: true, target: { sel: '.city-next' },
-      title: 'The one still to answer', text: `${h.cyber} is still open, sent by twelve journalists in one week. Press "Answer ${h.cyber}".`, act: { until: exists({ sel: '.verdict' }) } },
-    { chapter: 'Into the work', page: { kind: 'issue', key: h.cyber }, target: { sel: '.verdict' },
-      title: 'Only what’s new is left', text: `2 of its 4 parts were answered before. Press "Ask the teams": each new part goes to its team as a sub-task, due before the legal date.`, act: { until: exists({ sel: '.new-parts-list' }) } },
+      title: 'The one still to answer', text: `${h.cyber} is still open, sent by twelve journalists in one week. Press "Answer ${h.cyber}" to open it.`, act: { until: exists({ sel: '.verdict' }) } },
+    { chapter: 'Into the work', page: { kind: 'issue', key: h.cyber }, target: { sel: '.verdict .ai-check' },
+      title: `${h.cyber}: only what’s new is left`, text: `You’re on ${h.cyber} now. 2 of its 4 parts were answered before. Press "Ask the teams for the 2 new parts".`, act: { until: exists({ sel: '.new-parts-list' }) },
+      after: { target: { sel: '.new-parts-list', closest: '.new-parts' }, title: 'Two sub-tasks, not new requests', text: `Each new part is now a sub-task of ${h.cyber} for the team that holds it, due before the legal date. When they reply, the draft from the earlier answer leaves gaps for exactly these two.` } },
     { chapter: 'Into the work', page: { kind: 'issue', key: h.consultants }, target: { sel: '.verdict' },
-      title: 'Known before anyone reads it', text: `${h.consultants} asks what an earlier request already got: all 5 parts answered before. Press Draft for the letter, and Confirm under Earlier answers to say the match is right.` },
+      title: `${h.consultants}: answered before, in full`, text: `A different request now: ${h.consultants}. All 5 of its parts were answered before, so the letter can be drafted now. Press the blue "Draft answer" button.`, act: { until: exists({ sel: '.draft' }) },
+      after: { target: { sel: '.draft' }, title: `The reply to ${h.consultants}`, text: 'Written from the earlier answer, to this requester, with this reference. Nothing is sent until an officer presses Send.' } },
     { chapter: 'The desk', page: { kind: 'desk' }, tab: 'desk', target: { sel: '.desk-hero' },
-      title: 'The rest of the pile', text: '17 of the 22 open requests can reuse an answer the council already gave. Press "Draft all 6": each draft comes from its earlier answer, and nothing is sent until an officer sends it.', act: { until: exists({ sel: '[aria-label="Draft all ready requests"]' }) } },
+      title: 'The rest of the pile', text: '17 of the 22 open requests can reuse an answer the council already gave. Press "Draft all 6".', act: { until: exists({ sel: '[aria-label="Draft all ready requests"]' }) },
+      after: { target: { sel: '.batch' }, title: '6 drafts for 17 requests', text: 'One draft per earlier answer; the round-robin’s covers all 12 of its requests. Save keeps them as internal notes on each request: the requesters see nothing until an officer sends.' } },
     // the portal and Rovo
-    { chapter: 'The public', page: { kind: 'portal' }, target: { sel: 'input.input-lg' },
-      title: 'Before they even ask', text: 'Type "parking fines 2025". Published answers appear as the requester types. Ask two things at once and it says which one is already answered.' },
+    { chapter: 'The public', page: { kind: 'portal' }, target: { sel: '.portal' },
+      title: 'Before they even ask', text: 'This is the request form the public sees. Type "parking fines 2025".', act: { until: exists({ sel: '.portal-answer' }) },
+      after: { target: { sel: '.portal' }, title: 'Answered as they type', text: 'Published answers appear before anything is sent. An answer for another year says it doesn’t cover 2025. "This answers my question" ends it without a request.' } },
     // rovo
     { chapter: 'Rovo', page: { kind: 'rovo' }, target: { sel: '.sb-starters' },
       title: 'Ask the Records Officer', text: 'The Rovo agent has answered "Are we on track?" above. Press any question here: it reads the same deadlines and earlier answers, and saves nothing until you say yes. The same tools are an MCP server.' },
@@ -102,10 +110,12 @@ export default function Tour({ onClose }) {
   const [lost, setLost] = useState(false);
   const [placed, setPlaced] = useState(false); // the card glides between corners, but doesn't fly in from (0, 0)
   const [glide, setGlide] = useState(false); // the light glides once to each new target, then follows it exactly
+  const [after, setAfter] = useState(false); // the press worked: the step shows what it did
   const cardRef = useRef(null);
   const target = useRef(null);
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const s = i >= 0 && i < list.length ? list[i] : null;
+  const showing = s && after && s.after ? { ...s, ...s.after, act: null } : s;
 
   const go = useCallback((want) => {
     let n = want;
@@ -116,6 +126,7 @@ export default function Tour({ onClose }) {
     const cur = list[i];
     if (!cur || !next || next.keep || JSON.stringify(cur.page) !== JSON.stringify(next.page) || cur.tab !== next.tab) setRect(null);
     setLost(false);
+    setAfter(false);
     target.current = null;
     setI(n);
     if (!next || next.keep) return;
@@ -142,10 +153,10 @@ export default function Tour({ onClose }) {
     let lit = false;
     const tick = () => {
       if (!alive) return;
-      const el = find(s.target);
+      const el = find(showing.target);
       if (!el) {
         if (performance.now() - t0 > FIND_MS) {
-          if (s.optional) return go(i + 1);
+          if (showing.optional) return go(i + 1);
           setLost(true);
           setRect(null);
         }
@@ -175,19 +186,20 @@ export default function Tour({ onClose }) {
     };
     raf = requestAnimationFrame(tick);
     return () => { alive = false; cancelAnimationFrame(raf); clearTimeout(timer); };
-  }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [i, after]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // a step that asks for a press moves on by itself once the press has worked
   useEffect(() => {
-    if (!s?.act) return undefined;
+    if (!s?.act || after) return undefined;
     const id = setInterval(() => {
       if (s.act.until()) {
         clearInterval(id);
-        setTimeout(() => go(i + 1), 450);
+        // show what the press did; only a press that opens another page moves on by itself
+        setTimeout(() => (s.after ? setAfter(true) : go(i + 1)), 450);
       }
     }, 150);
     return () => clearInterval(id);
-  }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [i, after]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useLayoutEffect(() => {
     const el = cardRef.current;
@@ -203,7 +215,7 @@ export default function Tour({ onClose }) {
     const r = rect && { top: rect.top - PAD, left: rect.left - PAD, right: rect.right + PAD, bottom: rect.bottom + PAD };
     const next = dock(r, cw, ch, vw, vh);
     setCard((old) => (old && old.x === next.x && old.y === next.y ? old : next));
-  }, [rect, i, lost]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [rect, i, lost, after]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (card && !placed) requestAnimationFrame(() => setPlaced(true));
   }, [card, placed]);
@@ -234,7 +246,7 @@ export default function Tour({ onClose }) {
     <>
       <div className={`tour-dim${spot ? ' tour-dim-hole' : ''}${glide ? ' tour-dim-glide' : ''}${welcome || done ? ' tour-dim-full' : ''}`} aria-hidden="true"
         style={spot ? { top: spot.top, left: spot.left, width: spot.width, height: spot.height } : undefined}>
-        {spot && s?.act && <span className="tour-pulse" />}
+        {spot && showing?.act && <span className="tour-pulse" />}
       </div>
       <div ref={cardRef} className={`tour-card${placed ? ' tour-glide' : ''}`} role="dialog" aria-label="Guided tour" aria-live="polite"
         style={card ? { transform: `translate(${card.x}px, ${card.y}px)` } : { visibility: 'hidden' }}>
@@ -263,16 +275,17 @@ export default function Tour({ onClose }) {
               <span className="tour-kicker">{chapter.name} · {i - chapter.first + 1} of {chapter.count}</span>
               <button type="button" className="tour-x" aria-label="Close the tour" onClick={onClose}>✕</button>
             </div>
-            <div className="tour-title">{s.title}</div>
-            <p>{s.text}</p>
-            {s.act && <p className="tour-try">Try it. The tour moves on when it works.</p>}
+            {after && s.after && <span className="tour-done">Done</span>}
+            <div className="tour-title">{showing.title}</div>
+            <p>{showing.text}</p>
+            {showing.act && <p className="tour-try">Try it. The tour moves on when it works.</p>}
             {lost && <p className="tour-try">This part isn’t on the screen. Press Next to carry on.</p>}
             <div className="tour-progress" aria-hidden="true"><i style={{ width: `${((i + 1) / list.length) * 100}%` }} /></div>
             <div className="row-between">
               <span className="small tour-count">{i + 1} / {list.length}</span>
               <span className="row" style={{ gap: 6 }}>
                 {i > 0 && <button type="button" className="btn btn-sm tour-back" onClick={() => go(i - 1)}>Back</button>}
-                <button type="button" className="btn btn-sm tour-next" onClick={() => go(i + 1)}>{s.act ? 'Skip' : i === list.length - 1 ? 'Finish' : 'Next'}</button>
+                <button type="button" className="btn btn-sm tour-next" onClick={() => go(i + 1)}>{showing.act ? 'Skip' : i === list.length - 1 ? 'Finish' : 'Next'}</button>
               </span>
             </div>
           </div>

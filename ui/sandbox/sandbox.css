@@ -202,6 +202,14 @@ html[data-color-mode='dark'] .tour-chapters button:hover { background: rgba(255,
 .sb-labels { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 .sb-label { display: inline-block; padding: 0 6px; border-radius: 3px; border: 1px solid var(--border); background: var(--neutral-bg); color: var(--text); font-size: 12px; line-height: 18px; white-space: nowrap; }
 .sb-avatar-app { background: var(--surface); border: 1px solid var(--border); }
+.tour-done { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 1px 8px; border-radius: 3px; background: #fff; color: #4c3d9e; }
+.tour-done::before { content: '✓'; }
+html[data-color-mode='dark'] .tour-done { background: #1f1f21; color: #fff; }
+/* on the tour the card sits bottom right, so the city's buttons move to the top, where they stay in the light */
+html.touring .city-tools { top: 12px; bottom: auto; }
 .sb-verify-input, .sb-verify-root { width: 100%; font: 12px/16px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace); color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 3px; padding: 6px 8px; resize: vertical; }
 .sb-verify-input:focus, .sb-verify-root:focus { border-color: var(--focus); outline: none; }
 .sb-wiki-body p a { text-decoration: underline; }
+.sb-subtask td { background: var(--sunken); }
+.sb-subtask-mark { color: var(--subtlest); margin: 0 6px 0 4px; }
+.sb-subtask-type { margin-right: 4px; }

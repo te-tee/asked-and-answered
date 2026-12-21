@@ -137,6 +137,8 @@ test('"Ask the teams" makes a sub-task for each new part, for the right team, du
   assert.equal(sub.fields.components[0].name, 'IT and digital');
   const text = JSON.stringify(sub.fields.description);
   assert.match(text, /Cyber attacks in 2025/);
+  assert.equal(sub.fields.summary, `Team part of ${hero.cyber}: Cyber attacks in 2025`, 'named as a part of its request, not as a request of its own');
+  assert.match(text, new RegExp(`This is part of ${hero.cyber}, not a new request`));
   assert.doesNotMatch(text, new RegExp((await getRequest(hero.cyber)).issue.doc.requester?.name ?? 'nobody-named'), 'the requester is not named to the teams');
   // asking again sends nothing twice
   const again = await askTeams(hero.cyber, src, 'acc-officer');
@@ -193,4 +195,17 @@ test('a typed request splits into the questions about different things, keeping 
   assert.deepEqual(splitAsks('1. Number of Copilot licences held by the council 2. The council policy on generative AI tools'), ['Number of Copilot licences held by the council', 'The council policy on generative AI tools']);
   assert.deepEqual(splitAsks('How many cyber attacks did the council suffer in 2025? Was any ransom paid?'), ['How many cyber attacks did the council suffer in 2025, Was any ransom paid']);
   assert.deepEqual(splitAsks(''), []);
+});
+
+test('a new question that is already overdue goes to its team due today, and the sub-task says the legal date has passed', async () => {
+  const key = [...fake.db.issues.values()].find((i) => i.fields.summary === 'Air quality monitoring results 2025').key;
+  const { clock } = await getRequest(key);
+  assert.equal(clock.state, 'overdue');
+  const out = await askTeams(key, null, 'acc-officer');
+  const [part] = out.parts;
+  assert.equal(part.whole, true);
+  assert.equal(part.due, '2026-12-16', 'due today: the pinned date');
+  const sub = fake.db.issues.get(part.key);
+  assert.equal(sub.fields.summary, `Team part of ${key} (the whole request): Air quality monitoring results 2025`);
+  assert.match(JSON.stringify(sub.fields.description), new RegExp(`The legal deadline for the whole request was [^.]+ and has passed, so please reply here with the information by`));
 });

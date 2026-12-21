@@ -76,7 +76,7 @@ test('reusing a qualified exemption reminds the officer to weigh the public inte
   const r = draftFromEarlier({ law: 'uk-foia', request, source: refused });
   assert.deepEqual(r.notes, ['FOIA s.31(1)(a) needs the public interest weighed again today. Last time\'s balance may not hold now.']);
   const absolute = { ...source, release: { ...source.release, exemptions: ['FOIA s.40(2) Personal information', 'FOIA s.21 Information accessible by other means'] } };
-  assert.deepEqual(draftFromEarlier({ law: 'uk-foia', request, source: absolute }).notes, []);
+  assert.deepEqual(draftFromEarlier({ law: 'uk-foia', request, source: absolute }).notes.filter((n) => /public interest/.test(n)), []);
   const eir = { ...source, release: { ...source.release, exemptions: ['EIR reg 12(5)(e) Commercial confidentiality', 'EIR reg 12(4)(a) Information not held'] } };
   assert.equal(draftFromEarlier({ law: 'uk-eir', request, source: eir }).notes[0], 'EIR reg 12(5)(e) needs the public interest weighed again today. Last time\'s balance may not hold now.');
 });
@@ -89,4 +89,15 @@ test('an earlier answer that stopped part way, or a request for the latest figur
   const old = draftFromEarlier({ law: 'uk-foia', request, source, match: { period: 'unstated', stale: 'latest' } });
   assert.equal(old.needsEdit, true);
   assert.match(old.body, /latest figures\. Up-to-date figures: \[add the new information here before sending\]/);
+});
+
+test('a draft names the documents released before, and never says they are attached', () => {
+  const d = draftFromEarlier({ law: 'uk-foia', request, source });
+  assert.doesNotMatch(d.body, /Attached/);
+  if (source.release.documents?.length) {
+    assert.match(d.body, /The documents we released then:/);
+    assert.ok(d.notes.some((n) => /Attach (it|them) to the request in Jira before you send: the app sends the letter, not files\./.test(n)), d.notes.join(' | '));
+  }
+  const linked = { ...source, release: { ...source.release, documents: [{ title: 'Register', url: 'https://example.org/register.xlsx' }] } };
+  assert.ok(!draftFromEarlier({ law: 'uk-foia', request, source: linked }).notes.some((n) => /Attach/.test(n)), 'a document with a link needs nothing attached');
 });
