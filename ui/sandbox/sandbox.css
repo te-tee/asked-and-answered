@@ -210,3 +210,6 @@ html.touring .city-tools { top: 12px; bottom: auto; }
 .sb-verify-input, .sb-verify-root { width: 100%; font: 12px/16px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace); color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 3px; padding: 6px 8px; resize: vertical; }
 .sb-verify-input:focus, .sb-verify-root:focus { border-color: var(--focus); outline: none; }
 .sb-wiki-body p a { text-decoration: underline; }
+.sb-subtask td { background: var(--sunken); }
+.sb-subtask-mark { color: var(--subtlest); margin: 0 6px 0 4px; }
+.sb-subtask-type { margin-right: 4px; }

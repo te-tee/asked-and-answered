@@ -34,7 +34,10 @@ function describePart({ issue, text, due, legalDue, team, whole }) {
     '',
     whole ? `The request: ${issue.text || issue.summary}` : `The requester asks for: ${text}`,
     '',
-    `Please reply here with the information by ${formatDate(due, { weekday: true })}${legalDue ? `. The legal deadline for the whole request is ${formatDate(legalDue, { weekday: true })}` : ''}.`,
+    legalDue && legalDue < due
+      ? `The legal deadline for the whole request was ${formatDate(legalDue, { weekday: true })} and has passed, so please reply here with the information by ${formatDate(due, { weekday: true })}.`
+      : `Please reply here with the information by ${formatDate(due, { weekday: true })}${legalDue ? `. The legal deadline for the whole request is ${formatDate(legalDue, { weekday: true })}` : ''}.`,
+    `This is part of ${issue.key}, not a new request: the requester sees nothing until the records team replies.`,
     team ? `Sent to ${team} by Asked & Answered.` : 'No team matched this part, so it is unassigned: pick the team that holds the information.',
     'The records team adds your answer to the letter and sends it.',
   ].join('\n');
@@ -80,7 +83,7 @@ export async function askTeams(issueKey, sourceKey, account) {
       project: { key: issue.projectKey },
       parent: { key: issue.key },
       issuetype: { id: String(type.id) },
-      summary: (whole ? `${issue.key}: ${text}` : `${issue.key} part: ${text}`).slice(0, 250),
+      summary: (whole ? `Team part of ${issue.key} (the whole request): ${text}` : `Team part of ${issue.key}: ${text}`).slice(0, 250),
       description: textToAdf(describePart({ issue, text, due, legalDue, team: team?.name, whole })),
       labels: [PART_LABEL],
       duedate: due,

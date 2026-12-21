@@ -7,7 +7,7 @@ import { formatDate } from '../format.js';
  * The parts of a request no earlier answer covers: one button sends each to the team that holds it as a Jira
  * sub-task, then each part shows its sub-task, team, date and status here on the request.
  */
-export default function NewParts({ issueKey, sourceKey = null, parts, sent = [], open = true, whole = false }) {
+export default function NewParts({ issueKey, sourceKey = null, parts, sent = [], open = true, whole = false, overdue = false }) {
   const [status, setStatus] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -47,7 +47,7 @@ export default function NewParts({ issueKey, sourceKey = null, parts, sent = [],
               <li key={t}>
                 <span className="np-text">{whole ? 'Sent to the team' : t}</span>
                 <span className="np-meta small">
-                  <IssueLink issueKey={p.key} />
+                  Sub-task <IssueLink issueKey={p.key} />
                   {p.team ? ` · ${p.team}` : ' · no team yet'}
                   {p.due ? ` · due ${formatDate(p.due, { year: false })}` : ''}
                 </span>
@@ -62,7 +62,10 @@ export default function NewParts({ issueKey, sourceKey = null, parts, sent = [],
           <button type="button" className="btn btn-sm" onClick={ask} disabled={busy}>
             {busy ? 'Sending…' : whole ? 'Ask the team that holds it' : `Ask the teams for the ${waiting.length === 1 ? 'new part' : `${waiting.length} new parts`}`}
           </button>
-          <span className="small subtlest">{whole ? 'It goes to them as a sub-task, due before the legal date.' : 'Each goes to its team as a sub-task, due before the legal date.'}</span>
+          <span className="small subtlest">
+            {whole ? `It goes to them as a sub-task of ${issueKey ?? 'this request'}, not a new request, ` : `Each goes to its team as a sub-task of ${issueKey ?? 'this request'}, not a new request, `}
+            {overdue ? 'due today: the legal date has passed.' : 'due before the legal date.'}
+          </span>
         </div>
       )}
       {error && <div className="small danger-text" role="alert">{error}</div>}

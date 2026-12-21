@@ -25,7 +25,7 @@ const VERDICT = {
  * The AI's second opinion on one match: what the new request asks for, ticked where the earlier answer covers it.
  * Shows nothing when Forge LLMs isn't available, so the panel looks the same without it.
  */
-export default function AiCheck({ sourceKey, kind, compact = false, issueKey = null, sent = [], open = false }) {
+export default function AiCheck({ sourceKey, kind, compact = false, issueKey = null, sent = [], open = false, overdue = false }) {
   const [state, setState] = useState({ loading: true });
   useEffect(() => {
     let live = true;
@@ -73,7 +73,7 @@ export default function AiCheck({ sourceKey, kind, compact = false, issueKey = n
           </ul>
         )}
         {state.verdict !== 'same' && <p className="ai-reason small">{state.reason}</p>}
-        {!disagrees && fresh.length > 0 && <NewParts issueKey={issueKey} sourceKey={sourceKey} parts={fresh} sent={sent} open={open} />}
+        {!disagrees && fresh.length > 0 && <NewParts issueKey={issueKey} sourceKey={sourceKey} parts={fresh} sent={sent} open={open} overdue={overdue} />}
         <div className="ai-foot">{byLine(state.model)}</div>
       </div>
     );
