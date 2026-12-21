@@ -59,7 +59,9 @@ Change one word of a kept piece in the file and it prints NOT OK.
 1. **Send.** Open "All consultant contracts signed in 2025", press **Draft answer**, then **Send to requester**. The
    reply on the request ends with "Fingerprint of what we released: …", followed by its release log entry.
 2. **Publish.** Press **Publish to disclosure log**. The preview's last line is the proof of release; press
-   **Publish** and open the page. Its last section is **Proof of release**, with the receipt in a code block.
+   **Publish**. The panel now shows the same fingerprint and its tree, labelled "what the public can check", with a
+   link to the check page. It doesn't say "Matches" itself: the council controls that screen, so the check that counts
+   runs outside it. Open the page: its last section is **Proof of release**, with the receipt in a code block.
 3. **Check.** Copy the receipt into the [check page](https://te-tee.github.io/asked-and-answered/#verify), with the
    fingerprint from the reply in the second box. It says **Matches** and shows the pieces and the tree. Or save the
    receipt as a file and run the script above.

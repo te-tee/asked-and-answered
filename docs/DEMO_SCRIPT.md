@@ -114,8 +114,10 @@ On screen: Records desk, **Open requests**. Press **Draft all**, point at the li
 
 ### 5b. Proof of release (optional, about 15 seconds)
 
-On screen: the disclosure page for "All consultant contracts signed in 2025", published after sending it. Scroll to
-**Proof of release**, copy the receipt, paste it at the check page and press **Check**: **Matches**, with the tree.
+On screen: "All consultant contracts signed in 2025", sent and then published. In the panel, under **On the disclosure
+log**, the **Proof of release** block shows the fingerprint and its tree. Open the page, scroll to **Proof of release**,
+copy the receipt, paste it at the check page (**check it independently** in the panel) and press **Check**:
+**Matches**, with the same tree.
 
 > Every reply carries a fingerprint of what was released. The published page rebuilds the same fingerprint from its own
 > words, with personal details removed in plain sight, so anyone can check nothing else was changed.

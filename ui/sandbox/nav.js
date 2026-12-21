@@ -27,6 +27,7 @@ export const nav = {
     if (m) return this.set({ kind: 'issue', key: m[1] });
     const w = String(path).match(/\/wiki\/.*\/pages\/(\d+)/);
     if (w) return this.set({ kind: 'wiki', pageId: w[1] });
+    if (String(path).endsWith('#verify')) return this.set({ kind: 'verify' });
     return undefined;
   },
   set(page) {

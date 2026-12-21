@@ -7,19 +7,23 @@ import { verifyReceipt, verifyEntry, shortHash } from '@engine/receipt.js';
  * @param receipt  the public receipt, as a disclosure page carries it
  * @param root     a fingerprint to check against (the requester's, or the log's), if there is one
  */
-export default function ReceiptCheck({ receipt, root = null, compact = false }) {
+export default function ReceiptCheck({ receipt, root = null, compact = false, title = null }) {
   const [hover, setHover] = useState(null);
   const v = useMemo(() => verifyReceipt(receipt, { root }), [receipt, root]);
   const entry = useMemo(() => (receipt?.log ? verifyEntry(receipt) : null), [receipt]);
   const ok = v.ok && (!entry || entry.ok);
   const leaves = receipt?.leaves ?? [];
   return (
-    <div className={`rc card stack${ok ? ' rc-ok' : ' rc-bad'}`} role="group" aria-label="Proof of release">
+    <div className={`rc card stack${ok ? (title ? ' rc-plain' : ' rc-ok') : ' rc-bad'}`} role="group" aria-label="Proof of release">
       <div className="row-between">
-        <span className="row">
-          <span className={`lozenge ${ok ? 'lz-ok' : 'lz-danger'}`}>{ok ? 'Matches' : "Doesn't match"}</span>
-          <span className="strong">{!ok ? 'This page has changed since it was released' : receipt?.when === 'published' ? 'Unchanged since it was published' : 'Word for word what was sent'}</span>
-        </span>
+        {title && ok ? (
+          <span className="strong">{title}</span>
+        ) : (
+          <span className="row">
+            <span className={`lozenge ${ok ? 'lz-ok' : 'lz-danger'}`}>{ok ? 'Matches' : "Doesn't match"}</span>
+            <span className="strong">{!ok ? 'This page has changed since it was released' : receipt?.when === 'published' ? 'Unchanged since it was published' : 'Word for word what was sent'}</span>
+          </span>
+        )}
         <code title={v.root}>{shortHash(v.root)}</code>
       </div>
       <p className="small muted">

@@ -750,6 +750,7 @@ html[data-color-mode='dark'] .city-swatch-maybe { background: color-mix(in srgb,
 /* Proof of release: the receipt check */
 .rc { border-left: 3px solid var(--ok-bold); }
 .rc-bad { border-left-color: var(--danger-bold); }
+.rc-plain { border-left-color: var(--brand); }
 .rc-tree { display: block; max-width: 560px; }
 .rc-edge { stroke: var(--border-bold); stroke-width: 1.25; opacity: 0.55; animation: rc-in 420ms var(--ease) both; }
 .rc-edge.rc-lit { stroke: var(--brand); opacity: 1; stroke-width: 2; }
