@@ -1,8 +1,8 @@
 # MCP in two minutes
 
 The Records Officer's twelve tools are also an MCP server, so Claude Code or any MCP client can use them. They run as
-you, with your Jira permissions. Personal details a pattern can find are taken out of anything that leaves Atlassian,
-and nothing is sent or published from here.
+you, with your Jira permissions. Personal details are taken out of anything that leaves Atlassian:
+contact details by pattern, and names by the AI check when it's on. Nothing is sent or published from here.
 
 ## Connect
 
@@ -24,7 +24,7 @@ With the demo loaded (Jira **Settings > Apps > Asked & Answered > Load the demo*
 | --- | --- | --- |
 | What's due this week in FOI, and what's been asked before? | `desk-summary` | The requests due soonest, the overdue one, and how many open requests can reuse an earlier answer. |
 | Has the open request about cyber attacks on the council 2021-2025 been asked before? What did we release, and what's new? | `desk-summary` or `ready-drafts` to find it, then `find-asked-before` | An earlier answer covering 2021 to 2024 (released in part, no ransom paid), with 2025 new. One of 12 near-identical requests. |
-| Draft the reply to "All consultant contracts signed in 2025" from its earlier answer. Don't save it. | `ready-drafts` to find it, then `draft-response` | A letter built from the earlier answer, addressed to "[requester name]", with the contract manager's phone number and email taken out. Nothing saved. |
+| Draft the reply to "All consultant contracts signed in 2025" from its earlier answer. Don't save it. | `ready-drafts` to find it, then `draft-response` | A letter built from the earlier answer, addressed to "[requester name]", with the contract manager's name, phone number and email taken out. Nothing saved. If that request is already answered, it says so and drafts nothing. |
 
 The tools take a request's key, so Claude finds the key first: you'll see two tools on the last two asks. If you know
 the key, name it ("Has FOI-71 been asked before?").
@@ -33,3 +33,16 @@ the key, name it ("Has FOI-71 been asked before?").
 
 Claude Code names each tool as it calls it (for example `asked-answered - find-asked-before (MCP)`). The answers come
 from the site's own requests, so they change if you change the requests.
+
+## Seen on production
+
+Claude Code against the production install, 21 Dec 2026.
+
+![Claude Code lists the twelve tools](../img/live-mcp-tools.png)
+
+![The desk answer: due this week and asked before](../img/live-mcp-desk.png)
+
+The third ask showed a gap: the reused letter kept the contract manager's name, which no pattern finds. The tools now
+run the same AI name check the officer runs before sending, on every letter and earlier answer they return, and say
+what they took out. That run also drafted a request that had been answered that day; the tool now says it's answered
+and when, and drafts nothing.

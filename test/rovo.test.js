@@ -4,6 +4,7 @@ import { fakeAtlassian } from './fakeAtlassian.js';
 import { runNextStep } from '../src/seed/seed.js';
 import { __pinTodayForTests } from '../src/now.js';
 import { runAsUser } from '../src/data/http.js';
+import { __setLlmForTests } from '../src/ai.js';
 import {
   findAskedBeforeTool,
   searchAnswersTool,
@@ -252,4 +253,60 @@ test('check-consistency with no outcome lists answers already sent that disagree
   assert.match(out.answers[0].title, /Interpreter costs 2024/);
   assert.match(out.answers[0].finding, /released this on/);
   assert.equal(out.answers[0].requester, undefined);
+});
+
+// Seen on a production site: a reused letter kept a staff member's name, because patterns can't find names. With AI on,
+// the same check the officer runs before sending now runs on what the tools return.
+const aiNames = (...names) => ({
+  list: async () => ({ models: [{ model: 'claude-sonnet-test', status: 'active', class: 'sonnet' }] }),
+  chat: async () => ({ choices: [{ message: { content: [{ type: 'text', text: JSON.stringify({ items: names.map((n) => ({ text: n, kind: 'name', why: 'member of staff' })) }) }] } }] }),
+});
+
+test('a staff name in an earlier answer stays in Jira: draft-response and the search tools take it out when AI is on', async () => {
+  __setLlmForTests(aiNames('Priya Shah'));
+  try {
+    const d = await draftResponseTool({ issueKey: hero.consultants }, ctx);
+    assert.equal(d.error, undefined, d.error);
+    assert.doesNotMatch(d.letter, /Priya Shah|07700 900461|priya\.shah@/);
+    assert.match(d.letter, /\[name removed\]/);
+    assert.match(d.letter, /Dear \[requester name\]/, 'the requester placeholder is kept');
+    assert.equal(d.personalDetailsRemoved, '1 name, 1 phone number and 1 email address');
+    assert.equal(d.privacyCheck, 'patterns and AI');
+    assert.ok(d.checkBeforeSending.some((l) => /panel still has them/.test(l)), 'says the panel copy still has them');
+    assert.ok(!d.checkBeforeSending.some((l) => /Names were not checked/.test(l)));
+    const found = await findAskedBeforeTool({ issueKey: hero.consultants }, ctx);
+    assert.doesNotMatch(JSON.stringify(found), /Priya Shah/);
+    const searched = await searchAnswersTool({ query: 'consultancy contracts' }, ctx);
+    assert.doesNotMatch(JSON.stringify(searched), /Priya Shah/);
+    const ready = await readyDraftsTool({ limit: 10 }, ctx);
+    assert.doesNotMatch(JSON.stringify(ready), /Priya Shah/);
+    assert.ok(ready.drafts.every((x) => x.privacyCheck === 'patterns and AI'));
+    noRequester(d);
+  } finally {
+    __setLlmForTests(null);
+  }
+});
+
+test('with AI off, a draft says names were not checked instead of passing as clean', async () => {
+  __setLlmForTests({ list: async () => { throw new Error('off'); } });
+  try {
+    const d = await draftResponseTool({ issueKey: hero.consultants }, ctx);
+    assert.equal(d.privacyCheck, 'patterns only: names were not checked');
+    assert.equal(d.personalDetailsRemoved, '1 phone number and 1 email address');
+    assert.ok(d.checkBeforeSending.some((l) => /Names were not checked/.test(l)));
+  } finally {
+    __setLlmForTests(null);
+  }
+});
+
+test('draft-response on a request that is already answered says so and drafts nothing', async () => {
+  const src = (await findAskedBeforeTool({ issueKey: hero.consultants }, ctx)).matches[0].key;
+  const out = await draftResponseTool({ issueKey: src }, ctx);
+  assert.equal(out.error, undefined, out.error);
+  assert.equal(out.alreadyAnswered, true);
+  assert.equal(out.draft, null);
+  assert.equal(out.letter, undefined);
+  assert.equal(out.answeredAt, prop(src).release.answeredAt);
+  assert.match(out.note, new RegExp(`^${src} was already answered on ${out.answeredAt}, so nothing was drafted`));
+  if (prop(src).published?.url) assert.match(out.note, /disclosure log: https:/);
 });

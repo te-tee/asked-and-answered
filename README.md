@@ -237,9 +237,10 @@ Then, on the site:
       details** and under **Tools** press **Enable tools**. Until both are on, the client connects but lists no tools.
    2. `claude mcp add --transport http asked-answered https://mcp.atlassian.com/forge/<app id>` (the UUID after
       `app/` in `manifest.yml`), then `/mcp` in Claude Code and sign in with OAuth (no API key).
-   3. Ask "What's due this week in FOI?" The twelve tools run as you, with your Jira permissions. Personal details a
-      pattern can find (emails, phone numbers, addresses, ID and bank numbers) are removed from earlier answers and
-      draft letters before they leave Atlassian; officers still see the full text in Jira.
+   3. Ask "What's due this week in FOI?" The twelve tools run as you, with your Jira permissions. Personal details are
+      removed from earlier answers and draft letters before they leave Atlassian: emails, phone numbers, addresses, ID
+      and bank numbers by pattern, and people's names by the AI check when it's on. Officers still see the full text
+      in Jira.
 
 8. **Teamwork Graph, so Rovo can find other councils' answers.** In [Atlassian Administration](https://admin.atlassian.com),
    open **Apps > Sites > your site > Connected apps > Asked and Answered** (the Jira one), then **View app details >
