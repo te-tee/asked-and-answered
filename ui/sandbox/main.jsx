@@ -384,9 +384,13 @@ function useTheme() {
 
 function Shell() {
   const [page, setPage] = useState(nav.page);
-  const [touring, setTouring] = useState(!/notour/.test(location.search));
+  // the check page is for a member of the public with a receipt to paste: no tour there, opened by link or by a press
+  const [touring, setTouring] = useState(!/notour/.test(location.search) && location.hash !== '#verify');
   const [theme, toggleTheme] = useTheme();
-  useEffect(() => nav.subscribe((p) => setPage({ ...p })), []);
+  useEffect(() => nav.subscribe((p) => {
+    setPage({ ...p });
+    if (p.kind === 'verify') setTouring(false);
+  }), []);
   const onIssue = page.kind === 'issue';
   const item = (kind, label, icon) => {
     const on = page.kind === kind || (kind === 'portal' && page.kind === 'portal-request') || (kind === 'queue' && onIssue);

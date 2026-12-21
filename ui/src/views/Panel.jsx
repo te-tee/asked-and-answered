@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { call, errorText, announceChange, onChange } from '../api.js';
+import { call, errorText, announceChange, onChange, refreshIssueView, takeNotice } from '../api.js';
 import Clock, { clockPill } from '../components/Clock.jsx';
 import ClockActions from '../components/ClockActions.jsx';
 import AskedBefore from '../components/AskedBefore.jsx';
@@ -150,6 +150,12 @@ export default function Panel() {
     loadAsked();
   }, [load, loadAsked]);
   useEffect(() => onChange(() => { load(); loadAsked(); }), [load, loadAsked]);
+  const key = data?.issue?.key;
+  useEffect(() => {
+    if (!key) return;
+    const kept = takeNotice(key);
+    if (kept) setNotice(kept);
+  }, [key]);
 
   const record = async (event) => {
     setBusy(true);
@@ -172,12 +178,14 @@ export default function Panel() {
       setError(errorText(e));
     }
   };
-  const refresh = (msg) => {
+  // reload: the change shows in Jira's own issue view too (a reply in the comments, a resolved status)
+  const refresh = (msg, { reload = false } = {}) => {
     setDraftFrom(null);
     if (msg) setNotice(msg);
     load();
     loadAsked();
     if (data) announceChange(data.issue.key);
+    if (reload && data) refreshIssueView(data.issue.key, msg);
   };
 
   if (error && !data) return <div className="panel"><div className="banner banner-error">{error}</div></div>;
@@ -217,7 +225,7 @@ export default function Panel() {
           requester={doc.requester}
           roundRobin={asked?.roundRobin}
           onCancel={() => setDraftFrom(null)}
-          onDone={(mode, out) => refresh(mode === 'note' ? 'Saved as an internal note.' : out?.leftOpen?.length ? `Sent and recorded. Left open while ${out.leftOpen.length === 1 ? 'a part is' : `${out.leftOpen.length} parts are`} still with the teams.` : 'Sent and recorded.')}
+          onDone={(mode, out) => refresh(mode === 'note' ? 'Saved as an internal note.' : out?.leftOpen?.length ? `Sent and recorded. Left open while ${out.leftOpen.length === 1 ? 'a part is' : `${out.leftOpen.length} parts are`} still with the teams.` : 'Sent and recorded.', { reload: true })}
         />
       )}
       <div className="panel-grid">
@@ -235,7 +243,7 @@ export default function Panel() {
           {open && (
             <details className="small">
               <summary>Refusing, or answered another way? Record it</summary>
-              <RecordAnswer law={doc.law} matches={asked?.matches ?? []} onUseEarlier={draftFrom ? null : setDraftFrom} onDone={() => refresh('Answer recorded.')} />
+              <RecordAnswer law={doc.law} matches={asked?.matches ?? []} onUseEarlier={draftFrom ? null : setDraftFrom} onDone={() => refresh('Answer recorded.', { reload: true })} />
             </details>
           )}
           <History doc={doc} />

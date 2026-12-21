@@ -19,7 +19,11 @@ export async function invoke(name, payload = {}) {
 export const view = {
   theme: { enable: async () => {} },
   getContext: async () => ({ accountId: 'acc-sandbox', extension: nav.extension() }),
-  refresh: async () => nav.changed(),
+  // Jira reloads the issue view; the sandbox redraws its page. Counted so the tour-paths check can see it was asked for.
+  refresh: async () => {
+    window.__viewRefreshes = (window.__viewRefreshes ?? 0) + 1;
+    nav.changed();
+  },
   submit: async () => {},
   close: async (payload) => nav.closeModal(payload),
 };

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { call, errorText, announceChange } from '../api.js';
+import { call, errorText, announceChange, refreshIssueView } from '../api.js';
 import IssueLink from './IssueLink.jsx';
 import { formatDate } from '../format.js';
 
@@ -27,6 +27,8 @@ export default function NewParts({ issueKey, sourceKey = null, parts, sent = [],
     try {
       setStatus(await call('askTeams', sourceKey ? { sourceKey } : {}));
       if (issueKey) announceChange(issueKey);
+      // the new sub-tasks show in Jira's own child issues list only after the issue view reloads
+      refreshIssueView(issueKey);
     } catch (e) {
       setError(errorText(e));
     } finally {
