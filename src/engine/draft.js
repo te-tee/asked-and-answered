@@ -69,7 +69,12 @@ export function draftFromEarlier({ law, request, source, match = {}, org = 'Reco
     kind = 'reuse';
     lines.push(`We answered the same request on ${longDate(r.answeredAt)} (our reference ${source.key}). ${r.from === 'past-reply' ? 'Our reply then is below.' : partial ? `The information we released then, which covers ${formatYears(match.yearsCovered)}, is below.` : 'The information we released then is below.'}`);
     if (r.summary) lines.push('', r.summary);
-    if (r.documents?.length) lines.push('', 'Attached:', ...r.documents.map((d) => `• ${d.title}${d.url ? ` (${d.url})` : ''}`));
+    if (r.documents?.length) {
+      lines.push('', 'The documents we released then:', ...r.documents.map((d) => `• ${d.title}${d.url ? ` (${d.url})` : ''}`));
+      // the app sends a letter, not files: say so before the officer sends a letter that names documents
+      const files = r.documents.filter((d) => !d.url).length;
+      if (files) notes.push(`The letter names ${files} document${files > 1 ? 's' : ''} from ${source.key}. Attach ${files > 1 ? 'them' : 'it'} to the request in Jira before you send: the app sends the letter, not files.`);
+    }
     if (r.exemptions?.length) lines.push('', `As before, some information is withheld under ${r.exemptions.join('; ')}.`);
   }
   if (partial) lines.push('', `For ${formatYears(match.yearsMissing)}: [add the new information here before sending].`);
