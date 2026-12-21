@@ -1,15 +1,27 @@
 # Asked & Answered
 
-**Freedom of Information requests, answered from the answers you've already given.** A Forge app for Jira Service
-Management and Confluence.
+### Councils answer the same Freedom of Information questions again and again. Asked & Answered stops that.
 
-In a London council's real log, about **1 request in 3** had been answered before. Re-answering them costs that
-council about **4,550 officer hours, about £114,000, a year** ([estimate](docs/proof/SAVINGS.md)).
+In the London Borough of Barnet, requests nearly doubled from 2021 to 2025 and on-time answers fell from 96.9% to 91.6%.
+About **1 request in 3** asked for something the council had already sent someone else. That's about **4,550 officer
+hours, about £114,000 a year, spent answering questions twice.**
+
+Asked & Answered finds the earlier answer the moment a request lands, drafts the reply from it, sends only what's new
+to the teams, and publishes the answer so the next person finds it before they ask. Reusing earlier answers could give
+Barnet back **about £57,000 a year**: one council, from its own published log
+([how we worked it out](docs/proof/SAVINGS.md)).
+
+<p align="center">
+  <a href="https://te-tee.github.io/asked-and-answered/"><b>▶&nbsp;Try it in your browser</b></a> (nothing to install, guided tour)
+  &nbsp;·&nbsp;
+  <a href="https://developer.atlassian.com/console/install/a6042d97-4407-4bbe-9670-d4ad8e6abf1e?signature=AYABeBq8jL1eh33wXbo1mfjZCWkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB0UyTkIzON32efzm5wIzabAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDB44W%2B3PFwvh8hoSdwIBEIA7GApsNhSKTv6r%2FUBoQ42hEORmH61xfMKUmxCbIwbbYFf3ulqSPbU3JgE%2F2Fv%2FnxHM7OmhsO9LwL8n%2BAIAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEv8x6fojW4VF%2B3srx8D3P0AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM54q0mFaGYujjrUD4AgEQgDtYdu5sglNxOtTHJfr%2F7X%2BoyjEgWtQPEcHbJeUZmuewMLgKC0EyF0RU6uxrQZ2DXzgg0YPT6QOR9kQHRQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZp8Aqr4MNqiV0DI5%2FP0BKkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwKBOjlW9a3yfMjdXACARCAO0R9KWcpTiwUAm2zyMgBMFBz8u30v85s%2F1ShH3ig%2BNMPPb%2FhfaEku3oFGgLu3opI6QosnXo%2FA7Jpubn3AgAAAAAMAAAQAAAAAAAAAAAAAAAAACA20%2BQIW%2Fq%2BM7IFvhRNben%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI4zDcC58KXuf1l0GnGZ6UC53VmitBLwgVaJBt5qFPfoImUgtWadWo51k%2BbJipMW%2BTZLFYCFpfIzRd3XYZ58swFHq8%3D&product=confluence&product=jira"><b>Install on your Jira site</b></a>
+  &nbsp;·&nbsp;
+  <a href="JUDGES.md"><b>Judging? One page</b></a>
+</p>
 
 ![Barnet's real log playing as a city; the demo council's tallest tower opening the request still to answer; its two new parts sent to teams; and the portal answering a question before it's sent](docs/img/story.gif)
 
-**[Try it in your browser](https://te-tee.github.io/asked-and-answered/)**: nothing to install, with a guided tour.
-**Judging?** [JUDGES.md](JUDGES.md) is one page.
+<p align="center"><sub>A Forge app for Jira Service Management and Confluence. Runs on Atlassian: no data leaves it.</sub></p>
 
 ## How it works
 

@@ -3,7 +3,7 @@
 Copy each section into the matching Devpost field. Fill in the link marked TO FILL once you have it.
 
 - **Project name:** Asked & Answered
-- **Tagline:** About one FOI request in three had already been answered. Asked & Answered spots it the moment it lands.
+- **Tagline:** Councils answer the same FOI questions again and again. Asked & Answered finds the earlier answer the moment a request lands and drafts the reply.
 - **Cover image:** `docs/img/cover.png` (3:2). Gallery, in order: `desk.png`, `arrival.png`, `ai-check.png`,
   `privacy.png`, `draft-all.png`, `repeat-map.png`, `own-log.png`, `deadlines.png`, `rovo.png`, `portal.png`.
 - **Category:** Apps for Specialized Industries
@@ -27,8 +27,16 @@ there.
 
 ## What it does
 
-In a London council's real log, about one FOI request in three had already been answered. Asked & Answered spots it
-question by question the moment it lands, drafts the reply, leaves the officer only what's new, and sends only what's new to the right team.
+**Councils answer the same Freedom of Information questions again and again. Asked & Answered stops that.**
+
+In the London Borough of Barnet, requests nearly doubled from 2021 to 2025 and on-time answers fell from 96.9% to
+91.6%. About 1 request in 3 asked for something the council had already sent someone else: about **4,550 officer
+hours, about £114,000 a year, spent answering questions twice.**
+
+Asked & Answered finds the earlier answer the moment a request lands, question by question, drafts the reply from it,
+leaves the officer only what's new, sends that to the right team, and publishes the answer so the next person finds it
+before they ask. Reusing earlier answers could give Barnet back **about £57,000 a year**: one council, from its own
+published log (an estimate, not a measured saving; sources in docs/proof/SAVINGS.md).
 
 - **Spotted the moment it lands, question by question.** When a request is filed, it's matched against every earlier
   answer, labelled in Jira's own queue and given its legal due date before anyone opens it. Claude, on Atlassian
