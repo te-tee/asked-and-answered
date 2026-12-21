@@ -161,6 +161,10 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         }
         if (method === 'DELETE') {
           if (asUser && db.denyDelete) return forbidden();
+          // like Jira: a request with sub-tasks is only deleted with deleteSubtasks=true, and they go with it
+          const subs = [...db.issues.values()].filter((x) => x.fields.parent?.key === i.key);
+          if (subs.length && q.get('deleteSubtasks') !== 'true') return res(400, { errorMessages: [`The issue '${i.key}' has subtasks. You must specify the 'deleteSubtasks' parameter to delete this issue and all its subtasks.`], errors: {} });
+          for (const x of subs) db.issues.delete(x.key);
           db.issues.delete(i.key);
           return res(204);
         }

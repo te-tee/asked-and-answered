@@ -117,7 +117,7 @@ async function pickProjectKey(base) {
 /** Delete a demo request; where deleting isn't allowed, take it out of matching instead. */
 async function retireIssue(key) {
   try {
-    await jira.del(route`/rest/api/3/issue/${key}`);
+    await jira.del(route`/rest/api/3/issue/${key}?deleteSubtasks=true`); // "Ask the teams" adds sub-tasks
   } catch (e) {
     if (e.status === 404) return;
     if (e.status !== 403) throw e;
