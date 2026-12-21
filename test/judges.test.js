@@ -161,3 +161,10 @@ test('the savings estimate on the pages is what the script works out, from the m
   assert.ok(page.includes(`about ${money(s.saved['50%'].pounds)} a year back`));
   assert.ok(page.includes('](docs/proof/SAVINGS.md)'));
 });
+
+test('the video captions are the demo script\'s spoken words, scene by scene', () => {
+  const rows = read('docs/DEMO_SCRIPT.md').split('\n').filter((l) => /^\| [0-9] \|/.test(l));
+  const said = rows.map((l) => l.split('|')[4].trim());
+  assert.ok(said.length >= 6);
+  assert.equal(read('docs/video/transcript.txt').trim(), said.join('\n\n'));
+});
