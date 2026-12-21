@@ -134,7 +134,7 @@ export async function publishAnswer(sourceKey, account, opts = {}) {
   }
   await confluence.post(route`/wiki/rest/api/content/${created.id}/label`, page.labels.map((name) => ({ prefix: 'global', name }))).catch((e) => console.warn('labels not added', e.message));
   const url = created._links?.base && created._links?.webui ? `${created._links.base}${created._links.webui}` : created._links?.webui ?? null;
-  const published = { url, pageId: String(created.id), title: created.title ?? page.title, spaceKey, at: opts.at ?? new Date().toISOString().slice(0, 10), by: account ?? null, ...(findings.length ? { removed: findings.length } : {}), ...(receipt ? { receipt: { root: receipt.root, log: receipt.log?.n ?? null } } : {}) };
+  const published = { url, pageId: String(created.id), title: created.title ?? page.title, spaceKey, at: opts.at ?? new Date().toISOString().slice(0, 10), by: account ?? null, ...(findings.length ? { removed: findings.length } : {}), ...(receipt ? { receipt: { root: receipt.root, log: receipt.log?.n ?? null, page: receipt } } : {}) };
   const doc = { ...withFull.doc, published, pub: 1, log: [...(issue.doc.log ?? []), { what: 'published', at: opts.at ?? new Date().toISOString(), by: account ?? null, pageId: published.pageId }] };
   await writeRequestProp(issue.key, doc);
   return { key: issue.key, published };

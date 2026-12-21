@@ -11,6 +11,9 @@ import PageLink from '../components/PageLink.jsx';
 import AiCheck from '../components/AiCheck.jsx';
 import NewParts from '../components/NewParts.jsx';
 import History from '../components/History.jsx';
+import ReceiptCheck from '../components/ReceiptCheck.jsx';
+import { VERIFY_URL } from '@engine/disclosure.js';
+import { shortHash } from '@engine/receipt.js';
 import { OUTCOME, OUTCOME_TONE, lz } from '../components/kinds.js';
 import { formatDate } from '../format.js';
 
@@ -35,14 +38,43 @@ function Answered({ doc, onPublished }) {
       )}
       {doc.group?.members?.length ? <div className="small muted">Same answer sent to {doc.group.members.length} more requests in the round-robin.</div> : null}
       {doc.published?.url ? (
-        <div className="row small">
-          <span className="lozenge lz-ok">On the disclosure log</span>
-          <PageLink url={doc.published.url}>{doc.published.title}</PageLink>
-        </div>
+        <>
+          <div className="row small">
+            <span className="lozenge lz-ok">On the disclosure log</span>
+            <PageLink url={doc.published.url}>{doc.published.title}</PageLink>
+          </div>
+          <ProofOfRelease receipt={doc.published.receipt} />
+        </>
       ) : (
         PUBLISHABLE.includes(r.outcome) && doc.answeredFrom?.kind !== 'round-robin' && <Publish sourceKey={doc.key} onPublished={onPublished} compact />
       )}
     </section>
+  );
+}
+
+/**
+ * What the public can check, shown to the officer once the answer is published: the fingerprint the reply and the page
+ * carry, and the tree it folds up from. The check that counts runs outside the council's systems, so this links to it
+ * rather than declaring the page a match itself.
+ */
+function ProofOfRelease({ receipt }) {
+  if (!receipt?.root) return null;
+  return (
+    <div className="stack-xs proof-panel">
+      {receipt.page ? (
+        <ReceiptCheck receipt={receipt.page} compact title="Proof of release: what the public can check" />
+      ) : (
+        <div className="small">
+          <span className="strong">Proof of release:</span> fingerprint <code title={receipt.root}>{shortHash(receipt.root)}</code>
+          {receipt.log ? `, release log entry ${receipt.log}` : ''}.
+        </div>
+      )}
+      <div className="small muted">
+        {receipt.page?.when === 'published' ? 'The page carries this fingerprint, logged when you published it.' : 'The reply and the page carry this fingerprint.'} Anyone
+        can check the page against it, outside your systems:{' '}
+        <PageLink url={VERIFY_URL}>check it independently</PageLink>.
+      </div>
+    </div>
   );
 }
 

@@ -119,6 +119,7 @@ test('the reply carries the fingerprint of what was released, and publishing sho
   assert.ok(v.ok, 'the page rebuilds the fingerprint the requester was sent');
   assert.ok(verifyEntry(shown).ok, 'and its log entry covers it');
   assert.ok(page.body.includes(`<p>${escHtml(shownText(shown))}</p>`), 'the words on the page are the words the receipt rebuilds');
+  assert.deepEqual(prop(hero.consultants).published.receipt.page, shown, 'the panel shows the officer the receipt the page carries');
 });
 
 test('an internal note records nothing as answered', async () => {
