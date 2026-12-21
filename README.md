@@ -30,7 +30,7 @@ flowchart LR
 
 <table>
 <tr>
-<td width="50%" valign="top"><b>Barnet's real log as a city</b><br/><img src="docs/img/city.png" alt="Barnet's 9,049 real requests as a 3D city, each tower a subject asked again"/><br/>9,049 real requests. Each tower is a subject people asked again.</td>
+<td width="50%" valign="top"><b>Barnet's real log as a city</b><br/><img src="docs/img/readme/city.png" alt="Barnet's 9,049 real requests as a 3D city, each tower a subject asked again"/><br/>9,049 real requests. Each tower is a subject people asked again.</td>
 <td width="50%" valign="top"><b>The records desk</b><br/><img src="docs/img/readme/desk.png" alt="Records desk: 17 of 22 open requests can be answered from an earlier answer, with Draft all 6"/><br/>17 of 22 open requests can reuse an earlier answer. One press drafts them.</td>
 </tr>
 <tr>
@@ -43,7 +43,7 @@ flowchart LR
 </tr>
 <tr>
 <td valign="top"><b>Records Officer in Rovo</b><br/><img src="docs/img/readme/rovo.png" alt="Rovo agent answering are we on track with our deadlines and what's due this week"/><br/>Ask about deadlines and repeats. It drafts; sending stays with the officer.</td>
-<td valign="top"><b>The same tools over MCP</b><br/><img src="docs/img/live-mcp-desk.png" alt="Claude Code on the production install answering what's due this week and what's been asked before"/><br/>Claude Code on the production install, through the app's MCP server.</td>
+<td valign="top"><b>The same tools over MCP</b><br/><img src="docs/img/live-mcp-tools.png" alt="Claude Code listing the app's 12 MCP tools on the production install"/><br/>Claude Code on the production install: the agent's 12 tools, over MCP.</td>
 </tr>
 </table>
 
