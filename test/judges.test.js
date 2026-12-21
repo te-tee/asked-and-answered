@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { savings, INPUTS } from '../scripts/proof/savings.mjs';
 
 // JUDGES.md is the page judges read first, so its numbers must be the measured ones. Each claim names the words that
 // must stand on the page and the words that must stand in its proof file; change a result and this fails until the
@@ -129,4 +130,34 @@ test('the tests page names every test file, and only files that exist', () => {
   const files = readdirSync(new URL('./', import.meta.url)).filter((f) => f.endsWith('.test.js')).map((f) => f.replace('.test.js', ''));
   for (const f of files) assert.ok(named.has(f), `docs/TESTS.md should say what test/${f}.test.js checks`);
   for (const f of named) assert.ok(files.includes(f), `docs/TESTS.md names test/${f}.test.js, which doesn't exist`);
+});
+
+test('the savings estimate on the pages is what the script works out, from the measured inputs', () => {
+  const out = savings();
+  assert.deepEqual(out, JSON.parse(read('docs/proof/savings-results.json')), 'run node scripts/proof/savings.mjs');
+  const pct = (x) => `${(x * 100).toFixed(1)}%`;
+  const b = INPUTS.share.barnet;
+  const c = INPUTS.share.camden;
+  assert.ok(read('docs/proof/RESULTS.md').includes(`**${pct(b.est)}** (${pct(b.low)} to ${pct(b.high)})`));
+  assert.ok(read('docs/proof/RESULTS-CAMDEN.md').includes(`**${pct(c.est)}** (${pct(c.low)} to ${pct(c.high)})`));
+  const n = (x) => x.toLocaleString('en-GB');
+  const money = (x) => `£${n(x)}`;
+  const s = out.barnet;
+  const doc = read('docs/proof/SAVINGS.md');
+  for (const words of [
+    `about ${n(s.spentOnRepeats.hours)} officer hours a year, about ${money(s.spentOnRepeats.pounds)}`,
+    `${s.spentOnRepeats.weeks} weeks`,
+    `about ${n(s.saved['50%'].hours)}\nhours, about ${money(s.saved['50%'].pounds)}`,
+    `**${money(s.widest.low.pounds)} to ${money(s.widest.high.pounds)} a year**`,
+    `| A quarter of a repeat's time | ${n(s.saved['25%'].hours)} | ${money(s.saved['25%'].pounds)} |`,
+    `| Three quarters | ${n(s.saved['75%'].hours)} | ${money(s.saved['75%'].pounds)} |`,
+    `| Barnet (35.5%) | ${out.per1000.barnet.repeats} | ${n(out.per1000.barnet.spentOnRepeats.hours)} | ${money(out.per1000.barnet.spentOnRepeats.pounds)} |`,
+    `| Camden (20.5%) | ${out.per1000.camden.repeats} | ${n(out.per1000.camden.spentOnRepeats.hours)} | ${money(out.per1000.camden.spentOnRepeats.pounds)} |`,
+    'Estimated, not measured',
+    'about 850',
+  ]) assert.ok(doc.includes(words), `SAVINGS.md should say: ${words}`);
+  const head = `${n(s.spentOnRepeats.hours)} officer hours a year (about ${money(s.spentOnRepeats.pounds)})`;
+  assert.ok(page.includes(head), 'JUDGES.md quotes the estimate');
+  assert.ok(page.includes(`about ${money(s.saved['50%'].pounds)} a year back`));
+  assert.ok(page.includes('](docs/proof/SAVINGS.md)'));
 });

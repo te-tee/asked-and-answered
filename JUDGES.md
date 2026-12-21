@@ -47,7 +47,7 @@ has all three. On a free developer site Rovo is off: everything works except the
 | --- | --- |
 | Technical implementation | One Forge app on Jira Service Management and Confluence: request panel, records desk, portal panels, an arrival trigger, a Rovo agent with 12 actions, an MCP server and a Teamwork Graph connector ([manifest.yml](manifest.yml)). The matching engine is plain JavaScript in [src/engine](src/engine), shared with the UI and the sandbox. `npm test` runs every check with no site; [what the tests check](docs/TESTS.md). |
 | Design | Atlassian Design System tokens, light and dark, with no automated accessibility issues (axe) on the 16 main screens in either theme. The desk opens on one number and one button. |
-| Potential impact | Every UK council answers FOI requests under a 20-working-day legal deadline. The numbers below come from real councils' logs, each method written down before it was run. |
+| Potential impact | Barnet spends about **4,550 officer hours a year (about £114,000)** answering questions it has already answered. If reuse saves half that time, that's about £57,000 a year back for one council; [the estimate](docs/proof/SAVINGS.md) shows its sources and its one assumption. Every UK council answers FOI requests under a 20-working-day legal deadline, and the numbers below come from real councils' logs, each method written down before it was run. |
 | Innovation | Each request is replayed on the day it arrived, with only the answers given before it, so the app can't learn from the future. "Likely soon" foresees subjects that come back each year. The Repeat City shows a council's whole log at once. [Proof of release](docs/PROOF-OF-RELEASE.md) lets anyone check a published answer is word for word what was sent, with removed details marked, even [without our code](scripts/verify-receipt.mjs). |
 | Presentation | The sandbox tour, the [demo script](docs/DEMO_SCRIPT.md) and this page. |
 
@@ -66,6 +66,7 @@ has all three. On a free developer site Rovo is off: everything works except the
 | Refusals that contradicted an earlier release | **0 of 40** | [CONSISTENCY-CAMDEN.md](docs/proof/CONSISTENCY-CAMDEN.md) |
 | "Likely soon" picks that came back on time, against other subjects | **43%** against **17%** (Barnet) | [SEASONS.md](docs/proof/SEASONS.md) |
 | Barnet requests answered on time, as requests nearly doubled | **96.9%** in 2021, **91.6%** in 2025 | [ONTIME.md](docs/proof/ONTIME.md) |
+| Officer time Barnet spends re-answering repeats (estimate: published hours and pay rate) | **4,550 hours**, about **£114,000** a year | [SAVINGS.md](docs/proof/SAVINGS.md) |
 | Days to answer a repeat against a new request (median, working days, post hoc) | **16** against **16** | [ONTIME.md](docs/proof/ONTIME.md) |
 
 Every sample and judgement is in [docs/proof](docs/proof), with the script that made it, and [SUMMARY.md](docs/proof/SUMMARY.md) has every number in one table. The app suggests and an

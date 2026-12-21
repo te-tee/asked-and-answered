@@ -1,0 +1,82 @@
+{
+ "inputs": {
+  "requestsPerYear": 2395,
+  "year": "2025",
+  "share": {
+   "barnet": {
+    "est": 0.355,
+    "low": 0.288,
+    "high": 0.422
+   },
+   "camden": {
+    "est": 0.205,
+    "low": 0.156,
+    "high": 0.259
+   }
+  },
+  "hoursPerRequest": 5.35,
+  "poundsPerHour": 25,
+  "hoursPerWeek": 37,
+  "timeSaved": [
+   0.25,
+   0.5,
+   0.75
+  ]
+ },
+ "barnet": {
+  "repeatsPerYear": 850,
+  "spentOnRepeats": {
+   "hours": 4550,
+   "pounds": 114000,
+   "weeks": 123
+  },
+  "saved": {
+   "25%": {
+    "hours": 1140,
+    "pounds": 28000
+   },
+   "50%": {
+    "hours": 2270,
+    "pounds": 57000
+   },
+   "75%": {
+    "hours": 3410,
+    "pounds": 85000
+   }
+  },
+  "widest": {
+   "low": {
+    "hours": 920,
+    "pounds": 23000
+   },
+   "high": {
+    "hours": 4060,
+    "pounds": 101000
+   }
+  }
+ },
+ "per1000": {
+  "barnet": {
+   "repeats": 355,
+   "spentOnRepeats": {
+    "hours": 1900,
+    "pounds": 47000
+   },
+   "savedAtHalf": {
+    "hours": 950,
+    "pounds": 24000
+   }
+  },
+  "camden": {
+   "repeats": 205,
+   "spentOnRepeats": {
+    "hours": 1100,
+    "pounds": 27000
+   },
+   "savedAtHalf": {
+    "hours": 550,
+    "pounds": 14000
+   }
+  }
+ }
+}

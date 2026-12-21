@@ -17,6 +17,7 @@ its script and its caveats.
 | Barnet requests a neighbouring council had answered | **22.9%** (15.7% to 30.7%) | AI model | [NEIGHBOURS.md](NEIGHBOURS.md) |
 | Refusals that contradicted an earlier release | **0 of 40** | AI model | [CONSISTENCY-CAMDEN.md](CONSISTENCY-CAMDEN.md) |
 | "Likely soon" subjects that came back on time, against others | **43%** against **17%** (Barnet) | No judging | [SEASONS.md](SEASONS.md) |
+| Officer time Barnet spends re-answering repeats, a year (estimate) | **4,550 hours**, about **£114,000**; about £57,000 back if reuse saves half | Published sources | [SAVINGS.md](SAVINGS.md) |
 | Barnet requests answered on time | **93.7%**, falling from 96.9% (2021) to 91.6% (2025) | No judging | [ONTIME.md](ONTIME.md) |
 
 **Who judged.** "AI model" means the AI assistant that built the matcher judged a sample from titles and dates, without

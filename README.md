@@ -27,7 +27,8 @@ the answer.
 
 **We measured it on a real council.** In the London Borough of Barnet's published log of 10,744 requests, an estimated
 **36%** (95% interval 29% to 42%) asked for information the council had already sent to someone else, about 730
-requests a year. Matching identical titles finds 10%. The test was [pre-registered](docs/proof/PREREGISTRATION.md)
+requests a year. In 2025 that was about 850 repeats: about 4,550 officer hours, about £114,000, at published time and pay
+rates ([the estimate](docs/proof/SAVINGS.md)). Matching identical titles finds 10%. The test was [pre-registered](docs/proof/PREREGISTRATION.md)
 before the data was run, and the [results](docs/proof/RESULTS.md) include the two things it showed were wrong, now fixed.
 A second council, Camden, [replicated it](docs/proof/RESULTS-CAMDEN.md) at a lower rate: about **20%** (16% to 26%)
 of 4,347 requests. Reading the judged pairs made the matcher stricter: on a fresh sample from each council, about
