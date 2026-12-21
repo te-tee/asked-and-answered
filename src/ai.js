@@ -1,14 +1,15 @@
 import { jiraApp, route } from './data/http.js';
 import { getConfig } from './store.js';
 import { assertIssueKey, loadIssue } from './service.js';
-import { CHECK_SYSTEM, POLISH_SYSTEM, PRIVACY_SYSTEM, TITLE_SYSTEM, checkPolish, checkPrompt, fingerprint, parseCheck, parsePrivacy, parseTitleCheck, pickModel, polishPrompt, privacyPrompt, titlePrompt } from './engine/ai.js';
+import { CHECK_SYSTEM, POLISH_SYSTEM, PRIVACY_SYSTEM, TERMS_SYSTEM, TITLE_SYSTEM, checkPolish, checkPrompt, fingerprint, parseCheck, parsePrivacy, parseTerms, parseTitleCheck, pickModel, polishPrompt, privacyPrompt, termsPrompt, titlePrompt } from './engine/ai.js';
 
 // Claude through Forge LLMs: the model runs on Atlassian's platform, so request text never leaves it, and the app
 // still qualifies for Runs on Atlassian. Everything here degrades to "no AI": the app works the same without it.
 //
-// Two jobs:
+// The main jobs:
 //   checkMatch   reads a new request and an earlier answer, lists what the new request asks for and ticks what the
 //                earlier answer covers. Cached on the issue (aa.ai) until either request or the answer changes.
+//   officialTerms the subject in the words a council files under, for the second look (src/secondLook.js).
 //   polishLetter rewrites a draft letter in plain English and is only accepted if every fact survives (engine/ai.js).
 
 const AI_PROP = 'aa.ai';
@@ -115,6 +116,28 @@ export async function cachedCheck(issue, source) {
   const fp = fingerprint(CHECK_SYSTEM, issue.summary, issue.text, source.summary, source.text, source.doc.release);
   const hit = (await readAi(issue.key).catch(() => ({}))).checks?.[source.key];
   return hit?.fp === fp && hit.result ? { available: true, ...hit.result, model: hit.model, cached: true } : null;
+}
+
+/**
+ * The words a council would file this request under, cached on the issue. Only words come back: the matcher searches
+ * with them, and nothing is shown unless a match check on the answer it finds agrees.
+ */
+export async function officialTerms(issue, { cachedOnly = false } = {}) {
+  const fp = fingerprint(TERMS_SYSTEM, issue.summary, issue.text);
+  const hit = (await readAi(issue.key).catch(() => ({}))).terms;
+  if (hit?.fp === fp) return { terms: hit.terms, model: hit.model };
+  if (cachedOnly || !(await aiStatus()).available) return null;
+  try {
+    const r = await ask(TERMS_SYSTEM, termsPrompt(issue), { max: 200 });
+    const terms = r && parseTerms(r.text);
+    if (!terms) return null;
+    // re-read just before writing, so a check stored meanwhile is kept
+    await jiraApp.put(route`/rest/api/3/issue/${issue.key}/properties/${AI_PROP}`, { ...(await readAi(issue.key)), terms: { fp, model: r.model, terms } });
+    return { terms, model: r.model };
+  } catch (e) {
+    console.warn('AI second look failed:', e?.message ?? e);
+    return null;
+  }
 }
 
 /**

@@ -9,6 +9,7 @@ import Publish from '../components/Publish.jsx';
 import IssueLink from '../components/IssueLink.jsx';
 import PageLink from '../components/PageLink.jsx';
 import AiCheck from '../components/AiCheck.jsx';
+import SecondLook, { ReadAs } from '../components/SecondLook.jsx';
 import NewParts from '../components/NewParts.jsx';
 import History from '../components/History.jsx';
 import ReceiptCheck from '../components/ReceiptCheck.jsx';
@@ -85,20 +86,21 @@ export function verdictOf({ asked, doc, clock }) {
   }
   if (!asked) return null;
   const best = asked.matches[0];
+  const swaps = best?.secondLook ?? null;
   const rr = asked.roundRobin;
   const rrText = rr ? ` It's one of ${rr.size} near-identical requests: one answer can go to all of them.` : '';
   if (best?.release && best.kind === 'same' && best.published?.url) {
-    return { tone: 'ok', title: 'Already answered and published', text: `${best.key} answered the same question and it's on the disclosure log. Point the requester to it.${rrText}`, kind: best.kind, cta: { key: best.key, label: 'Draft a reply pointing to it' } };
+    return { tone: 'ok', title: 'Already answered and published', text: `${best.key} answered the same question and it's on the disclosure log. Point the requester to it.${rrText}`, kind: best.kind, swaps, cta: { key: best.key, label: 'Draft a reply pointing to it' } };
   }
   if (best?.release && best.kind === 'same') {
-    return { tone: 'ok', title: 'Answered before', text: `${best.key} answered the same question on ${formatDate(best.release.answeredAt, { year: true })}: ${OUTCOME[best.release.outcome].toLowerCase()}.${rrText}`, kind: best.kind, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
+    return { tone: 'ok', title: 'Answered before', text: `${best.key} answered the same question on ${formatDate(best.release.answeredAt, { year: true })}: ${OUTCOME[best.release.outcome].toLowerCase()}.${rrText}`, kind: best.kind, swaps, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
   }
   if (best?.release && best.kind === 'partial') {
-    return { tone: 'accent', title: 'Partly answered before', text: `${best.key} answered most of this. ${best.periodNote ?? ''}${rrText}`.trim(), kind: best.kind, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
+    return { tone: 'accent', title: 'Partly answered before', text: `${best.key} answered most of this. ${best.periodNote ?? ''}${rrText}`.trim(), kind: best.kind, swaps, cta: { key: best.key, label: `Draft answer from ${best.key}` } };
   }
-  if (rr) return { tone: 'info', title: `One of ${rr.size} near-identical requests`, text: 'Nothing answered before covers it, but one answer can go to all of them.' };
-  if (best) return { tone: 'neutral', title: 'A new question', text: `Nothing answered before covers it. The nearest is ${best.key}, ${best.label.toLowerCase()}.` };
-  return { tone: 'neutral', title: 'A new question', text: `Nothing like this has been answered before, out of ${asked.corpusSize} requests.` };
+  if (rr) return { tone: 'info', title: `One of ${rr.size} near-identical requests`, text: 'No earlier answer found, but one answer can go to all of them.' };
+  if (best) return { tone: 'neutral', title: 'A new question', text: `No earlier answer found that covers it. The nearest is ${best.key}, ${best.label.toLowerCase()}.` };
+  return { tone: 'neutral', title: 'A new question', text: `No earlier answer found in ${asked.corpusSize} requests, in its own words or the usual official ones.` };
 }
 
 const VERDICT_ICON = {
@@ -122,7 +124,9 @@ export function Verdict({ v, clock, onDraft, drafting, ai = false, canAsk = fals
           {clock && <span className={`${clockPill(clock.badge.tone)} verdict-pill`}>{clock.badge.text}</span>}
         </div>
         <p className="verdict-text">{v.text}</p>
+        <ReadAs swaps={v.swaps} />
         {ai && v.cta && v.kind && <AiCheck sourceKey={v.cta.key} kind={v.kind} compact issueKey={issueKey} sent={sent} open={canAsk} overdue={clock?.state === 'overdue'} />}
+        {ai && !v.cta && askWhole && <SecondLook issueKey={issueKey} onDraft={onDraft} drafting={drafting} />}
         {askWhole && !v.cta && <div className="verdict-ask"><NewParts issueKey={issueKey} parts={[askWhole]} sent={sent.filter((p) => p.whole)} whole overdue={clock?.state === 'overdue'} /></div>}
         {v.cta && onDraft && (
           <div style={{ marginTop: 8 }}>

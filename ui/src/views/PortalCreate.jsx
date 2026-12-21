@@ -131,6 +131,7 @@ export default function PortalCreate() {
                   <PageLink url={s.url} onOpen={() => open(s)}><span className="strong">{s.title}</span></PageLink>
                   {s.answered && <span className="small subtlest nowrap">Answered {s.answered}</span>}
                 </div>
+                {!!s.readAs?.length && <p className="small muted">Councils call this {s.readAs.join(' and ')}.</p>}
                 {s.summary && <p className="small">{s.summary}</p>}
                 {!!s.missing?.length && (
                   <p className="small portal-years">This answer doesn't cover {s.missing.join(' and ')}. For {s.missing.length > 1 ? 'those years' : 'that year'}, send your request.</p>

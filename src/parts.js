@@ -30,7 +30,7 @@ async function teamsOf(projectKey) {
 
 function describePart({ issue, text, due, legalDue, team, whole }) {
   return [
-    whole ? `New request ${issue.key}: "${issue.summary}". Nothing answered before covers it.` : `Part of ${issue.key}: "${issue.summary}".`,
+    whole ? `New request ${issue.key}: "${issue.summary}". No earlier answer was found.` : `Part of ${issue.key}: "${issue.summary}".`,
     '',
     whole ? `The request: ${issue.text || issue.summary}` : `The requester asks for: ${text}`,
     '',

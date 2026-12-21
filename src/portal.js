@@ -3,6 +3,7 @@ import { jiraApp, route } from './data/http.js';
 import { getConfig } from './store.js';
 import { loadRecords } from './corpus.js';
 import { buildIndex, prepare, findMatches } from './engine/matcher.js';
+import { findWithSecondLook } from './engine/secondlook.js';
 import { computeClock } from './engine/clock.js';
 import { lawOf } from './engine/laws.js';
 import { formatDate } from './engine/dates.js';
@@ -29,7 +30,7 @@ export async function portalSuggest({ query, typeId }) {
   const records = await loadRecords(config.projectKey, config, { client: jiraApp });
   const index = buildIndex(records);
   if (!q) return { enabled: true, suggestions: [], popular: popular(index) };
-  const matches = findMatches(index, prepare({ key: '__portal', title: q, text: '' }), {
+  const matches = findWithSecondLook(index, prepare({ key: '__portal', title: q, text: '' }), {
     filter: (d) => !!d.published?.url,
     limit: 5,
   })
@@ -39,7 +40,7 @@ export async function portalSuggest({ query, typeId }) {
   const asks = splitAsks(q);
   const parts = asks.length > 1
     ? asks.map((text) => {
-        const [best] = findMatches(index, prepare({ key: '__portal', title: text, text: '' }), { filter: (d) => !!d.published?.url, limit: 3 }).filter((m) => m.kind === 'same' || m.kind === 'partial');
+        const [best] = findWithSecondLook(index, prepare({ key: '__portal', title: text, text: '' }), { filter: (d) => !!d.published?.url, limit: 3 }).filter((m) => m.kind === 'same' || m.kind === 'partial');
         return { text: clip(text, 160), answer: best ? { pageId: best.published.pageId, title: best.title, url: best.published.url, answered: best.release?.answeredAt ? longDate(best.release.answeredAt) : null, missing: best.period === 'other' ? best.yearsAsked : best.period === 'partial' ? best.yearsMissing : [] } : null };
       })
     : null;
@@ -52,6 +53,8 @@ export async function portalSuggest({ query, typeId }) {
       url: m.published.url,
       answered: m.release?.answeredAt ? longDate(m.release.answeredAt) : null,
       summary: clip(m.release?.summary, 220),
+      // the words this was read as, when the answer uses the council's words and the person used their own
+      ...(m.secondLook ? { readAs: m.secondLook.map((s) => s.official) } : {}),
       strong: m.kind === 'same' || m.kind === 'partial',
       years: m.yearsAnswered,
       // when the person named years the answer doesn't cover, say so, so nobody reads last year's figures as this year's

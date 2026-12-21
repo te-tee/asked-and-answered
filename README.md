@@ -134,6 +134,10 @@ flowchart LR
   ("parking fines" = "PCNs" = "penalty charge notices", synonyms, light stemming, FOI boilerplate dropped), compared by
   TF-IDF cosine with the title weighted double and years compared separately. Every match shows the words it matched
   on, and the matcher needs no model.
+- **A second look when nothing matches** (`src/engine/secondlook.js`, `src/secondLook.js`): "rubbish dumped illegally" is
+  read as fly-tipping from a short table of everyday words, and the same matcher searches again. If that finds nothing,
+  officers also get Claude's suggested search words, shown only when its match check agrees. The portal never calls a
+  model. The matcher and the published proof numbers are unchanged: the replay doesn't use the second look.
 - **AI as a second opinion, on Atlassian** (`src/ai.js`, `src/engine/ai.js`): Claude through Forge LLMs (the `llm`
   module) checks what an earlier answer covers, finds names the patterns can't, and rewrites letters in plain English.
   A rewrite is thrown away if any date, number or reference changes. Results are cached on the issue until the text

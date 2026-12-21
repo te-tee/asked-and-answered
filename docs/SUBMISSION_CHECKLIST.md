@@ -42,7 +42,7 @@ own accounts, so they're yours to do.
 9. **Real-site screenshots**, if you have time: the desk, the cyber request after **Ask the teams**, Barnet's city,
    the portal with two questions, and Rovo. Send them to me and I'll swap them for the sandbox ones in the README and
    Devpost.
-10. **Record the video** from docs/DEMO_SCRIPT.md (about 3:20). Upload it to YouTube as public and put the link in Devpost.
+10. **Record the video** from docs/DEMO_SCRIPT.md (about 3:56). Upload it to YouTube as public and put the link in Devpost.
 11. **Submit by 22 Dec, 15:00 Berlin**, which leaves six hours before entries close at 21:00 Berlin.
 
 ---

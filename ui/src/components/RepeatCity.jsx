@@ -158,11 +158,13 @@ export default function RepeatCity({ city, external = false, caption, label }) {
     month.current = m;
     setNow({ month: m, requests: upTo(timeline.all, day), matched: upTo(timeline.hit, day) });
   };
-  // the tallest tower in each district gets a label, tallest districts first
+  // one label per district: the tower where most requests matched an earlier answer. The tallest one is often a title too
+  // broad to reuse ("Housing": 148 requests on Barnet's log, 4 matched), which isn't a question asked again.
   const featured = useMemo(() => {
     const best = new Map();
-    towers.forEach((t, k) => { if (!best.has(t.district) || towers[best.get(t.district)].n < t.n) best.set(t.district, k); });
-    return [...best.values()].sort((a, b) => towers[b].n - towers[a].n).slice(0, FEATURED);
+    const lit = (a, b) => b.lit - a.lit || b.n - a.n;
+    towers.forEach((t, k) => { if (!best.has(t.district) || lit(towers[best.get(t.district)], t) > 0) best.set(t.district, k); });
+    return [...best.values()].sort((a, b) => lit(towers[a], towers[b])).slice(0, FEATURED);
   }, [towers]);
   const byTower = towers.map((t) => t.i);
   const lit = useMemo(() => subjects.reduce((a, s) => a + s.lit, 0), [subjects]);
@@ -185,7 +187,12 @@ export default function RepeatCity({ city, external = false, caption, label }) {
             {now ? (
               <>
                 <span className="city-stat-n num">{num(now.matched)}<span className="city-stat-of"> of {num(now.requests)}</span></span>
-                <span className="small">matched an earlier answer by <span className="strong">{now.month}</span></span>
+                <span className="small">{city.checked ? 'got a suggested match' : 'matched an earlier answer'} by <span className="strong">{now.month}</span></span>
+              </>
+            ) : city.checked ? (
+              <>
+                <span className="city-stat-n num">{city.checked.share}%</span>
+                <span className="small">of requests had truly been answered before, in a judged sample ({city.checked.low}% to {city.checked.high}%)</span>
               </>
             ) : (
               <>
@@ -193,7 +200,7 @@ export default function RepeatCity({ city, external = false, caption, label }) {
                 <span className="small">matched an earlier answer the day they arrived ({share}%)</span>
               </>
             )}
-            {city.checked && !now && <span className="small city-stat-checked">In a judged sample, about <strong>{city.checked.share}%</strong> had truly been answered before. Matches are suggestions: the officer decides.</span>}
+            {city.checked && !now && <span className="small city-stat-checked">The app suggested a match for {num(city.matched)} of {num(city.requests)}. The officer decides.</span>}
           </div>
           {s && <Detail key={s.id} s={s} district={towers[picked].district} external={external} onClose={() => setPicked(null)} />}
         </div>

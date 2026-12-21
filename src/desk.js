@@ -1,7 +1,8 @@
 import { getConfig } from './store.js';
 import { loadCorpus, assertProjectKey } from './corpus.js';
 import { assertIssueKey, loadIssue, publicConfig } from './service.js';
-import { findMatches, whySentence, prepare } from './engine/matcher.js';
+import { whySentence, prepare } from './engine/matcher.js';
+import { findWithSecondLook, secondLookNote } from './engine/secondlook.js';
 import { formatYears } from './engine/text.js';
 import { askedCount, publishCandidates } from './engine/groups.js';
 import { computeClock } from './engine/clock.js';
@@ -25,6 +26,9 @@ export function periodNote(m) {
   if (m.period === 'other') return `Answered for ${formatYears(m.yearsAnswered)}. This asks about ${formatYears(m.yearsAsked)}.`;
   return null;
 }
+
+/** Why a match matched, and which everyday words were read as official ones when only the second look found it. */
+export const whyOf = (m) => [secondLookNote(m.secondLook), whySentence(m)].filter(Boolean).join(' ');
 
 /** Strip what the UI doesn't need from a record (matching vectors, raw doc). */
 function slim(r, extra = {}) {
@@ -57,7 +61,7 @@ export async function askedBefore(issueKey) {
   const matches = [];
   // the request's own round-robin isn't "asked before": those are the same request, answered together
   const own = q.group ?? null;
-  for (const m of findMatches(corpus.index, q, { filter: (d) => answered(d) && !(own && d.group === own), limit: 15 })) {
+  for (const m of findWithSecondLook(corpus.index, q, { filter: (d) => answered(d) && !(own && d.group === own), limit: 15 })) {
     const g = corpus.index.byKey.get(m.key)?.group;
     if (g && seen.has(g)) {
       seen.get(g).answeredWith.push(m.key);
@@ -66,7 +70,7 @@ export async function askedBefore(issueKey) {
     const said = officerSaid(issue.doc, m.key);
     const out = {
       ...m,
-      why: whySentence(m),
+      why: whyOf(m),
       answeredWith: [],
       periodNote: periodNote(m),
       officer: said === true ? 'confirmed' : said === false ? 'not-same' : null,
@@ -110,7 +114,7 @@ export async function desk(projectKey) {
     .map((r) => {
       const clock = computeClock({ law: r.law, received: r.received, events: r.events, today, closures: config.closures });
       const q = corpus.index.byKey.get(r.key);
-      const [best] = findMatches(corpus.index, q, { filter: (d) => answered(d) && officerSaid(r.doc, d.key) !== false, limit: 1 });
+      const [best] = findWithSecondLook(corpus.index, q, { filter: (d) => answered(d) && officerSaid(r.doc, d.key) !== false, limit: 1 });
       const g = rrOf.get(r.key);
       return slim(r, {
         clock: { state: clock.state, dueDate: clock.dueDate, daysLeft: clock.daysLeft, badge: clock.badge, lawShort: clock.lawShort },
@@ -174,6 +178,6 @@ export async function searchAnswers(projectKey, query) {
   const q = String(query ?? '').trim().slice(0, 500);
   if (q.length < 3) throw Object.assign(new Error('Say a few words about the information, for example "consultant contracts 2025".'), { user: true });
   const corpus = await loadCorpus(key, config);
-  const matches = findMatches(corpus.index, prepare({ key: '__search', title: q, text: '' }), { filter: answered, limit: 8 });
-  return { projectKey: key, query: q, corpusSize: corpus.records.length, matches: matches.map((m) => ({ ...m, why: whySentence(m) })) };
+  const matches = findWithSecondLook(corpus.index, prepare({ key: '__search', title: q, text: '' }), { filter: answered, limit: 8 });
+  return { projectKey: key, query: q, corpusSize: corpus.records.length, matches: matches.map((m) => ({ ...m, why: whyOf(m) })) };
 }
