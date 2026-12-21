@@ -90,3 +90,17 @@ test('the page says when its fingerprint was logged, and carries the receipt int
   assert.ok(verifyReceipt(JSON.parse(json)).ok);
   assert.doesNotMatch(later.storage, /John Smith|7946/);
 });
+
+test('the stand-alone checker, with Node\'s own SHA-256 and none of the app\'s code, agrees with the app', async () => {
+  const { check } = await import('../scripts/verify-receipt.mjs');
+  const full = makeReceipt({ key: 'FOI-1', text: TEXT, findings: FOUND, salt });
+  const shown = { ...reveal(full), log: logEntry(null, { key: 'FOI-1', root: full.root, at: '2026-12-21' }) };
+  const v = check(shown, { root: full.root });
+  assert.ok(v.ok && v.rebuilt === full.root && v.matchesYours && v.log.ok);
+  assert.equal(v.text, shownText(shown));
+  const edited = structuredClone(shown);
+  edited.leaves[0].text = 'We hold 15 contracts. ';
+  assert.equal(check(edited).ok, false);
+  assert.equal(check(shown, { root: 'f'.repeat(64) }).ok, false, 'a different fingerprint in the reply fails');
+  assert.equal(check(makeReceipt({ key: 'FOI-2', text: '', salt })).rebuilt, makeReceipt({ key: 'FOI-2', text: '', salt }).root);
+});

@@ -45,10 +45,10 @@ has all three. On a free developer site Rovo is off: everything works except the
 
 | Criterion | Where to look |
 | --- | --- |
-| Technical implementation | One Forge app on Jira Service Management and Confluence: request panel, records desk, portal panels, an arrival trigger, a Rovo agent with 12 actions, an MCP server and a Teamwork Graph connector ([manifest.yml](manifest.yml)). The matching engine is plain JavaScript in [src/engine](src/engine), shared with the UI and the sandbox. `npm test` runs every check with no site. |
+| Technical implementation | One Forge app on Jira Service Management and Confluence: request panel, records desk, portal panels, an arrival trigger, a Rovo agent with 12 actions, an MCP server and a Teamwork Graph connector ([manifest.yml](manifest.yml)). The matching engine is plain JavaScript in [src/engine](src/engine), shared with the UI and the sandbox. `npm test` runs every check with no site; [what the tests check](docs/TESTS.md). |
 | Design | Atlassian Design System tokens, light and dark, with no automated accessibility issues (axe) on the 16 main screens in either theme. The desk opens on one number and one button. |
 | Potential impact | Every UK council answers FOI requests under a 20-working-day legal deadline. The numbers below come from real councils' logs, each method written down before it was run. |
-| Innovation | Each request is replayed on the day it arrived, with only the answers given before it, so the app can't learn from the future. "Likely soon" foresees subjects that come back each year. The Repeat City shows a council's whole log at once. [Proof of release](docs/PROOF-OF-RELEASE.md) lets anyone check a published answer is word for word what was sent, with removed details marked. |
+| Innovation | Each request is replayed on the day it arrived, with only the answers given before it, so the app can't learn from the future. "Likely soon" foresees subjects that come back each year. The Repeat City shows a council's whole log at once. [Proof of release](docs/PROOF-OF-RELEASE.md) lets anyone check a published answer is word for word what was sent, with removed details marked, even [without our code](scripts/verify-receipt.mjs). |
 | Presentation | The sandbox tour, the [demo script](docs/DEMO_SCRIPT.md) and this page. |
 
 ## Every number, and where it comes from

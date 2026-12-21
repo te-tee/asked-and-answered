@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 
 // JUDGES.md is the page judges read first, so its numbers must be the measured ones. Each claim names the words that
 // must stand on the page and the words that must stand in its proof file; change a result and this fails until the
@@ -121,4 +121,12 @@ test('the city\'s requests, towers and the rest, add up to its headline, so play
   assert.equal(all.filter((r) => r[2] === 's' || r[2] === 'p').length, city.matched);
   const broad = JSON.parse(read('docs/proof/broad-results.json'));
   assert.equal(city.precision.share, broad.barnet.fresh.precision);
+});
+
+test('the tests page names every test file, and only files that exist', () => {
+  const doc = read('docs/TESTS.md');
+  const named = new Set([...doc.matchAll(/\.\.\/test\/([a-z]+)\.test\.js/g)].map((m) => m[1]));
+  const files = readdirSync(new URL('./', import.meta.url)).filter((f) => f.endsWith('.test.js')).map((f) => f.replace('.test.js', ''));
+  for (const f of files) assert.ok(named.has(f), `docs/TESTS.md should say what test/${f}.test.js checks`);
+  for (const f of named) assert.ok(files.includes(f), `docs/TESTS.md names test/${f}.test.js, which doesn't exist`);
 });
