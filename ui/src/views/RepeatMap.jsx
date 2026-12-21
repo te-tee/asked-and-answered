@@ -369,11 +369,22 @@ export function MapView({ m, autoplay = true, external = false }) {
   const [play, setPlay] = useState(autoplay && !reduced ? 0 : null);
   const [hover, setHover] = useState(null);
   const [picked, setPicked] = useState(null);
-  const [view, setView] = useState('timeline');
+  // the city first: it's the picture that shows the problem, and each tower leads into a request
+  const [view, setView] = useState(() => ((m.subjects?.length ?? 0) > 0 ? 'city' : 'timeline'));
   const [source, setSource] = useState('project');
   const [barnet, setBarnet] = useState(null);
   const [barnetError, setBarnetError] = useState(null);
   const raf = useRef(0);
+  // the sandbox tour can turn the city to a council's own requests or Barnet's
+  useEffect(() => {
+    const on = (e) => {
+      if (e.detail !== 'project' && e.detail !== 'barnet') return;
+      setView('city');
+      setSource(e.detail);
+    };
+    window.addEventListener('aa-map-source', on);
+    return () => window.removeEventListener('aa-map-source', on);
+  }, []);
   const onBarnet = view === 'city' && !external && source === 'barnet';
   useEffect(() => {
     if (!onBarnet || barnet) return;

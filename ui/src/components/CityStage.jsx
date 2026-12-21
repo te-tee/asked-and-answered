@@ -122,7 +122,8 @@ export default function CityStage({ towers, districts, featured, selected, onPic
   return (
     <div className="city-stage" ref={host}>
       {ready && labelled.map((i) => (
-        <span key={i} className={`city-label${i === selected ? ' city-label-picked' : ''}`} ref={(el) => { if (el) tLabels.current.set(i, el); else tLabels.current.delete(i); }} aria-hidden="true">
+        // a label is a way into its tower as well: the list below the city does the same for keyboards
+        <span key={i} className={`city-label${i === selected ? ' city-label-picked' : ''}`} ref={(el) => { if (el) tLabels.current.set(i, el); else tLabels.current.delete(i); }} onClick={() => onPick(i)} aria-hidden="true">
           <span className="city-label-n num">{towers[i].n}</span> {short(towers[i].title)}
         </span>
       ))}
