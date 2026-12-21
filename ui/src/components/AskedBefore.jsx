@@ -172,7 +172,7 @@ export default function AskedBefore({ data, lead, onDraft, drafting, onPublished
         <ul className="matches">{main.map((m, i) => <Match key={m.key} m={m} first={i === 0} lead={m.key === lead} onDraft={onDraft} drafting={drafting} onJudge={onJudge} />)}</ul>
       ) : (
         <div className="empty small">
-          <span className="strong">Nothing answered before covers this.</span>
+          <span className="strong">No earlier answer found.</span>
           <span className="muted">Checked {plural(data.corpusSize, 'request')} in this project{related.length ? `; ${plural(related.length, 'related one')} below` : ''}.</span>
         </div>
       )}

@@ -2,6 +2,8 @@
 // out for the demo's own requests, and a simple word-overlap guess for anything else. The app's real code still does
 // the rest (prompts, parsing, the fact check on rewrites, caching), and every reply is labelled as simulated.
 
+import { inOfficialWords } from '../../src/engine/secondlook.js';
+
 const MODEL = 'sandbox-simulated';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -74,7 +76,7 @@ const CANNED = [
     },
   },
   {
-    when: (n) => /funeral/i.test(n.title),
+    when: (n, e) => /funeral|cremat|nobody to bury/i.test(n.title) && /funeral/i.test(e.title),
     out: {
       asks: ['Latest list of public health funerals', 'Names and dates of death'],
       covered: [0, 1],
@@ -91,6 +93,12 @@ const CANNED = [
       reason: 'The earlier answer has yearly counts up to 2024 and says no ransom was paid. 2025 is new, and recovery costs were withheld last time.',
     },
   },
+];
+
+// The second look's search words, for a few everyday phrasings the app's own table doesn't know.
+const TERMS = [
+  [/cremat|buried by the council|nobody to bury/i, 'public health funerals'],
+  [/car (?:wheel|tyre|suspension)|burst tyre/i, 'pothole compensation claims'],
 ];
 
 const STOP = new Set('the a an of and or to in on for by from with any all each how many much what which did does do is are was were be been this that these those please provide tell me send copy copies list number council councils your you i would like know information request'.split(' '));
@@ -112,7 +120,7 @@ function guess(n, e) {
     return t.charAt(0).toUpperCase() + t.slice(1);
   });
   const known = new Set(widen(words(`${e.title} ${e.text} ${e.answer}`)));
-  const covered = asks.map((a, i) => [i, words(a)]).filter(([, w]) => w.length && w.filter((x) => known.has(x)).length / w.length >= 0.5).map(([i]) => i);
+  const covered = asks.map((a, i) => [i, words(inOfficialWords(a).text)]).filter(([, w]) => w.length && w.filter((x) => known.has(x)).length / w.length >= 0.5).map(([i]) => i);
   const verdict = covered.length === asks.length ? 'same' : covered.length ? 'partial' : 'different';
   const reason =
     verdict === 'same'
@@ -172,6 +180,9 @@ export async function chat(prompt) {
     const shared = [...words('earlier')].filter((w) => a.has(w)).length;
     const verdict = shared >= 2 ? 'same' : shared === 1 ? 'partial' : 'different';
     text = JSON.stringify({ verdict, reason: 'Simulated in the sandbox from shared title words.' });
+  } else if (system.includes('official terms')) {
+    await wait(700);
+    text = JSON.stringify({ terms: TERMS.filter(([re]) => re.test(section(user, 'new'))).map(([, t]) => t) });
   } else if (system.includes('<letter>')) {
     await wait(1400);
     text = polish(section(user, 'letter'));

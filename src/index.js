@@ -17,6 +17,7 @@ import { repeatMapFor } from './map.js';
 import { complianceFor } from './compliance.js';
 import { readyPreview, saveReadyDrafts } from './batch.js';
 import { aiStatus, checkMatch, polishLetter } from './ai.js';
+import { aiSecondLook } from './secondLook.js';
 import { privacyCheck } from './privacy.js';
 import { setupOptions, requestTypesOf, saveSetup, setupCheck, readPastReplies } from './setup.js';
 import { listNeighbours, saveNeighbour, removeNeighbour } from './neighbours.js';
@@ -99,6 +100,7 @@ resolver.define('compliance', safe(async (req) => complianceFor(req.context?.ext
 resolver.define('proof', safe(async (req) => proof(req.context?.extension?.project?.key ?? req.payload?.projectKey)));
 resolver.define('aiStatus', safe(async (req) => aiStatus({ fresh: !!req.payload?.fresh })));
 resolver.define('aiCheck', safe(async (req) => checkMatch(issueKeyOf(req), assertIssueKey(req.payload?.sourceKey))));
+resolver.define('aiSecondLook', safe(async (req) => aiSecondLook(issueKeyOf(req))));
 resolver.define('aiPolish', safe(async (req) => polishLetter(issueKeyOf(req), req.payload?.letter)));
 resolver.define('privacyCheck', safe(async (req) => privacyCheck(issueKeyOf(req), req.payload?.texts)));
 resolver.define('laws', safe(async () => Object.values(LAWS).map(({ id, label, name, base, extensions }) => ({ id, label, name, base, extensions }))));

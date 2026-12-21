@@ -3,7 +3,9 @@ import { textToAdf } from './data/adf.js';
 import { getConfig, writeRequestProp } from './store.js';
 import { assertIssueKey, loadIssue, clockOf, publicConfig } from './service.js';
 import { loadCorpus } from './corpus.js';
-import { findMatches, whySentence } from './engine/matcher.js';
+import { findWithSecondLook } from './engine/secondlook.js';
+import { cachedAiMatch } from './secondLook.js';
+import { whyOf } from './desk.js';
 import { cleanRelease } from './engine/request.js';
 import { draftFromEarlier, draftForGroupMember } from './engine/draft.js';
 import { newPartsOf, withNewParts, partsLine, GAP } from './engine/parts.js';
@@ -26,7 +28,7 @@ const isOpen = (issue) => issue.statusCategory !== 'done';
 async function matchBetween(issue, sourceKey, config) {
   const corpus = await loadCorpus(issue.projectKey, config);
   const q = corpus.index.byKey.get(issue.key);
-  const m = q && findMatches(corpus.index, q, { filter: (d) => d.key === sourceKey, limit: 1 })[0];
+  const m = q && (findWithSecondLook(corpus.index, q, { filter: (d) => d.key === sourceKey, limit: 1 })[0] ?? (await cachedAiMatch(issue, corpus, sourceKey)));
   return { match: m ?? null, corpus };
 }
 
@@ -58,7 +60,7 @@ export async function draftFrom(issueKey, sourceKey, { check = 'cached' } = {}) 
     draft: out,
     parts: parts.length ? { line: partsLine(ai), new: parts, asked: (issue.doc.parts ?? []).filter((p) => parts.includes(p.text)) } : null,
     source: { key: source.key, title: source.summary, release: source.doc.release, published },
-    match: match && { kind: match.kind, label: match.label, score: match.score, why: whySentence(match) },
+    match: match && { kind: match.kind, label: match.label, score: match.score, why: whyOf(match) },
   };
 }
 
@@ -130,7 +132,7 @@ export async function sendAnswer(issueKey, opts = {}, account) {
   if (mode === 'reply') doc.reply = { body: text, at: today, by: account ?? null };
   if (sourceKey) {
     const { match } = await matchBetween(issue, sourceKey, config).catch(() => ({ match: null }));
-    doc.answeredFrom = { key: sourceKey, kind: match?.kind ?? null, score: match?.score ?? null, why: match ? whySentence(match) : null, by: account ?? null, at: today };
+    doc.answeredFrom = { key: sourceKey, kind: match?.kind ?? null, score: match?.score ?? null, why: match ? whyOf(match) : null, by: account ?? null, at: today };
   }
   if (group) {
     const corpus = await loadCorpus(issue.projectKey, config);
