@@ -659,12 +659,14 @@ details[open] > summary { margin-bottom: 8px; }
   background: var(--sunken); }
 .city-stage { position: relative; height: clamp(420px, 62vh, 640px); width: 100%; }
 .city-stage canvas { display: block; touch-action: none; }
-.city-label { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: 12px; font-weight: 600;
+.city-label { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; white-space: nowrap; font-size: 12px; font-weight: 600;
   color: var(--text); background: var(--raised); border: 1px solid var(--border); border-radius: 6px; padding: 3px 7px;
   box-shadow: var(--ds-shadow-raised, 0 1px 1px #091e4240, 0 0 1px #091e424f); will-change: transform; visibility: hidden; --stem: 22px; }
 .city-label::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: var(--stem); background: var(--border-bold); opacity: .8; }
 .city-label::before { content: ''; position: absolute; left: calc(50% - 3px); top: calc(100% + var(--stem) - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--border-bold); }
 .city-label-n { color: var(--ok); margin-right: 2px; }
+.city-label:hover { border-color: var(--accent-bold); }
+.city-next { gap: 8px; align-items: center; }
 .city-label-picked { border-color: var(--accent-bold); }
 .city-label-picked::after, .city-label-picked::before { background: var(--accent-bold); }
 .city-district { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: 10.5px; font-weight: 700;

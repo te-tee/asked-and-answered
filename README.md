@@ -4,7 +4,7 @@ In a London council's real log, about one FOI request in three had already been 
 question by question the moment it lands in Jira Service Management, drafts the reply, leaves the officer only what's new, and sends only what's new to the
 right team.
 
-![A request asked in parts, its new parts sent to teams, Barnet's real log playing as a city, and the portal answering a question before it's sent](docs/img/story.gif)
+![Barnet's real log playing as a city; the demo council's tallest tower opening the request still to answer; its two new parts sent to teams; and the portal answering a question before it's sent](docs/img/story.gif)
 
 Built for Atlassian Codegeist 2026, Apps for Specialized Industries. Runs entirely on Atlassian: no data leaves the site.
 
@@ -44,18 +44,24 @@ the pairs it could judge. We quote the strictest figures.
 ready ones listed soonest deadline first, each beside the answer it can reuse. **Draft all 6** drafts them at once.
 A request that arrives this minute shows up here marked *New today*, with its earlier answer ready.
 
-![Repeat map](docs/img/repeat-map.png)
+![Barnet's real log as a city](docs/img/city.png)
 
-**The repeat map.** The year at a glance: 31 of the demo council's 82 requests had already been answered the day they
-arrived. Each lane is a subject asked more than once, and each arc runs from a request back to the earlier answer it
-could have reused, using only answers given before it arrived. **Replay it** draws it month by month. The hours figure
-uses the published average cost of a request, and the team can change it in settings.
+**The Repeat City.** The repeat map opens on a city: every subject asked more than once is a tower, standing in a
+district for its topic (Housing, Planning, Roads and parking...). Its height is how many requests were about it, and
+the lit part is how many matched an earlier answer the day they arrived. Click a tower and the camera flies to it,
+lists its requests and opens the one still to answer, a round-robin's first request first, or offers to publish its
+answer once to the disclosure log. One press shows **Barnet's real log**: 9,049 requests, with the share a judged
+sample found (about 36%) beside the app's suggestions (56%). Matched floors come in two greens: the darker share is
+what a judged sample found right, about 6 in 10. **Play the years** grows the city request by request from 2022 to
+2026, and **Try to stump Barnet** searches all 9,049 real requests for any question you type. The app suggests and the
+officer decides. It runs in the sandbox, in light and [dark](docs/img/city-dark.png), and a list of the tallest towers
+works from the keyboard.
 
 | | |
 |---|---|
 | ![AI check](docs/img/ai-check.png) | **Answer first, AI check beside it.** A request opens on its verdict: asked and answered before, by which request, and one button to draft from it. Through Forge LLMs, Claude lists what the new request asks for and ticks what the earlier answer covers ("2 of 4 parts answered before · 2 new"). The draft answers the old parts and leaves a gap for each new one, and **Ask the teams** sends each new part to the team that holds it as a Jira sub-task, due before the legal date. **Rewrite in plain English** tidies a draft letter and is accepted only if every date, number and reference survives. The model runs on Atlassian's platform, and the app works the same without it. |
 | ![Draft from the earlier answer](docs/img/draft.png) | **Answer from what's already out there, and send what's new to its team.** One press drafts the response in the law's own terms: a re-send of what was released, the same refusal (with a reminder to weigh the public interest again for a qualified exemption), or, when settings say the disclosure log is public, a pointer to it (UK FOIA s.21, EIR reg 6(1)(b), FOISA s.25, the US reading room). Each new part gets a gap, and the letter can't be sent until it's filled. **Ask the teams** makes a Jira sub-task for each new part, routed to the team that holds it and due five working days before the legal date, and a workflow check keeps the request open until they're done. A round-robin of twelve is answered once and sent to all twelve. |
-| ![Barnet's real log as a city](docs/img/city.png) | **The Repeat City.** The repeat map's **City** view turns every subject asked more than once into a tower, standing in a district for its topic (Housing, Planning, Roads and parking...). Its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived. One press shows **Barnet's real log**: 9,049 requests, with the share a judged sample found (about 36%) beside the app's suggestions (56%). The app suggests and the officer decides. Matched floors come in two greens: the darker share is what a judged sample found right, about 6 in 10. **Play the years** grows the city request by request from 2022 to 2026, with the count rising beside it. **Try to stump Barnet** searches all 9,049 real requests for any question you type. Click a tower and the camera flies to it, lists its requests and offers to publish its answer once to the disclosure log; zoom, reset and a list of the tallest towers work from the keyboard too. It runs in the sandbox, in light and [dark](docs/img/city-dark.png). |
+| ![Repeat map timeline](docs/img/repeat-map.png) | **The timeline.** The same year as lanes: each lane is a subject asked more than once, and each arc runs from a request back to the earlier answer it could have reused, using only answers given before it arrived. **Replay it** draws it month by month. The hours figure uses the published average cost of a request, and the team can change it in settings. |
 | ![Portal](docs/img/portal.png) | **Before they ask.** On the customer portal's request form, people search what's already published and read it before they send a request; **This answers my question** saves the request and the desk counts it. A year that isn't published yet is named, so nobody takes last year's figures for this year's. Requesters see where their own request is and when it's due. Portal code only ever returns published answers. Ask two things at once and it says which one is already answered and which to keep in the request. |
 | ![Rovo](docs/img/rovo.png) | **Records Officer, a Rovo agent.** "Are we on track with our deadlines?" gives the rate, its band and the requests that decide it. "Draft everything that's ready" drafts the ready pile, privacy-checks each letter and saves them as internal notes once you say yes. On a request it finds earlier answers, explains the deadline rule by rule and drafts the reply. It never sends or publishes, and it never sees who asked. Asked "Can we refuse FOI-63 on cost?", it checks the plan against earlier answers. The same twelve tools are an MCP server. |
 
@@ -260,8 +266,10 @@ Then:
 
 1. **Records desk**: 17 of 22 open requests can be answered from an earlier answer. Press **Draft all 6**, read
    the list (one draft has a staff member's name, phone and email), and save.
-2. **Records desk, Repeat map**: 31 of 82 requests already answered the day they arrived. Press **Replay it**, then a
-   lane to see its chain. Below it, **Use a sample log** maps a fictional council's three-year log the same way.
+2. **Records desk, Repeat map**: it opens on the city, 31 of 82 requests already answered the day they arrived.
+   Click the tallest tower's label, then **Answer FOI-71**: it opens the request in step 4. **Barnet's real log**
+   shows the same for 9,049 real requests. **Timeline** shows each subject's chain, and below it **Use a sample log**
+   maps a fictional council's three-year log the same way.
 3. **"All consultant contracts signed in 2025"** (linked from the loader): the right-hand panel says *Asked before*;
    below the description, the AI check shows "All 5 parts answered before". Under **Earlier answers**, **Confirm** or **Not the same** records your word on the match, and the desk counts it. Press **Draft answer from FOI-…**, try **Rewrite in
    plain English**, then **Send to requester**: the privacy check crosses out the staff member's details. Press

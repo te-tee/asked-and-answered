@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useMemo, useRef, useState } from 'react';
+import { router } from '@forge/bridge';
 import { cityLayout, subjectName } from '@engine/districts.js';
 import IssueLink from './IssueLink.jsx';
 import PageLink from './PageLink.jsx';
@@ -59,6 +60,20 @@ function Act({ s, external }) {
   );
 }
 
+/** The way from a tower into the work: the request in it that still needs an answer, a round-robin's lead first. */
+function Next({ rows }) {
+  const open = rows.filter((r) => r.open && r.key);
+  if (!open.length) return null;
+  const next = open.find((r) => r.lead === r.key) ?? open.at(-1);
+  const rest = next.lead === next.key ? open.filter((r) => r.lead === next.key).length - 1 : 0;
+  return (
+    <div className="row city-next">
+      <button type="button" className="btn btn-primary btn-sm" onClick={() => router.navigate(`/browse/${next.key}`).catch(() => {})}>Answer {next.key}</button>
+      <span className="small muted">{rest > 0 ? `One answer covers the ${plural(rest, 'near-identical request')} sent with it.` : open.length > 1 ? `${open.length} requests here are still open.` : 'Still open.'}</span>
+    </div>
+  );
+}
+
 function Detail({ s, district, external, onClose }) {
   const [all, setAll] = useState(false);
   const rows = s.requests();
@@ -79,6 +94,7 @@ function Detail({ s, district, external, onClose }) {
         <span className="strong">{s.lit} of {plural(s.n, 'request')}</span> matched an earlier answer the day they arrived,
         {' '}{formatDate(rows[0]?.received)} to {formatDate(rows.at(-1)?.received)}.
       </p>
+      {!external && <Next rows={rows} />}
       <Act s={s} external={external} />
       <ol className="city-requests" tabIndex={0} aria-label={`Requests about ${s.title}`}>
         {shown.map((r, i) => (
@@ -242,7 +258,7 @@ export function cityFromMap(m) {
     lit: s.answered,
     firstAnswer: s.firstAnswer ?? null,
     published: s.published ?? null,
-    requests: () => s.keys.map((k) => dot.get(k)).filter(Boolean).map((d) => ({ key: d.key, received: d.received, title: d.title, kind: d.kind })),
+    requests: () => s.keys.map((k) => dot.get(k)).filter(Boolean).map((d) => ({ key: d.key, received: d.received, title: d.title, kind: d.kind, open: !!d.open, lead: d.roundRobin?.lead ?? null })),
   }));
   subjects.sort(tallestFirst);
   const inTowers = subjects.reduce((a, x) => a + x.n, 0);

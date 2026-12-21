@@ -29,22 +29,21 @@ const exists = (t) => () => !!find(t);
 function steps() {
   const h = site.hero;
   return [
-    // the desk
-    { chapter: 'The desk', page: { kind: 'desk' }, tab: 'desk', target: { sel: '.desk-hero' },
-      title: 'Most requests were answered before', text: '17 of the 22 open requests can reuse an answer the council already gave. Press "Draft all 6": each draft comes from its earlier answer, and nothing is sent until an officer sends it.', act: { until: exists({ sel: '[aria-label="Draft all ready requests"]' }) } },
-    // a request
-    { chapter: 'A request', page: { kind: 'issue', key: h.consultants }, target: { sel: '.verdict' },
+    // a real council's log, as a city: the picture of the problem
+    { chapter: 'A real council', page: { kind: 'desk' }, tab: 'map', target: { sel: '.seg-btn', text: 'Barnet' },
+      title: 'A real council, as a city', text: 'Each tower is a subject Barnet was asked about more than once: 9,049 real requests. Press "Barnet’s real log", then "Play the years". Green floors matched an earlier answer the day they arrived.', act: { until: exists({ sel: '.city-stat-label', text: 'Barnet' }) } },
+    // from a tower into the work
+    { chapter: 'Into the work', page: { kind: 'desk' }, tab: 'map', source: 'project', target: { sel: '.city-label', text: 'Cyber' },
+      title: 'Our council: start from a tower', text: 'Back on the demo council. Its tallest tower is cyber attacks: 16 requests, 12 answered before. Click its label.', act: { until: exists({ sel: '.city-next' }) } },
+    { chapter: 'Into the work', page: { kind: 'desk' }, tab: 'map', keep: true, target: { sel: '.city-next' },
+      title: 'The one still to answer', text: `${h.cyber} is still open, sent by twelve journalists in one week. Press "Answer ${h.cyber}".`, act: { until: exists({ sel: '.verdict' }) } },
+    { chapter: 'Into the work', page: { kind: 'issue', key: h.cyber }, target: { sel: '.verdict' },
+      title: 'Only what’s new is left', text: `2 of its 4 parts were answered before. Press "Ask the teams": each new part goes to its team as a sub-task, due before the legal date.`, act: { until: exists({ sel: '.new-parts-list' }) } },
+    { chapter: 'Into the work', page: { kind: 'issue', key: h.consultants }, target: { sel: '.verdict' },
       title: 'Known before anyone reads it', text: `${h.consultants} asks what an earlier request already got: all 5 parts answered before. Press Draft for the letter, and Confirm under Earlier answers to say the match is right.` },
-    { chapter: 'A request', page: { kind: 'issue', key: h.cyber }, target: { sel: '.verdict' },
-      title: 'Only what’s new is left', text: `${h.cyber} is one of twelve near-identical requests. 2 of its 4 parts were answered before. Press "Ask the teams": each new part goes to its team as a sub-task, due before the legal date.`, act: { until: exists({ sel: '.new-parts-list' }) } },
-    { chapter: 'A request', page: { kind: 'desk' }, tab: 'desk', target: { sel: 'h2', text: 'Publish next', closest: 'section' },
-      title: 'Asked three times, never published', text: 'Pothole compensation keeps coming back. One press puts the answer on the disclosure log, so the next person finds it before they ask.' },
-    // a real council
-    { chapter: 'A real council', page: { kind: 'desk' }, tab: 'map', target: { sel: '.seg-btn', text: 'City' },
-      title: 'A year of repeats, as a city', text: '31 of the demo’s 82 requests were answered the day they arrived. Press "City".', act: { until: exists({ sel: '.city-frame' }) } },
-    { chapter: 'A real council', page: { kind: 'desk' }, tab: 'map', target: { sel: '.seg-btn', text: 'Barnet' }, keep: true,
-      title: 'Now Barnet’s real log', text: 'Press "Barnet’s real log": 9,049 real requests. Then press "Play the years", and below the city, try to stump Barnet with any question.', act: { until: exists({ sel: '.city-stat-label', text: 'Barnet' }) } },
-    // the portal
+    { chapter: 'The desk', page: { kind: 'desk' }, tab: 'desk', target: { sel: '.desk-hero' },
+      title: 'The rest of the pile', text: '17 of the 22 open requests can reuse an answer the council already gave. Press "Draft all 6": each draft comes from its earlier answer, and nothing is sent until an officer sends it.', act: { until: exists({ sel: '[aria-label="Draft all ready requests"]' }) } },
+    // the portal and Rovo
     { chapter: 'The public', page: { kind: 'portal' }, target: { sel: 'input.input-lg' },
       title: 'Before they even ask', text: 'Type "parking fines 2025". Published answers appear as the requester types. Ask two things at once and it says which one is already answered.' },
     // rovo
@@ -123,6 +122,7 @@ export default function Tour({ onClose }) {
     try { window.sessionStorage.setItem('aa-desk-tab', next.tab ?? 'desk'); } catch { /* private mode */ }
     nav.set(next.page);
     window.dispatchEvent(new CustomEvent('aa-desk-tab', { detail: next.tab ?? 'desk' }));
+    if (next.source) window.dispatchEvent(new CustomEvent('aa-map-source', { detail: next.source }));
   }, [list, i]);
 
   // find the target once the page has drawn it and bring it into view at once; light it only when it has stopped
@@ -242,7 +242,7 @@ export default function Tour({ onClose }) {
           <div className="tour-body">
             <div className="row-between"><span className="tour-kicker">Guided tour · about 3 minutes</span><button type="button" className="tour-x" aria-label="Close the tour" onClick={onClose}>✕</button></div>
             <div className="tour-title">See Asked &amp; Answered at work</div>
-            <p>A fictional council’s records team, running the app’s real code. The tour lights up one thing at a time and asks you to press the real buttons.</p>
+            <p>A real council’s log first, then a fictional council’s records team running the app’s real code. The tour lights up one thing at a time and asks you to press the real buttons.</p>
             <ol className="tour-chapters">
               {chapters.map((c, n) => (
                 <li key={c.name}><button type="button" onClick={() => go(c.first)}><span className="tour-ch-n">{n + 1}</span>{c.name}<span className="tour-ch-c">{c.count} {c.count === 1 ? 'step' : 'steps'}</span></button></li>
