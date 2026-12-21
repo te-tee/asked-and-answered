@@ -2,9 +2,9 @@
 
 ### Councils answer the same Freedom of Information questions again and again. Asked & Answered stops that.
 
-In the London Borough of Barnet, requests nearly doubled from 2021 to 2025 and on-time answers fell from 96.9% to 91.6%.
+In the London Borough of Barnet, requests rose by almost half from 2022 to 2025 and on-time answers fell from 95.9% to 91.6%.
 About **1 request in 3** asked for something the council had already sent someone else. That's about **4,550 officer
-hours, about £114,000 a year, spent answering questions twice.**
+hours, about £114,000 a year, spent answering questions twice** ([an estimate](docs/proof/SAVINGS.md)).
 
 Asked & Answered finds the earlier answer the moment a request lands, drafts the reply from it, sends only what's new
 to the teams, and publishes the answer so the next person finds it before they ask. Reusing earlier answers could give

@@ -29,9 +29,9 @@ there.
 
 **Councils answer the same Freedom of Information questions again and again. Asked & Answered stops that.**
 
-In the London Borough of Barnet, requests nearly doubled from 2021 to 2025 and on-time answers fell from 96.9% to
+In the London Borough of Barnet, requests rose by almost half from 2022 to 2025 and on-time answers fell from 95.9% to
 91.6%. About 1 request in 3 asked for something the council had already sent someone else: about **4,550 officer
-hours, about £114,000 a year, spent answering questions twice.**
+hours, about £114,000 a year, spent answering questions twice** (an estimate from published time and pay rates).
 
 Asked & Answered finds the earlier answer the moment a request lands, question by question, drafts the reply from it,
 leaves the officer only what's new, sends that to the right team, and publishes the answer so the next person finds it
@@ -56,8 +56,8 @@ published log (an estimate, not a measured saving; sources in docs/proof/SAVINGS
 - **Proof on two real councils.** Barnet's 9,049 requests stand as a 3D city: tower height is how often a subject was
   asked, and two greens show what the app suggested and the share a judged sample found right. **Play the years**
   grows it month by month, and **Try to stump Barnet** searches the real log for any question. A pre-registered test
-  found 36% (29% to 42%) of Barnet's requests had been answered before, while its on-time rate fell from 96.9% to
-  91.6% as requests nearly doubled. In 2025 that was about 4,550 officer hours, about £114,000, spent re-answering
+  found 36% (29% to 42%) of Barnet's requests had been answered before, while its on-time rate fell from 95.9% in
+  2022 to 91.6% in 2025 as requests rose by almost half. In 2025 that was about 4,550 officer hours, about £114,000, spent re-answering
   questions, at published time and pay rates (an estimate; its sources are in docs/proof/SAVINGS.md).
 
 Also in the box: legal deadlines in working days for five laws, with every rule cited; the share answered on time,

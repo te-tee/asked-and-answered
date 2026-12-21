@@ -65,7 +65,7 @@ has all three. On a free developer site Rovo is off: everything works except the
 | Barnet requests a neighbouring council had answered | **22.9%** (15.7% to 30.7%) | [NEIGHBOURS.md](docs/proof/NEIGHBOURS.md) |
 | Refusals that contradicted an earlier release | **0 of 40** | [CONSISTENCY-CAMDEN.md](docs/proof/CONSISTENCY-CAMDEN.md) |
 | "Likely soon" picks that came back on time, against other subjects | **43%** against **17%** (Barnet) | [SEASONS.md](docs/proof/SEASONS.md) |
-| Barnet requests answered on time, as requests nearly doubled | **96.9%** in 2021, **91.6%** in 2025 | [ONTIME.md](docs/proof/ONTIME.md) |
+| Barnet requests answered on time, as requests grew every year | **96.9%** in 2021, **91.6%** in 2025 | [ONTIME.md](docs/proof/ONTIME.md) |
 | Officer time Barnet spends re-answering repeats (estimate: published hours and pay rate) | **4,550 hours**, about **£114,000** a year | [SAVINGS.md](docs/proof/SAVINGS.md) |
 | Days to answer a repeat against a new request (median, working days, post hoc) | **16** against **16** | [ONTIME.md](docs/proof/ONTIME.md) |
 
