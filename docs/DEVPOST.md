@@ -49,7 +49,8 @@ question by question the moment it lands, drafts the reply, leaves the officer o
   asked, and two greens show what the app suggested and the share a judged sample found right. **Play the years**
   grows it month by month, and **Try to stump Barnet** searches the real log for any question. A pre-registered test
   found 36% (29% to 42%) of Barnet's requests had been answered before, while its on-time rate fell from 96.9% to
-  91.6% as requests nearly doubled.
+  91.6% as requests nearly doubled. In 2025 that was about 4,550 officer hours, about £114,000, spent re-answering
+  questions, at published time and pay rates (an estimate; its sources are in docs/proof/SAVINGS.md).
 
 Also in the box: legal deadlines in working days for five laws, with every rule cited; the share answered on time,
 rated with the ICO's bands; a Records Officer Rovo agent whose tools are also an MCP server; and any council's own
