@@ -186,3 +186,15 @@ test('loading again also clears requests filed after the load (test requests, th
   assert.equal(keys.filter((k) => k.startsWith('FOI-')).length, 82);
   assert.ok(keys.includes('OTHER-1'), 'nothing outside the demo is touched');
 });
+
+test('loading again also clears requests split into parts ("Ask the teams" sub-tasks)', async () => {
+  await seedAll();
+  const parent = [...fake.db.issues.keys()].find((k) => k.startsWith('FOI-'));
+  const sub = fake.addIssue({ key: 'FOI-900', summary: 'Part for Finance' });
+  sub.fields.parent = { key: parent };
+  await runNextStep({ restart: true });
+  await seedAll();
+  const keys = [...fake.db.issues.keys()];
+  assert.ok(!keys.includes('FOI-900'), 'the sub-task went with the old demo');
+  assert.equal(keys.filter((k) => k.startsWith('FOI-')).length, 82);
+});
