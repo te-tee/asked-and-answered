@@ -24,6 +24,9 @@ the [sandbox](https://te-tee.github.io/asked-and-answered/). CI runs the tests a
   ([scripts/a11y](../scripts/a11y)).
 - **The guided tour, walked end to end** by a script that presses every button the tour asks for, in light and dark.
   It fails if a step can't find what it points at, or the tour card covers it.
+- **Every other way through the tour**: Skip on every step, Back from the end, each chapter, Close and reopen, a
+  reload mid-tour, and no tour on the check page. The same script checks that sending a reply asks Jira's issue view to
+  reload, so the reply shows in the comments at once.
 - **The proof figures reproduce** from the councils' published logs with the scripts in
   [scripts/proof](../scripts/proof), and the pre-registrations were committed before each replay.
 - **Proof of release, independently:** `node scripts/verify-receipt.mjs docs/demo/sample-receipt.json` checks a

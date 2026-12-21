@@ -1,7 +1,7 @@
 import { clockPill } from '../components/Clock.jsx';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Modal, view } from '@forge/bridge';
-import { call, errorText, announceChange, onChange } from '../api.js';
+import { call, errorText, announceChange, onChange, refreshIssueView } from '../api.js';
 import IssueLink from '../components/IssueLink.jsx';
 import AnswerDraft from '../components/AnswerDraft.jsx';
 import { OUTCOME, OUTCOME_TONE, lz } from '../components/kinds.js';
@@ -107,7 +107,7 @@ export default function Context() {
         </button>
       )}
       {inline && (
-        <AnswerDraft issueKey={data.issue.key} sourceKey={inline} requester={doc.requester} roundRobin={rr} onCancel={() => setInline(null)} onDone={(mode) => { setInline(null); setNotice(mode === 'note' ? 'Saved as an internal note.' : 'Sent and recorded.'); load(); announceChange(data.issue.key); }} />
+        <AnswerDraft issueKey={data.issue.key} sourceKey={inline} requester={doc.requester} roundRobin={rr} onCancel={() => setInline(null)} onDone={(mode) => { setInline(null); setNotice(mode === 'note' ? 'Saved as an internal note.' : 'Sent and recorded.'); load(); announceChange(data.issue.key); refreshIssueView(data.issue.key); }} />
       )}
     </div>
   );

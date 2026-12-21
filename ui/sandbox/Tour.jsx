@@ -27,6 +27,8 @@ function find(t) {
 }
 const exists = (t) => () => !!find(t);
 
+// A step that rests on an earlier press (keep) says how to redo it in `ensure`: when the judge skipped that press, the
+// step makes it itself before it looks for its target.
 // A step that asks for a press waits until it works, then shows what it did: `after` lights the result and says what
 // happened, and the judge moves on with Next. Without `after`, the press itself is the way on (it opens a page).
 function steps() {
@@ -39,7 +41,9 @@ function steps() {
     // from a tower into the work
     { chapter: 'Into the work', page: { kind: 'desk' }, tab: 'map', source: 'project', target: { sel: '.city-label', text: 'Cyber' },
       title: 'Our council: start from a tower', text: 'Now the demo council, Wrenmouth, where you can do the work. Its tallest tower is cyber attacks: 16 requests, 12 answered before. Click its label.', act: { until: exists({ sel: '.city-next' }) } },
-    { chapter: 'Into the work', page: { kind: 'desk' }, tab: 'map', keep: true, target: { sel: '.city-next' },
+    // if the tower wasn't clicked (Skip), the step clicks it itself, so what it points at is there
+    { chapter: 'Into the work', page: { kind: 'desk' }, tab: 'map', source: 'project', keep: true, target: { sel: '.city-next' },
+      ensure: { ok: exists({ sel: '.city-next' }), run: () => find({ sel: '.city-label', text: 'Cyber' })?.click() },
       title: 'The one still to answer', text: `${h.cyber} is still open, sent by twelve journalists in one week. Press "Answer ${h.cyber}" to open it.`, act: { until: exists({ sel: '.verdict' }) } },
     { chapter: 'Into the work', page: { kind: 'issue', key: h.cyber }, target: { sel: '.verdict .ai-check' },
       title: `${h.cyber}: only what’s new is left`, text: `You’re on ${h.cyber} now. 2 of its 4 parts were answered before. Press "Ask the teams for the 2 new parts".`, act: { until: exists({ sel: '.new-parts-list' }) },
@@ -124,12 +128,14 @@ export default function Tour({ onClose }) {
     const next = list[n];
     // on the same page the light glides from the last target to the next; on a new page it starts from the middle
     const cur = list[i];
-    if (!cur || !next || next.keep || JSON.stringify(cur.page) !== JSON.stringify(next.page) || cur.tab !== next.tab) setRect(null);
+    // a kept step whose earlier press didn't happen (Skip) opens its page afresh and makes the press itself
+    const stay = next?.keep && (!next.ensure || next.ensure.ok());
+    if (!cur || !next || stay || JSON.stringify(cur.page) !== JSON.stringify(next.page) || cur.tab !== next.tab) setRect(null);
     setLost(false);
     setAfter(false);
     target.current = null;
     setI(n);
-    if (!next || next.keep) return;
+    if (!next || stay) return;
     try { window.sessionStorage.setItem('aa-desk-tab', next.tab ?? 'desk'); } catch { /* private mode */ }
     nav.set(next.page);
     window.dispatchEvent(new CustomEvent('aa-desk-tab', { detail: next.tab ?? 'desk' }));
@@ -151,8 +157,13 @@ export default function Tour({ onClose }) {
     let last = null;
     let still = 0;
     let lit = false;
+    let tried = 0;
     const tick = () => {
       if (!alive) return;
+      if (!after && s.ensure && !s.ensure.ok() && performance.now() - tried > 700) {
+        tried = performance.now();
+        s.ensure.run();
+      }
       const el = find(showing.target);
       if (!el) {
         if (performance.now() - t0 > FIND_MS) {
