@@ -61,8 +61,9 @@ export default function CityStage({ towers, districts, featured, selected, onPic
           el.style.transform = `translate(${Math.min(x - r.left + 14, r.width - 260)}px, ${Math.max(0, y - r.top - 58)}px)`;
         },
         onFrame: (project, now) => {
-          // Tower labels first, most important first, then the districts' names. A label keeps the stem it has while
-          // that still fits, and one that changes its mind waits a moment first, so nothing blinks as the city turns.
+          // The districts' names first, each on its own kerb, then the tower labels, most important first, which can
+          // move out of the way. A label keeps the stem it has while that still fits, and one that changes its mind waits
+          // a moment first, so nothing blinks as the city turns.
           const dt = Math.min(0.05, (now - L.last) / 1000);
           L.last = now;
           const W = host.current.clientWidth;
@@ -78,6 +79,7 @@ export default function CityStage({ towers, districts, featured, selected, onPic
             }
           }
           const placed = [...L.taken];
+          const names = [];
           // slack: how far a label already shown may lean into another before it has to go
           const fits = (b, slack = 0) => b[0] >= 2 - slack && b[2] <= W - 2 + slack && b[1] >= 2 - slack && b[3] <= H - 2 + slack
             && !placed.some((p) => b[0] < p[2] + 6 - slack && b[2] > p[0] - 6 + slack && b[1] < p[3] + 4 - slack && b[3] > p[1] - 4 + slack);
@@ -85,7 +87,7 @@ export default function CityStage({ towers, districts, featured, selected, onPic
             let o = L.memo.get(el);
             if (!o) L.memo.set(el, (o = { on: false, spot: SPOTS[0], drawn: SPOTS[0].stem, along: SPOTS[0].along, since: -1e9, chars: -1 }));
             const chars = el.textContent.length;
-            if (o.chars !== chars || o.look !== el.dataset.picked) Object.assign(o, { chars, look: el.dataset.picked, w: el.offsetWidth, h: el.offsetHeight });
+            if (o.chars !== chars || o.look !== el.dataset.picked || !o.w) Object.assign(o, { chars, look: el.dataset.picked, w: el.offsetWidth, h: el.offsetHeight });
             return o;
           };
           const show = (el, o, on) => {
@@ -94,6 +96,22 @@ export default function CityStage({ towers, districts, featured, selected, onPic
             Object.assign(o, { on, set: true, since: now });
             el.classList.toggle('city-shown', on);
           };
+          districts.forEach((d, k) => {
+            const el = dLabels.current[k];
+            if (!el) return;
+            const p = project.district(k);
+            const o = sized(el);
+            const y = p.y - o.h * 0.4;
+            const b = [p.x - o.w / 2, y, p.x + o.w / 2, y + o.h];
+            show(el, o, p.visible && fits(b, o.on ? 8 : 3));
+            if (o.on && o.w) { // no width: names are left out on a phone
+              names.push(b);
+              placed.push(b);
+            }
+            el.style.transform = `translate3d(${b[0]}px, ${b[1]}px, 0)`;
+          });
+          placed.length = L.taken.length; // stems may pass in front of a name, so the names are checked on their own
+          const offNames = (b, slack = 0) => !names.some((n) => b[0] < n[2] + 2 - slack && b[2] > n[0] - 2 + slack && b[1] < n[3] + 2 - slack && b[3] > n[1] - 2 + slack);
           const order = sel.current != null ? [sel.current, ...featured.filter((i) => i !== sel.current)] : featured;
           for (const [i, el] of tLabels.current) if (!order.includes(i)) show(el, sized(el), false);
           for (const i of order) {
@@ -107,8 +125,8 @@ export default function CityStage({ towers, districts, featured, selected, onPic
             const at = ({ stem, along }) => [p.x - o.w * along, p.y - stem - o.h, p.x + o.w * (1 - along), p.y - stem];
             let spot = null;
             if (p.visible && !p.empty) {
-              // neither the label nor its stem may cross another label
-              const clear = (x, slack = 0) => fits(at(x), slack) && fits([p.x - 1, p.y - x.stem, p.x + 1, p.y], slack);
+              // neither the label nor its stem may cross another label, and the label keeps off the districts' names
+              const clear = (x, slack = 0) => fits(at(x), slack) && offNames(at(x), slack) && fits([p.x - 1, p.y - x.stem, p.x + 1, p.y], slack);
               if (o.on && clear(o.spot, 8)) spot = o.spot;
               else spot = SPOTS.find((x) => clear(x)) ?? null;
             }
@@ -129,16 +147,6 @@ export default function CityStage({ towers, districts, featured, selected, onPic
             el.style.setProperty('--along', `${o.along * 100}%`);
             el.style.transform = `translate3d(${p.x - o.w * o.along}px, ${p.y - o.drawn - o.h}px, 0)`;
           }
-          districts.forEach((d, k) => {
-            const el = dLabels.current[k];
-            if (!el) return;
-            const p = project.district(k);
-            const o = sized(el);
-            const b = [p.x - o.w / 2, p.y + 4, p.x + o.w / 2, p.y + 4 + o.h];
-            show(el, o, p.visible && fits(b, o.on ? 6 : 0));
-            if (o.on) placed.push(b);
-            el.style.transform = `translate3d(${b[0]}px, ${b[1]}px, 0)`;
-          });
         },
       });
     } catch {
