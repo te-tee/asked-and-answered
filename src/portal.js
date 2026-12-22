@@ -19,10 +19,14 @@ const MIN_RELATED = 0.3; // a portal suggestion has to be close: a weak one wast
 const longDate = (d) => formatDate(d, { year: true });
 const clip = (s, n) => (s && s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s ?? '');
 
-/** Published answers that look like what the person is typing. Only on the information request type. */
-export async function portalSuggest({ query, typeId }) {
+/**
+ * Published answers that look like what the person is typing. On every form of the records project, since all of them
+ * file requests there, and never on another project's portal. Off when no request type is picked in settings.
+ */
+export async function portalSuggest({ query, typeId, portalId }) {
   const config = await getConfig();
-  if (!config.projectKey || !config.requestTypeId || String(typeId) !== String(config.requestTypeId)) return { enabled: false, suggestions: [] };
+  const onDesk = config.serviceDeskId && String(portalId) === String(config.serviceDeskId);
+  if (!config.projectKey || !config.requestTypeId || !(onDesk || String(typeId) === String(config.requestTypeId))) return { enabled: false, suggestions: [] };
   const q = String(query ?? '').trim().slice(0, 500);
   if (q.length && q.length < 4) return { enabled: true, suggestions: [] };
   // Word weights come from everything the project has been asked (so common words count for little); only published
