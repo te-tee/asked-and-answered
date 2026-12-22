@@ -1,166 +1,172 @@
 # Devpost submission text
 
-Copy each section into the matching Devpost field. Fill in the link marked TO FILL once you have it.
+Copy each section into the matching Devpost field. "About the project" is everything from **Inspiration** to
+**What's next**. Its graphs load from this repository's main branch, so push the pictures first.
 
 - **Project name:** Asked & Answered
 - **Tagline:** Councils answer the same FOI questions again and again. Asked & Answered finds the earlier answer the moment a request lands and drafts the reply.
-- **Cover image:** `docs/img/cover.png` (3:2). Gallery, in order: `city.png`, `desk.png`, `arrival.png`, `ai-check.png`,
-  `readme/file-check.png`, `privacy.png`, `draft-all.png`, `repeat-map.png`, `own-log.png`, `deadlines.png`, `rovo.png`, `portal.png`.
+- **Thumbnail:** `docs/img/devpost/1-thumbnail.png`. All pictures are 3:2, the shape Devpost shows, and under 5 MB.
+- **Gallery**, all in `docs/img/devpost`, in this order, with a caption for each:
+  1. `1-thumbnail.png`: Asked before? Answered already.
+  2. `2-how-it-works.png`: One request, five steps.
+  3. `3-records-desk.png`: The desk shows which open requests can reuse an earlier answer.
+  4. `4-part-by-part.png`: Claude ticks the parts that were answered before.
+  5. `5-draft.png`: The reply is drafted, with a gap for each new fact.
+  6. `6-file-check.png`: A spreadsheet with a hidden sheet is stopped.
+  7. `7-proof.png`: The answer and its fingerprint, which anyone can check.
+  8. `8-public-search.png`: The portal finds the published answer from everyday words.
+  9. `9-real-city.png`: Barnet's 9,049 real requests as a city.
+  10. `10-rovo-agent.png`: The Records Officer, a Rovo agent.
+  11. `11-teamwork-graph.png`: Other councils' answers in Rovo search.
+  12. `12-mcp.png`: The same tools in Claude Code, over MCP.
 - **Category:** Apps for Specialized Industries
 - **Bonus prizes:** Best Rovo Agent (rovo:agent with three rovo:skill modules and twelve actions); Best app with
   Atlassian MCP (rovo:mcp server with the same twelve tools, combined with SKILL.md files); Best Teamwork Graph
   Integration (a graph:connector that makes other councils' published answers findable in Rovo Search and Rovo Chat)
-- **Video:** TO FILL (public YouTube link)
+- **Video:** https://youtu.be/lR1rg25mGbc
 - **Installation link:** https://developer.atlassian.com/console/install/a6042d97-4407-4bbe-9670-d4ad8e6abf1e?signature=AYABeBq8jL1eh33wXbo1mfjZCWkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB0UyTkIzON32efzm5wIzabAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDB44W%2B3PFwvh8hoSdwIBEIA7GApsNhSKTv6r%2FUBoQ42hEORmH61xfMKUmxCbIwbbYFf3ulqSPbU3JgE%2F2Fv%2FnxHM7OmhsO9LwL8n%2BAIAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEv8x6fojW4VF%2B3srx8D3P0AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM54q0mFaGYujjrUD4AgEQgDtYdu5sglNxOtTHJfr%2F7X%2BoyjEgWtQPEcHbJeUZmuewMLgKC0EyF0RU6uxrQZ2DXzgg0YPT6QOR9kQHRQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZp8Aqr4MNqiV0DI5%2FP0BKkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwKBOjlW9a3yfMjdXACARCAO0R9KWcpTiwUAm2zyMgBMFBz8u30v85s%2F1ShH3ig%2BNMPPb%2FhfaEku3oFGgLu3opI6QosnXo%2FA7Jpubn3AgAAAAAMAAAQAAAAAAAAAAAAAAAAACA20%2BQIW%2Fq%2BM7IFvhRNben%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI4zDcC58KXuf1l0GnGZ6UC53VmitBLwgVaJBt5qFPfoImUgtWadWo51k%2BbJipMW%2BTZLFYCFpfIzRd3XYZ58swFHq8%3D&product=confluence&product=jira
 - **Code:** https://github.com/te-tee/asked-and-answered
 - **Try it without a site:** https://te-tee.github.io/asked-and-answered/
 
 ## Inspiration
 
-Freedom of Information requests are rising fast. The US government received a record 1,707,197 FOIA requests in fiscal
-year 2025, up 13.7% (DOJ Office of Information Policy). UK bodies monitored by the government received 94,526 FOI
-requests in 2025, up 14% (GOV.UK). Records teams answer many of the same questions again and again: journalists send
-one request to every council at once, and popular subjects come back every year. When we replayed one London council's
-published log, about a third of its requests had been answered before. Whether anyone notices depends on
-someone remembering. Many of these teams already run their requests in Jira Service Management, so the memory belongs
-there.
+In the UK, anyone can ask their council for information. The council must answer, and the law gives it 20 working days.
+
+UK councils get an estimated [half a million requests a year](https://www.mysociety.org/2019/04/30/understanding-foi-in-local-government/). Each one takes about five hours of work. But people keep asking **the same questions**: potholes, parking fines, cyber attacks.
+
+The old answer is there. Nobody remembers it. So an officer starts again, from zero.
+
+We read the real public log of Barnet, a London council. Requests went up by almost half in three years, and more of them were answered late. **About 1 in 3 had been answered before.** We wanted to give that time back.
+
+![Two charts for Barnet, 2022 to 2025. Requests answered rose from 1,615 to 2,395. Answered on time fell from 95.9% to 91.6%.](https://raw.githubusercontent.com/te-tee/asked-and-answered/main/docs/img/devpost/graph-problem.png)
 
 ## What it does
 
-**Councils answer the same Freedom of Information questions again and again. Asked & Answered stops that.**
+**Asked & Answered finds the old answer the moment a new request arrives in Jira, and drafts the reply from it.**
 
-In the London Borough of Barnet, requests rose by almost half from 2022 to 2025 and on-time answers fell from 95.9% to
-91.6%. About 1 request in 3 asked for something the council had already sent someone else: about **4,550 officer
-hours, about £114,000 a year, spent answering questions twice** (an estimate from published time and pay rates).
+![Five steps in a loop: spot, draft, ask the teams, check and send, publish. The next request is answered before it's sent.](https://raw.githubusercontent.com/te-tee/asked-and-answered/main/docs/img/devpost/graph-steps.png)
 
-Asked & Answered finds the earlier answer the moment a request lands, question by question, drafts the reply from it,
-leaves the officer only what's new, sends that to the right team, and publishes the answer so the next person finds it
-before they ask. Reusing earlier answers could give Barnet back **about £57,000 a year**: one council, from its own
-published log (an estimate, not a measured saving; sources in docs/proof/SAVINGS.md).
+### Step 1: Spot
 
-- **Spotted the moment it lands, question by question.** When a request is filed, it's matched against every earlier
-  answer, labelled in Jira's own queue and given its legal due date before anyone opens it. Claude, on Atlassian
-  through Forge LLMs, splits the request into what it asks and ticks what an earlier answer covers: "2 of 4 parts
-  answered before · 2 new". The officer confirms the match or marks it not the same, and the desk counts how often
-  officers agreed.
-- **The reply drafted, the officer left only what's new.** One press drafts the letter in the law's own terms from
-  the earlier answer, with a gap for each new part that must be filled before it can be sent. A privacy check crosses
-  out anyone else's name, phone or email first. **Draft all** does every ready request at once, and a round-robin of
-  twelve gets one answer.
-- **Files checked before they go.** In 2023 a hidden sheet in an FOI reply exposed 9,483 Northern Ireland police officers
-  and staff, and the regulator [fined the force £750,000](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/10/what-price-privacy-poor-psni-procedures-culminate-in-750k-fine). Asked & Answered
-  opens every Excel, Word, PDF or CSV file in the officer's browser first. A hidden sheet, a pivot table's source rows,
-  a tracked change or words still under a black box stop it, and one press sends the visible cells as a plain CSV
-  instead. It reports what it found; it never calls a file safe.
-- **What's new goes to the right team.** **Ask the teams** makes a Jira sub-task for each new part, routed to the team
-  whose work it names and due five working days before the legal date. A wholly new request goes the same way. A Jira
-  workflow check keeps the request from being resolved while a part is still with a team.
-- **The next request stopped before it's sent.** Subjects asked three times get published to a Confluence disclosure
-  log in one press. On the portal, people see published answers as they type, question by question. Other councils'
-  published answers show beside each request and, through Teamwork Graph, in Rovo search.
-- **Proof on two real councils.** Barnet's 9,049 requests stand as a 3D city: tower height is how often a subject was
-  asked, and two greens show what the app suggested and the share a judged sample found right. **Play the years**
-  grows it month by month, and **Try to stump Barnet** searches the real log for any question. A pre-registered test
-  found 36% (29% to 42%) of Barnet's requests had been answered before, while its on-time rate fell from 95.9% in
-  2022 to 91.6% in 2025 as requests rose by almost half. In 2025 that was about 4,550 officer hours, about £114,000, spent re-answering
-  questions, at published time and pay rates (an estimate; its sources are in docs/proof/SAVINGS.md).
+- A request arrives. The app compares it with every earlier answer.
+- It sets the legal deadline too.
+- Claude splits the request into parts and ticks the ones already answered. For example: "3 of 6 parts answered before, 3 new".
 
-Also in the box: legal deadlines in working days for five laws, with every rule cited; the share answered on time,
-rated with the ICO's bands; a Records Officer Rovo agent whose tools are also an MCP server; and any council's own
-CSV log mapped in the browser.
+### Step 2: Draft
+
+- One press writes the reply from the old answer.
+- Each new part gets a gap. **The letter can't be sent until the gaps are filled.**
+
+### Step 3: Ask the teams
+
+- One press sends only the new parts to the right teams, as Jira sub-tasks.
+- They are due five working days before the legal deadline.
+
+### Step 4: Check and send
+
+- **Files:** in 2023, a hidden sheet in one reply [exposed 9,483 police officers and staff](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/10/what-price-privacy-poor-psni-procedures-culminate-in-750k-fine) in Northern Ireland. So the app opens every file first. If something is hidden, it won't send it.
+- **Names:** it finds other people's names, phone numbers and emails, and one press takes them out.
+- **The officer sends.** The app never sends a reply by itself.
+
+### Step 5: Publish
+
+- One press puts the answer on a public Confluence page.
+- The next person types their question and sees the answer **before they send a request**.
+- They can use everyday words. "Drivers got tickets" finds "parking fines".
+
+### An example
+
+In our demo council, twelve journalists ask about cyber attacks in the same week. The council does the work once, and one press answers all twelve.
+
+![Timeline over 20 working days. Day 0: the app finds the earlier answer and the officer presses Draft. Until day 15 the teams fill in the 3 new parts. Then the officer sends all 12 replies before the legal deadline on day 20.](https://raw.githubusercontent.com/te-tee/asked-and-answered/main/docs/img/devpost/graph-one-request.png)
+
+### Proof that nobody changed the answer
+
+Every sentence gets its own fingerprint, called a hash. The hashes fold into one. The letter and the public page carry the same one, so anyone can check it in their own browser. Change one number, and it doesn't match.
+
+![Three sentences each get a hash, and they fold into one fingerprint that matches. When 14 is changed to 15, the fingerprint is different and doesn't match.](https://raw.githubusercontent.com/te-tee/asked-and-answered/main/docs/img/devpost/graph-fingerprint.png)
+
+### The whole log as a city
+
+The **Repeat map** draws Barnet's 9,049 real requests as a 3D city. Each tower is a subject people keep asking about. Any council can load its own log.
+
+![Barnet's 9,049 real requests as a 3D city, with one tower for each subject people keep asking about.](https://raw.githubusercontent.com/te-tee/asked-and-answered/main/docs/img/devpost/9-real-city.png)
+
+### Ask Rovo, or use it outside Jira
+
+- **Records Officer** is a Rovo agent. Ask "What's due this week, and what's been asked before?" It can draft a reply, but it saves nothing until you say yes.
+- **Teamwork Graph:** other councils' published answers show up in Rovo search.
+- **MCP:** the agent's 12 tools also work in outside AI tools. We use them from Claude Code.
+
+## Does it work?
+
+We tested it on the real logs of two councils. We wrote the method down **before** we ran the test.
+
+![Share of requests that had been answered before. Barnet 36%, likely 29% to 42%. Camden 20%, likely 16% to 26%. Matching identical titles alone finds 10% in Barnet.](https://raw.githubusercontent.com/te-tee/asked-and-answered/main/docs/img/devpost/graph-measured.png)
+
+What do repeats cost Barnet in a year?
+
+$$2395 \text{ requests} \times 0.355 \text{ repeats} \times 5.35 \text{ hours} \approx 4550 \text{ hours}$$
+
+If reuse saves half of that time, Barnet gets back about **2,270 hours, or £57,000, every year**.
+
+![Officer hours a year in Barnet. Spent on repeats: 4,550. Back if reuse saves a quarter: 1,140. Half: 2,270. Three quarters: 3,410.](https://raw.githubusercontent.com/te-tee/asked-and-answered/main/docs/img/devpost/graph-hours.png)
+
+We want to be honest about these numbers:
+
+- The hours and pounds are an **estimate**. No council uses the app yet.
+- When the app is confident, its match is right about **6 times in 10**, by our strictest judge, an AI model. Two people judged 100 pairs without seeing the scores, and called 88% and 87% of them useful.
+- That's why the app only suggests. **The officer decides.**
+
+Every number has its data and its script in [docs/proof](https://github.com/te-tee/asked-and-answered/tree/main/docs/proof).
 
 ## How we built it
 
-Asked & Answered is a Forge app with Custom UI (React and Vite): a Jira issue panel, an issue context panel with a
-status label worked out by a dynamic-properties function, a project page (the Records desk),
-an admin page with a demo loader, two Jira Service Management portal modules, an issue-created trigger that matches
-each request as it arrives, and an `llm` module for Claude through Forge LLMs. One resolver function serves the UI, and twelve action functions serve Rovo and MCP. The core is a set of pure modules with no Atlassian calls: the legal
-clock and holiday calendars computed from rules, a deterministic TF-IDF matcher with an FOI-specific concept
-dictionary and year comparison, round-robin and repeat grouping, draft letters per law, the as-of replay that also
-draws the repeat map, the ICO-banded deadline forecast, and pattern-based privacy findings. The AI is a second opinion
-on top: its answers are parsed strictly, cached on the issue until the text changes, and a rewrite that changes any
-fact is thrown away.
+![Architecture. Jira, the help portal, the Rovo agent and the MCP server all use one Forge app. It works with Claude through Forge LLMs, Jira, Confluence and Teamwork Graph, all inside Atlassian.](https://raw.githubusercontent.com/te-tee/asked-and-answered/main/docs/img/devpost/graph-architecture.png)
 
-All data stays in the site: settings in a Forge app property, each request's record in an indexed Jira issue property,
-published answers as Confluence pages. The model runs on Atlassian's platform through Forge LLMs. There is no external
-storage and no call outside Atlassian, so the app is built to qualify for Runs on Atlassian. Officer screens and agent actions read as the user, so people only see requests they can browse;
-the portal runs as the app and only returns published answers. Request text is treated as untrusted: it can't break out
-of the quoted block the AI reads, and the requester's name never reaches Rovo. The repository's `docs/SECURITY.md` lists
-where every piece of data lives and why each permission is needed.
+- **Forge and React.** One backend serves the Jira screens, the help portal, the Rovo agent and the MCP server.
+- **Matching uses clear rules, not AI.** It compares the words, the subject and the years, and shows why two requests match. A strong match needs at least two shared words in the title.
+- **Claude gives a second opinion.** It runs through Forge LLMs, inside Atlassian. It ticks the parts, looks for names, and rewrites letters in plain English. If a rewrite changes a fact, the app throws it away.
+- **Deadlines follow the law.** Five laws are built in, for the UK, Scotland, the US and Germany. Each rule shows its source.
+- **Your data stays.** The app makes no calls outside Atlassian. Files are opened in the officer's own browser.
+- **296 automatic tests.** Many of them run the real backend against a small copy of Jira.
 
-We tested against an in-memory Jira, Service Management and Confluence (over 200 tests), and the same fake runs the real
-backend and UI in a browser sandbox on GitHub Pages so anyone can try it without a site.
+How it uses the Atlassian platform:
 
-## How it meets the requirements
+- **Rovo agent:** the Records Officer, with 3 skills and 12 actions. 9 only read. 3 save something, and only after a yes.
+- **MCP:** a `rovo:mcp` server with the same 12 tools. Emails, phone numbers and similar details it can detect are taken out of answers first.
+- **Teamwork Graph:** a `graph:connector` for other councils' published answers.
+- **Jira Service Management:** the records desk, a panel on each request, the portal search, and a trigger on every new request.
+- **Confluence:** the public disclosure log, one page for each answer.
 
-- Built on Forge, with modules in Jira, Jira Service Management, Confluence (through its REST API) and Rovo, and
-  Claude through Forge LLMs.
-- Rovo: `rovo:agent` Records Officer with conversation starters; three `rovo:skill` modules (`answer-from-earlier`,
-  `weekly-records-review`, `clear-the-ready-pile`, each a SKILL.md); twelve `action` modules, nine that read and
-  three that change a request internally only after the user says yes.
-- MCP: a `rovo:mcp` server exposing the same twelve tools to MCP clients, paired with the skill.md files. When a client
-  can't act as the user, a single request is read as the app only after Jira's permission check confirms the caller can
-  browse it, and desk-wide reads never fall back. Because tool output can leave Atlassian, personal details a pattern
-  can find (emails, phone numbers, addresses, ID and bank numbers) are removed from earlier answers and draft letters
-  before they go; officers still see the full text in Jira. Tested from Claude Code as an external client: all twelve
-  tools, the three that write only after a yes.
-- Teamwork Graph: a `graph:connector` (Published FOI answers) built with `@forge/teamwork-graph`. Each published
-  answer is an `atlassian:document` readable by everyone on the site; each council's answers are tagged so a removed
-  or re-imported council leaves the graph cleanly, and an hourly `scheduledTrigger` carries on with a large log.
-- Built during the submission period, in a new repository with its full history.
+We built it during the submission period, in a new repository.
 
 ## Challenges we ran into
 
-- Legal deadlines are subtle: UK FOIA counts bank holidays in any part of the UK, US FOIA tolls the clock for
-  clarification and fees, and extensions differ by law. Every rule is cited in the explanation and covered by tests.
-- Telling "the same request" from "same subject, different years" from "shares words": years are compared separately
-  so a 2021–2025 request against a 2020–2024 answer becomes *Partly answered*, with the gap marked in the draft.
-- Keeping requester names away from the agent and out of published pages while still answering each requester.
-- Using AI without trusting it blindly: the AI check is labelled a second opinion, and the plain-English rewrite is
-  checked fact by fact against the original before it's offered.
+- **"Same question" is hard.** "Cyber attacks 2021 to 2025" is not the same as "cyber attacks 2020 to 2024". So the app compares the years separately and marks what's missing.
+- **Our first repeat counter was too generous.** One subject swallowed 6,610 of 10,744 requests. We reported that measure as failed, fixed the rule, and kept the case as a test.
+- **Legal days are tricky.** Bank holidays, pauses and extensions work differently in each law.
+- **Names must not leak.** The agent never sees who asked, and the public page never shows it.
 
 ## Accomplishments that we're proud of
 
-- An answer for twelve requesters from one press, with nobody's name leaking into the shared text.
-- Every match and every deadline explains itself.
-- A repeat map that makes the problem visible in one picture, built from the same replay that never peeks ahead.
-- A pre-registered test on a real council's log. In the London Borough of Barnet's 10,744 published requests, an
-  estimated 36% (95% interval 29% to 42%) asked for information the council had already sent, about 730 a year.
-  Identical titles find 10%. The method was written down before the data was run, and the 100 judged pairs are
-  published so anyone can re-judge them.
-- A second council. Camden publishes 6,266 responses; the 4,347 from March 2024 on, replayed the same pre-registered
-  way, gave about 20% (16% to 26%).
-  Lower than Barnet, and reported as measured.
-- Measured, then made stricter. The judged pairs showed most wrong matches shared a single title word, so a strong
-  match now needs two, and one common word like "Housing" on its own is only Related. On fresh samples nobody tuned
-  on, 62% of Barnet's and 57% of Camden's strong matches were right, up from 51% and 37%, at the cost of about 1
-  useful match in 10 shown as Related instead. An AI model judged the samples; every pair is published. Two people then judged 100 of them blind and called 88% and 87% useful where the AI model called 59%, and Claude in the app agreed with the AI model on 86% of the pairs it could judge. We quote the strictest figures.
-- Proof of release. Every reply carries a fingerprint of what was released, chained into an append-only release log.
-  The disclosure page shows each kept sentence with its salt and only a hash for each removed personal detail, so
-  anyone can rebuild the fingerprint in their browser and see the page is word for word what was sent.
-- A check judges can run. **Check this site** files a real request and waits for Jira's own trigger to match it, then
-  ticks ten parts of the app on the installed site in about a minute, so a judge sees it working before reading on.
-- A feature tested against itself. Before an officer refuses a request, the app checks the refusal against earlier
-  answers. On Camden's log, none of 40 cost refusals it flagged repeated a released answer: they asked for finer
-  detail or other years. So the warning is red only for the same question about the same years, and amber otherwise.
-- Usable without a mouse or perfect sight. Every screen and the states behind each click (14 in all, light and dark)
-  pass axe-core's WCAG 2.2 AA checks with no violations; every keyboard stop shows a focus ring, the repeat map's
-  lanes open with Enter, and nothing moves when reduced motion is on. The scripts are in `scripts/a11y`.
+- One press answers twelve people.
+- The app stops a file with a hidden sheet, and says exactly what it found.
+- Anyone can check that a published answer is word for word what was sent, without trusting us.
+- We published every result as we measured it, including the weaker ones.
+- Judges can press **Run the check** and see ten parts of the app work on their own site, in about a minute.
 
 ## What we learned
 
-Real data finds what tidy demo data hides. Barnet's log showed our repeat counter chaining look-alikes ("Housing
-data" to "Repairs data" to "Pothole repairs") until one subject held 6,610 requests. We reported that measure as
-failed, fixed the grouping so every request must match its subject's first ask, and kept the failing case as a test.
-
-Explainable matching beats clever matching for public bodies: an officer has to defend the decision, so seeing the
-matched words and years matters more than a score.
+- **Real data finds what demo data hides.** Barnet's log broke our first way of counting repeats. Our demo data never showed the problem.
+- **Simple and explainable beats clever.** An officer has to defend each decision, so the app shows its reasons.
+- **AI is best as a helper.** It's good at reading a request. It should not decide or send.
 
 ## What's next
 
-- Run the replay on more councils' published logs, and have records officers judge the matches.
-- More laws (Ireland, Australia, Canada, US states).
-- Publishing the disclosure log to a public website from Confluence.
+- Try it with a real records team, and measure the time it saves.
+- Test it on more councils' logs.
+- Add more laws: Ireland, Australia, Canada and US states.
 
 ## Built with
 

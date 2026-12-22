@@ -4,6 +4,8 @@
 moment it lands. It drafts the reply, leaves the officer only what's new, and sends what's new to the right team. On
 two London councils' real logs, about a third (Barnet) and a fifth (Camden) of requests had been answered before.
 
+**[Watch the video](https://youtu.be/lR1rg25mGbc)** (4:22, with subtitles and chapters).
+
 ## Three minutes, nothing to install
 
 The [browser sandbox](https://te-tee.github.io/asked-and-answered/) runs the app's real code against an in-memory
@@ -67,7 +69,7 @@ has all three. On a free developer site Rovo is off: everything works except the
 | "Likely soon" picks that came back on time, against other subjects | **43%** against **17%** (Barnet) | [SEASONS.md](docs/proof/SEASONS.md) |
 | Barnet requests answered on time, as requests grew every year | **96.9%** in 2021, **91.6%** in 2025 | [ONTIME.md](docs/proof/ONTIME.md) |
 | Officer time Barnet spends re-answering repeats (estimate: published hours and pay rate) | **4,550 hours**, about **£114,000** a year | [SAVINGS.md](docs/proof/SAVINGS.md) |
-| Days to answer a repeat against a new request (median, working days, post hoc) | **16** against **16** | [ONTIME.md](docs/proof/ONTIME.md) |
+| Days to answer a repeat against a new request (median, working days, post hoc) | **16** against **15** | [ONTIME.md](docs/proof/ONTIME.md) |
 
 Every sample and judgement is in [docs/proof](docs/proof), with the script that made it, and [SUMMARY.md](docs/proof/SUMMARY.md) has every number in one table. The app suggests and an
 officer decides: 56% suggested at Barnet against 36% in a judged sample is that gap, said openly in the app. The

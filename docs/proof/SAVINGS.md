@@ -45,8 +45,8 @@ A council that answers 2,000 requests a year doubles these.
 
 ## Why the saving isn't happening today
 
-On Barnet's own log, requests that matched an earlier answer took as long as new ones: 16 working days at the median
-for both ([ONTIME.md](ONTIME.md)). Earlier answers exist but aren't being found in time to reuse. That's the gap the
+On Barnet's own log, requests that matched an earlier answer took no less time than new ones: 16 working days at the
+median, against 15 ([ONTIME.md](ONTIME.md)). Earlier answers exist but aren't being found in time to reuse. That's the gap the
 app closes: it finds the earlier answer the moment the request arrives and drafts the reply from it.
 
 ## What would move it

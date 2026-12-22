@@ -11,7 +11,7 @@ const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const page = read('JUDGES.md');
 
 const CLAIMS = [
-  { page: ['**16** against **16**'], file: 'docs/proof/ONTIME.md', has: ['| 5,272 | 381 (7.2%) | 16 |', '| 3,768 | 239 (6.3%) | 16 |'] },
+  { page: ['**16** against **15**'], file: 'docs/proof/ONTIME.md', has: ['| 5,042 | 375 (7.4%) | 16 |', '| 3,998 | 245 (6.1%) | 15 |'] },
   { page: ['**36%** (29% to 42%)'], file: 'docs/proof/RESULTS.md', has: ['**36%**', '29% to 42%'] },
   { page: ['**20%** (16% to 26%)'], file: 'docs/proof/RESULTS-CAMDEN.md', has: ['**20%**', '16% to 26%'] },
   { page: ['**28 of 45** Barnet', '**28 of 49** Camden'], file: 'docs/proof/PRECISION.md', has: ['28 of 45 (62%', '28 of 49 (57%'] },

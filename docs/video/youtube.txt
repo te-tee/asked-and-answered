@@ -1,0 +1,27 @@
+TITLE
+Asked & Answered: FOI requests, answered once | Codegeist 2026 (voice: elevenlabs.io)
+
+DESCRIPTION
+UK councils get almost half a million freedom of information requests a year, and many ask what was already answered. Asked & Answered finds that answer the moment the question arrives, inside Jira Service Management.
+
+Try it in your browser, no Jira site needed: https://te-tee.github.io/asked-and-answered
+Code: https://github.com/te-tee/asked-and-answered
+
+0:00 The same work, done twice
+0:38 The records team's desk
+0:55 Does it really happen? Barnet's real log
+1:27 One request, start to finish
+2:05 Is the old answer safe to send?
+2:51 Proof that nobody changed the answer
+3:18 The next person finds it
+3:34 Rovo, Teamwork Graph and MCP
+4:02 What it gives back
+
+Built on Atlassian Forge, with a Rovo agent, Teamwork Graph, MCP and Claude through Forge LLMs.
+
+Wrenmouth is a fictional council and its requests are made up. Barnet's and Camden's figures come from their published FOI logs (Open Government Licence v3.0); the test sample was judged by an AI model. Hours and pounds are estimates, not measured savings.
+468,780 requests to UK councils: mySociety's estimate for 2017, https://www.mysociety.org/2019/04/30/understanding-foi-in-local-government/
+5 hours 21 minutes each: Ipsos MORI for the Ministry of Justice, 2012. Together about 2.5 million hours a year, our own sum.
+15 working days for a new question, 16 for one answered before: the median in Barnet's log, with earlier answers as matched by the app.
+Northern Ireland data breach: Information Commissioner's Office, October 2024.
+Narration: ElevenLabs, https://elevenlabs.io

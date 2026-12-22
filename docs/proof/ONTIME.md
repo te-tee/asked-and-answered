@@ -30,12 +30,12 @@ Run it with `node scripts/proof/ontime.mjs barnet.csv`; the counts are in [ontim
 ## Repeats aren't faster
 
 Post hoc, from the same log (requests received from April 2022, replayed with the app's matcher). Requests that
-matched an earlier answer the day they arrived took as long as new ones:
+matched an earlier answer the day they arrived took no less time than new ones:
 
 | | Answered | Late | Median working days |
 | --- | --- | --- | --- |
-| Matched an earlier answer the day it arrived | 5,272 | 381 (7.2%) | 16 |
-| No earlier answer | 3,768 | 239 (6.3%) | 16 |
+| Matched an earlier answer the day it arrived | 5,042 | 375 (7.4%) | 16 |
+| No earlier answer | 3,998 | 245 (6.1%) | 15 |
 
 If earlier answers were being found and reused, repeats would be quicker. The matched group is the app's suggestions
 (right about 6 times in 10), so it mixes true repeats with look-alikes. Script:
