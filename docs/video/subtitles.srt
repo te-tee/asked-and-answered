@@ -1,0 +1,324 @@
+1
+00:00:00,791 --> 00:00:03,612
+Every year, people in the
+UK send their councils
+
+2
+00:00:03,652 --> 00:00:06,570
+almost half a million
+requests for information.
+
+3
+00:00:07,340 --> 00:00:11,283
+Each one takes about five hours,
+against a legal deadline.
+
+4
+00:00:12,220 --> 00:00:14,681
+That's two and a half
+million hours a year.
+
+5
+00:00:15,520 --> 00:00:18,183
+And a lot of that work was already done.
+
+6
+00:00:19,410 --> 00:00:24,195
+In one London council, about one request
+in three had been answered before.
+
+7
+00:00:25,300 --> 00:00:27,440
+Yet the repeats took just as long.
+
+8
+00:00:28,160 --> 00:00:30,600
+An officer starts again, from zero.
+
+9
+00:00:31,923 --> 00:00:34,176
+Asked & Answered finds the old answer,
+
+10
+00:00:34,216 --> 00:00:37,537
+the moment the question
+arrives, inside Jira.
+
+11
+00:00:39,674 --> 00:00:43,674
+This is a records team's desk,
+in Jira Service Management.
+
+12
+00:00:44,224 --> 00:00:46,234
+Twenty-two requests are open.
+
+13
+00:00:46,784 --> 00:00:50,864
+For seventeen of them, the team has
+already answered some or all of it.
+
+14
+00:00:51,664 --> 00:00:53,365
+The app only suggests.
+
+15
+00:00:53,434 --> 00:00:54,964
+The officer decides.
+
+16
+00:00:55,575 --> 00:00:57,107
+Does this really happen?
+
+17
+00:00:57,786 --> 00:01:01,016
+This is the real log of
+Barnet, a London council.
+
+18
+00:01:01,477 --> 00:01:03,287
+Nine thousand requests.
+
+19
+00:01:03,978 --> 00:01:06,857
+Every tower is a subject
+people keep asking about.
+
+20
+00:01:07,857 --> 00:01:11,081
+No known next of kin: sixty-nine times.
+
+21
+00:01:12,327 --> 00:01:14,927
+We wrote our test down before we ran it.
+
+22
+00:01:15,587 --> 00:01:19,147
+Thirty-six percent of Barnet's
+requests had been answered before.
+
+23
+00:01:19,687 --> 00:01:21,405
+At Camden, twenty percent.
+
+24
+00:01:22,191 --> 00:01:26,760
+For Barnet alone, we estimate four and
+a half thousand officer hours a year.
+
+25
+00:01:27,796 --> 00:01:30,238
+Here is one request, start to finish.
+
+26
+00:01:30,898 --> 00:01:34,478
+Twelve journalists asked about
+cyber attacks in the same week.
+
+27
+00:01:35,648 --> 00:01:39,737
+Claude, running on Atlassian,
+reads the request part by part.
+
+28
+00:01:40,478 --> 00:01:42,578
+The earlier years were answered before.
+
+29
+00:01:42,618 --> 00:01:44,534
+Twenty twenty-five is new.
+
+30
+00:01:45,448 --> 00:01:47,890
+One press sends only the
+new parts to the teams
+
+31
+00:01:47,930 --> 00:01:50,856
+that hold them, due before
+the legal deadline.
+
+32
+00:01:51,628 --> 00:01:53,688
+Then the app drafts the reply.
+
+33
+00:01:54,268 --> 00:01:57,668
+The old parts are filled in,
+and each new part has a gap.
+
+34
+00:01:58,300 --> 00:02:00,608
+It can't be sent until
+the gaps are filled.
+
+35
+00:02:01,338 --> 00:02:04,995
+And when it's ready, one
+send answers all twelve.
+
+36
+00:02:05,769 --> 00:02:07,950
+This one asks for consultant contracts,
+
+37
+00:02:07,990 --> 00:02:10,645
+and every part was answered last March.
+
+38
+00:02:11,317 --> 00:02:13,337
+One press drafts the reply.
+
+39
+00:02:13,597 --> 00:02:15,595
+The spreadsheet from March goes with it.
+
+40
+00:02:16,184 --> 00:02:20,347
+But reusing an answer is only
+safe if the file is safe too.
+
+41
+00:02:21,147 --> 00:02:24,715
+In 2023, Northern Ireland's
+police answered a request
+
+42
+00:02:24,755 --> 00:02:27,682
+with a spreadsheet, and a
+hidden sheet leaked the names
+
+43
+00:02:27,722 --> 00:02:30,697
+of nine and a half thousand
+officers and staff.
+
+44
+00:02:31,954 --> 00:02:34,527
+So the app opens every file first.
+
+45
+00:02:35,107 --> 00:02:38,044
+A hidden sheet: thirty-six staff contacts.
+
+46
+00:02:38,617 --> 00:02:39,837
+It won't send it.
+
+47
+00:02:40,506 --> 00:02:43,027
+One press keeps only the visible cells.
+
+48
+00:02:43,751 --> 00:02:46,472
+Then the privacy check takes
+a staff member's name,
+
+49
+00:02:46,512 --> 00:02:50,456
+phone and email out of the letter,
+and the officer sends both.
+
+50
+00:02:52,051 --> 00:02:55,261
+And how do we prove nobody
+changed the answer later?
+
+51
+00:02:56,231 --> 00:03:01,101
+Every sentence gets its own fingerprint,
+a hash, and they fold into one.
+
+52
+00:03:01,851 --> 00:03:03,371
+It goes out with the letter.
+
+53
+00:03:04,031 --> 00:03:07,721
+And when the answer is published,
+the page carries the same one.
+
+54
+00:03:08,341 --> 00:03:11,061
+So anyone can check it,
+in their own browser.
+
+55
+00:03:11,721 --> 00:03:13,741
+It matches, word for word.
+
+56
+00:03:14,571 --> 00:03:16,861
+Change one number, and it doesn't.
+
+57
+00:03:18,806 --> 00:03:20,836
+Now the next person can find it.
+
+58
+00:03:21,546 --> 00:03:23,536
+People don't use council words.
+
+59
+00:03:23,576 --> 00:03:25,936
+They ask how many drivers got tickets.
+
+60
+00:03:26,726 --> 00:03:29,656
+The app knows councils
+call that parking fines,
+
+61
+00:03:29,696 --> 00:03:33,926
+and shows the published answer,
+before anyone sends a request.
+
+62
+00:03:34,770 --> 00:03:37,420
+The Records Officer is a Rovo agent.
+
+63
+00:03:38,020 --> 00:03:40,304
+Ask what's due this week, and it lists the
+
+64
+00:03:40,344 --> 00:03:42,960
+deadlines and what was asked before.
+
+65
+00:03:43,840 --> 00:03:47,890
+It can draft a reply, but it
+saves nothing until you say yes.
+
+66
+00:03:48,860 --> 00:03:51,500
+Answers published by other
+councils are in Teamwork
+
+67
+00:03:51,540 --> 00:03:54,690
+Graph, so Rovo search finds them too.
+
+68
+00:03:55,600 --> 00:04:01,650
+And the same twelve tools work outside
+Jira, here in Claude Code, over MCP.
+
+69
+00:04:02,826 --> 00:04:06,524
+If reuse saves half the
+time on a repeat question,
+
+70
+00:04:06,564 --> 00:04:10,968
+Barnet alone would get back about
+fifty-seven thousand pounds a year.
+
+71
+00:04:12,636 --> 00:04:13,801
+Asked & Answered.
+
+72
+00:04:14,299 --> 00:04:17,424
+Answer it once, and the
+next person finds it.
