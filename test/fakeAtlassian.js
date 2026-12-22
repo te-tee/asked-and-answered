@@ -77,7 +77,8 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
       const full = pathOf(r);
       const [path, qs = ''] = full.split('?');
       const q = new URLSearchParams(qs);
-      const body = opts.body ? JSON.parse(opts.body) : undefined;
+      const form = typeof FormData !== 'undefined' && opts.body instanceof FormData ? opts.body : null;
+      const body = opts.body && !form ? JSON.parse(opts.body) : undefined;
       db.calls.push({ method, path: full, asUser, body });
       let m;
       const issueOf = (k) => {
@@ -132,6 +133,39 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
         const c = { id: String(db.nextId++), body: body.body, public: !!body.public, author: me, asUser, servicedesk: true };
         i.comments.push(c);
         return res(201, c);
+      }
+      // files: uploaded to the service desk first, then sent with a comment; or attached straight to the work item
+      if ((m = path.match(/^\/rest\/servicedeskapi\/request\/([^/]+)$/)) && method === 'GET') {
+        const i = issueOf(decodeURIComponent(m[1]));
+        if (i === 'forbidden') return forbidden();
+        if (!i?.fields.requestTypeId) return notFound();
+        return res(200, { issueKey: i.key, serviceDeskId: db.serviceDesks.find((x) => x.projectKey === i.fields.project.key)?.id });
+      }
+      if (/^\/rest\/servicedeskapi\/servicedesk\/\d+\/attachTemporaryFile$/.test(path) && method === 'POST') {
+        if (db.denyFiles) return res(403, { errorMessage: 'Attachments are off for this service project' });
+        db.temp ??= new Map();
+        const out = form.getAll('file').map((f) => ({ temporaryAttachmentId: `temp${db.nextId++}`, fileName: f.name }));
+        for (const t of out) db.temp.set(t.temporaryAttachmentId, t.fileName);
+        return res(201, { temporaryAttachments: out });
+      }
+      if ((m = path.match(/^\/rest\/servicedeskapi\/request\/([^/]+)\/attachment$/)) && method === 'POST') {
+        const i = issueOf(decodeURIComponent(m[1]));
+        if (!i) return notFound();
+        if (i === 'forbidden') return forbidden();
+        // like Jira: a temporary file can be used once
+        if (!body.temporaryAttachmentIds.every((t) => db.temp?.has(t))) return res(400, { errorMessage: 'Unknown temporary attachment' });
+        const names = body.temporaryAttachmentIds.map((t) => db.temp.get(t));
+        for (const t of body.temporaryAttachmentIds) db.temp.delete(t);
+        i.comments.push({ id: String(db.nextId++), body: body.additionalComment?.body ?? '', public: !!body.public, author: me, asUser, servicedesk: true, files: names });
+        return res(201, {});
+      }
+      if ((m = path.match(/^\/rest\/api\/3\/issue\/([^/]+)\/attachments$/)) && method === 'POST') {
+        const i = issueOf(decodeURIComponent(m[1]));
+        if (!i) return notFound();
+        if (i === 'forbidden') return forbidden();
+        const names = form.getAll('file').map((f) => f.name);
+        i.attachments = [...(i.attachments ?? []), ...names];
+        return res(200, names.map((filename) => ({ id: String(db.nextId++), filename })));
       }
       // issue links
       if (path === '/rest/api/3/issueLink' && method === 'POST') {
@@ -372,5 +406,5 @@ export function fakeAtlassian({ accountId = 'acc-officer', displayName = 'Rita O
   const userApi = { requestJira: gate(jira(true)), requestConfluence: gate(confluence(true)) };
   const appApi = { requestJira: jira(false), requestConfluence: confluence(false) };
   __setForgeForTests({ asUser: () => userApi, asApp: () => appApi });
-  return { db, addIssue, me, kv: kvStore, graph, restore: () => (__setForgeForTests(null), __setKvsForTests(null), __setGraphForTests(null)) };
+  return { db, addIssue, me, userApi, kv: kvStore, graph, restore: () => (__setForgeForTests(null), __setKvsForTests(null), __setGraphForTests(null)) };
 }

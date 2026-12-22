@@ -26,6 +26,8 @@ function answerLine(l, release) {
   return s;
 }
 
+const fileLine = (files) => `File check: ${files.map((f) => f.name).join(', ')} sent, nothing hidden found`;
+
 function privacyLine(p) {
   if (p && !(p.found > 0) && p.ai === false) return 'Privacy check: no emails or phone numbers found; names not checked (AI off)';
   if (!p || !(p.found > 0)) return 'Privacy check: nothing personal found';
@@ -61,6 +63,7 @@ export function historyOf(doc) {
     else if (l.what === 'draft-note') add(3, l.at, `Draft saved as an internal note${l.source ? `, from ${l.source}` : ''}`, l.by);
     else if (l.what === 'answered' || l.what === 'recorded') {
       if (l.privacy) add(4, l.at, privacyLine(l.privacy), l.by, l.privacy.found > l.privacy.removed ? 'warn' : l.privacy.ai === false && !(l.privacy.found > 0) ? undefined : 'ok');
+      if (l.files?.length) add(4, l.at, fileLine(l.files), l.by, 'ok');
       add(5, l.at, answerLine(l, doc.release), l.by, 'ok');
     } else if (l.what === 'published') add(6, l.at, 'Published to the disclosure log', l.by, 'ok');
   }

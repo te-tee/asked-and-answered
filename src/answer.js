@@ -7,6 +7,7 @@ import { findWithSecondLook } from './engine/secondlook.js';
 import { cachedAiMatch } from './secondLook.js';
 import { whyOf } from './desk.js';
 import { cleanRelease } from './engine/request.js';
+import { cleanFiles, withFiles } from './engine/filecheck.js';
 import { draftFromEarlier, draftForGroupMember } from './engine/draft.js';
 import { newPartsOf, withNewParts, partsLine, GAP } from './engine/parts.js';
 import { checkMatch, cachedCheck } from './ai.js';
@@ -77,8 +78,17 @@ function logEntry(what, account, extra = {}) {
   return { what, at: new Date().toISOString(), by: account ?? null, ...extra };
 }
 
-/** Post the letter: a public reply on the portal request, or an internal note. Falls back to a plain Jira comment. */
-async function postComment(issueKey, body, mode) {
+/**
+ * Post the letter: a public reply on the portal request, or an internal note. Falls back to a plain Jira comment.
+ * Files uploaded to the service desk go out in the same comment as the letter, so neither arrives without the other.
+ * On a work item that isn't a portal request the UI has already attached them.
+ */
+async function postComment(issueKey, body, mode, files = []) {
+  const temps = files.map((f) => f.temp).filter(Boolean);
+  if (temps.length) {
+    await jira.post(route`/rest/servicedeskapi/request/${issueKey}/attachment`, { temporaryAttachmentIds: temps, public: mode === 'reply', additionalComment: { body } });
+    return 'portal';
+  }
   try {
     await jira.post(route`/rest/servicedeskapi/request/${issueKey}/comment`, { body, public: mode === 'reply' });
     return 'portal';
@@ -89,16 +99,22 @@ async function postComment(issueKey, body, mode) {
   }
 }
 
+/** The letter as it goes out: the files named at the end, then the fingerprint. */
+const withAttached = (text, files) => (files.length ? `${text}\n\nAttached: ${files.map((f) => f.name).join(', ')}` : text);
+const fileNote = (files) => (files.length ? { files: files.map((f) => ({ name: f.name, sha256: f.sha256 })) } : {});
+
 /**
  * Answer a request.
  *   mode 'reply'   send the letter to the requester and record the answer (closes the request when resolve is set)
  *   mode 'note'    add the draft as an internal note only (nothing recorded as answered)
  *   mode 'record'  record what was released without posting anything (answered by email or post)
  * @param opts.sourceKey  the earlier request it was answered from, if any
+ * @param opts.files      files checked and uploaded by the UI: [{ name, sha256, blocked, temp }], see engine/filecheck.js
  * @param opts.group      stamp the round-robin this request leads, so the same answer can go to the others
  */
 export async function sendAnswer(issueKey, opts = {}, account) {
   const { sourceKey = null, body = '', release, mode = 'reply', resolve = true, group = false, privacy = null } = opts;
+  const files = mode === 'reply' ? cleanFiles(opts.files) : [];
   if (!MODES.includes(mode)) throw user('Unknown way to answer');
   const config = await getConfig();
   const issue = await loadIssue(assertIssueKey(issueKey), config);
@@ -119,11 +135,11 @@ export async function sendAnswer(issueKey, opts = {}, account) {
   }
 
   if (!isOpen(issue) && issue.doc.release) throw user(`${issue.key} is already answered.`);
-  const clean = { ...cleanRelease(release), answeredAt: today };
+  const clean = { ...cleanRelease(files.length ? { ...release, documents: withFiles(release?.documents, files) } : release), answeredAt: today };
   // the fingerprint of what was released goes into the release log now, and into the reply, before anything is published
   const receipt = await receiptFor({ key: issue.key, text: clean.summary, answeredAt: today, at: today, config, when: 'sent' });
   let posted = null;
-  if (mode === 'reply') posted = await postComment(issue.key, receipt?.log ? `${text}\n\n${receiptLine(receipt)}` : text, 'reply');
+  if (mode === 'reply') posted = await postComment(issue.key, receipt?.log ? `${withAttached(text, files)}\n\n${receiptLine(receipt)}` : withAttached(text, files), 'reply', files);
 
   doc.release = clean;
   if (receipt) doc.receipt = receipt;
@@ -139,7 +155,7 @@ export async function sendAnswer(issueKey, opts = {}, account) {
     const rr = corpus.rr.find((g) => g.members.some((m) => m.key === issue.key));
     if (rr) doc.group = { lead: issue.key, members: rr.members.map((m) => m.key).filter((k) => k !== issue.key) };
   }
-  doc.log.push(logEntry(mode === 'reply' ? 'answered' : 'recorded', account, { outcome: clean.outcome, ...(sourceKey ? { source: sourceKey } : {}), ...(doc.group?.lead === issue.key ? { group: doc.group.members.length } : {}), ...(mode === 'reply' ? privacyNote(privacy) : {}) }));
+  doc.log.push(logEntry(mode === 'reply' ? 'answered' : 'recorded', account, { outcome: clean.outcome, ...(sourceKey ? { source: sourceKey } : {}), ...(doc.group?.lead === issue.key ? { group: doc.group.members.length } : {}), ...(mode === 'reply' ? privacyNote(privacy) : {}), ...fileNote(files) }));
   await writeRequestProp(issue.key, doc);
 
   let resolved = false;
@@ -160,7 +176,8 @@ export async function sendAnswer(issueKey, opts = {}, account) {
 }
 
 /** Send the lead's letter to one more member of its round-robin (the UI goes through them one by one). */
-export async function answerMember(leadKey, memberKey, account) {
+export async function answerMember(leadKey, memberKey, account, sentFiles) {
+  const files = cleanFiles(sentFiles);
   const config = await getConfig();
   const lead = await loadIssue(assertIssueKey(leadKey), config);
   const g = lead.doc.group;
@@ -173,7 +190,7 @@ export async function answerMember(leadKey, memberKey, account) {
     lead: { key: lead.key, reply: lead.doc.reply, release: lead.doc.release },
   });
   const today = todayFor(config.timeZone);
-  await postComment(member.key, draft.body, 'reply');
+  await postComment(member.key, withAttached(draft.body, files), 'reply', files);
   const doc = {
     ...member.doc,
     release: { ...cleanRelease(draft.release), answeredAt: today },
@@ -181,7 +198,7 @@ export async function answerMember(leadKey, memberKey, account) {
     reply: { body: draft.body, at: today, by: account ?? null },
     answeredFrom: { key: lead.key, kind: 'round-robin', why: `Round-robin: the same request reached us from several people. Answered together with ${lead.key}.`, by: account ?? null, at: today },
     group: { lead: lead.key },
-    log: [...(member.doc.log ?? []), logEntry('answered', account, { source: lead.key, roundRobin: true })],
+    log: [...(member.doc.log ?? []), logEntry('answered', account, { source: lead.key, roundRobin: true, ...fileNote(files) })],
   };
   await writeRequestProp(member.key, doc);
   const resolved = await resolveIssue(member.key).catch(() => false);

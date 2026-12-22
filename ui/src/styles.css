@@ -770,3 +770,16 @@ html[data-color-mode='dark'] .city-swatch-maybe { background: color-mix(in srgb,
 .rc-on { background: var(--selected-bg); outline: 1px solid var(--brand); }
 @keyframes rc-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .rc-edge, .rc-node { animation: none; } }
+
+/* files to send with the letter */
+.file-box { align-self: stretch; }
+.file-drop { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border: 1px dashed var(--border); border-radius: 8px; padding: 10px 12px; }
+.file-drop .grow { flex: 1 1 220px; }
+.file-over { border-color: var(--focus); background: var(--info-bg); }
+.file-stop { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger) inset; animation: ai-in 0.3s var(--ease) both; }
+.file-stop .file-verdict { color: var(--danger); }
+.file-name { overflow-wrap: anywhere; }
+.file-findings { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.file-findings li { display: grid; grid-template-columns: 62px 1fr; gap: 8px; align-items: start; }
+.file-findings .lozenge { justify-self: start; }
+@media (prefers-reduced-motion: reduce) { .file-stop { animation: none; } }

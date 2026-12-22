@@ -96,8 +96,8 @@ test('a draft names the documents released before, and never says they are attac
   assert.doesNotMatch(d.body, /Attached/);
   if (source.release.documents?.length) {
     assert.match(d.body, /The documents we released then:/);
-    assert.ok(d.notes.some((n) => /Attach (it|them) to the request in Jira before you send: the app sends the letter, not files\./.test(n)), d.notes.join(' | '));
+    assert.ok(d.notes.some((n) => /Add (it|them) under the letter: each file is checked for hidden data before it goes\./.test(n)), d.notes.join(' | '));
   }
   const linked = { ...source, release: { ...source.release, documents: [{ title: 'Register', url: 'https://example.org/register.xlsx' }] } };
-  assert.ok(!draftFromEarlier({ law: 'uk-foia', request, source: linked }).notes.some((n) => /Attach/.test(n)), 'a document with a link needs nothing attached');
+  assert.ok(!draftFromEarlier({ law: 'uk-foia', request, source: linked }).notes.some((n) => /under the letter/.test(n)), 'a document with a link needs nothing attached');
 });

@@ -71,9 +71,9 @@ export function draftFromEarlier({ law, request, source, match = {}, org = 'Reco
     if (r.summary) lines.push('', r.summary);
     if (r.documents?.length) {
       lines.push('', 'The documents we released then:', ...r.documents.map((d) => `• ${d.title}${d.url ? ` (${d.url})` : ''}`));
-      // the app sends a letter, not files: say so before the officer sends a letter that names documents
+      // the letter only names them: say so before the officer sends it without the files
       const files = r.documents.filter((d) => !d.url).length;
-      if (files) notes.push(`The letter names ${files} document${files > 1 ? 's' : ''} from ${source.key}. Attach ${files > 1 ? 'them' : 'it'} to the request in Jira before you send: the app sends the letter, not files.`);
+      if (files) notes.push(`The letter names ${files} document${files > 1 ? 's' : ''} from ${source.key}. Add ${files > 1 ? 'them' : 'it'} under the letter: each file is checked for hidden data before it goes.`);
     }
     if (r.exemptions?.length) lines.push('', `As before, some information is withheld under ${r.exemptions.join('; ')}.`);
   }
