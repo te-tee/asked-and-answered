@@ -11,6 +11,9 @@ const PAD = 8;
 const EDGE = 24;
 const SETTLE_MS = 900;
 const FIND_MS = 6000;
+const GONE_MS = 1500; // a lit part that disappears for this long is really gone, not redrawing
+const ELSE_MS = 3500;
+const MOVE_ON_MS = 6000; // time to read what Send did before the tour carries on
 
 const visible = (el) => {
   const r = el.getBoundingClientRect();
@@ -26,13 +29,23 @@ function find(t) {
   return t.closest ? el.closest(t.closest) ?? el : el;
 }
 const exists = (t) => () => !!find(t);
+/** The request on screen has been answered: its summary starts with the date, not "Answered before". */
+const answered = () => /^Answered \d/.test(find({ sel: '.verdict-title' })?.textContent ?? '');
+/** The app shows the page a step is about. The judge can click anywhere, so a step must not read another page. */
+const onPage = (page) => nav.page.kind === page.kind && (!page.key || nav.page.key === page.key);
+const typing = (el) => !!el?.closest?.('input, textarea, select, [contenteditable="true"]');
 
 // A step that rests on an earlier press (keep) says how to redo it in `ensure`: when the judge skipped that press, the
 // step makes it itself before it looks for its target.
 // A step that asks for a press waits until it works, then shows what it did: `after` lights the result and says what
 // happened, and the judge moves on with Next. Without `after`, the press itself is the way on (it opens a page).
+// `finish` is the work done to the end (the letter sent, the drafts saved): the step says so, whether the judge just did
+// it or comes back to it later, and never asks for a press that is no longer there.
 function steps() {
   const h = site.hero;
+  // its label can be outside the picture (zoomed, turned, a narrow window), and still opens it
+  const openCyber = () => [...document.querySelectorAll('.city-label')].find((e) => e.textContent.includes('Cyber'))?.click();
+  const cyberOpen = exists({ sel: '.city-detail', text: 'Cyber' });
   return [
     // a real council's log, as a city: the picture of the problem
     { chapter: 'A real council', page: { kind: 'desk' }, tab: 'map', target: { sel: '.seg-btn', text: 'Barnet' },
@@ -40,20 +53,27 @@ function steps() {
       after: { target: { sel: '.city-stage' }, title: 'Barnet’s real log', text: 'Each tower is a subject Barnet was asked about more than once. A floor is green when that request matched an earlier answer the day it arrived. Press "Play the years" to watch them arrive, then Next.' } },
     // from a tower into the work
     { chapter: 'Into the work', page: { kind: 'desk' }, tab: 'map', source: 'project', target: { sel: '.city-label', text: 'Cyber' },
-      title: 'Our council: start from a tower', text: 'Now the demo council, Wrenmouth, where you can do the work. Its tallest tower is cyber attacks: 16 requests, 12 answered before. Click its label.', act: { until: exists({ sel: '.city-next' }) } },
+      title: 'Our council: start from a tower', text: 'Now the demo council, Wrenmouth, where you can do the work. Its tallest tower is cyber attacks: 16 requests, 12 answered before. Click its label, or the tower.', else: { sel: '.city-stage' }, act: { until: cyberOpen }, reset: () => {
+        find({ sel: '.city-detail button', text: 'Close' })?.click();
+        find({ sel: '.city-tools button', text: 'Reset view' })?.click();
+      } },
     // if the tower wasn't clicked (Skip), the step clicks it itself, so what it points at is there
     { chapter: 'Into the work', page: { kind: 'desk' }, tab: 'map', source: 'project', keep: true, target: { sel: '.city-next' },
-      ensure: { ok: exists({ sel: '.city-next' }), run: () => find({ sel: '.city-label', text: 'Cyber' })?.click() },
-      title: 'The one still to answer', text: `${h.cyber} is still open, sent by twelve journalists in one week. Press "Answer ${h.cyber}" to open it.`, act: { until: exists({ sel: '.verdict' }) } },
+      ensure: { ok: cyberOpen, run: openCyber },
+      title: 'The one still to answer', text: `${h.cyber} is still open, sent by twelve journalists in one week. Press "Answer ${h.cyber}" to open it.`, act: { until: () => onPage({ kind: 'issue', key: h.cyber }) && !!find({ sel: '.verdict' }) },
+      finish: { until: () => cyberOpen() && !find({ sel: '.city-next' }), target: { sel: '.city-detail' }, title: 'Nothing left to answer here', text: `You’ve already answered ${h.cyber}, so this tower has no open request. Its answer is the one the next person’s request will match.` } },
     { chapter: 'Into the work', page: { kind: 'issue', key: h.cyber }, target: { sel: '.verdict .ai-check' },
       title: `${h.cyber}: only what’s new is left`, text: `You’re on ${h.cyber} now. 2 of its 4 parts were answered before. Press "Ask the teams for the 2 new parts".`, act: { until: exists({ sel: '.new-parts-list' }) },
-      after: { target: { sel: '.new-parts-list', closest: '.new-parts' }, title: 'Two sub-tasks, not new requests', text: `Each new part is now a sub-task of ${h.cyber} for the team that holds it, due before the legal date. When they reply, the draft from the earlier answer leaves gaps for exactly these two.` } },
+      after: { target: { sel: '.new-parts-list', closest: '.new-parts' }, title: 'Two sub-tasks, not new requests', text: `Each new part is now a sub-task of ${h.cyber} for the team that holds it, due before the legal date. When they reply, the draft from the earlier answer leaves gaps for exactly these two.` },
+      finish: { until: answered, target: { sel: '.verdict' }, title: `${h.cyber} is answered`, text: 'The letter is sent and the answer is on record, so the next request about it will match this one.' } },
     { chapter: 'Into the work', page: { kind: 'issue', key: h.consultants }, target: { sel: '.verdict' },
       title: `${h.consultants}: answered before, in full`, text: `A different request now: ${h.consultants}. All 5 of its parts were answered before, so the letter can be drafted now. Press the blue "Draft answer" button.`, act: { until: exists({ sel: '.draft' }) },
-      after: { target: { sel: '.draft' }, title: `The reply to ${h.consultants}`, text: 'Written from the earlier answer, to this requester, with this reference. Nothing is sent until an officer presses Send.' } },
+      after: { target: { sel: '.draft' }, title: `The reply to ${h.consultants}`, text: 'Written from the earlier answer, to this requester, with this reference. Under it, press "Use the demo’s file" to see a hidden sheet stopped. Nothing is sent until an officer presses Send.' },
+      finish: { until: answered, target: { sel: '.verdict' }, title: 'Sent and recorded', text: `${h.consultants} is answered and on record. The next person who asks the same thing will match this answer.` } },
     { chapter: 'The desk', page: { kind: 'desk' }, tab: 'desk', target: { sel: '.desk-hero' },
-      title: 'The rest of the pile', text: '17 of the 22 open requests can reuse an answer the council already gave. Press "Draft all 6".', act: { until: exists({ sel: '[aria-label="Draft all ready requests"]' }) },
-      after: { target: { sel: '.batch' }, title: '6 drafts for 17 requests', text: 'One draft per earlier answer; the round-robin’s covers all 12 of its requests. Save keeps them as internal notes on each request: the requesters see nothing until an officer sends.' } },
+      title: 'The rest of the pile', text: 'Most of the open requests can reuse an answer the council already gave. Press the blue "Draft all" button.', act: { until: exists({ sel: '[aria-label="Draft all ready requests"]' }) },
+      after: { target: { sel: '.batch' }, title: 'One draft per earlier answer', text: 'A round-robin’s draft covers every request sent with it. Save keeps them as internal notes on each request: the requesters see nothing until an officer sends.' },
+      finish: { until: exists({ sel: '.desk-hero .pill-ok', text: 'Drafts saved' }), target: { sel: '.desk-hero' }, title: 'Saved, not sent', text: 'Each draft is now an internal note on its request, ready for an officer to check and send. The requesters have seen nothing.' } },
     // the portal and Rovo
     { chapter: 'The public', page: { kind: 'portal' }, target: { sel: '.portal' },
       title: 'Before they even ask', text: 'This is the request form the public sees. Type "parking fines 2025".', act: { until: exists({ sel: '.portal-answer' }) },
@@ -114,12 +134,16 @@ export default function Tour({ onClose }) {
   const [lost, setLost] = useState(false);
   const [placed, setPlaced] = useState(false); // the card glides between corners, but doesn't fly in from (0, 0)
   const [glide, setGlide] = useState(false); // the light glides once to each new target, then follows it exactly
-  const [after, setAfter] = useState(false); // the press worked: the step shows what it did
+  const [stage, setStage] = useState(0); // 0 asks for the press, 1 shows what it did, 2 the work is finished
+  const [moving, setMoving] = useState(false); // finished just now, by the judge: carry on without a press
+  const [run, setRun] = useState(0); // counts every start of a step, so "Take me back" can start the same one again
+  const [size, setSize] = useState(0); // the window changed size: place the card again
   const cardRef = useRef(null);
   const target = useRef(null);
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const s = i >= 0 && i < list.length ? list[i] : null;
-  const showing = s && after && s.after ? { ...s, ...s.after, act: null } : s;
+  const result = stage === 2 ? s?.finish : stage === 1 ? s?.after : null;
+  const showing = result ? { ...s, ...result, act: null } : s;
 
   const go = useCallback((want) => {
     let n = want;
@@ -132,10 +156,15 @@ export default function Tour({ onClose }) {
     const stay = next?.keep && (!next.ensure || next.ensure.ok());
     if (!cur || !next || stay || JSON.stringify(cur.page) !== JSON.stringify(next.page) || cur.tab !== next.tab) setRect(null);
     setLost(false);
-    setAfter(false);
+    setStage(0);
+    setMoving(false);
     target.current = null;
     setI(n);
+    setRun((x) => x + 1);
     if (!next || stay) return;
+    // a dialog the judge opened would stay on top of the next page
+    if (nav.modal) nav.closeModal();
+    next.reset?.();
     try { window.sessionStorage.setItem('aa-desk-tab', next.tab ?? 'desk'); } catch { /* private mode */ }
     nav.set(next.page);
     window.dispatchEvent(new CustomEvent('aa-desk-tab', { detail: next.tab ?? 'desk' }));
@@ -158,22 +187,35 @@ export default function Tour({ onClose }) {
     let still = 0;
     let lit = false;
     let tried = 0;
+    let seen = 0; // when the target was last on the page
     const tick = () => {
       if (!alive) return;
-      if (!after && s.ensure && !s.ensure.ok() && performance.now() - tried > 700) {
+      if (!stage && onPage(s.page) && s.ensure && !s.ensure.ok() && performance.now() - tried > 700) {
         tried = performance.now();
         s.ensure.run();
       }
-      const el = find(showing.target);
+      // `else` is the wider part to light when the small one can't be shown, as a tower's label in a narrow window
+      const el = onPage(s.page) ? find(showing.target) ?? (performance.now() - t0 > ELSE_MS ? find(showing.else) : null) : null;
       if (!el) {
-        if (performance.now() - t0 > FIND_MS) {
-          if (showing.optional) return go(i + 1);
+        const gone = performance.now() - (seen || t0);
+        // the judge went to another page or closed what was lit: don't light an empty spot
+        if (gone > (seen ? 300 : 900)) {
+          setRect(null);
+          lit = false;
+          found = 0;
+          last = null;
+        }
+        if (gone > (seen || !onPage(s.page) ? GONE_MS : FIND_MS)) {
+          // closed on the same page (Cancel, a draft kept as a note): the step can be asked again
+          if (stage === 1 && onPage(s.page) && s.act && !s.act.until()) return setStage(0);
           setLost(true);
           setRect(null);
         }
         raf = requestAnimationFrame(tick);
         return;
       }
+      seen = performance.now();
+      setLost(false);
       target.current = el;
       if (!found) found = performance.now();
       let r = el.getBoundingClientRect();
@@ -197,20 +239,46 @@ export default function Tour({ onClose }) {
     };
     raf = requestAnimationFrame(tick);
     return () => { alive = false; cancelAnimationFrame(raf); clearTimeout(timer); };
-  }, [i, after]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [i, stage, run]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // a step that asks for a press moves on by itself once the press has worked
   useEffect(() => {
-    if (!s?.act || after) return undefined;
+    if (!s?.act || stage === 2) return undefined;
+    let finished = 0;
+    let worked = 0;
     const id = setInterval(() => {
-      if (s.act.until()) {
-        clearInterval(id);
-        // show what the press did; only a press that opens another page moves on by itself
-        setTimeout(() => (s.after ? setAfter(true) : go(i + 1)), 450);
+      const here = onPage(s.page);
+      // twice in a row, so a page that is only just being replaced doesn't count
+      finished = here && s.finish?.until() ? finished + 1 : 0;
+      if (finished >= 2) {
+        setMoving(stage === 1);
+        setStage(2);
+        return;
       }
+      if (stage) return;
+      worked = (here || !s.after) && s.act.until() ? worked + 1 : 0;
+      // show what the press did; only a press that opens another page moves on by itself
+      if (worked === 4) (s.after ? setStage(1) : go(i + 1));
     }, 150);
     return () => clearInterval(id);
-  }, [i, after]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [i, stage, run]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // the judge finished the work: give them time to read what happened, then carry on. Any click or key in the app
+  // means they are looking around, so the tour waits for Next instead.
+  useEffect(() => {
+    if (!moving) return undefined;
+    const stop = (e) => !cardRef.current?.contains(e.target) && setMoving(false);
+    const id = setTimeout(() => go(i + 1), MOVE_ON_MS);
+    window.addEventListener('pointerdown', stop);
+    window.addEventListener('keydown', stop);
+    window.addEventListener('wheel', stop, { passive: true });
+    return () => {
+      clearTimeout(id);
+      window.removeEventListener('pointerdown', stop);
+      window.removeEventListener('keydown', stop);
+      window.removeEventListener('wheel', stop);
+    };
+  }, [moving]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useLayoutEffect(() => {
     const el = cardRef.current;
@@ -226,10 +294,16 @@ export default function Tour({ onClose }) {
     const r = rect && { top: rect.top - PAD, left: rect.left - PAD, right: rect.right + PAD, bottom: rect.bottom + PAD };
     const next = dock(r, cw, ch, vw, vh);
     setCard((old) => (old && old.x === next.x && old.y === next.y ? old : next));
-  }, [rect, i, lost, after]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [rect, i, lost, stage, moving, size]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (card && !placed) requestAnimationFrame(() => setPlaced(true));
   }, [card, placed]);
+
+  useEffect(() => {
+    const onSize = () => setSize((n) => n + 1);
+    window.addEventListener('resize', onSize);
+    return () => window.removeEventListener('resize', onSize);
+  }, []);
 
   // room below the page, so the last part of a page can still be brought above the card
   useEffect(() => {
@@ -239,6 +313,8 @@ export default function Tour({ onClose }) {
 
   useEffect(() => {
     const onKey = (e) => {
+      // arrows move the cursor in the letter, not the tour; Escape closes an open dialog first
+      if (typing(e.target) || (e.key === 'Escape' && nav.modal)) return;
       if (e.key === 'Escape') onClose();
       else if (e.key === 'ArrowRight' && i < list.length) go(i + 1);
       else if (e.key === 'ArrowLeft' && i > 0) go(i - 1);
@@ -286,17 +362,18 @@ export default function Tour({ onClose }) {
               <span className="tour-kicker">{chapter.name} · {i - chapter.first + 1} of {chapter.count}</span>
               <button type="button" className="tour-x" aria-label="Close the tour" onClick={onClose}>✕</button>
             </div>
-            {after && s.after && <span className="tour-done">Done</span>}
+            {result && <span className="tour-done">Done</span>}
             <div className="tour-title">{showing.title}</div>
             <p>{showing.text}</p>
-            {showing.act && <p className="tour-try">Try it. The tour moves on when it works.</p>}
-            {lost && <p className="tour-try">This part isn’t on the screen. Press Next to carry on.</p>}
+            {moving && <p className="tour-try">The tour carries on in a few seconds.</p>}
+            {showing.act && !lost && <p className="tour-try">Try it. The tour moves on when it works.</p>}
+            {lost && <p className="tour-try">This part isn’t on the screen. <button type="button" className="tour-link" onClick={() => go(i)}>Take me back to it</button></p>}
             <div className="tour-progress" aria-hidden="true"><i style={{ width: `${((i + 1) / list.length) * 100}%` }} /></div>
             <div className="row-between">
               <span className="small tour-count">{i + 1} / {list.length}</span>
               <span className="row" style={{ gap: 6 }}>
                 {i > 0 && <button type="button" className="btn btn-sm tour-back" onClick={() => go(i - 1)}>Back</button>}
-                <button type="button" className="btn btn-sm tour-next" onClick={() => go(i + 1)}>{showing.act ? 'Skip' : i === list.length - 1 ? 'Finish' : 'Next'}</button>
+                <button type="button" className="btn btn-sm tour-next" onClick={() => go(i + 1)}>{showing.act && !lost ? 'Skip' : i === list.length - 1 ? 'Finish' : 'Next'}</button>
               </span>
             </div>
           </div>
