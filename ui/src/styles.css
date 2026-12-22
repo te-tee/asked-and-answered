@@ -673,9 +673,8 @@ html[data-color-mode='dark'] .city-frame { background: radial-gradient(120% 90% 
 .city-next { gap: 8px; align-items: center; }
 .city-label[data-picked] { border-color: var(--accent-bold); }
 .city-label[data-picked]::after, .city-label[data-picked]::before { background: var(--accent-bold); }
-.city-district { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: 10.5px; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase; color: var(--subtle); will-change: transform, opacity;
-  text-shadow: 0 0 3px var(--surface), 0 0 6px var(--surface); }
+.city-district { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: 11px; line-height: 14px; font-weight: 600;
+  color: var(--text); background: color-mix(in srgb, var(--surface) 86%, transparent); border-radius: 3px; padding: 0 5px; will-change: transform, opacity; }
 .city-tip { position: absolute; left: 0; top: 0; pointer-events: none; max-width: 250px; background: var(--raised); z-index: 3;
   border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; box-shadow: var(--ds-shadow-overlay, 0 8px 12px #091e4226); }
 .city-tip-title { font-weight: 600; font-size: 13px; }

@@ -19,7 +19,7 @@ Barnet back **about £57,000 a year**: one council, from its own published log
   <a href="JUDGES.md"><b>Judging? One page</b></a>
 </p>
 
-![Barnet's real log playing as a city; the demo council's tallest tower opening the request still to answer; its two new parts sent to teams; and the portal answering a question before it's sent](docs/img/story.gif)
+![Barnet's real log growing as a city, one tower per subject; the demo council's tallest tower, where one answer covers 12 requests; two new parts sent to their teams; a spreadsheet with a hidden sheet stopped before it's sent; and the portal answering a question before it's asked](docs/img/story.gif)
 
 <p align="center"><sub>A Forge app for Jira Service Management and Confluence. Runs on Atlassian: no data leaves it.</sub></p>
 
@@ -35,19 +35,22 @@ flowchart LR
 | **1 Spot** | A request arrives. It's matched against every earlier answer, question by question, and gets its legal due date. |
 | **2 Draft** | **Draft answer** writes the reply from the earlier answer, with a gap for each new part. |
 | **3 Ask the teams** | **Ask the teams** sends each new part to the team that holds it, due before the legal date. |
-| **4 Send and publish** | Other people's details are taken out. **Publish** puts the answer on the disclosure log, with proof it's what was sent. |
+| **4 Send and publish** | Other people's details are taken out, and attached files are checked for hidden data. **Publish** puts the answer on the disclosure log, with proof it's what was sent. |
 | **5 Head off the next** | On the portal, people see the published answer as they type, before they send a request. |
 
 ## See it
 
 <table>
 <tr>
-<td width="50%" valign="top"><b>Barnet's real log as a city</b><br/><img src="docs/img/readme/city.png" alt="Barnet's 9,049 real requests as a 3D city, each tower a subject asked again"/><br/>9,049 real requests. Each tower is a subject people asked again.</td>
-<td width="50%" valign="top"><b>The records desk</b><br/><img src="docs/img/readme/desk.png" alt="Records desk: 17 of 22 open requests can be answered from an earlier answer, with Draft all 6"/><br/>17 of 22 open requests can reuse an earlier answer. One press drafts them.</td>
+<td colspan="2" valign="top"><b>Barnet's real log as a city</b><br/><img src="docs/img/readme/city.png" alt="Barnet's 9,049 real requests as a 3D city, each tower a subject asked again"/><br/>9,049 real requests, grouped into districts by topic. Each tower is a subject people asked again, one floor per request.</td>
 </tr>
 <tr>
-<td valign="top"><b>What's answered, what's new</b><br/><img src="docs/img/readme/ai-check.png" alt="AI check: 2 of 4 parts answered before, the 2 new parts sent to teams as sub-tasks"/><br/>Claude ticks what the earlier answer covers. New parts go to their teams.</td>
+<td width="50%" valign="top"><b>The records desk</b><br/><img src="docs/img/readme/desk.png" alt="Records desk: 17 of 22 open requests can be answered from an earlier answer, with Draft all 6"/><br/>17 of 22 open requests can reuse an earlier answer. One press drafts them.</td>
+<td width="50%" valign="top"><b>What's answered, what's new</b><br/><img src="docs/img/readme/ai-check.png" alt="AI check: 2 of 4 parts answered before, the 2 new parts sent to teams as sub-tasks"/><br/>Claude ticks what the earlier answer covers. New parts go to their teams.</td>
+</tr>
+<tr>
 <td valign="top"><b>The draft, with gaps for what's new</b><br/><img src="docs/img/readme/draft.png" alt="Draft reply built from the earlier answer, with the two new parts marked in square brackets"/><br/>Built from the earlier answer. It can't be sent until the gaps are filled.</td>
+<td valign="top"><b>Nothing hidden goes out</b><br/><img src="docs/img/readme/file-check.png" alt="File check stopping a spreadsheet: a hidden sheet with 36 staff contacts and a hidden column, with a button to send only the visible cells"/><br/>Every attached file is opened first. A hidden sheet stops it, and one press sends only what you can see.</td>
 </tr>
 <tr>
 <td valign="top"><b>Answered before they ask</b><br/><img src="docs/img/readme/portal.png" alt="Customer portal showing published answers as someone types parking fines 2025 by street"/><br/>The portal shows published answers as people type, and says which year isn't covered.</td>

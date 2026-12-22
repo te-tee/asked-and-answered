@@ -603,13 +603,17 @@ export function createCity(el, plan, { reduced = false, onHover, onPick, onFrame
       const n = countsOf(towers[i])[0];
       return { ...toScreen(towers[i].x, shown[i].n * unit + 0.12, towers[i].z), empty: !n || shown[i].n < 0.2, n };
     },
-    // a district's name sits at the edge of its plate nearest the viewer, and slides round it as the city turns
+    // a district's name is a plate on its own kerb: the point of the kerb nearest the viewer, sliding round it as the
+    // city turns
     district: (k) => {
       const d = districts[k];
       const dx = camera.position.x - controls.target.x;
       const dz = camera.position.z - controls.target.z;
       const far = Math.hypot(dx, dz) || 1;
-      return toScreen(d.x + (dx / far) * d.w * 0.6, -BASE, d.z + (dz / far) * d.d * 0.6);
+      const ux = dx / far;
+      const uz = dz / far;
+      const reach = Math.min(d.w / 2 / Math.max(Math.abs(ux), 1e-6), d.d / 2 / Math.max(Math.abs(uz), 1e-6));
+      return toScreen(d.x + ux * reach, 0, d.z + uz * reach);
     },
   };
 

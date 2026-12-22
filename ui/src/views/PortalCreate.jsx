@@ -12,6 +12,7 @@ export default function PortalCreate() {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(null);
   const [popular, setPopular] = useState([]);
+  const [on, setOn] = useState(false); // shown only once we know this form is the records desk's, so it never disappears mid-typing
   const seen = useRef(new Set());
   const opened = useRef(new Set());
 
@@ -22,7 +23,10 @@ export default function PortalCreate() {
       .catch(() => {});
   useEffect(() => {
     save();
-    call('portalSuggest', { query: '' }).then((r) => setPopular(r.popular ?? []), () => {});
+    call('portalSuggest', { query: '' }).then((r) => {
+      setOn(!!r.enabled);
+      setPopular(r.popular ?? []);
+    }, () => {});
   }, []);
 
   useEffect(() => {
@@ -61,7 +65,7 @@ export default function PortalCreate() {
   };
 
   const typed = q.trim().length >= 4;
-  if (res && !res.enabled) return null;
+  if (!on) return null;
   if (done) {
     return (
       <div className="portal">

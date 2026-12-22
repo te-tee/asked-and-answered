@@ -195,6 +195,9 @@ test('the portal suggests published answers while someone types, and nothing abo
   try {
     const off = await portalSuggest({ query: 'pothole claims 2025', typeId: '999' });
     assert.equal(off.enabled, false);
+    // the demo's own type is not listed on a new portal, so every form of the records project offers the answers
+    assert.equal((await portalSuggest({ query: 'pothole claims 2025', typeId: '999', portalId: Number(cfg.serviceDeskId) })).enabled, true);
+    assert.equal((await portalSuggest({ query: 'pothole claims 2025', typeId: '999', portalId: 987654 })).enabled, false);
     const s = await portalSuggest({ query: 'How many pothole compensation claims did you pay in 2025?', typeId: cfg.requestTypeId });
     assert.equal(s.enabled, true);
     assert.match(s.suggestions[0].title, /Pothole/);
