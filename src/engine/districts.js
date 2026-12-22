@@ -33,7 +33,7 @@ function spiral(n) {
 }
 
 /**
- * Lays the city out: a square plate per district, its tallest tower in the middle, plates packed in rows with streets
+ * Lays the city out: a plate per district, its tallest tower in the middle, plates packed in rows with streets
  * between them and the biggest districts in the middle row.
  * @param subjects  [{ title, n, lit }] busiest first
  * @param opts.minTower  subjects asked fewer times than this get no tower when the city is large (they're counted)
@@ -87,16 +87,19 @@ export function cityLayout(subjects, { cell = 1.3, street = 2.4, minTower = 3, l
   const districts = [];
   let z = -depth / 2;
   for (const r of order) {
-    let x = -r.width / 2;
+    // plates share out what their row is short of, so every row runs the full width and the streets stay straight
+    const extra = (width - r.width) / r.items.length;
+    let x = -width / 2;
     for (const p of centreOut(r.items)) {
-      const cx = x + p.size / 2;
+      const w = p.size + extra;
+      const cx = x + w / 2;
       const cz = z + r.depth / 2;
-      districts.push({ name: p.name, x: cx, z: cz, w: p.size, d: p.size, towers: p.members.length, small: p.small });
+      districts.push({ name: p.name, x: cx, z: cz, w, d: r.depth, towers: p.members.length, small: p.small });
       p.members.forEach((i, k) => {
         const [gx, gz] = p.cells[k];
         towers.push({ i, x: cx + gx * cell, z: cz + gz * cell, district: p.name });
       });
-      x += p.size + street;
+      x += w + street;
     }
     z += r.depth + street;
   }

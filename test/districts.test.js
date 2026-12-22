@@ -34,6 +34,18 @@ test('the city layout gives every tower its own cell and keeps districts apart',
   assert.equal(housing[0].x, centre.x, 'the tallest tower in a district stands in its middle');
 });
 
+test('every row of districts runs the full width of the city, so its streets stay straight', () => {
+  const titles = ['Housing', 'Housing data', 'Social housing', 'Parking fines', 'Parking permits', 'Section 106', 'Potholes', 'Libraries', 'Funerals', 'Council tax', 'Mystery'];
+  const L = cityLayout(titles.map((title, i) => ({ title, n: 20 - i, lit: 1 })));
+  const rows = Map.groupBy(L.districts, (d) => d.z.toFixed(3));
+  assert.ok(rows.size > 1, 'more than one row');
+  for (const row of rows.values()) {
+    assert.ok(Math.abs(Math.min(...row.map((d) => d.x - d.w / 2)) + L.width / 2) < 1e-6);
+    assert.ok(Math.abs(Math.max(...row.map((d) => d.x + d.w / 2)) - L.width / 2) < 1e-6);
+    assert.equal(new Set(row.map((d) => d.d.toFixed(3))).size, 1, 'one depth per row');
+  }
+});
+
 test('a large city leaves subjects asked twice without a tower, and counts them', () => {
   const subjects = Array.from({ length: 200 }, (_, i) => ({ title: `Parking ${i}`, n: i < 50 ? 5 : 2, lit: 1 }));
   const L = cityLayout(subjects);

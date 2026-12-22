@@ -218,7 +218,7 @@ export default function RepeatCity({ city, external = false, caption, label }) {
             <span><i className="city-swatch city-swatch-lit" />Matched an earlier answer</span>
           )}
           <span><i className="city-swatch city-swatch-rest" />First asked, or nothing to reuse</span>
-          <span className="subtlest">Height: requests about the subject.{city.precision ? ` About ${Math.round(city.precision.share / 10)} in 10 matches were right in a judged sample, shown evenly on every tower.` : ''} Drag to turn, scroll or + to zoom, click a tower.</span>
+          <span className="subtlest">One floor per request.{city.precision ? ` About ${Math.round(city.precision.share / 10)} in 10 matches were right in a judged sample, shown evenly on every tower.` : ''} Drag to turn, scroll or + to zoom, click a tower.</span>
         </div>
       )}
       <p className="sr-only">
