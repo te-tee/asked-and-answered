@@ -131,5 +131,5 @@ Done: https://youtu.be/lR1rg25mGbc (public, 4:22, with subtitles). The script is
 ## 9. Submit on Devpost
 
 Copy from [DEVPOST.md](DEVPOST.md), fill in the video and installation links, choose **Apps for Specialized
-Industries**, tick **Best Rovo Agent**, **Best app with Atlassian MCP** and **Best Teamwork Graph Integration**, and add the GitHub link. Read the rules
+Industries**, choose the bonus prize **Best apps with Teamwork Graph integration** (the form takes one), and add the GitHub link. Read the rules
 and terms on the submission form before you agree to them, then submit before the deadline.
