@@ -128,6 +128,12 @@ function IssuePage({ issueKey }) {
             <App key={issueKey} context={{ extension: nav.extension() }} />
           </section>
         )}
+        {issue.attachments?.length > 0 && (
+          <>
+            <h2 className="sb-h2">Attachments</h2>
+            <div className="row small">{issue.attachments.map((f) => <span key={f} className="lozenge">📎 {f}</span>)}</div>
+          </>
+        )}
         <h2 className="sb-h2">Activity</h2>
         {comments.length ? (
           <ul className="sb-activity">
@@ -140,6 +146,7 @@ function IssuePage({ issueKey }) {
                     <span className={`lozenge ${c.public === false ? 'lz-warn' : 'lz-info'}`}>{c.public === false ? 'Internal note' : 'Reply to customer'}</span>
                   </div>
                   <div className={`sb-comment${c.public === false ? ' sb-comment-internal' : ''}`}>{adfText(c.body)}</div>
+                  {c.files?.length > 0 && <div className="row small sb-files">{c.files.map((f) => <span key={f} className="lozenge">📎 {f}</span>)}</div>}
                 </div>
               </li>
             ))}

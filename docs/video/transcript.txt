@@ -6,7 +6,7 @@ Does this really happen? This is the real log of Barnet, a London council. Nine 
 
 Here is one request, start to finish. Twelve journalists asked about cyber attacks in the same week. Claude, running on Atlassian, reads the request part by part. Two of the four parts were answered before. Two are new. One press sends only the new parts to the teams that hold them, due before the legal deadline. Then the app drafts the reply. The old parts are filled in, and each new part has a gap. It can't be sent until the gaps are filled. And when it's ready, one send answers all twelve.
 
-This one asks for consultant contracts, and every part was answered last March. One press drafts the reply. Before it goes out, the privacy check finds a staff member's name, phone and email. One press takes them out. Then the officer sends it, and publishes the answer for everyone. The page carries a fingerprint, so anyone can check it matches what was sent.
+This one asks for consultant contracts, and every part was answered last March. One press drafts the reply. A spreadsheet goes with it. In 2023, Northern Ireland's police answered a request with a spreadsheet, and a hidden sheet leaked the names of nine and a half thousand officers and staff. So the app opens every file first. A hidden sheet: thirty-six staff contacts. It won't send it. One press keeps only the visible cells. Then the privacy check takes a staff member's name, phone and email out of the letter, and the officer sends both.
 
 Now the next person can find it. People don't use council words. They ask how many drivers got tickets. The app knows councils call that parking fines, and shows the published answer, before anyone sends a request.
 

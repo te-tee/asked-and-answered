@@ -5,6 +5,8 @@ import { OUTCOME, OUTCOME_TONE, lz } from './kinds.js';
 import { plural } from '../format.js';
 import { Spark, byLine } from './AiCheck.jsx';
 import PrivacyFindings, { combine } from './Privacy.jsx';
+import FileBox, { filesReady } from './FileBox.jsx';
+import { uploadFiles } from '../files.js';
 import { describe, redact } from '@engine/privacy.js';
 
 import { GAP } from '@engine/parts.js';
@@ -27,6 +29,7 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
   const [polish, setPolish] = useState(null); // { busy } | { done, before, model } | { failed }
   const [pv, setPv] = useState(null); // privacy check: { findings: { letter, summary }, ai } then { removed, before }
   const [keep, setKeep] = useState(() => new Set());
+  const [files, setFiles] = useState([]); // checked in this browser, uploaded only on Send
 
   // Before anything goes to the requester: personal details about anyone else in the letter or the summary.
   const checkPrivacy = async () => {
@@ -99,13 +102,16 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
     setStep('sending');
     setError(null);
     try {
-      const out = await call('sendAnswer', { issueKey, sourceKey, body, release: { ...state.draft.release, summary }, mode, resolve, group: mode === 'reply' && toGroup, privacy: pv && !pv.failed ? { found: pv.count ?? 0, removed: pv.removed ?? 0, ai: !!pv.ai } : null });
+      // files first: if one doesn't upload, nothing has been sent
+      const sent = mode === 'reply' ? await uploadFiles(issueKey, files) : [];
+      const out = await call('sendAnswer', { files: sent, issueKey, sourceKey, body, release: { ...state.draft.release, summary }, mode, resolve, group: mode === 'reply' && toGroup, privacy: pv && !pv.failed ? { found: pv.count ?? 0, removed: pv.removed ?? 0, ai: !!pv.ai } : null });
       if (mode === 'reply' && out.group?.members?.length) {
         setStep('group');
         const total = out.group.members.length;
         setProgress({ done: 0, total });
         for (let i = 0; i < total; i++) {
-          await call('answerMember', { issueKey, memberKey: out.group.members[i] });
+          const memberKey = out.group.members[i];
+          await call('answerMember', { issueKey, memberKey, files: await uploadFiles(memberKey, files) });
           setProgress({ done: i + 1, total });
         }
       }
@@ -178,6 +184,7 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
         <span className="small strong">For the record (and the disclosure log, if it's published)</span>
         <textarea className="input" rows={2} value={summary} onChange={(e) => setSummary(e.target.value)} disabled={step !== 'edit'} />
       </label>
+      <FileBox items={files} setItems={setFiles} allow={[requester?.name, requester?.email].filter(Boolean)} documents={r.documents} disabled={step !== 'edit'} />
       <div className="row small">
         <span className="muted">Recorded as:</span>
         <span className={lz(OUTCOME_TONE[r.outcome])}>{OUTCOME[r.outcome]}</span>
@@ -220,7 +227,7 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
           {pv?.removed === 0 && pv.count > 0 && <span className="small row" style={{ gap: 6 }}><span className="lozenge lz-warn">Privacy</span> You chose to keep {pv.count} personal detail{pv.count > 1 ? 's' : ''}.</span>}
           {pv?.failed && <span className="small muted">The privacy check didn't run: {pv.failed}</span>}
           <span>
-            {requester?.name ?? 'The requester'} will see this letter on the portal and by email{toGroup && roundRobin?.isLead ? `, and so will the ${roundRobin.size - 1} other requesters` : ''}. It can't be unsent.
+            {requester?.name ?? 'The requester'} will see this letter{files.length ? ` and ${files.map((f) => f.name).join(', ')}` : ''} on the portal and by email{toGroup && roundRobin?.isLead ? `, and so will the ${roundRobin.size - 1} other requesters` : ''}. It can't be unsent.
           </span>
           {summary.trim() && <span className="small muted">It ends with a fingerprint of what you released, so if you publish it, anyone can check the page against what was sent.</span>}
           <div className="row">
@@ -230,12 +237,13 @@ export default function AnswerDraft({ issueKey, sourceKey, requester, roundRobin
         </div>
       ) : (
         <div className="row">
-          <button type="button" className="btn btn-primary" onClick={checkPrivacy} disabled={step !== 'edit' || hasGap || body.trim().length < 20}>
+          <button type="button" className="btn btn-primary" onClick={checkPrivacy} disabled={step !== 'edit' || hasGap || body.trim().length < 20 || !filesReady(files)}>
             {step === 'checking' ? 'Checking for personal details…' : 'Send to requester'}
           </button>
           <button type="button" className="btn" onClick={() => send('note')} disabled={step !== 'edit'}>
             Save as internal note
           </button>
+          {files.length > 0 && !filesReady(files) && <span className="small muted" role="status">{files.some((f) => f.report.blocked) ? 'Take the hidden data out of the file, or remove it, before you send.' : 'Look at the file’s warnings and tick the box before you send.'}</span>}
         </div>
       )}
       <p className="cite">A draft from the earlier answer. Check it, and the law's exemptions, before sending.</p>

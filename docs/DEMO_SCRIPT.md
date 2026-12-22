@@ -1,6 +1,6 @@
 # Demo video script
 
-**3 minutes 56 seconds,** outro included. The limit is 5 minutes. The words take about 3:02 to say, so there is close
+**4 minutes 16 seconds,** outro included. The limit is 5 minutes. The words take about 3:18 to say, so there is close
 to a minute of quiet for clicks to land. Don't rush it.
 
 **One story:** the same questions keep coming back → the app finds the earlier answer, inside Jira → it's a real problem,
@@ -17,23 +17,23 @@ These are the only words you say. Say each full stop. Read them aloud once with 
 | 2 | 0:14–0:40 | The desk | In the UK, anyone can ask their council for information, and by law it has twenty working days to answer. This is a records team's desk, in Jira Service Management. Twenty-two requests are open. For seventeen of them, the team has already answered some or all of it. The app only suggests. The officer decides. |
 | 3 | 0:40–1:14 | It's real | Does this really happen? This is the real log of Barnet, a London council. Nine thousand requests. Every tower is a subject people keep asking about. No known next of kin: sixty-nine times. We wrote our test down before we ran it. Thirty-six percent of Barnet's requests had been answered before. At Camden, twenty percent. For Barnet alone, we estimate four and a half thousand officer hours a year. |
 | 4 | 1:14–2:06 | One request, start to finish | Here is one request, start to finish. Twelve journalists asked about cyber attacks in the same week. Claude, running on Atlassian, reads the request part by part. Two of the four parts were answered before. Two are new. One press sends only the new parts to the teams that hold them, due before the legal deadline. Then the app drafts the reply. The old parts are filled in, and each new part has a gap. It can't be sent until the gaps are filled. And when it's ready, one send answers all twelve. |
-| 5 | 2:06–2:42 | Safe to send | This one asks for consultant contracts, and every part was answered last March. One press drafts the reply. Before it goes out, the privacy check finds a staff member's name, phone and email. One press takes them out. Then the officer sends it, and publishes the answer for everyone. The page carries a fingerprint, so anyone can check it matches what was sent. |
-| 6 | 2:42–3:02 | The next person | Now the next person can find it. People don't use council words. They ask how many drivers got tickets. The app knows councils call that parking fines, and shows the published answer, before anyone sends a request. |
-| 7 | 3:02–3:32 | Rovo, Teamwork Graph and MCP | The Records Officer is a Rovo agent. Ask what's due this week, and it lists the deadlines and what was asked before. It can draft a reply, but it saves nothing until you say yes. Answers published by other councils are in Teamwork Graph, so Rovo search finds them too. And the same twelve tools work outside Jira, here in Claude Code, over MCP. |
-| 8 | 3:32–3:56 | Close | If reuse saves half the time on a repeat question, Barnet alone would get back about fifty-seven thousand pounds a year. Asked and Answered. Answer it once, and the next person finds it. |
+| 5 | 2:06–3:02 | Safe to send | This one asks for consultant contracts, and every part was answered last March. One press drafts the reply. A spreadsheet goes with it. In 2023, Northern Ireland's police answered a request with a spreadsheet, and a hidden sheet leaked the names of nine and a half thousand officers and staff. So the app opens every file first. A hidden sheet: thirty-six staff contacts. It won't send it. One press keeps only the visible cells. Then the privacy check takes a staff member's name, phone and email out of the letter, and the officer sends both. |
+| 6 | 3:02–3:22 | The next person | Now the next person can find it. People don't use council words. They ask how many drivers got tickets. The app knows councils call that parking fines, and shows the published answer, before anyone sends a request. |
+| 7 | 3:22–3:52 | Rovo, Teamwork Graph and MCP | The Records Officer is a Rovo agent. Ask what's due this week, and it lists the deadlines and what was asked before. It can draft a reply, but it saves nothing until you say yes. Answers published by other councils are in Teamwork Graph, so Rovo search finds them too. And the same twelve tools work outside Jira, here in Claude Code, over MCP. |
+| 8 | 3:52–4:16 | Close | If reuse saves half the time on a repeat question, Barnet alone would get back about fifty-seven thousand pounds a year. Asked and Answered. Answer it once, and the next person finds it. |
 
 Then the outro clip, 7 seconds, no voice.
 
 **What each scene is for:** 1 and 2 say what it is. 3 is impact. 4 is the technical work and the design. 5 is trust. 6 is
 the new idea: the request that never gets sent. 7 is Rovo, Teamwork Graph and MCP, for the bonus prizes. 8 is impact again.
 
-**If you need to cut,** in this order: the Camden sentence in scene 3, then the fingerprint sentence in scene 5. Keep all
+**If you need to cut,** in this order: the Camden sentence in scene 3, then "One press keeps only the visible cells" in scene 5 (the click still shows it). Keep all
 of scene 7.
 
 ## Before you record
 
-1. **Get the new code on the site.** Scene 3 needs the new Barnet headline and labels, and scene 6 needs the second look.
-   Both must be on `main` and deployed: `forge deploy -e production`.
+1. **Get the new code on the site.** Scene 3 needs the new Barnet headline and labels, scene 5 the file check, and scene 6 the
+   second look. All must be on `main` and deployed: `forge deploy -e production`.
 2. **Reset the demo** on the day you record: Jira **Settings > Apps > Asked & Answered > Load the demo again**.
 3. **Check the AI is on.** Open "Cyber attacks on the council 2021-2025". The **AI check** must say "2 of 4 parts answered
    before · 2 new".
@@ -101,17 +101,20 @@ The scene that matters most. Give it the most room.
 | It can't be sent until the gaps are filled. | Rest on the highlighted "[add the new information here…]". | No gaps can slip out |
 | And when it's ready, one send answers all twelve. | Rest on **Then send the same answer to the other 11 requests in this round-robin**. Don't send. | One send answers all 12 |
 
-### 5. Safe to send (2:06–2:42)
+### 5. Safe to send (2:06–3:02)
 
 | You say | You do | Caption |
 | --- | --- | --- |
 | This one asks for consultant contracts… One press drafts the reply. | Tab 4, **Answered before**. Press **Draft answer from FOI-…**. | Every part answered before |
-| Before it goes out, the privacy check finds… | Press **Send to requester**. The list opens: 1 name, 1 phone number, 1 email address. | Personal details, caught before sending |
-| One press takes them out. | Press **Remove 3 and continue**. | |
-| Then the officer sends it, and publishes the answer for everyone. | Press **Send now** and cut the reload. Press **Publish to disclosure log**, then **Publish**. | The officer sends and publishes |
-| The page carries a fingerprint… | Zoom to **Proof of release: what the public can check**. | Anyone can check it |
+| A spreadsheet goes with it. | Scroll to **Files to send with the letter**. | |
+| In 2023, Northern Ireland's police… officers and staff. | Hold on the box, still. No clicks. | Police Service of Northern Ireland, 2023: fined £750,000 (ICO) |
+| So the app opens every file first. | Press **Use the demo's file**. | Checked before it's uploaded |
+| A hidden sheet: thirty-six staff contacts. It won't send it. | Zoom to the red card. Quiet for a second. | Hidden sheet: 36 staff contacts |
+| One press keeps only the visible cells. | Press **Send only the visible cells, as CSV**. The card turns to **Checked**. | A clean copy, nothing hidden |
+| Then the privacy check takes… | Press **Send to requester**, then **Remove 3 and continue**. | Personal details, caught before sending |
+| …and the officer sends both. | Press **Send now** and cut the reload. Rest on the reply with its file. | The officer sends both |
 
-### 6. The next person (2:42–3:02)
+### 6. The next person (3:02–3:22)
 
 | You say | You do | Caption |
 | --- | --- | --- |
@@ -120,7 +123,7 @@ The scene that matters most. Give it the most room.
 | The app knows councils call that parking fines… | Zoom to the first result and its line **Councils call this parking fines.** | "Drivers got tickets" → parking fines |
 | …before anyone sends a request. | Point at **This answers my question**. Don't press **Send**. | Answered before it's sent |
 
-### 7. Rovo, Teamwork Graph and MCP (3:02–3:32)
+### 7. Rovo, Teamwork Graph and MCP (3:22–3:52)
 
 Full screen, one after the other, with the product's name as the caption. Cut every wait.
 
@@ -130,7 +133,7 @@ Full screen, one after the other, with the product's name as the caption. Cut ev
 | Answers published by other councils… | Tab 7. Search "pothole compensation". Ashmere's answer is under **Published FOI answers**. | Teamwork Graph: other councils' answers |
 | And the same twelve tools… over MCP. | Tab 8. Send the question. Zoom to `asked-answered - desk-summary (MCP)`. | MCP: the same 12 tools |
 
-### 8. Close (3:32–3:56)
+### 8. Close (3:52–4:16)
 
 **On screen:** the city from tab 2, still, on Barnet, for the money line. Caption: "≈ £57,000 a year back, if reuse saves
 half the time". Cut to the desk on "Asked and Answered". Then `docs/video/outro.mp4`, 7 seconds, no voice.
@@ -156,6 +159,10 @@ half the time". Cut to the desk on "Asked and Answered". Then `docs/video/outro.
 - **The portal doesn't find parking fines from "drivers got tickets":** the new code isn't deployed. Deploy, or type
   "parking fines 2025" and say: "A resident starts typing parking fines, and the published answer appears, before anyone
   sends a request."
+- **The file box or its demo file isn't there:** the new code isn't deployed. Deploy, or record scene 5 in the
+  [sandbox](https://te-tee.github.io/asked-and-answered/?notour=1#FOI-61) without the "Live on a Jira site" line.
+- **"Jira didn't accept…" on Send:** attachments are switched off for the project. Nothing was sent. Switch them on, or
+  record the send in the sandbox.
 - **The privacy check finds something different:** keep it if it removes the staff member's details.
 - **Rovo answers differently:** keep any answer that lists due requests and earlier answers. If Rovo fails, record the
   sandbox's Rovo page (`?notour=1#rovo`).
@@ -175,5 +182,7 @@ half the time". Cut to the desk on "Asked and Answered". Then `docs/video/outro.
 | ≈ 4,550 officer hours, ≈ £114,000 a year | [SAVINGS.md](proof/SAVINGS.md): an estimate from 2025's volume, the measured share, 5 h 21 min a request and £25 an hour |
 | Barnet: ≈ £57,000 a year back | [SAVINGS.md](proof/SAVINGS.md): **only if** reuse saves half the time a repeat takes, which nobody has measured. Keep the "if". |
 | No Known Next of Kin, 69 times | The tower of that name in the city: 69 requests from April 2022 to August 2026 (`ui/src/data/barnet-city.json`). The log has titles only, so don't say the answers were the same. |
+| Northern Ireland, 2023: a hidden sheet, 9,483 officers and staff, £750,000 | [ICO, October 2024](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/10/what-price-privacy-poor-psni-procedures-culminate-in-750k-fine). The sheet held surnames, initials, ranks and roles. |
+| 36 staff contacts | The demo's made-up spreadsheet (`scripts/make-sample-register.mjs`): 37 rows with its heading |
 | 17 of 22; 12 journalists; 2 of 4 parts; every part of the contracts request | The demo council after **Load the demo again** |
 | Answered last March | The earlier consultancy answer closes 268 days before **Load the demo again**, so it falls in March for a demo loaded from 25 November to 24 December. Loaded later, say "last spring". |

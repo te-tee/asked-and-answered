@@ -44,9 +44,8 @@ export const events = {
   },
 };
 export const rovo = { isEnabled: async () => false, open: async () => {} };
-export const requestJira = async () => {
-  throw new Error('Not in the sandbox');
-};
+// The app calls Jira straight from the browser only to upload files.
+export const requestJira = async (path, opts) => site.fake.userApi.requestJira(path, opts);
 
 // Forge's Modal: the sandbox draws the same app bundle in an overlay, with the modal's context, as Jira does.
 export class Modal {
