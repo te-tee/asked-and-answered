@@ -4,8 +4,8 @@ Copy each section into the matching Devpost field. Fill in the link marked TO FI
 
 - **Project name:** Asked & Answered
 - **Tagline:** Councils answer the same FOI questions again and again. Asked & Answered finds the earlier answer the moment a request lands and drafts the reply.
-- **Cover image:** `docs/img/cover.png` (3:2). Gallery, in order: `desk.png`, `arrival.png`, `ai-check.png`,
-  `privacy.png`, `draft-all.png`, `repeat-map.png`, `own-log.png`, `deadlines.png`, `rovo.png`, `portal.png`.
+- **Cover image:** `docs/img/cover.png` (3:2). Gallery, in order: `city.png`, `desk.png`, `arrival.png`, `ai-check.png`,
+  `readme/file-check.png`, `privacy.png`, `draft-all.png`, `repeat-map.png`, `own-log.png`, `deadlines.png`, `rovo.png`, `portal.png`.
 - **Category:** Apps for Specialized Industries
 - **Bonus prizes:** Best Rovo Agent (rovo:agent with three rovo:skill modules and twelve actions); Best app with
   Atlassian MCP (rovo:mcp server with the same twelve tools, combined with SKILL.md files); Best Teamwork Graph

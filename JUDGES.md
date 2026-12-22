@@ -12,7 +12,7 @@ Jira. A guided tour starts by itself and asks you to press the real buttons.
 | Time | Chapter | What to look for |
 | --- | --- | --- |
 | 0:00 | A real council | **Barnet's real log** as a city: 9,049 real requests. **Play the years**, then try to stump Barnet below it. |
-| 0:40 | Into the work | Back on the demo council, click the tallest tower, then **Answer FOI-71**: 2 of 4 parts are new, so **Ask the teams**. Then a request whose 5 parts were all answered before: **Confirm** the match. |
+| 0:40 | Into the work | Back on the demo council, click the tallest tower, then **Answer FOI-71**: 2 of 4 parts are new, so **Ask the teams**. Then a request whose 5 parts were all answered before: **Draft answer**, then **Use the demo’s file**: a hidden sheet stops it. |
 | 1:40 | The desk | 17 of 22 open requests can reuse an earlier answer. **Draft all**. |
 | 2:10 | The public, Rovo | Published answers shown as the public types, question by question; the Records Officer agent. |
 
