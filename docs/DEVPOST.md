@@ -47,6 +47,11 @@ published log (an estimate, not a measured saving; sources in docs/proof/SAVINGS
   the earlier answer, with a gap for each new part that must be filled before it can be sent. A privacy check crosses
   out anyone else's name, phone or email first. **Draft all** does every ready request at once, and a round-robin of
   twelve gets one answer.
+- **Files checked before they go.** In 2023 a hidden sheet in an FOI reply exposed 9,483 Northern Ireland police officers
+  and staff, and the regulator [fined the force £750,000](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/10/what-price-privacy-poor-psni-procedures-culminate-in-750k-fine). Asked & Answered
+  opens every Excel, Word, PDF or CSV file in the officer's browser first. A hidden sheet, a pivot table's source rows,
+  a tracked change or words still under a black box stop it, and one press sends the visible cells as a plain CSV
+  instead. It reports what it found; it never calls a file safe.
 - **What's new goes to the right team.** **Ask the teams** makes a Jira sub-task for each new part, routed to the team
   whose work it names and due five working days before the legal date. A wholly new request goes the same way. A Jira
   workflow check keeps the request from being resolved while a part is still with a team.
@@ -172,7 +177,8 @@ Forge, Forge LLMs, Claude, Jira Service Management, Jira, Confluence, Rovo, MCP,
 4. Settings > **Send a test request**, then the desk again: the new request is there, marked *New today*, already
    matched.
 5. "All consultant contracts signed in 2025": the right-hand panel says *Asked before*, and the AI check shows what the
-   earlier answer covers. Press **Draft answer from FOI-…**, then **Send to requester**: the privacy check removes a
+   earlier answer covers. Press **Draft answer from FOI-…**, then **Use the demo’s file**: a hidden sheet stops it.
+   Press **Send only the visible cells, as CSV**, then **Send to requester**: the privacy check removes a
    staff member's details. Then **Send now**.
 6. "Cyber attacks on the council 2021-2025": fill the marked 2025 gap, tick the box to send to the other 11, send.
 7. Records desk > **Repeat map**: 31 of 82 already answered. Press **Replay it**, then **Use a sample log** under it

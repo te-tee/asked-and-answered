@@ -20,7 +20,7 @@ grievances. This page says where that data goes, who can see it and why the app 
 
 | What | Where | Who can read it |
 |---|---|---|
-| Request record: received date, clock, law, decision, release, and the log behind **History** (step, time, account id, privacy-check counts) | Issue property `aa.request` | Anyone who can browse the issue |
+| Request record: received date, clock, law, decision, release, and the log behind **History** (step, time, account id, privacy-check counts, names and SHA-256 of files sent) | Issue property `aa.request` | Anyone who can browse the issue |
 | Cached AI checks, keyed by a fingerprint of both texts | Issue property `aa.ai` | Anyone who can browse the issue |
 | Settings (working days, holidays, space) | App property `asked-answered-config` | Changed only from the admin page |
 | Portal counts: shown, opened, helped, per page id | App property `asked-answered-portal` | Officers, as totals on the desk |
@@ -48,6 +48,11 @@ No requester name, email or address is copied anywhere new. The Jira search inde
 - **Privacy check before anything goes out.** Before a letter is sent or an answer published, names, emails,
   phones, addresses and other personal details about anyone but the requester are found by pattern and by the AI, and
   shown crossed out to replace in one press.
+- **Files are checked before they leave the officer's browser.** Excel, Word, PDF and CSV files are read there, with no
+  library and no upload; one with something hidden in it, or one the check can't read, isn't uploaded or sent. The
+  request's history keeps each sent file's name and SHA-256, never its contents. Limits: the check runs in the officer's
+  browser, so it stops accidents, not an officer who attaches a file in Jira by hand. It doesn't see words inside a
+  picture, a picture laid over text, white text on white, or names in plain sight. Unpacking is capped at 80 MB.
 - **Rovo never sees who asked.** The requester's name is replaced by `[requester name]` before any agent sees a draft.
 - **Internal by default.** Drafts and the arrival note are internal comments. Requesters see nothing until an officer
   sends a reply.

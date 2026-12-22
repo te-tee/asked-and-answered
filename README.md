@@ -72,6 +72,9 @@ flowchart LR
 - **Legal deadlines** in working days for UK FOIA and EIR, Scotland, US FOIA and Germany, every rule cited.
 - **On-time rate** rated with the regulator's (ICO) bands, and the requests that decide it this week.
 - **Privacy check** before anything is sent or published.
+- **File check**: every Excel, Word, PDF or CSV file is opened before it goes out. Hidden sheets, rows and columns,
+  pivot table data, tracked changes, comments and words left under a black box stop it, and a workbook can go as a CSV
+  of its visible cells instead. A hidden sheet in an FOI reply cost Northern Ireland's police [£750,000](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/10/what-price-privacy-poor-psni-procedures-culminate-in-750k-fine).
 - **Likely soon**: subjects that come back at the same time every year.
 - **How other councils answered** the same question.
 - **Round-robins**: twelve near-identical requests answered once.
@@ -152,6 +155,7 @@ flowchart LR
 | Deadlines, rated with the ICO's bands | `jira:projectPage` | `ui/src/views/Compliance.jsx`, `src/compliance.js`, `src/engine/compliance.js` |
 | AI check and plain-English rewrite | `llm` | `ui/src/components/AiCheck.jsx`, `src/ai.js`, `src/engine/ai.js` |
 | Privacy check before sending and publishing | | `ui/src/components/Privacy.jsx`, `src/privacy.js`, `src/engine/privacy.js` |
+| File check: hidden data in Excel, Word, PDF and CSV files, then sent with the letter | | `ui/src/components/FileBox.jsx`, `ui/src/files.js`, `src/engine/filecheck.js`, `src/engine/pdfcheck.js` |
 | Repeat map of your own log (CSV read in the browser, nothing uploaded) | `jira:projectPage` | `ui/src/components/ImportMap.jsx`, `src/engine/csv.js`, `src/engine/replay.js` |
 | Settings, demo loader and test requests | `jira:adminPage` | `ui/src/views/Admin.jsx`, `ui/src/components/DemoLoader.jsx`, `src/seed/` |
 | Portal search before sending | `jiraServiceManagement:portalRequestCreatePropertyPanel` | `ui/src/views/PortalCreate.jsx`, `src/portal.js` |
@@ -251,7 +255,8 @@ Then:
    maps a fictional council's three-year log the same way.
 3. **"All consultant contracts signed in 2025"** (linked from the loader): the right-hand panel says *Asked before*;
    below the description, the AI check shows "All 5 parts answered before". Under **Earlier answers**, **Confirm** or **Not the same** records your word on the match, and the desk counts it. Press **Draft answer from FOI-…**, try **Rewrite in
-   plain English**, then **Send to requester**: the privacy check crosses out the staff member's details. Press
+   plain English**. Under **Files to send with the letter**, press **Use the demo’s file**: a hidden sheet of staff
+   contacts stops it. Press **Send only the visible cells, as CSV**, then **Send to requester**: the privacy check crosses out the staff member's details. Press
    **Remove 3 and continue**, then **Send now**.
 4. **"Cyber attacks on the council 2021-2025"**: one of twelve near-identical requests. The AI check says "2 of 4
    parts answered before · 2 new". Press **Ask the teams for the 2 new parts**: one sub-task goes to IT and digital,
@@ -292,7 +297,7 @@ npm --prefix ui run build:sandbox   # static build in ui/sandbox-dist (what GitH
 ```
 
 - `src/engine/`: pure logic, no Atlassian calls (clock, holidays, laws, matcher, groups, draft, disclosure, replay,
-  map, compliance, privacy, AI prompts and checks).
+  map, compliance, privacy, file check, AI prompts and checks).
 - `src/`: Forge functions (resolver handlers, Rovo actions, portal, publish, demo loader).
 - `test/fakeAtlassian.js`: the in-memory Jira, Service Management and Confluence that the tests and the sandbox use.
 - `docs/proof/`: the pre-registered real-data tests on Barnet's and Camden's logs, the judged pairs and the scripts that run them.
