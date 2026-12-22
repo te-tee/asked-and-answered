@@ -1,6 +1,6 @@
 # Demo video script
 
-**4 minutes 16 seconds,** outro included. The limit is 5 minutes. The words take about 3:18 to say, so there is close
+**4 minutes 16 seconds,** outro included. The limit is 5 minutes. The words take about 3:24 to say, so there is close
 to a minute of quiet for clicks to land. Don't rush it.
 
 **One story:** the same questions keep coming back → the app finds the earlier answer, inside Jira → it's a real problem,
@@ -17,7 +17,7 @@ These are the only words you say. Say each full stop. Read them aloud once with 
 | 2 | 0:14–0:40 | The desk | In the UK, anyone can ask their council for information, and by law it has twenty working days to answer. This is a records team's desk, in Jira Service Management. Twenty-two requests are open. For seventeen of them, the team has already answered some or all of it. The app only suggests. The officer decides. |
 | 3 | 0:40–1:14 | It's real | Does this really happen? This is the real log of Barnet, a London council. Nine thousand requests. Every tower is a subject people keep asking about. No known next of kin: sixty-nine times. We wrote our test down before we ran it. Thirty-six percent of Barnet's requests had been answered before. At Camden, twenty percent. For Barnet alone, we estimate four and a half thousand officer hours a year. |
 | 4 | 1:14–2:06 | One request, start to finish | Here is one request, start to finish. Twelve journalists asked about cyber attacks in the same week. Claude, running on Atlassian, reads the request part by part. Two of the four parts were answered before. Two are new. One press sends only the new parts to the teams that hold them, due before the legal deadline. Then the app drafts the reply. The old parts are filled in, and each new part has a gap. It can't be sent until the gaps are filled. And when it's ready, one send answers all twelve. |
-| 5 | 2:06–3:02 | Safe to send | This one asks for consultant contracts, and every part was answered last March. One press drafts the reply. A spreadsheet goes with it. In 2023, Northern Ireland's police answered a request with a spreadsheet, and a hidden sheet leaked the names of nine and a half thousand officers and staff. So the app opens every file first. A hidden sheet: thirty-six staff contacts. It won't send it. One press keeps only the visible cells. Then the privacy check takes a staff member's name, phone and email out of the letter, and the officer sends both. |
+| 5 | 2:06–3:02 | Safe to send | This one asks for consultant contracts, and every part was answered last March. One press drafts the reply. The spreadsheet from March goes with it. But reusing an answer is only safe if the file is safe too. In 2023, Northern Ireland's police answered a request with a spreadsheet, and a hidden sheet leaked the names of nine and a half thousand officers and staff. So the app opens every file first. A hidden sheet: thirty-six staff contacts. It won't send it. One press keeps only the visible cells. Then the privacy check takes a staff member's name, phone and email out of the letter, and the officer sends both. |
 | 6 | 3:02–3:22 | The next person | Now the next person can find it. People don't use council words. They ask how many drivers got tickets. The app knows councils call that parking fines, and shows the published answer, before anyone sends a request. |
 | 7 | 3:22–3:52 | Rovo, Teamwork Graph and MCP | The Records Officer is a Rovo agent. Ask what's due this week, and it lists the deadlines and what was asked before. It can draft a reply, but it saves nothing until you say yes. Answers published by other councils are in Teamwork Graph, so Rovo search finds them too. And the same twelve tools work outside Jira, here in Claude Code, over MCP. |
 | 8 | 3:52–4:16 | Close | If reuse saves half the time on a repeat question, Barnet alone would get back about fifty-seven thousand pounds a year. Asked and Answered. Answer it once, and the next person finds it. |
@@ -106,7 +106,7 @@ The scene that matters most. Give it the most room.
 | You say | You do | Caption |
 | --- | --- | --- |
 | This one asks for consultant contracts… One press drafts the reply. | Tab 4, **Answered before**. Press **Draft answer from FOI-…**. | Every part answered before |
-| A spreadsheet goes with it. | Scroll to **Files to send with the letter**. | |
+| The spreadsheet from March goes with it. But reusing… the file is safe too. | Scroll to **Files to send with the letter**. | Safe to reuse? Check the file |
 | In 2023, Northern Ireland's police… officers and staff. | Hold on the box, still. No clicks. | Police Service of Northern Ireland, 2023: fined £750,000 (ICO) |
 | So the app opens every file first. | Press **Use the demo's file**. | Checked before it's uploaded |
 | A hidden sheet: thirty-six staff contacts. It won't send it. | Zoom to the red card. Quiet for a second. | Hidden sheet: 36 staff contacts |
@@ -185,4 +185,4 @@ half the time". Cut to the desk on "Asked and Answered". Then `docs/video/outro.
 | Northern Ireland, 2023: a hidden sheet, 9,483 officers and staff, £750,000 | [ICO, October 2024](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/10/what-price-privacy-poor-psni-procedures-culminate-in-750k-fine). The sheet held surnames, initials, ranks and roles. |
 | 36 staff contacts | The demo's made-up spreadsheet (`scripts/make-sample-register.mjs`): 37 rows with its heading |
 | 17 of 22; 12 journalists; 2 of 4 parts; every part of the contracts request | The demo council after **Load the demo again** |
-| Answered last March | The earlier consultancy answer closes 268 days before **Load the demo again**, so it falls in March for a demo loaded from 25 November to 24 December. Loaded later, say "last spring". |
+| Answered last March | The earlier consultancy answer closes 268 days before **Load the demo again**, so it falls in March for a demo loaded from 25 November to 24 December. Loaded later, say "last spring", and "the spreadsheet from then". |
