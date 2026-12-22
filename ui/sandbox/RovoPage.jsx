@@ -236,7 +236,7 @@ export default function RovoPage() {
     const r = await a.run().catch((e) => ({ error: e.message }));
     setTurns((t) => [...t, { ...a, r }]);
     setBusy(null);
-    if (scroll) setTimeout(() => window.scrollTo?.({ top: document.body.scrollHeight, behavior: 'smooth' }), 50);
+    if (scroll) setTimeout(() => [...document.querySelectorAll('.sb-turn')].at(-1)?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 50);
   };
   // Open on one question already answered, as a Rovo chat someone started, so the page shows what the agent does.
   const started = useRef(false);

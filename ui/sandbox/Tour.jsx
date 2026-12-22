@@ -19,9 +19,24 @@ const visible = (el) => {
   const r = el.getBoundingClientRect();
   return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
 };
-/** A target: a selector, optionally the one whose text includes `text`, optionally widened to its `closest` box. */
+/**
+ * A target: a selector, optionally the one whose text includes `text`, optionally widened to its `closest` box.
+ * With `to`, everything from the last match down to that part, lit as one: the newest answer and the questions under it.
+ */
 function find(t) {
   if (!t) return null;
+  if (t.to) {
+    const from = [...document.querySelectorAll(t.sel)].filter(visible).at(-1);
+    const to = find({ sel: t.to });
+    if (!from || !to) return null;
+    const rect = () => {
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      const left = Math.min(a.left, b.left);
+      return new DOMRect(left, a.top, Math.max(a.right, b.right) - left, b.bottom - a.top);
+    };
+    return { is: from, getBoundingClientRect: rect, closest: (x) => from.closest(x) };
+  }
   const all = [...document.querySelectorAll(t.sel)].filter(visible);
   // with text, the innermost element that holds it, not the page around it
   const el = t.text ? all.filter((e) => e.textContent.includes(t.text)).sort((a, b) => a.textContent.length - b.textContent.length)[0] : all[0];
@@ -80,7 +95,8 @@ function steps() {
       after: { target: { sel: '.portal' }, title: 'Answered as they type', text: 'Published answers appear before anything is sent. An answer for another year says it doesn’t cover 2025. "This answers my question" ends it without a request.' } },
     // rovo
     { chapter: 'Rovo', page: { kind: 'rovo' }, target: { sel: '.sb-starters' },
-      title: 'Ask the Records Officer', text: 'The Rovo agent has answered "Are we on track?" above. Press any question here: it reads the same deadlines and earlier answers, and saves nothing until you say yes. The same tools are an MCP server.' },
+      title: 'Ask the Records Officer', text: 'The Rovo agent has answered "Are we on track?" above. Press any question here.', act: { until: () => document.querySelectorAll('.sb-turn .sb-bubble.grow').length > 1 },
+      after: { target: { sel: '.sb-turn', to: '.sb-composer' }, title: 'Answered from your own desk', text: 'It reads the same deadlines and earlier answers as the desk, and saves nothing until you say yes. The same tools are an MCP server. Ask another below the answer, or press Finish.' } },
   ];
 }
 
@@ -216,6 +232,13 @@ export default function Tour({ onClose }) {
       }
       seen = performance.now();
       setLost(false);
+      // a newer answer took its place: bring that one into view, from its start
+      if (target.current?.is && target.current.is !== el.is) {
+        found = 0;
+        last = null;
+        still = 0;
+        lit = false;
+      }
       target.current = el;
       if (!found) found = performance.now();
       let r = el.getBoundingClientRect();

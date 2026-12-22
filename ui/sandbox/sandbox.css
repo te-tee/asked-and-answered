@@ -213,3 +213,5 @@ html.touring .city-tools { top: 12px; bottom: auto; }
 .sb-subtask td { background: var(--sunken); }
 .sb-subtask-mark { color: var(--subtlest); margin: 0 6px 0 4px; }
 .sb-subtask-type { margin-right: 4px; }
+/* a new answer scrolls to its question, clear of the top bar */
+.sb-turn { scroll-margin-top: 72px; }
