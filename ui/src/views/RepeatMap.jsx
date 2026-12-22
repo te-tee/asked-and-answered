@@ -356,7 +356,7 @@ function CityPanel({ m, external, source, barnet, error }) {
           label={source === 'barnet' ? 'Barnet’s real log' : external ? 'Your log' : m.demo ? 'Wrenmouth, the demo council' : 'Your requests'}
           caption={source === 'barnet'
             ? `${barnet.attribution} Requests from ${formatDate(barnet.from)} to ${formatDate(barnet.to)}, titles only; addresses and other details in titles are removed. Lit parts are the app’s suggestions; a judged sample puts the true share lower. Districts are grouped by words in each title.`
-            : 'Each tower is a subject asked more than once, in a district grouped by words in its title. Its height is how many requests were about it, and the lit part is how many matched an earlier answer the day they arrived.'}
+            : 'Each tower is a subject asked more than once, in a district grouped by words in its title. It has one floor per request, and the lit part is how many matched an earlier answer the day they arrived.'}
         />
       ) : !error && <div className="city-stage skeleton" aria-busy="true" />}
       {source === 'barnet' && barnet && <StumpBarnet log={barnet} />}
